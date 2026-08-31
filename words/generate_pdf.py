@@ -27,7 +27,7 @@ from reportlab.platypus import (
 
 from coca_loader import CocaEntry, CocaIndex, load_index
 from collocations_loader import lookup_collocations
-from examples_loader import lookup_example
+from examples_loader import lookup_example, normalize_key
 from phonetic_loader import lookup_phonetic
 
 ASSETS = Path(__file__).resolve().parent / "assets"
@@ -172,12 +172,24 @@ def translation_text(entry: WordEntry) -> str:
     return entry.definition
 
 
+def load_mastered(path: Path) -> set[str]:
+    keys: set[str] = set()
+    if not path.exists():
+        return keys
+    for line in path.read_text(encoding="utf-8").splitlines():
+        line = line.strip()
+        if line and not line.startswith("#"):
+            keys.add(normalize_key(line))
+    return keys
+
+
 def load_words(
     path: Path,
     coca_index: CocaIndex,
     limit: int | None = None,
     word_filter: str | None = None,
     start_rank: int = 1,
+    mastered: set[str] | None = None,
 ) -> list[WordEntry]:
     with open(path, encoding="utf-8") as f:
         data = json.load(f)
@@ -201,6 +213,8 @@ def load_words(
     entries.sort(key=lambda e: (e.coca_rank, e.base_word.lower()))
     if start_rank > 1:
         entries = [e for e in entries if e.coca_rank >= start_rank]
+    if mastered:
+        entries = [e for e in entries if normalize_key(e.base_word) not in mastered]
     if limit:
         entries = entries[:limit]
     assign_display_numbers(entries)
@@ -534,14 +548,27 @@ def main() -> None:
     parser.add_argument("--output", type=Path, default=ASSETS / "sample-2pages.pdf")
     parser.add_argument("--limit", type=int, default=None, help="Max number of words")
     parser.add_argument("--start-rank", type=int, default=1, help="Start from COCA rank (inclusive)")
+    parser.add_argument(
+        "--mastered",
+        type=Path,
+        nargs="?",
+        const=ASSETS / "mastered.txt",
+        default=ASSETS / "mastered.txt",
+        help="Exclude words listed in this file (default: assets/mastered.txt; pass without value or omit file to skip)",
+    )
+    parser.add_argument("--no-mastered", action="store_true", help="Include all words, ignore mastered.txt")
     parser.add_argument("--word", type=str, default=None)
     parser.add_argument("--rebuild-coca", action="store_true")
     args = parser.parse_args()
+
+    mastered_path = None if args.no_mastered else args.mastered
+    mastered_keys = load_mastered(mastered_path) if mastered_path else set()
 
     coca_index = load_index(force_rebuild=args.rebuild_coca)
     entries = load_words(
         args.input, coca_index,
         limit=args.limit, word_filter=args.word, start_rank=args.start_rank,
+        mastered=mastered_keys or None,
     )
     if not entries:
         print("没有匹配的词条")
@@ -556,6 +583,8 @@ def main() -> None:
     if counts:
         print(f"  每组词数: 最少 {min(counts)}, 最多 {max(counts)}, 平均 {sum(counts)/len(counts):.1f}（左列→右列流式排版）")
     print(f"  COCA 音标匹配: {matched}/{len(entries)}")
+    if mastered_keys:
+        print(f"  已掌握跳过: {len(mastered_keys)} 词（来自 {mastered_path}）")
     if args.start_rank > 1:
         print(f"  起始词频: #{args.start_rank}")
     e = entries[0]
