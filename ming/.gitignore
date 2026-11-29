@@ -1,3 +1,10 @@
-﻿__pycache__/
+__pycache__/
 *.pyc
 *.pyo
+.env.local
+srts_continued_audio/
+renders/
+productions/
+drafts/
+final/
+tmp/
