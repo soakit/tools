@@ -1,0 +1,9 @@
+{
+  "episode": 618,
+  "expected_duration_seconds": 740.54,
+  "actual_duration_seconds": 740.54,
+  "duration_delta_seconds": 0.0,
+  "duration_ok": true,
+  "video": "renders\\第618集_椒山就义.mp4",
+  "qa_sheet": "reference_381\\_618_render_sheet.jpg"
+}

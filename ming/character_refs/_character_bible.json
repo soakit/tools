@@ -1,0 +1,2817 @@
+{
+  "schema_version": 2,
+  "batch": {
+    "start_episode": 609,
+    "end_episode": 882,
+    "policy": "confirmed historical portrait first, then fixed identity DNA and stage-specific grooming across 609-882"
+  },
+  "style": {
+    "label": "381-inspired ink-cel historical animation",
+    "positive": "sophisticated two-dimensional Ming-dynasty historical animation, Chinese educational-cartoon influence, hand-inked tapered outlines, flat gouache and cel-painted color blocks, restrained aged-paper grain, expressive adult satirical caricature, individualized facial anatomy, strong silhouettes, layered palace architecture with restrained perspective, cinematic medium or medium-wide staging, rich cinnabar red, jade green, ochre and muted cobalt palette, historically informed official costume",
+    "negative": "chibi, kawaii, giant glossy eyes, identical ball-shaped faces, cute childlike proportions, modern anime, generic vector mascot, 3D render, photorealistic, plastic skin, modern clothing, text, captions, watermark, logo, border, extra people, duplicate faces, malformed hands"
+  },
+  "roles": {
+    "xu_jie": {
+      "display_name": "徐阶",
+      "first_episode": 611,
+      "reference_status": "confirmed portrait",
+      "reference_file": "character_refs/xu_jie_portrait.jpg",
+      "reference_url": "https://upload.wikimedia.org/wikipedia/commons/f/f8/%E5%BE%90%E9%9A%8E_%28cropped%29.jpg",
+      "identity_dna": "long pale oval face with a high forehead and composed jaw, high arched brows, narrow hooded eyes, long straight nose, thin pressed lips, restrained and unreadable expression",
+      "costume": "black Ming gauze cap with side wings, deep blue-purple official robe with a plain round collar and minimal ornament",
+      "archetype": "patient strategist, inwardly resolute, outwardly composed",
+      "stages": {
+        "young": {
+          "label": "青年",
+          "age": "early 30s",
+          "prompt": "early 30s, black hair, short black moustache and narrow goatee, firmer jaw, idealistic intensity held behind a calm face"
+        },
+        "prime": {
+          "label": "中年",
+          "age": "mid 40s",
+          "prompt": "mid 40s, temple grey, thin black-and-grey moustache and narrow goatee, faint eye creases, cautious courtly alertness"
+        },
+        "elder": {
+          "label": "老年",
+          "age": "late 50s",
+          "prompt": "late 50s, sparse white moustache and long thin white beard, deeper eye creases, dignified controlled expression"
+        }
+      }
+    },
+    "yan_song": {
+      "display_name": "严嵩",
+      "first_episode": 609,
+      "reference_status": "confirmed portrait",
+      "reference_file": "character_refs/yan_song_portrait.jpg",
+      "reference_url": "https://upload.wikimedia.org/wikipedia/commons/b/bf/Yansong2.jpg",
+      "identity_dna": "very long narrow face with hollow temples, high thin brows, narrow calculating eyes, long straight nose, thin downturned mouth, pointed jaw and pale yellowed complexion",
+      "costume": "high black-and-gold ceremonial cap or black gauze cap, cinnabar-red Ming official robe with dark cloud-pattern collar",
+      "archetype": "calculating and ceremonious, quietly menacing",
+      "stages": {
+        "elder": {
+          "label": "老年",
+          "age": "late 60s",
+          "prompt": "late 60s, sparse grey moustache and long thin grey beard, deep nasolabial folds and eye pouches, frail body but commanding hostile gaze"
+        }
+      }
+    },
+    "yang_jisheng": {
+      "display_name": "杨继盛",
+      "first_episode": 616,
+      "reference_status": "confirmed portrait",
+      "reference_file": "character_refs/yang_jisheng_portrait.jpg",
+      "reference_url": "https://upload.wikimedia.org/wikipedia/commons/4/43/Yang_Jisheng.jpg",
+      "identity_dna": "broad full oval face with strong cheeks, thick horizontally arched brows, clear dark eyes, broad nose, firm red lips, upright uncompromising posture",
+      "costume": "black Ming gauze cap, red official robe with a dark embroidered collar",
+      "archetype": "unyielding moral courage, direct and solemn",
+      "stages": {
+        "prime": {
+          "label": "壮年",
+          "age": "mid 30s",
+          "prompt": "mid 30s, dense blue-black moustache and full goatee, closely cropped sideburns, weathered brow and stern resolve"
+        }
+      }
+    },
+    "hu_zongxian": {
+      "display_name": "胡宗宪",
+      "first_episode": 620,
+      "reference_status": "confirmed portrait",
+      "reference_file": "character_refs/hu_zongxian_portrait.jpg",
+      "reference_url": "https://upload.wikimedia.org/wikipedia/commons/8/8e/%E8%83%A1%E5%AE%97%E6%86%B2.jpg",
+      "identity_dna": "narrow vertical face with high cheekbones and slightly sunken cheeks, heavy-lidded appraising eyes, long straight nose, thin moustache and pointed chin beard, guarded pragmatic expression",
+      "costume": "black Ming gauze cap with side wings, dark blue official or military robe, leather belt when in the field",
+      "archetype": "capable pragmatic strategist bound by duty and compromise",
+      "stages": {
+        "prime": {
+          "label": "壮年",
+          "age": "early 40s",
+          "prompt": "early 40s, black moustache with grey at the roots and a short pointed goatee, tired practical gaze, alert strategist bearing"
+        }
+      }
+    },
+    "chou_luan": {
+      "display_name": "仇鸾",
+      "first_episode": 609,
+      "reference_status": "no reliable free portrait found",
+      "reference_file": "",
+      "reference_url": "",
+      "identity_dna": "broad square face with heavy jowls, thick aggressive brows, small smug eyes, wide blunt nose, full lips and powerful shoulders",
+      "costume": "black gauze cap, dark red military official robe with a broad leather belt and restrained metal fittings",
+      "archetype": "arrogant opportunist and weak field commander",
+      "stages": {
+        "prime": {
+          "label": "专权",
+          "age": "mid 40s",
+          "prompt": "mid 40s, heavy black moustache, puffed chest, pompous military bearing and contemptuous half-smile"
+        },
+        "decline": {
+          "label": "失势",
+          "age": "around 50",
+          "prompt": "around 50, grey-flecked moustache, sweat and sleepless shadows, pomp collapsing into fear and paranoia"
+        }
+      }
+    },
+    "zeng_xian": {
+      "display_name": "曾铣",
+      "first_episode": 609,
+      "reference_status": "portrait not acquired for this batch",
+      "reference_file": "",
+      "reference_url": "",
+      "identity_dna": "lean rectangular face, straight stern brows, clear wide-set eyes, high nose bridge, tightly closed mouth and disciplined bearing",
+      "costume": "black gauze cap, dark blue official-military robe and plain leather belt",
+      "archetype": "capable border strategist, wrongly sacrificed",
+      "stages": {
+        "prime": {
+          "label": "壮年",
+          "age": "late 30s",
+          "prompt": "late 30s, short black moustache and compact goatee, sun-weathered frontier commander expression"
+        }
+      }
+    },
+    "shen_lian": {
+      "display_name": "沈炼",
+      "first_episode": 615,
+      "reference_status": "portrait not acquired for this batch",
+      "reference_file": "",
+      "reference_url": "",
+      "identity_dna": "angular lean face with a broad brow and sunken cheeks, strong oblique brows, bright narrowed eyes, firm nose, tight mouth",
+      "costume": "black censor's gauze cap and dark censor robe; later a coarse hemp exile robe",
+      "archetype": "fierce integrity and uncompromising accusation",
+      "stages": {
+        "prime": {
+          "label": "直谏",
+          "age": "late 30s",
+          "prompt": "late 30s, short black moustache and pointed goatee, fierce censor expression, upright aggressive posture"
+        },
+        "exile": {
+          "label": "流放",
+          "age": "early 40s",
+          "prompt": "early 40s, rougher beard and windburned skin, coarse hemp robe, exhausted but defiant stare"
+        }
+      }
+    },
+    "yan_shifan": {
+      "display_name": "严世蕃",
+      "first_episode": 609,
+      "reference_status": "description-based identity; no reliable portrait found",
+      "reference_file": "",
+      "reference_url": "",
+      "identity_dna": "short-necked heavy obese body, broad fleshy face, one blind clouded eye and one narrow cunning eye, thick short brows, broad nose, cruel curling lips and sparse moustache",
+      "costume": "black gauze cap, dark gold-trimmed robe and jade belt",
+      "archetype": "brilliant pampered schemer, ruthless and overconfident",
+      "stages": {
+        "prime": {
+          "label": "专横",
+          "age": "mid 30s",
+          "prompt": "mid 30s, sparse black moustache, immaculate expensive robe, arrogant smirk, physically heavy and short-necked"
+        },
+        "fall": {
+          "label": "末路",
+          "age": "early 40s",
+          "prompt": "early 40s, grey-flecked moustache, soiled collar, haggard panic beneath brittle bravado"
+        }
+      }
+    },
+    "zhao_wenhua": {
+      "display_name": "赵文华",
+      "first_episode": 619,
+      "reference_status": "no reliable free portrait found",
+      "reference_file": "",
+      "reference_url": "",
+      "identity_dna": "narrow pale face with a pointed jaw, thin high brows, shallow calculating eyes, sharp nose, thin ingratiating smile, sparse moustache and slight stoop",
+      "costume": "black gauze cap, red or purple Ming official robe with ornate trim",
+      "archetype": "ambitious flatterer and opportunistic scapegoat",
+      "stages": {
+        "prime": {
+          "label": "壮年",
+          "age": "mid 40s",
+          "prompt": "mid 40s, sparse black moustache, sycophantic smile that does not reach the eyes, shoulders slightly bent"
+        }
+      }
+    },
+    "gao_gong": {
+      "display_name": "高拱",
+      "first_episode": 611,
+      "reference_status": "portrait not acquired for this batch",
+      "reference_file": "",
+      "reference_url": "",
+      "identity_dna": "broad square face, heavy straight brows, alert dark eyes, strong nose, firm mouth and compact powerful build",
+      "costume": "black Ming gauze cap and dark blue-green scholar-official robe",
+      "archetype": "blunt, energetic and proud future statesman",
+      "stages": {
+        "young": {
+          "label": "青年",
+          "age": "mid 30s",
+          "prompt": "mid 30s, short black moustache and narrow goatee, impatient intelligent gaze, plain junior-official robe"
+        },
+        "prime": {
+          "label": "执政",
+          "age": "early 50s",
+          "prompt": "early 50s, dense black-and-grey beard, imperious intellect, heavy grand-secretary bearing"
+        },
+        "elder": {
+          "label": "晚年",
+          "age": "late 50s",
+          "prompt": "late 50s, thick grey beard, bitter proud gaze, defeated but unbowed grand-secretary bearing"
+        }
+      }
+    },
+    "zhang_juzheng": {
+      "display_name": "张居正",
+      "first_episode": 611,
+      "reference_status": "portrait not acquired for this batch",
+      "reference_file": "",
+      "reference_url": "",
+      "identity_dna": "long refined oval face, clear slanted eyes, elegant high nose, composed mouth, handsome scholarly bearing",
+      "costume": "black scholar cap and pale blue-green scholar robe",
+      "archetype": "exceptionally gifted young scholar with disciplined ambition",
+      "stages": {
+        "young": {
+          "label": "青年",
+          "age": "mid 20s",
+          "prompt": "mid 20s, clean-shaven or very faint black moustache, bright penetrating eyes, calm confidence beyond his years"
+        },
+        "prime": {
+          "label": "首辅",
+          "age": "mid 40s",
+          "prompt": "mid 40s, short black beard, controlled intimidating gaze, supreme administrative confidence"
+        },
+        "elder": {
+          "label": "晚年",
+          "age": "late 50s",
+          "prompt": "late 50s, grey-streaked beard, illness shadowing the eyes, exhausted imperial gravitas"
+        }
+      }
+    },
+    "lu_bing": {
+      "display_name": "陆炳",
+      "first_episode": 609,
+      "reference_status": "portrait not acquired for this batch",
+      "reference_file": "",
+      "reference_url": "",
+      "identity_dna": "strong square face, heavy straight brows, watchful deep-set eyes, broad nose, trimmed moustache and severe jawline",
+      "costume": "black embroidered guard cap and dark brocade Jinyiwei uniform with a narrow metal belt",
+      "archetype": "powerful imperial guard commander, composed and dangerous",
+      "stages": {
+        "prime": {
+          "label": "壮年",
+          "age": "early 40s",
+          "prompt": "early 40s, short black moustache, disciplined military bearing, watchful eyes and controlled menace"
+        }
+      }
+    },
+    "jiajing": {
+      "display_name": "嘉靖帝",
+      "first_episode": 609,
+      "reference_status": "portrait not acquired for this batch",
+      "reference_file": "",
+      "reference_url": "",
+      "identity_dna": "thin long face, high forehead, sharp narrow eyes, long nose, thin moustache and pointed goatee, remote and suspicious expression",
+      "costume": "imperial yellow robe with dark trim and a formal black imperial cap",
+      "archetype": "aloof, superstitious and autocratic ruler",
+      "stages": {
+        "prime": {
+          "label": "御极",
+          "age": "around 40",
+          "prompt": "around 40, thin black-and-grey moustache and pointed goatee, cold lofty gaze, physically slight but imposing"
+        }
+      }
+    },
+    "xia_yan": {
+      "display_name": "夏言",
+      "first_episode": 609,
+      "reference_status": "portrait not acquired for this batch",
+      "reference_file": "",
+      "reference_url": "",
+      "identity_dna": "long dignified face, strong brow ridge, direct eyes, prominent nose, trim grey beard and rigid posture",
+      "costume": "black gauze cap and dark red senior-official robe",
+      "archetype": "austere senior minister and political patron",
+      "stages": {
+        "elder": {
+          "label": "老年",
+          "age": "late 60s",
+          "prompt": "late 60s, trim grey moustache and narrow grey beard, severe straight-backed dignity"
+        }
+      }
+    },
+    "yang_bo": {
+      "display_name": "杨博",
+      "first_episode": 611,
+      "reference_status": "portrait not acquired for this batch",
+      "reference_file": "",
+      "reference_url": "",
+      "identity_dna": "angular broad face, thick straight brows, resolute eyes, broad nose, short black beard and sturdy official bearing",
+      "costume": "black gauze cap and dark blue senior-official robe",
+      "archetype": "capable administrator and pragmatic court survivor",
+      "stages": {
+        "prime": {
+          "label": "壮年",
+          "age": "early 40s",
+          "prompt": "early 40s, short black moustache and compact beard, practical unreadable courtier expression"
+        }
+      }
+    },
+    "zhang_jing": {
+      "display_name": "张经",
+      "first_episode": 619,
+      "reference_status": "no reliable free portrait found",
+      "reference_file": "",
+      "reference_url": "",
+      "identity_dna": "long weathered rectangular face with a broad forehead, heavy firm brows, deep-set decisive eyes, strong straight nose, tight mouth and grey-streaked moustache",
+      "costume": "black Ming gauze cap, dark crimson governor's robe with a plain round collar and leather belt",
+      "archetype": "veteran frontier governor, patient and strategically stubborn",
+      "stages": {
+        "prime": {
+          "label": "总督",
+          "age": "late 50s",
+          "prompt": "late 50s, grey-streaked moustache and short dense beard, sun-lined face, heavy official authority and controlled impatience"
+        }
+      }
+    },
+    "li_tianchong": {
+      "display_name": "李天宠",
+      "first_episode": 619,
+      "reference_status": "no reliable free portrait found",
+      "reference_file": "",
+      "reference_url": "",
+      "identity_dna": "oval face with a slightly pointed chin, alert oblique brows, cautious bright eyes, narrow nose, thin moustache and compact official bearing",
+      "costume": "black Ming gauze cap and blue-green provincial governor's robe with restrained silver trim",
+      "archetype": "prudent provincial governor, proud but politically exposed",
+      "stages": {
+        "prime": {
+          "label": "巡抚",
+          "age": "late 40s",
+          "prompt": "late 40s, thin black-and-grey moustache and short goatee, watchful expression, dignified fatigue and quiet resentment"
+        }
+      }
+    },
+    "yu_dayou": {
+      "display_name": "俞大猷",
+      "first_episode": 622,
+      "reference_status": "no reliable free portrait found for this batch",
+      "reference_file": "",
+      "reference_url": "",
+      "identity_dna": "long narrow martial face with high cheekbones, heavy straight brows, calm deep-set eyes, strong aquiline nose, broad firm mouth and a trim pointed beard",
+      "costume": "dark indigo Ming military robe, black lamellar shoulder guards, narrow leather belt and a plain iron helmet when on campaign",
+      "archetype": "disciplined martial scholar, patient tactician and stubbornly loyal commander",
+      "stages": {
+        "prime": {
+          "label": "名将",
+          "age": "late 40s",
+          "prompt": "late 40s, black-and-grey moustache with a compact pointed beard, weathered alert gaze, restrained strength and scholarly military bearing"
+        },
+        "elder": {
+          "label": "晚年",
+          "age": "early 70s",
+          "prompt": "early 70s, long white beard, profound wrinkles, calm undefeated veteran bearing"
+        }
+      }
+    },
+    "xu_wei": {
+      "display_name": "徐渭",
+      "first_episode": 623,
+      "reference_status": "no reliable free portrait found for this batch",
+      "reference_file": "",
+      "reference_url": "",
+      "identity_dna": "lean angular face with a very high forehead, sharply arched brows, bright restless eyes, prominent nose, thin expressive lips and a sparse pointed beard",
+      "costume": "black scholar's cap, worn blue-black cotton robe with wide sleeves and a plain dark sash; ink stains on the sleeve",
+      "archetype": "volatile genius strategist, brilliant, sardonic and emotionally unguarded",
+      "stages": {
+        "prime": {
+          "label": "幕僚",
+          "age": "late 30s",
+          "prompt": "late 30s, sparse black moustache and pointed goatee, sharply intelligent eyes, impatient theatrical energy and ink-stained scholar bearing"
+        },
+        "late": {
+          "label": "晚年",
+          "age": "late 50s",
+          "prompt": "late 50s, unkempt grey beard, hollow cheeks, brilliant eyes burning through exhaustion"
+        }
+      }
+    },
+    "wang_zhi": {
+      "display_name": "汪直",
+      "first_episode": 624,
+      "reference_status": "no reliable free portrait found for this batch",
+      "reference_file": "",
+      "reference_url": "",
+      "identity_dna": "broad heavy face with wide cheekbones, thick level brows, shrewd narrow eyes, broad nose, full mouth and a short dense black beard",
+      "costume": "expensive dark teal sea-merchant robe over a red under-layer, broad black sash, silver ring and a weatherproof captain's cloak",
+      "archetype": "commanding merchant-pirate, pragmatic, vain and strategically patient",
+      "stages": {
+        "prime": {
+          "label": "海商",
+          "age": "mid 40s",
+          "prompt": "mid 40s, dense black moustache and short beard, sea-weathered skin, rich confident bearing, calculating half-smile"
+        }
+      }
+    },
+    "xu_weixue": {
+      "display_name": "徐惟学",
+      "first_episode": 624,
+      "reference_status": "no reliable free portrait found for this batch",
+      "reference_file": "",
+      "reference_url": "",
+      "identity_dna": "square face with uneven sideburns, thick chaotic brows, hard narrow eyes, flattened nose and a scarred cheek",
+      "costume": "dark brown smuggler's coat, rope belt, waterproof boots and a dented broad-brimmed hat",
+      "archetype": "seasoned smuggler, rough, opportunistic and unromantic",
+      "stages": {
+        "prime": {
+          "label": "合伙人",
+          "age": "early 50s",
+          "prompt": "early 50s, coarse grey-flecked beard and sideburns, scarred cheek, suspicious hard stare and weather-beaten smuggler bearing"
+        }
+      }
+    },
+    "xu_hai": {
+      "display_name": "徐海",
+      "first_episode": 624,
+      "reference_status": "no reliable free portrait found for this batch",
+      "reference_file": "",
+      "reference_url": "",
+      "identity_dna": "handsome rugged diamond-shaped face, high sharp brows, bold dark eyes, straight nose, strong jaw and a short braided beard",
+      "costume": "faded Buddhist monk robe with a crossed collar worn beneath dark red lamellar armor, rope-and-leather belt and salt-stained sea cloak",
+      "archetype": "charismatic red-armored pirate strategist, bold and adaptable but dangerously overconfident",
+      "stages": {
+        "prime": {
+          "label": "海寇",
+          "age": "early 30s",
+          "prompt": "early 30s, short black moustache and braided chin beard, calm strategist gaze, monk-trained austerity, red-armored sea commander"
+        }
+      }
+    },
+    "xu_qianxue": {
+      "display_name": "徐乾学",
+      "first_episode": 625,
+      "reference_status": "no reliable free portrait found for this batch",
+      "reference_file": "",
+      "reference_url": "",
+      "identity_dna": "narrow anxious face with receding hair, thin arched brows, darting eyes, sharp nose and a weak chin hidden by a straggly beard",
+      "costume": "soiled brown merchant robe, loose black sash and a crumpled travel cap",
+      "archetype": "desperate small-time schemer whose risks destroy everyone around him",
+      "stages": {
+        "prime": {
+          "label": "叔父",
+          "age": "late 40s",
+          "prompt": "late 40s, straggly black-and-grey beard, nervous darting eyes, sweat and debt-ridden desperation"
+        }
+      }
+    },
+    "wang_cuiqiao": {
+      "display_name": "王翠翘",
+      "first_episode": 626,
+      "reference_status": "no reliable free portrait found for this batch",
+      "reference_file": "",
+      "reference_url": "",
+      "identity_dna": "elegant oval face with a widow's peak, softly arched brows, lucid almond eyes, delicate straight nose and a composed rosebud mouth",
+      "costume": "refined sea-green Ming woman's robe with a narrow embroidered collar, pearl hairpins and a dark travelling cloak",
+      "archetype": "literate, perceptive and emotionally resolute woman caught between love and survival",
+      "stages": {
+        "prime": {
+          "label": "夫人",
+          "age": "late 20s",
+          "prompt": "late 20s, elegant restrained expression, intelligent watchful eyes, refined hairpins, quiet grief beneath calm composure"
+        }
+      }
+    },
+    "luo_longwen": {
+      "display_name": "罗龙文",
+      "first_episode": 626,
+      "reference_status": "no reliable free portrait found for this batch",
+      "reference_file": "",
+      "reference_url": "",
+      "identity_dna": "slim pliant face with a low hairline, smooth arched brows, shifty bright eyes, pointed nose and a permanent ingratiating smile",
+      "costume": "plain grey Ming crossed-collar travelling robe with wide sleeves and cloth ties, soft black cap and merchant's shoulder bag",
+      "archetype": "gifted gossip and infiltrator, charming on the surface and corrosive underneath",
+      "stages": {
+        "prime": {
+          "label": "细作",
+          "age": "mid 30s",
+          "prompt": "mid 30s, thin black moustache, ingratiating smile and discreet courier bearing"
+        }
+      }
+    },
+    "chen_dong": {
+      "display_name": "陈东",
+      "first_episode": 626,
+      "reference_status": "no reliable free portrait found for this batch",
+      "reference_file": "",
+      "reference_url": "",
+      "identity_dna": "round broad face with thick cheeks, bristling brows, small suspicious eyes, wide nose and a heavy black moustache",
+      "costume": "dark green pirate captain's coat, rope belt, simple armor plates and a broad sword",
+      "archetype": "proud co-investor, quick to suspicion and slow to forgive",
+      "stages": {
+        "prime": {
+          "label": "首领",
+          "age": "mid 40s",
+          "prompt": "mid 40s, heavy black moustache and sideburns, resentful suspicious gaze, bulky sea-captain bearing"
+        }
+      }
+    },
+    "ma_ye": {
+      "display_name": "麻叶",
+      "first_episode": 626,
+      "reference_status": "no reliable free portrait found for this batch",
+      "reference_file": "",
+      "reference_url": "",
+      "identity_dna": "long gaunt face marked by pock scars, sparse uneven brows, narrow guarded eyes, hooked nose and a thin drooping moustache",
+      "costume": "patched dark brown sea coat, mismatched armor plates and a faded crimson headband",
+      "archetype": "cautious and resentful pirate investor, always calculating his escape",
+      "stages": {
+        "prime": {
+          "label": "首领",
+          "age": "late 30s",
+          "prompt": "late 30s, pock-scarred gaunt cheeks, thin drooping moustache, guarded eyes and wary defensive posture"
+        }
+      }
+    },
+    "xu_hong": {
+      "display_name": "徐洪",
+      "first_episode": 628,
+      "reference_status": "no reliable free portrait found for this batch",
+      "reference_file": "",
+      "reference_url": "",
+      "identity_dna": "young narrow face closely resembling Xu Hai, straight brows, anxious dark eyes, straight nose and a faint moustache",
+      "costume": "plain dark blue hostage robe with no armor and a simple black cap",
+      "archetype": "younger brother used as collateral, tense and overshadowed",
+      "stages": {
+        "prime": {
+          "label": "人质",
+          "age": "mid 20s",
+          "prompt": "mid 20s, faint black moustache, guarded anxious eyes, rigid posture and subdued hostage bearing"
+        }
+      }
+    },
+    "xia_zheng": {
+      "display_name": "夏正",
+      "first_episode": 628,
+      "reference_status": "no reliable free portrait found for this batch",
+      "reference_file": "",
+      "reference_url": "",
+      "identity_dna": "square stoic face with flat brows, steady unblinking eyes, broad nose, firm mouth and close-cropped beard",
+      "costume": "plain dark officer's robe, short cape and a simple leather messenger satchel",
+      "archetype": "laconic trusted envoy, loyal and fatalistically brave",
+      "stages": {
+        "prime": {
+          "label": "使者",
+          "age": "mid 30s",
+          "prompt": "mid 30s, close-cropped black beard, expressionless steady gaze, compact disciplined envoy bearing"
+        }
+      }
+    },
+    "mao_haifeng": {
+      "display_name": "毛海峰",
+      "first_episode": 627,
+      "reference_status": "no reliable free portrait found for this batch",
+      "reference_file": "",
+      "reference_url": "",
+      "identity_dna": "young hard-featured oval face with severe brows, intense dark eyes, sharp nose, tight mouth and a thin scar along one temple",
+      "costume": "black-and-crimson coastal commander's armor, waterproof cloak and a long matchlock holster across the back",
+      "archetype": "volatile adopted heir, courageous, proud and consumed by betrayal",
+      "stages": {
+        "prime": {
+          "label": "岑港守将",
+          "age": "late 20s",
+          "prompt": "late 20s, thin black moustache, temple scar, fierce defiant stare and tense coastal commander bearing"
+        }
+      }
+    },
+    "wang_bengu": {
+      "display_name": "王本固",
+      "first_episode": 629,
+      "reference_status": "no reliable free portrait found for this batch",
+      "reference_file": "",
+      "reference_url": "",
+      "identity_dna": "pale broad face with a stubborn square jaw, blunt straight brows, unblinking eyes, short nose and a thin self-satisfied mouth",
+      "costume": "black censor's cap, rigid blue-black official robe and an oversized ceremonial belt",
+      "archetype": "rigid self-righteous bureaucrat, confident without competence",
+      "stages": {
+        "prime": {
+          "label": "巡按",
+          "age": "late 40s",
+          "prompt": "late 40s, thin black moustache, humorless fixed stare, rigid posture and pompous self-righteous expression"
+        }
+      }
+    },
+    "qi_jiguang": {
+      "display_name": "戚继光",
+      "first_episode": 630,
+      "reference_status": "no reliable free portrait found for this batch",
+      "reference_file": "",
+      "reference_url": "",
+      "identity_dna": "lean strong oval face with bold straight brows, clear focused eyes, prominent straight nose, firm mouth and a short pointed black beard",
+      "costume": "dark steel Ming field armor over indigo cloth, red commander's sash and a plain practical helmet",
+      "archetype": "analytical and daring field commander, quietly magnetic and relentlessly professional",
+      "stages": {
+        "prime": {
+          "label": "参将",
+          "age": "early 30s",
+          "prompt": "early 30s, short black moustache and pointed beard, calm penetrating gaze, practical armor and confident junior-general bearing"
+        },
+        "elder": {
+          "label": "晚年",
+          "age": "late 50s",
+          "prompt": "late 50s, grey-streaked beard, weathered tired eyes, heavy veteran general's dignity"
+        }
+      }
+    },
+    "wang_shizhen": {
+      "display_name": "王世贞",
+      "first_episode": 643,
+      "reference_status": "description-based identity; no reliable portrait acquired",
+      "reference_file": "",
+      "reference_url": "",
+      "identity_dna": "long refined scholar's face with a high brow, bright observant eyes, straight nose and a thin elegant moustache",
+      "costume": "black scholar's cap, pale grey-blue literati robe with wide sleeves and a plain dark sash",
+      "archetype": "brilliant literary witness, proud and emotionally exposed",
+      "aliases": [
+        "王世贞",
+        "王元美"
+      ],
+      "stages": {
+        "prime": {
+          "label": "文坛才子",
+          "age": "late 30s",
+          "prompt": "late 30s, elegant thin moustache, grieving but vigilant eyes, upright literary bearing"
+        }
+      }
+    },
+    "he_xinyi": {
+      "display_name": "何心隐",
+      "first_episode": 648,
+      "reference_status": "description-based identity; no reliable portrait acquired",
+      "reference_file": "",
+      "reference_url": "",
+      "identity_dna": "broad angular face with a broad forehead, thick brows, restless penetrating eyes and a short untidy black beard",
+      "costume": "worn dark brown scholar's robe, black cloth cap and a travelling staff",
+      "archetype": "radical teacher and political tactician, fearless and unpredictable",
+      "aliases": [
+        "何心隐",
+        "何夫山"
+      ],
+      "stages": {
+        "prime": {
+          "label": "王学奇士",
+          "age": "early 50s",
+          "prompt": "early 50s, untidy black beard, sharp half-smile, itinerant philosopher's intensity"
+        }
+      }
+    },
+    "yin_shidan": {
+      "display_name": "殷士儋",
+      "first_episode": 661,
+      "reference_status": "description-based identity; no reliable portrait acquired",
+      "reference_file": "",
+      "reference_url": "",
+      "identity_dna": "square pale face with heavy straight brows, intense wide eyes, broad nose and a dense black moustache",
+      "costume": "black Ming gauze cap and dark green senior-official robe with a plain round collar",
+      "archetype": "proud scholar-official, blunt, combative and easily insulted",
+      "aliases": [
+        "殷士儋",
+        "殷正甫"
+      ],
+      "stages": {
+        "prime": {
+          "label": "内阁学士",
+          "age": "late 40s",
+          "prompt": "late 40s, dense black moustache, furious dignity, broad shouldered official stance"
+        }
+      }
+    },
+    "gu_lin": {
+      "display_name": "顾璘",
+      "first_episode": 658,
+      "reference_status": "description-based identity; no reliable portrait acquired",
+      "reference_file": "",
+      "reference_url": "",
+      "identity_dna": "narrow weathered elder face with high cheekbones, calm deep-set eyes, long nose and a thin grey beard",
+      "costume": "black scholar cap, dark blue senior-official robe and a plain leather belt",
+      "archetype": "discerning elder mentor, severe but deeply invested in talent",
+      "aliases": [
+        "顾璘",
+        "顾东桥"
+      ],
+      "stages": {
+        "prime": {
+          "label": "识才前辈",
+          "age": "late 50s",
+          "prompt": "late 50s, thin grey beard, stern appraising gaze, austere mentor bearing"
+        }
+      }
+    },
+    "hai_rui": {
+      "display_name": "海瑞",
+      "first_episode": 653,
+      "reference_status": "description-based identity; no reliable portrait acquired",
+      "reference_file": "",
+      "reference_url": "",
+      "identity_dna": "long severe face with a high forehead, heavy straight brows, intense unblinking eyes, strong nose and a thin dark beard",
+      "costume": "plain blue-black Ming official robe with a rigid collar, black gauze cap and no luxury ornament",
+      "archetype": "incorruptible moral extremist, fearless and socially uncompromising",
+      "aliases": [
+        "海瑞",
+        "海刚峰",
+        "海笔架",
+        "海阎王"
+      ],
+      "stages": {
+        "prime": {
+          "label": "清官",
+          "age": "early 50s",
+          "prompt": "early 50s, thin dark beard, bleak uncompromising stare, rigid posture and threadbare integrity"
+        }
+      }
+    },
+    "zou_yinglong": {
+      "display_name": "邹应龙",
+      "first_episode": 644,
+      "reference_status": "description-based identity; no reliable portrait acquired",
+      "reference_file": "",
+      "reference_url": "",
+      "identity_dna": "lean alert face with sharp cheekbones, arched brows, quick accusing eyes and a narrow pointed moustache",
+      "costume": "black censor's cap and dark crimson censor robe with a plain belt",
+      "archetype": "bold censorial attacker, calculating and relentless",
+      "aliases": [
+        "邹应龙",
+        "邹兰谷"
+      ],
+      "stages": {
+        "prime": {
+          "label": "御史",
+          "age": "late 30s",
+          "prompt": "late 30s, narrow moustache, aggressive alert gaze, tense censorial bearing"
+        }
+      }
+    },
+    "lin_run": {
+      "display_name": "林润",
+      "first_episode": 651,
+      "reference_status": "description-based identity; no reliable portrait acquired",
+      "reference_file": "",
+      "reference_url": "",
+      "identity_dna": "long clean-shaven face, high forehead, sharply level brows, lucid eyes and a firm narrow mouth",
+      "costume": "black Ming gauze cap and dark blue censor's robe with restrained silver trim",
+      "archetype": "methodical political investigator, patient and exacting",
+      "aliases": [
+        "林润",
+        "林若雨"
+      ],
+      "stages": {
+        "prime": {
+          "label": "巡按御史",
+          "age": "mid 30s",
+          "prompt": "mid 30s, clean-shaven, calm exacting gaze, disciplined investigator stance"
+        }
+      }
+    },
+    "shao_daxia": {
+      "display_name": "邵大侠",
+      "first_episode": 665,
+      "reference_status": "description-based identity; no reliable portrait acquired",
+      "reference_file": "",
+      "reference_url": "",
+      "identity_dna": "sly triangular face with receding hair, thin arched brows, glittering narrow eyes and a sparse curling moustache",
+      "costume": "flashy dark purple travelling coat over plain Ming clothes, black cap and a folded fan",
+      "archetype": "unlicensed political fixer, theatrical, shrewd and socially fearless",
+      "aliases": [
+        "邵大侠",
+        "邵方"
+      ],
+      "stages": {
+        "prime": {
+          "label": "江湖说客",
+          "age": "early 40s",
+          "prompt": "early 40s, sparse curling moustache, confident schemer's smirk, flashy unofficial bearing"
+        }
+      }
+    },
+    "zhao_zhenji": {
+      "display_name": "赵贞吉",
+      "first_episode": 667,
+      "reference_status": "description-based identity; no reliable portrait acquired",
+      "reference_file": "",
+      "reference_url": "",
+      "identity_dna": "long proud face with strong cheekbones, thick grey-black brows, fierce eyes and a broad grey-streaked moustache",
+      "costume": "black Ming gauze cap and dark brown senior-official robe with a broad ceremonial belt",
+      "archetype": "veteran political brawler, senior, proud and impossible to intimidate",
+      "aliases": [
+        "赵贞吉",
+        "赵大洲"
+      ],
+      "stages": {
+        "prime": {
+          "label": "内阁学士",
+          "age": "late 50s",
+          "prompt": "late 50s, grey-streaked moustache, angry senior dignity, heavyweight scholar-official presence"
+        }
+      }
+    },
+    "wang_chonggu": {
+      "display_name": "王崇古",
+      "first_episode": 672,
+      "reference_status": "description-based identity; no reliable portrait acquired",
+      "reference_file": "",
+      "reference_url": "",
+      "identity_dna": "broad weathered frontier-official face, heavy brows, calm deep eyes, strong nose and a short dense black beard",
+      "costume": "black gauze cap, dark indigo governor's robe, leather belt and a heavy travelling cloak",
+      "archetype": "pragmatic frontier governor, patient, bold and commercially imaginative",
+      "aliases": [
+        "王崇古",
+        "王学甫"
+      ],
+      "stages": {
+        "prime": {
+          "label": "宣大总督",
+          "age": "mid 50s",
+          "prompt": "mid 50s, short dense beard, weathered practical gaze, powerful frontier governor bearing"
+        }
+      }
+    },
+    "anda": {
+      "display_name": "俺答",
+      "first_episode": 672,
+      "reference_status": "description-based identity; no reliable portrait acquired",
+      "reference_file": "",
+      "reference_url": "",
+      "identity_dna": "broad Mongol elder face with weathered round cheeks, narrow shrewd eyes, wide nose and a thick grey moustache",
+      "costume": "fur-trimmed Mongol khan's coat in dark ochre and blue, leather belt and a winter riding hat",
+      "archetype": "charismatic steppe ruler, acquisitive, practical and unpredictable",
+      "aliases": [
+        "俺答",
+        "阿拉坦汗"
+      ],
+      "stages": {
+        "prime": {
+          "label": "蒙古可汗",
+          "age": "late 50s",
+          "prompt": "late 50s, thick grey moustache, weathered commanding gaze, heavy steppe ruler presence"
+        }
+      }
+    },
+    "zhao_quan": {
+      "display_name": "赵全",
+      "first_episode": 672,
+      "reference_status": "description-based identity; no reliable portrait acquired",
+      "reference_file": "",
+      "reference_url": "",
+      "identity_dna": "narrow cunning face with receding hair, thin arched brows, darting eyes and a pointed black moustache",
+      "costume": "mixed Mongol and Ming frontier clothing, dark brown coat, leather belt and a plain fur cap",
+      "archetype": "traitorous frontier strategist, opportunistic and broadly hated",
+      "aliases": [
+        "赵全"
+      ],
+      "stages": {
+        "prime": {
+          "label": "叛将",
+          "age": "late 30s",
+          "prompt": "late 30s, pointed moustache, nervous calculating eyes, shifting frontier-scout stance"
+        }
+      }
+    },
+    "longqing": {
+      "display_name": "朱载垕",
+      "first_episode": 663,
+      "reference_status": "description-based identity; no reliable portrait acquired",
+      "reference_file": "",
+      "reference_url": "",
+      "identity_dna": "soft full oval face with mild heavy-lidded eyes, rounded nose, thin moustache and a hesitant mouth",
+      "costume": "imperial pale yellow robe with dark trim and a formal black imperial cap",
+      "archetype": "reluctant emperor, quiet, indulgent and politically detached",
+      "aliases": [
+        "朱载垕",
+        "隆庆",
+        "隆庆帝"
+      ],
+      "stages": {
+        "prime": {
+          "label": "隆庆帝",
+          "age": "early 30s",
+          "prompt": "early 30s, thin black moustache, tired mild gaze, passive imperial posture"
+        }
+      }
+    },
+    "li_taihou": {
+      "display_name": "李太后",
+      "first_episode": 679,
+      "reference_status": "description-based identity; no reliable portrait acquired",
+      "reference_file": "",
+      "reference_url": "",
+      "identity_dna": "oval composed face with high brows, clear stern eyes, straight nose and a firmly closed mouth",
+      "costume": "dark blue-grey Ming palace robe with gold hairpins, pearl earrings and a formal shawl",
+      "archetype": "authoritative imperial mother, disciplined and fiercely protective of dynastic order",
+      "aliases": [
+        "李太后",
+        "李贵妃",
+        "慈圣太后"
+      ],
+      "stages": {
+        "prime": {
+          "label": "慈圣太后",
+          "age": "early 30s",
+          "prompt": "early 30s, stern clear gaze, restrained palace dignity, controlled maternal authority"
+        }
+      }
+    },
+    "wang_dachen": {
+      "display_name": "王大臣",
+      "first_episode": 683,
+      "reference_status": "description-based identity; no reliable portrait acquired",
+      "reference_file": "",
+      "reference_url": "",
+      "identity_dna": "thin frightened face with hollow cheeks, uneven brows, darting eyes and patchy stubble",
+      "costume": "soiled grey prison robe and loose rope belt, bare feet and disordered hair",
+      "archetype": "frightened pawn in a court conspiracy, desperate and easily coerced",
+      "aliases": [
+        "王大臣",
+        "王大臣案"
+      ],
+      "stages": {
+        "prime": {
+          "label": "案中囚徒",
+          "age": "mid 20s",
+          "prompt": "mid 20s, patchy stubble, terrified darting gaze, exhausted captive posture"
+        }
+      }
+    },
+    "feng_bao": {
+      "display_name": "冯保",
+      "first_episode": 676,
+      "reference_status": "description-based identity; no reliable portrait acquired",
+      "reference_file": "",
+      "reference_url": "",
+      "identity_dna": "smooth broad eunuch's face with heavy cheeks, plucked high brows, vigilant eyes, broad nose and no beard",
+      "costume": "luxurious black eunuch's robe with dark red trim, black gauze hat and jade rings",
+      "archetype": "court eunuch power broker, polished, patient and quietly dangerous",
+      "aliases": [
+        "冯保",
+        "大伴"
+      ],
+      "stages": {
+        "prime": {
+          "label": "司礼监太监",
+          "age": "late 40s",
+          "prompt": "late 40s, beardless smooth face, composed predatory gaze, richly dressed palace authority"
+        }
+      }
+    },
+    "wang_xijue": {
+      "display_name": "王锡爵",
+      "first_episode": 688,
+      "reference_status": "description-based identity; no reliable portrait acquired",
+      "reference_file": "",
+      "reference_url": "",
+      "identity_dna": "long square scholar-official face, strong jaw, heavy brows, clear hard eyes and a short black beard",
+      "costume": "black Ming gauze cap and dark blue senior-official robe with a plain round collar",
+      "archetype": "stubborn senior minister, principled but politically isolated",
+      "aliases": [
+        "王锡爵",
+        "王元驭"
+      ],
+      "stages": {
+        "prime": {
+          "label": "内阁首辅",
+          "age": "late 50s",
+          "prompt": "late 50s, short black-and-grey beard, obstinate clear gaze, rigid senior-official bearing"
+        }
+      }
+    },
+    "zhang_siwei": {
+      "display_name": "张四维",
+      "first_episode": 694,
+      "reference_status": "description-based identity; no reliable portrait acquired",
+      "reference_file": "",
+      "reference_url": "",
+      "identity_dna": "narrow handsome official face with arched brows, cautious bright eyes, thin nose and a neat black moustache",
+      "costume": "black gauze cap, dark green senior-official robe and an ornate jade belt",
+      "archetype": "pragmatic political heir, polished and carefully self-protective",
+      "aliases": [
+        "张四维",
+        "张子维"
+      ],
+      "stages": {
+        "prime": {
+          "label": "内阁大学士",
+          "age": "late 40s",
+          "prompt": "late 40s, neat black moustache, guarded courtier smile, polished official posture"
+        }
+      }
+    },
+    "shen_shixing": {
+      "display_name": "申时行",
+      "first_episode": 697,
+      "reference_status": "description-based identity; no reliable portrait acquired",
+      "reference_file": "",
+      "reference_url": "",
+      "identity_dna": "long gentle face with a high forehead, soft hooded eyes, refined nose and an elegant thin moustache",
+      "costume": "black Ming gauze cap and deep blue-grey senior-official robe with restrained silver trim",
+      "archetype": "master political conciliator, patient, subtle and impossible to provoke",
+      "aliases": [
+        "申时行",
+        "徐时行",
+        "申瑶泉"
+      ],
+      "stages": {
+        "prime": {
+          "label": "内阁首辅",
+          "age": "early 50s",
+          "prompt": "early 50s, elegant thin moustache, calm conciliatory gaze, unshakable courtier composure"
+        }
+      }
+    },
+    "wanli": {
+      "display_name": "朱翊钧",
+      "first_episode": 677,
+      "reference_status": "description-based identity; no reliable portrait acquired",
+      "reference_file": "",
+      "reference_url": "",
+      "identity_dna": "long imperial face with a high brow, narrow intelligent eyes, straight nose and a thin formal moustache",
+      "costume": "imperial yellow robe with dark dragon trim, black imperial cap and jade belt",
+      "archetype": "intelligent autocrat, proud, resentful and increasingly withdrawn",
+      "aliases": [
+        "朱翊钧",
+        "万历",
+        "万历帝",
+        "明神宗"
+      ],
+      "stages": {
+        "prime": {
+          "label": "万历帝",
+          "age": "early 20s",
+          "prompt": "early 20s, thin black moustache, cold intelligent gaze, controlled imperial resentment"
+        }
+      }
+    },
+    "tang_shunzhi": {
+      "display_name": "唐顺之",
+      "first_episode": 634,
+      "reference_status": "description-based identity; no reliable portrait acquired",
+      "reference_file": "",
+      "reference_url": "",
+      "identity_dna": "lean ascetic scholar face with a broad brow, sharp eyes, hollow cheeks and a sparse pointed beard",
+      "costume": "black scholar's cap, worn dark blue cotton robe and a plain leather belt",
+      "archetype": "military theorist and reformer, austere and intellectually relentless",
+      "aliases": [
+        "唐顺之",
+        "唐荆川"
+      ],
+      "stages": {
+        "prime": {
+          "label": "兵法大家",
+          "age": "early 50s",
+          "prompt": "early 50s, sparse pointed beard, severe analytical gaze, austere military-scholar bearing"
+        }
+      }
+    },
+    "tan_lun": {
+      "display_name": "谭纶",
+      "first_episode": 632,
+      "reference_status": "description-based identity; no reliable portrait acquired",
+      "reference_file": "",
+      "reference_url": "",
+      "identity_dna": "strong square face with thick level brows, steady eyes, broad nose and a compact black beard",
+      "costume": "dark indigo Ming field robe, black lamellar shoulder guards and a plain iron helmet",
+      "archetype": "practical military administrator, calm and quietly courageous",
+      "aliases": [
+        "谭纶",
+        "谭子理"
+      ],
+      "stages": {
+        "prime": {
+          "label": "抗倭名将",
+          "age": "late 30s",
+          "prompt": "late 30s, compact black beard, steady field gaze, disciplined commander bearing"
+        }
+      }
+    },
+    "wang_furen": {
+      "display_name": "王夫人",
+      "first_episode": 635,
+      "reference_status": "description-based identity; no reliable portrait acquired",
+      "reference_file": "",
+      "reference_url": "",
+      "identity_dna": "elegant strong oval face, firm brows, clear commanding eyes, straight nose and a resolute mouth",
+      "costume": "Ming woman's dark blue padded robe over light armor, red sash and simple steel helmet",
+      "archetype": "resolute military wife and improvised city defender, calm under attack",
+      "aliases": [
+        "王夫人",
+        "王氏"
+      ],
+      "stages": {
+        "prime": {
+          "label": "守城女将",
+          "age": "early 30s",
+          "prompt": "early 30s, stern clear gaze, practical armor over civil robes, composed defensive authority"
+        }
+      }
+    },
+    "toyotomi_hideyoshi": {
+      "display_name": "丰臣秀吉",
+      "first_episode": 698,
+      "reference_status": "description-based identity; no reliable portrait acquired",
+      "reference_file": "",
+      "reference_url": "",
+      "identity_dna": "narrow weathered Sengoku ruler face with alert monkey-like eyes, prominent cheekbones, thin moustache and a shrewd grin",
+      "costume": "ornate Japanese Sengoku-period dark blue and gold court robe, folded fan and lacquered cap",
+      "archetype": "ambitious Japanese unifier, volatile, theatrical and dangerously overconfident",
+      "aliases": [
+        "丰臣秀吉",
+        "木下藤吉郎",
+        "羽柴秀吉"
+      ],
+      "stages": {
+        "prime": {
+          "label": "关白",
+          "age": "mid 50s",
+          "prompt": "mid 50s, thin moustache, sharp restless eyes, theatrical ruler's smirk"
+        }
+      }
+    },
+    "konishi_yukinaga": {
+      "display_name": "小西行长",
+      "first_episode": 699,
+      "reference_status": "description-based identity; no reliable portrait acquired",
+      "reference_file": "",
+      "reference_url": "",
+      "identity_dna": "oval Japanese commander face with calm brows, narrow diplomatic eyes, straight nose and a short neat beard",
+      "costume": "Japanese Sengoku armor in dark blue and silver over a formal under-robe, Christian medallion and lacquered helmet",
+      "archetype": "merchant-trained Japanese commander, calculating and diplomatic",
+      "aliases": [
+        "小西行长",
+        "小西摄津守"
+      ],
+      "stages": {
+        "prime": {
+          "label": "日军第一军主将",
+          "age": "late 30s",
+          "prompt": "late 30s, neat short beard, wary diplomatic gaze, polished Sengoku commander bearing"
+        }
+      }
+    },
+    "kato_kiyomasa": {
+      "display_name": "加藤清正",
+      "first_episode": 699,
+      "reference_status": "description-based identity; no reliable portrait acquired",
+      "reference_file": "",
+      "reference_url": "",
+      "identity_dna": "hard square Japanese warrior face with thick brows, fierce wide eyes, broad nose and a dense black beard",
+      "costume": "heavy Japanese Sengoku armor in black and silver, horned helmet and a long spear",
+      "archetype": "aggressive Japanese field commander, blunt, brave and brutal",
+      "aliases": [
+        "加藤清正",
+        "加藤虎之助"
+      ],
+      "stages": {
+        "prime": {
+          "label": "日军第二军主将",
+          "age": "early 30s",
+          "prompt": "early 30s, dense black beard, aggressive glare, heavy armored assault bearing"
+        }
+      }
+    },
+    "shimazu_yoshihiro": {
+      "display_name": "岛津义弘",
+      "first_episode": 699,
+      "reference_status": "description-based identity; no reliable portrait acquired",
+      "reference_file": "",
+      "reference_url": "",
+      "identity_dna": "broad scarred Japanese warrior face, heavy brows, narrowed fearless eyes, flattened nose and a thick grey-black beard",
+      "costume": "dark red and black Japanese Sengoku armor, wide shoulder guards and a battered war helmet",
+      "archetype": "veteran Japanese commander, stubborn, fearless and exceptionally dangerous in retreat",
+      "aliases": [
+        "岛津义弘",
+        "鬼石曼子"
+      ],
+      "stages": {
+        "prime": {
+          "label": "日军第四军主将",
+          "age": "late 50s",
+          "prompt": "late 50s, thick grey-black beard, fearless narrowed gaze, scarred veteran commander bearing"
+        }
+      }
+    },
+    "yi_sun_sin": {
+      "display_name": "李舜臣",
+      "first_episode": 700,
+      "reference_status": "description-based identity; no reliable portrait acquired",
+      "reference_file": "",
+      "reference_url": "",
+      "identity_dna": "long stern Korean commander face with high cheekbones, heavy brows, piercing eyes and a compact black beard",
+      "costume": "dark blue Korean commander's armor over red cloth, black helmet and a long sword",
+      "archetype": "disciplined Korean naval genius, austere, proud and tactically fearless",
+      "aliases": [
+        "李舜臣",
+        "忠武公"
+      ],
+      "stages": {
+        "prime": {
+          "label": "朝鲜水军统制使",
+          "age": "late 40s",
+          "prompt": "late 40s, compact black beard, piercing strategic gaze, austere naval commander bearing"
+        }
+      }
+    },
+    "seonjo": {
+      "display_name": "李昖",
+      "first_episode": 701,
+      "reference_status": "description-based identity; no reliable portrait acquired",
+      "reference_file": "",
+      "reference_url": "",
+      "identity_dna": "thin anxious Korean royal face with a high forehead, soft eyes, narrow nose and a sparse moustache",
+      "costume": "Korean royal blue robe with gold trim, black winged cap and a dark travelling cloak",
+      "archetype": "frightened Korean king, dignified in title but overwhelmed by invasion",
+      "aliases": [
+        "李昖",
+        "朝鲜国王",
+        "宣祖"
+      ],
+      "stages": {
+        "prime": {
+          "label": "朝鲜国王",
+          "age": "early 40s",
+          "prompt": "early 40s, sparse moustache, exhausted anxious gaze, dignity fraying under flight"
+        }
+      }
+    },
+    "ryu_seong_ryong": {
+      "display_name": "柳成龙",
+      "first_episode": 703,
+      "reference_status": "description-based identity; no reliable portrait acquired",
+      "reference_file": "",
+      "reference_url": "",
+      "identity_dna": "refined Korean scholar-official face with a high forehead, calm brows, thoughtful eyes and a thin black beard",
+      "costume": "Korean scholar's black horsehair cap and pale blue official robe with dark trim",
+      "archetype": "prudent Korean statesman, patient, analytical and diplomatically careful",
+      "aliases": [
+        "柳成龙",
+        "柳西厓"
+      ],
+      "stages": {
+        "prime": {
+          "label": "朝鲜领议政",
+          "age": "late 40s",
+          "prompt": "late 40s, thin black beard, thoughtful diplomatic gaze, restrained scholar-official posture"
+        }
+      }
+    },
+    "shi_xing": {
+      "display_name": "石星",
+      "first_episode": 701,
+      "reference_status": "description-based identity; no reliable portrait acquired",
+      "reference_file": "",
+      "reference_url": "",
+      "identity_dna": "full official face with heavy brows, troubled eyes, broad nose and a short dense black beard",
+      "costume": "black Ming gauze cap, dark red minister's robe and a plain jade belt",
+      "archetype": "overwhelmed war minister, earnest, impulsive and politically exposed",
+      "aliases": [
+        "石星",
+        "石拱辰"
+      ],
+      "stages": {
+        "prime": {
+          "label": "兵部尚书",
+          "age": "mid 50s",
+          "prompt": "mid 50s, short dense beard, earnest worried gaze, heavy minister's bearing"
+        }
+      }
+    },
+    "zu_chengxun": {
+      "display_name": "祖承训",
+      "first_episode": 702,
+      "reference_status": "description-based identity; no reliable portrait acquired",
+      "reference_file": "",
+      "reference_url": "",
+      "identity_dna": "square frontier-general face with thick brows, proud narrow eyes, broad nose and a heavy black moustache",
+      "costume": "dark steel Ming field armor over crimson cloth, practical helmet and a long sword",
+      "archetype": "overconfident frontier commander, brave but tactically reckless",
+      "aliases": [
+        "祖承训"
+      ],
+      "stages": {
+        "prime": {
+          "label": "辽东将领",
+          "age": "late 30s",
+          "prompt": "late 30s, heavy black moustache, proud overconfident stare, frontier cavalry bearing"
+        }
+      }
+    },
+    "shen_weijing": {
+      "display_name": "沈惟敬",
+      "first_episode": 703,
+      "reference_status": "description-based identity; no reliable portrait acquired",
+      "reference_file": "",
+      "reference_url": "",
+      "identity_dna": "long expressive face with mobile brows, bright cunning eyes, pointed nose and a thin drooping moustache",
+      "costume": "plain dark grey merchant's robe, black cap, worn boots and a travel satchel",
+      "archetype": "audacious diplomatic impostor, charming, reckless and impossible to predict",
+      "aliases": [
+        "沈惟敬"
+      ],
+      "stages": {
+        "prime": {
+          "label": "议和使者",
+          "age": "late 40s",
+          "prompt": "late 40s, thin drooping moustache, audacious schemer's smile, unarmed envoy's swagger"
+        }
+      }
+    },
+    "song_yingchang": {
+      "display_name": "宋应昌",
+      "first_episode": 704,
+      "reference_status": "description-based identity; no reliable portrait acquired",
+      "reference_file": "",
+      "reference_url": "",
+      "identity_dna": "lean rectangular official face, severe straight brows, clear unyielding eyes and a short black beard",
+      "costume": "black Ming gauze cap and dark blue military-administrator's robe with leather belt",
+      "archetype": "hardline war minister, disciplined and diplomatically uncompromising",
+      "aliases": [
+        "宋应昌",
+        "宋桐冈"
+      ],
+      "stages": {
+        "prime": {
+          "label": "经略",
+          "age": "late 40s",
+          "prompt": "late 40s, short black beard, unyielding command gaze, austere military-administrator bearing"
+        }
+      }
+    },
+    "li_rusong": {
+      "display_name": "李如松",
+      "first_episode": 705,
+      "reference_status": "description-based identity; no reliable portrait acquired",
+      "reference_file": "",
+      "reference_url": "",
+      "identity_dna": "handsome rugged general's face with high sharp brows, bold dark eyes, straight nose and a short pointed black beard",
+      "costume": "dark steel Ming commander's armor over crimson robe, red sash and a practical plumed helmet",
+      "archetype": "brilliant arrogant cavalry commander, fast, daring and theatrically proud",
+      "aliases": [
+        "李如松",
+        "李仰城"
+      ],
+      "stages": {
+        "prime": {
+          "label": "辽东总兵",
+          "age": "late 30s",
+          "prompt": "late 30s, short pointed black beard, fearless proud gaze, elite cavalry commander bearing"
+        }
+      }
+    },
+    "wu_weizhong": {
+      "display_name": "吴惟忠",
+      "first_episode": 712,
+      "reference_status": "description-based identity; no reliable portrait acquired",
+      "reference_file": "",
+      "reference_url": "",
+      "identity_dna": "lean weathered southern-general face, sharp brows, calm narrowed eyes and a short black beard",
+      "costume": "black-and-red Ming field armor over indigo cloth, practical helmet and a rattan shield",
+      "archetype": "steady Qi-family army veteran, disciplined and uncomplaining under impossible orders",
+      "aliases": [
+        "吴惟忠"
+      ],
+      "stages": {
+        "prime": {
+          "label": "戚家军将领",
+          "age": "late 30s",
+          "prompt": "late 30s, short black beard, calm stoic gaze, disciplined assault infantry bearing"
+        }
+      }
+    },
+    "ma_gui": {
+      "display_name": "麻贵",
+      "first_episode": 723,
+      "reference_status": "description-based identity; no reliable portrait acquired",
+      "reference_file": "",
+      "reference_url": "",
+      "identity_dna": "broad weathered Muslim-general face with strong cheekbones, thick brows, sharp eyes and a grey-streaked moustache",
+      "costume": "dark indigo Ming field armor, crimson commander's sash and a practical iron helmet",
+      "archetype": "veteran frontier commander, patient, deceptive and resourceful",
+      "aliases": [
+        "麻贵",
+        "麻崇德"
+      ],
+      "stages": {
+        "prime": {
+          "label": "大同总兵",
+          "age": "late 50s",
+          "prompt": "late 50s, grey-streaked moustache, patient tactical gaze, hard veteran commander bearing"
+        }
+      }
+    },
+    "liu_ting": {
+      "display_name": "刘綎",
+      "first_episode": 727,
+      "reference_status": "description-based identity; no reliable portrait acquired",
+      "reference_file": "",
+      "reference_url": "",
+      "identity_dna": "massive scarred general's face, heavy brows, fearless narrow eyes, broad nose and a thick black beard",
+      "costume": "heavy black Ming field armor over dark red cloth, iron helmet and a huge long-handled sword",
+      "archetype": "legendary shock commander, ferocious, proud and almost suicidally brave",
+      "aliases": [
+        "刘綎",
+        "刘大刀",
+        "刘子绅"
+      ],
+      "stages": {
+        "prime": {
+          "label": "刘大刀",
+          "age": "late 40s",
+          "prompt": "late 40s, thick black beard, ferocious fearless stare, massive blade-wielding commander bearing"
+        }
+      }
+    },
+    "chen_lin": {
+      "display_name": "陈璘",
+      "first_episode": 729,
+      "reference_status": "description-based identity; no reliable portrait acquired",
+      "reference_file": "",
+      "reference_url": "",
+      "identity_dna": "round weathered Cantonese admiral face, thick brows, bright commanding eyes and a short dense grey-black beard",
+      "costume": "dark blue Ming naval armor, waterproof crimson coat outside and a broad sea hat",
+      "archetype": "bold Cantonese fleet commander, gregarious, adaptable and aggressive at sea",
+      "aliases": [
+        "陈璘",
+        "陈朝爵"
+      ],
+      "stages": {
+        "prime": {
+          "label": "广东水师提督",
+          "age": "late 50s",
+          "prompt": "late 50s, dense grey-black beard, bold sea-command gaze, heavy naval armor bearing"
+        }
+      }
+    },
+    "deng_zilong": {
+      "display_name": "邓子龙",
+      "first_episode": 729,
+      "reference_status": "description-based identity; no reliable portrait acquired",
+      "reference_file": "",
+      "reference_url": "",
+      "identity_dna": "lean elderly general face with deep creases, white brows, fierce eyes and a long thin white beard",
+      "costume": "dark steel Ming naval armor over faded crimson cloth and a plain iron helmet",
+      "archetype": "legendary old warrior, self-sacrificing, fearless and fatalistic",
+      "aliases": [
+        "邓子龙",
+        "邓武桥"
+      ],
+      "stages": {
+        "prime": {
+          "label": "老将",
+          "age": "early 70s",
+          "prompt": "early 70s, long thin white beard, fierce fatalistic gaze, lean veteran admiral bearing"
+        }
+      }
+    },
+    "yang_hao": {
+      "display_name": "杨镐",
+      "first_episode": 802,
+      "reference_status": "description-based identity; no reliable portrait acquired",
+      "reference_file": "",
+      "reference_url": "",
+      "identity_dna": "long bureaucrat-general face with a high brow, soft eyes, weak chin and a thin careful black moustache",
+      "costume": "black Ming gauze cap, dark blue commander's robe over field armor and a heavy campaign cloak",
+      "archetype": "politically smooth but militarily disastrous commander, cautious and indecisive",
+      "aliases": [
+        "杨镐",
+        "杨京甫"
+      ],
+      "stages": {
+        "prime": {
+          "label": "辽东经略",
+          "age": "late 50s",
+          "prompt": "late 50s, thin careful moustache, worried indecisive gaze, overburdened commander bearing"
+        }
+      }
+    },
+    "li_rubai": {
+      "display_name": "李如柏",
+      "first_episode": 705,
+      "reference_status": "description-based identity; no reliable portrait acquired",
+      "reference_file": "",
+      "reference_url": "",
+      "identity_dna": "narrow handsome general's face, arched brows, cautious eyes, straight nose and a thin moustache",
+      "costume": "dark blue Ming field armor over crimson robe and a plain steel helmet",
+      "archetype": "privileged cautious general, overshadowed by his famous brother",
+      "aliases": [
+        "李如柏"
+      ],
+      "stages": {
+        "prime": {
+          "label": "辽东将领",
+          "age": "late 30s",
+          "prompt": "late 30s, thin moustache, cautious privileged gaze, restrained cavalry commander bearing"
+        }
+      }
+    },
+    "dong_yiyuan": {
+      "display_name": "董一元",
+      "first_episode": 728,
+      "reference_status": "description-based identity; no reliable portrait acquired",
+      "reference_file": "",
+      "reference_url": "",
+      "identity_dna": "broad veteran general face with heavy cheekbones, sharp brows, direct eyes and a thick black moustache",
+      "costume": "black Ming field armor over dark red cloth, iron helmet and a short cavalry spear",
+      "archetype": "aggressive cavalry commander, brave and impatient under pressure",
+      "aliases": [
+        "董一元"
+      ],
+      "stages": {
+        "prime": {
+          "label": "宣府总兵",
+          "age": "late 40s",
+          "prompt": "late 40s, thick black moustache, aggressive direct gaze, armored cavalry bearing"
+        }
+      }
+    },
+    "shen_yiguan": {
+      "display_name": "沈一贯",
+      "first_episode": 763,
+      "reference_status": "description-based identity; no reliable portrait acquired",
+      "reference_file": "",
+      "reference_url": "",
+      "identity_dna": "smooth broad official face with heavy cheeks, thin arched brows, calculating eyes and a neat black moustache",
+      "costume": "black Ming gauze cap, dark purple senior-official robe and an ornate jade belt",
+      "archetype": "factional grand secretary, polished, vindictive and highly transactional",
+      "aliases": [
+        "沈一贯",
+        "沈肩吾"
+      ],
+      "stages": {
+        "prime": {
+          "label": "内阁首辅",
+          "age": "late 50s",
+          "prompt": "late 50s, neat black moustache, smooth vindictive gaze, immaculate faction leader bearing"
+        }
+      }
+    },
+    "ye_xianggao": {
+      "display_name": "叶向高",
+      "first_episode": 776,
+      "reference_status": "description-based identity; no reliable portrait acquired",
+      "reference_file": "",
+      "reference_url": "",
+      "identity_dna": "tall narrow dignified face, high forehead, calm hooded eyes, long nose and a thin grey-black beard",
+      "costume": "black Ming gauze cap and dark blue grand-secretary's robe with restrained silver embroidery",
+      "archetype": "solitary grand secretary, patient, erudite and politically isolated",
+      "aliases": [
+        "叶向高",
+        "叶进卿"
+      ],
+      "stages": {
+        "prime": {
+          "label": "独相",
+          "age": "late 50s",
+          "prompt": "late 50s, thin grey-black beard, weary dignified gaze, solitary senior statesman bearing"
+        }
+      }
+    },
+    "wang_jiabing": {
+      "display_name": "王家屏",
+      "first_episode": 748,
+      "reference_status": "description-based identity; no reliable portrait acquired",
+      "reference_file": "",
+      "reference_url": "",
+      "identity_dna": "long upright official face, thick brows, steady eyes, broad nose and a short dense black beard",
+      "costume": "black gauze cap and dark green senior-official robe with a plain leather belt",
+      "archetype": "principled stubborn grand secretary, direct and unyielding",
+      "aliases": [
+        "王家屏",
+        "王忠伯"
+      ],
+      "stages": {
+        "prime": {
+          "label": "内阁大学士",
+          "age": "late 40s",
+          "prompt": "late 40s, short dense beard, steady principled gaze, rigid scholar-official posture"
+        }
+      }
+    },
+    "tang_xianzu": {
+      "display_name": "汤显祖",
+      "first_episode": 750,
+      "reference_status": "description-based identity; no reliable portrait acquired",
+      "reference_file": "",
+      "reference_url": "",
+      "identity_dna": "sensitive oval scholar face with a high forehead, expressive brows, luminous eyes and a sparse pointed beard",
+      "costume": "black scholar's cap, worn blue-green robe with wide sleeves and an ink-stained sash",
+      "archetype": "romantic dramatist and fearless critic, emotionally brilliant and politically incautious",
+      "aliases": [
+        "汤显祖",
+        "汤义仍"
+      ],
+      "stages": {
+        "prime": {
+          "label": "剧作家",
+          "age": "early 40s",
+          "prompt": "early 40s, sparse pointed beard, luminous defiant gaze, restless poet-official bearing"
+        }
+      }
+    },
+    "gu_xiancheng": {
+      "display_name": "顾宪成",
+      "first_episode": 760,
+      "reference_status": "description-based identity; no reliable portrait acquired",
+      "reference_file": "",
+      "reference_url": "",
+      "identity_dna": "lean severe scholar face with a high brow, sharp brows, penetrating eyes and a thin black beard",
+      "costume": "black scholar's cap, worn dark blue cotton robe and a plain white inner collar",
+      "archetype": "moralizing political organizer, intellectually sharp and intolerantly principled",
+      "aliases": [
+        "顾宪成",
+        "顾叔时"
+      ],
+      "stages": {
+        "prime": {
+          "label": "东林领袖",
+          "age": "late 40s",
+          "prompt": "late 40s, thin black beard, penetrating moral gaze, austere academy leader bearing"
+        }
+      }
+    },
+    "gao_panlong": {
+      "display_name": "高攀龙",
+      "first_episode": 761,
+      "reference_status": "description-based identity; no reliable portrait acquired",
+      "reference_file": "",
+      "reference_url": "",
+      "identity_dna": "long refined scholar face with calm brows, meditative eyes, straight nose and a short thin moustache",
+      "costume": "black scholar's cap and pale grey-blue academy robe with a dark sash",
+      "archetype": "philosophical Donglin scholar, calm, principled and quietly courageous",
+      "aliases": [
+        "高攀龙",
+        "高存之"
+      ],
+      "stages": {
+        "prime": {
+          "label": "东林学者",
+          "age": "mid 40s",
+          "prompt": "mid 40s, short thin moustache, meditative resolute gaze, refined academy bearing"
+        }
+      }
+    },
+    "zhao_nanxing": {
+      "display_name": "赵南星",
+      "first_episode": 761,
+      "reference_status": "description-based identity; no reliable portrait acquired",
+      "reference_file": "",
+      "reference_url": "",
+      "identity_dna": "broad stern elder face with heavy brows, piercing eyes, strong nose and a thick grey-black beard",
+      "costume": "black censor's cap and dark blue-black senior-official robe with a broad belt",
+      "archetype": "domineering Donglin elder, incorruptible, abrasive and politically fearless",
+      "aliases": [
+        "赵南星",
+        "赵梦白"
+      ],
+      "stages": {
+        "prime": {
+          "label": "吏部尚书",
+          "age": "late 60s",
+          "prompt": "late 60s, thick grey-black beard, piercing uncompromising stare, heavy senior-official bearing"
+        }
+      }
+    },
+    "li_sancai": {
+      "display_name": "李三才",
+      "first_episode": 774,
+      "reference_status": "description-based identity; no reliable portrait acquired",
+      "reference_file": "",
+      "reference_url": "",
+      "identity_dna": "broad ambitious official face with strong cheekbones, lively brows, bold eyes and a thick black moustache",
+      "costume": "black gauze cap, dark crimson governor's robe and a heavy leather belt",
+      "archetype": "charismatic populist official, bold, self-promoting and politically dangerous",
+      "aliases": [
+        "李三才",
+        "李道甫"
+      ],
+      "stages": {
+        "prime": {
+          "label": "凤阳巡抚",
+          "age": "late 40s",
+          "prompt": "late 40s, thick black moustache, bold charismatic gaze, powerful provincial governor bearing"
+        }
+      }
+    },
+    "zheng_guifei": {
+      "display_name": "郑贵妃",
+      "first_episode": 746,
+      "reference_status": "description-based identity; no reliable portrait acquired",
+      "reference_file": "",
+      "reference_url": "",
+      "identity_dna": "beautiful sharp oval face with high brows, calculating almond eyes, delicate nose and a small firm mouth",
+      "costume": "lavish deep crimson Ming palace robe with gold embroidery, elaborate hairpins and pearl ornaments",
+      "archetype": "ambitious imperial favorite, charming, stubborn and politically reckless",
+      "aliases": [
+        "郑贵妃",
+        "郑氏"
+      ],
+      "stages": {
+        "prime": {
+          "label": "皇贵妃",
+          "age": "mid 30s",
+          "prompt": "mid 30s, calculating almond eyes, imperious beauty, lavishly ornamented palace bearing"
+        }
+      }
+    },
+    "zhu_changluo": {
+      "display_name": "朱常洛",
+      "first_episode": 746,
+      "reference_status": "description-based identity; no reliable portrait acquired",
+      "reference_file": "",
+      "reference_url": "",
+      "identity_dna": "narrow gentle imperial face with high forehead, anxious eyes, modest nose and a thin hesitant moustache",
+      "costume": "muted imperial yellow robe with simple dark trim and a plain black cap",
+      "archetype": "neglected crown prince, cautious, kind and emotionally fragile",
+      "aliases": [
+        "朱常洛",
+        "泰昌",
+        "泰昌帝",
+        "明光宗"
+      ],
+      "stages": {
+        "prime": {
+          "label": "泰昌帝",
+          "age": "late 30s",
+          "prompt": "late 30s, thin hesitant moustache, anxious gentle gaze, understated imperial posture"
+        }
+      }
+    },
+    "zhu_changxun": {
+      "display_name": "朱常洵",
+      "first_episode": 763,
+      "reference_status": "description-based identity; no reliable portrait acquired",
+      "reference_file": "",
+      "reference_url": "",
+      "identity_dna": "heavy pampered imperial face with soft cheeks, arrogant brows, narrow eyes and a small moustache",
+      "costume": "rich imperial violet robe with gold trim, jade belt and a jeweled black cap",
+      "archetype": "pampered favored prince, spoiled, ambitious and politically passive",
+      "aliases": [
+        "朱常洵",
+        "福王"
+      ],
+      "stages": {
+        "prime": {
+          "label": "福王",
+          "age": "late 20s",
+          "prompt": "late 20s, small moustache, spoiled arrogant gaze, heavy jeweled prince bearing"
+        }
+      }
+    },
+    "jiao_shengguang": {
+      "display_name": "皦生光",
+      "first_episode": 769,
+      "reference_status": "description-based identity; no reliable portrait acquired",
+      "reference_file": "",
+      "reference_url": "",
+      "identity_dna": "thin unstable commoner face with a receding hairline, uneven brows, darting eyes and patchy beard",
+      "costume": "soiled grey scholar's robe, torn black cap and worn cloth shoes",
+      "archetype": "petty extortionist and convenient scapegoat, desperate and unpredictable",
+      "aliases": [
+        "皦生光",
+        "皦秀才"
+      ],
+      "stages": {
+        "prime": {
+          "label": "妖书案嫌犯",
+          "age": "late 30s",
+          "prompt": "late 30s, patchy beard, unstable darting gaze, shabby defensive posture"
+        }
+      }
+    },
+    "zhang_cha": {
+      "display_name": "张差",
+      "first_episode": 778,
+      "reference_status": "description-based identity; no reliable portrait acquired",
+      "reference_file": "",
+      "reference_url": "",
+      "identity_dna": "coarse square peasant face with low brows, dull suspicious eyes, flat nose and rough stubble",
+      "costume": "ragged brown peasant clothes, rope belt and a crude wooden staff",
+      "archetype": "impoverished pawn in a palace conspiracy, confused and easily manipulated",
+      "aliases": [
+        "张差",
+        "张五儿"
+      ],
+      "stages": {
+        "prime": {
+          "label": "梃击案刺客",
+          "age": "mid 30s",
+          "prompt": "mid 30s, rough stubble, confused suspicious stare, impoverished captive bearing"
+        }
+      }
+    },
+    "wang_zhicai": {
+      "display_name": "王之寀",
+      "first_episode": 780,
+      "reference_status": "description-based identity; no reliable portrait acquired",
+      "reference_file": "",
+      "reference_url": "",
+      "identity_dna": "thin clever official face with a high brow, arched brows, alert narrow eyes and a pointed black moustache",
+      "costume": "black junior-official's cap and plain dark blue prison-official robe",
+      "archetype": "obsessive conspiracy investigator, small in rank but relentless",
+      "aliases": [
+        "王之寀",
+        "王心一"
+      ],
+      "stages": {
+        "prime": {
+          "label": "刑部主事",
+          "age": "mid 30s",
+          "prompt": "mid 30s, pointed moustache, alert investigative gaze, tense junior-official bearing"
+        }
+      }
+    },
+    "zheng_guotai": {
+      "display_name": "郑国泰",
+      "first_episode": 770,
+      "reference_status": "description-based identity; no reliable portrait acquired",
+      "reference_file": "",
+      "reference_url": "",
+      "identity_dna": "heavy frightened nobleman face with soft cheeks, high brows, anxious eyes and a thin moustache",
+      "costume": "ornate dark red nobleman's robe, jade belt and a tall black cap",
+      "archetype": "panicked imperial relative, privileged, defensive and politically clumsy",
+      "aliases": [
+        "郑国泰"
+      ],
+      "stages": {
+        "prime": {
+          "label": "外戚",
+          "age": "late 30s",
+          "prompt": "late 30s, thin moustache, anxious defensive gaze, overfed nobleman bearing"
+        }
+      }
+    },
+    "zhang_wenda": {
+      "display_name": "张问达",
+      "first_episode": 786,
+      "reference_status": "description-based identity; no reliable portrait acquired",
+      "reference_file": "",
+      "reference_url": "",
+      "identity_dna": "long severe official face, strong brow ridge, direct eyes, broad nose and a short black beard",
+      "costume": "black Ming gauze cap and dark blue judicial-minister's robe with a plain belt",
+      "archetype": "methodical judicial official, stern and procedural under political pressure",
+      "aliases": [
+        "张问达",
+        "张德允"
+      ],
+      "stages": {
+        "prime": {
+          "label": "刑部右侍郎",
+          "age": "late 50s",
+          "prompt": "late 50s, short black beard, stern procedural gaze, heavy judicial bearing"
+        }
+      }
+    },
+    "li_chengliang": {
+      "display_name": "李成梁",
+      "first_episode": 792,
+      "reference_status": "description-based identity; no reliable portrait acquired",
+      "reference_file": "",
+      "reference_url": "",
+      "identity_dna": "tall weathered Liaodong general face with high cheekbones, sharp brows, commanding eyes and a thick grey moustache",
+      "costume": "ornate dark red Ming commander's armor, fur-edged campaign cloak and a plumed helmet",
+      "archetype": "ruthless frontier warlord, brilliant, extravagant and strategically self-serving",
+      "aliases": [
+        "李成梁",
+        "李汝契"
+      ],
+      "stages": {
+        "prime": {
+          "label": "辽东总兵",
+          "age": "late 50s",
+          "prompt": "late 50s, thick grey moustache, ruthless commanding gaze, imposing frontier warlord bearing"
+        }
+      }
+    },
+    "nurhaci": {
+      "display_name": "努尔哈赤",
+      "first_episode": 794,
+      "reference_status": "description-based identity; no reliable portrait acquired",
+      "reference_file": "",
+      "reference_url": "",
+      "identity_dna": "strong square Jurchen leader face with high cheekbones, fierce narrow eyes, broad nose and a thick braided beard",
+      "costume": "dark blue Jurchen riding armor with fur trim, fox-fur hat and a heavy curved sword",
+      "archetype": "ascendant Jurchen warlord, patient, vengeful and strategically brilliant",
+      "aliases": [
+        "努尔哈赤",
+        "清太祖",
+        "佟努尔哈赤"
+      ],
+      "stages": {
+        "prime": {
+          "label": "建州女真首领",
+          "age": "mid 20s",
+          "prompt": "mid 20s, thick braided beard, fierce calculating gaze, lean armored rider bearing"
+        }
+      }
+    },
+    "wang_gao": {
+      "display_name": "王杲",
+      "first_episode": 793,
+      "reference_status": "description-based identity; no reliable portrait acquired",
+      "reference_file": "",
+      "reference_url": "",
+      "identity_dna": "broad arrogant Jurchen chief face with heavy brows, bold eyes, wide nose and a thick black beard",
+      "costume": "dark brown Jurchen chief's coat with fur trim, leather armor pieces and a fur hat",
+      "archetype": "defiant frontier chieftain, proud, aggressive and diplomatically reckless",
+      "aliases": [
+        "王杲"
+      ],
+      "stages": {
+        "prime": {
+          "label": "建州女真首领",
+          "age": "mid 40s",
+          "prompt": "mid 40s, thick black beard, defiant aggressive stare, powerful chief bearing"
+        }
+      }
+    },
+    "atai": {
+      "display_name": "阿台",
+      "first_episode": 794,
+      "reference_status": "description-based identity; no reliable portrait acquired",
+      "reference_file": "",
+      "reference_url": "",
+      "identity_dna": "lean hard Jurchen warrior face with severe brows, narrow eyes, sharp nose and a braided black beard",
+      "costume": "weathered Jurchen lamellar armor, dark red cloth and a wolf-fur cloak",
+      "archetype": "vengeful frontier raider, stubborn and hardened by years of war",
+      "aliases": [
+        "阿台"
+      ],
+      "stages": {
+        "prime": {
+          "label": "建州女真首领",
+          "age": "late 30s",
+          "prompt": "late 30s, braided black beard, hard vengeful gaze, weathered raider bearing"
+        }
+      }
+    },
+    "giocangga": {
+      "display_name": "觉昌安",
+      "first_episode": 794,
+      "reference_status": "description-based identity; no reliable portrait acquired",
+      "reference_file": "",
+      "reference_url": "",
+      "identity_dna": "elder Jurchen leader face with deep creases, calm narrow eyes, broad nose and a long grey moustache",
+      "costume": "grey fur-lined Jurchen robe over old lamellar armor and a simple fur hat",
+      "archetype": "cautious clan elder, diplomatic and protective of family ties",
+      "aliases": [
+        "觉昌安"
+      ],
+      "stages": {
+        "prime": {
+          "label": "建州女真首领",
+          "age": "early 60s",
+          "prompt": "early 60s, long grey moustache, cautious clan-elder gaze, layered winter bearing"
+        }
+      }
+    },
+    "taksi": {
+      "display_name": "塔克世",
+      "first_episode": 794,
+      "reference_status": "description-based identity; no reliable portrait acquired",
+      "reference_file": "",
+      "reference_url": "",
+      "identity_dna": "strong middle-aged Jurchen leader face with bold brows, direct eyes, broad nose and a black moustache",
+      "costume": "dark blue Jurchen riding coat with leather armor and a plain fur hat",
+      "archetype": "proud clan leader, brave, loyal and caught between rival loyalties",
+      "aliases": [
+        "塔克世"
+      ],
+      "stages": {
+        "prime": {
+          "label": "建州女真首领",
+          "age": "mid 30s",
+          "prompt": "mid 30s, black moustache, direct alert gaze, armored clan-leader bearing"
+        }
+      }
+    },
+    "nikan_wailan": {
+      "display_name": "尼堪外兰",
+      "first_episode": 796,
+      "reference_status": "description-based identity; no reliable portrait acquired",
+      "reference_file": "",
+      "reference_url": "",
+      "identity_dna": "narrow scheming Jurchen leader face, high brows, shifty eyes, pointed nose and a thin moustache",
+      "costume": "dark green Jurchen riding robe, light leather armor and a fur-edged cap",
+      "archetype": "opportunistic frontier broker, calculating and dependent on Ming backing",
+      "aliases": [
+        "尼堪外兰"
+      ],
+      "stages": {
+        "prime": {
+          "label": "苏克素浒部首领",
+          "age": "late 30s",
+          "prompt": "late 30s, thin moustache, shifty calculating gaze, nervous frontier broker stance"
+        }
+      }
+    },
+    "du_song": {
+      "display_name": "杜松",
+      "first_episode": 801,
+      "reference_status": "description-based identity; no reliable portrait acquired",
+      "reference_file": "",
+      "reference_url": "",
+      "identity_dna": "hard square general face with heavy brows, blazing eyes, broad nose and a dense black beard",
+      "costume": "heavy black Ming field armor over crimson cloth, iron helmet and a pair of battle axes",
+      "archetype": "ferocious veteran commander, brave, volatile and fatally stubborn",
+      "aliases": [
+        "杜松",
+        "杜太师",
+        "杜鹤林"
+      ],
+      "stages": {
+        "prime": {
+          "label": "山海关总兵",
+          "age": "late 40s",
+          "prompt": "late 40s, dense black beard, blazing impatient gaze, reckless assault commander bearing"
+        }
+      }
+    },
+    "ma_lin": {
+      "display_name": "马林",
+      "first_episode": 805,
+      "reference_status": "description-based identity; no reliable portrait acquired",
+      "reference_file": "",
+      "reference_url": "",
+      "identity_dna": "narrow scholarly general face with a high brow, worried eyes, thin nose and a sparse black beard",
+      "costume": "dark blue Ming field armor over scholar-official's robe and a plain helmet",
+      "archetype": "bookish improvised commander, cautious and out of his depth",
+      "aliases": [
+        "马林"
+      ],
+      "stages": {
+        "prime": {
+          "label": "辽东将领",
+          "age": "late 40s",
+          "prompt": "late 40s, sparse black beard, worried theoretical gaze, uneasy armored scholar bearing"
+        }
+      }
+    },
+    "xiong_tingbi": {
+      "display_name": "熊廷弼",
+      "first_episode": 807,
+      "reference_status": "description-based identity; no reliable portrait acquired",
+      "reference_file": "",
+      "reference_url": "",
+      "identity_dna": "broad rugged official face with a heavy brow, fierce eyes, wide nose and a thick black beard",
+      "costume": "black gauze cap, dark crimson military-governor's robe over practical field armor",
+      "archetype": "abrasive defensive strategist, blunt, courageous and diplomatically reckless",
+      "aliases": [
+        "熊廷弼",
+        "熊蛮子",
+        "熊飞白"
+      ],
+      "stages": {
+        "prime": {
+          "label": "辽东经略",
+          "age": "early 50s",
+          "prompt": "early 50s, thick black beard, fierce blunt gaze, massive defensive commander bearing"
+        }
+      }
+    },
+    "wang_huazhen": {
+      "display_name": "王化贞",
+      "first_episode": 818,
+      "reference_status": "description-based identity; no reliable portrait acquired",
+      "reference_file": "",
+      "reference_url": "",
+      "identity_dna": "smooth oval official face with arched brows, confident eyes, narrow nose and a neat moustache",
+      "costume": "black Ming gauze cap and dark blue governor's robe with decorative silver trim",
+      "archetype": "overconfident political commander, eloquent, ambitious and militarily deluded",
+      "aliases": [
+        "王化贞",
+        "王肖乾"
+      ],
+      "stages": {
+        "prime": {
+          "label": "辽东巡抚",
+          "age": "late 40s",
+          "prompt": "late 40s, neat moustache, overconfident political gaze, polished but brittle authority"
+        }
+      }
+    },
+    "sun_chengzong": {
+      "display_name": "孙承宗",
+      "first_episode": 820,
+      "reference_status": "description-based identity; no reliable portrait acquired",
+      "reference_file": "",
+      "reference_url": "",
+      "identity_dna": "broad elderly strategist face with a high forehead, strong brows, calm deep eyes and a long grey beard",
+      "costume": "black scholar's cap, dark blue grand-secretary's robe over practical leather field harness",
+      "archetype": "master strategist and empire's last stabilizer, calm, methodical and personally fearless",
+      "aliases": [
+        "孙承宗",
+        "孙恺阳"
+      ],
+      "stages": {
+        "prime": {
+          "label": "蓟辽督师",
+          "age": "early 60s",
+          "prompt": "early 60s, long grey beard, calm strategic gaze, scholar-general gravity"
+        }
+      }
+    },
+    "yuan_chonghuan": {
+      "display_name": "袁崇焕",
+      "first_episode": 822,
+      "reference_status": "description-based identity; no reliable portrait acquired",
+      "reference_file": "",
+      "reference_url": "",
+      "identity_dna": "lean square frontier-official face with high cheekbones, strong brows, direct eyes and a short black beard",
+      "costume": "dark indigo military-official's robe over light field armor, red commander's sash and a practical cloak",
+      "archetype": "audacious fortress commander, stubborn, charismatic and strategically single-minded",
+      "aliases": [
+        "袁崇焕",
+        "袁督师",
+        "袁元素"
+      ],
+      "stages": {
+        "prime": {
+          "label": "宁前道",
+          "age": "late 30s",
+          "prompt": "late 30s, short black beard, direct unyielding gaze, fortress-commander bearing"
+        }
+      }
+    },
+    "mao_wenlong": {
+      "display_name": "毛文龙",
+      "first_episode": 823,
+      "reference_status": "description-based identity; no reliable portrait acquired",
+      "reference_file": "",
+      "reference_url": "",
+      "identity_dna": "broad tanned island-commander face with heavy brows, sly bright eyes, wide nose and a thick black moustache",
+      "costume": "dark red Ming naval armor over indigo cloth, sea-stained cloak and a broad hat",
+      "archetype": "independent island warlord, cunning, theatrical and dangerously autonomous",
+      "aliases": [
+        "毛文龙",
+        "毛振南"
+      ],
+      "stages": {
+        "prime": {
+          "label": "东江总兵",
+          "age": "late 40s",
+          "prompt": "late 40s, thick black moustache, sly independent gaze, sea-warlord bearing"
+        }
+      }
+    },
+    "zu_dashou": {
+      "display_name": "祖大寿",
+      "first_episode": 823,
+      "reference_status": "description-based identity; no reliable portrait acquired",
+      "reference_file": "",
+      "reference_url": "",
+      "identity_dna": "square hard Liaodong general face, thick brows, guarded eyes, broad nose and a dense grey-black beard",
+      "costume": "heavy dark steel Ming cavalry armor, red cloak and a plumed helmet",
+      "archetype": "clan-based cavalry commander, proud, pragmatic and loyal primarily to his own soldiers",
+      "aliases": [
+        "祖大寿",
+        "祖复宇"
+      ],
+      "stages": {
+        "prime": {
+          "label": "辽东总兵",
+          "age": "late 40s",
+          "prompt": "late 40s, dense grey-black beard, guarded cavalry gaze, heavy clan-command bearing"
+        }
+      }
+    },
+    "man_gui": {
+      "display_name": "满桂",
+      "first_episode": 824,
+      "reference_status": "description-based identity; no reliable portrait acquired",
+      "reference_file": "",
+      "reference_url": "",
+      "identity_dna": "broad Mongol-Ming general face with flat strong cheekbones, thick brows, direct eyes and a heavy black moustache",
+      "costume": "dark steel Ming field armor over crimson cloth, Mongol-style fur collar and an iron helmet",
+      "archetype": "blunt loyal cavalry commander, brave, generous and fearless in defense",
+      "aliases": [
+        "满桂"
+      ],
+      "stages": {
+        "prime": {
+          "label": "宁远总兵",
+          "age": "late 40s",
+          "prompt": "late 40s, heavy black moustache, direct loyal gaze, powerful cavalry-defense bearing"
+        }
+      }
+    },
+    "hong_taiji": {
+      "display_name": "皇太极",
+      "first_episode": 840,
+      "reference_status": "description-based identity; no reliable portrait acquired",
+      "reference_file": "",
+      "reference_url": "",
+      "identity_dna": "long intelligent Jurchen ruler face with high brows, deep calculating eyes, straight nose and a braided moustache",
+      "costume": "ornate dark blue Qing-foundation era riding armor, fur-trimmed cloak and a jeweled fur hat",
+      "archetype": "strategic Jurchen ruler, patient, adaptable and politically far more dangerous than his father",
+      "aliases": [
+        "皇太极",
+        "清太宗"
+      ],
+      "stages": {
+        "prime": {
+          "label": "后金大汗",
+          "age": "mid 30s",
+          "prompt": "mid 30s, braided moustache, deep calculating gaze, composed khan's bearing"
+        }
+      }
+    },
+    "daishan": {
+      "display_name": "代善",
+      "first_episode": 840,
+      "reference_status": "description-based identity; no reliable portrait acquired",
+      "reference_file": "",
+      "reference_url": "",
+      "identity_dna": "broad mature Jurchen noble face, heavy brows, calm eyes and a thick braided beard",
+      "costume": "dark red Jurchen princely armor with fur trim and a tall winter hat",
+      "archetype": "senior Jurchen prince, cautious, pragmatic and institutionally loyal",
+      "aliases": [
+        "代善"
+      ],
+      "stages": {
+        "prime": {
+          "label": "大贝勒",
+          "age": "early 50s",
+          "prompt": "early 50s, thick braided beard, cautious princely gaze, heavy armored bearing"
+        }
+      }
+    },
+    "dorgon": {
+      "display_name": "多尔衮",
+      "first_episode": 840,
+      "reference_status": "description-based identity; no reliable portrait acquired",
+      "reference_file": "",
+      "reference_url": "",
+      "identity_dna": "young sharp Jurchen prince face, high brows, intense narrow eyes, straight nose and a thin braided moustache",
+      "costume": "blue and gold Jurchen princely armor, white fur cape and a lacquered helmet",
+      "archetype": "ambitious young prince, brilliant, aggrieved and politically patient",
+      "aliases": [
+        "多尔衮",
+        "睿亲王"
+      ],
+      "stages": {
+        "prime": {
+          "label": "贝勒",
+          "age": "early 20s",
+          "prompt": "early 20s, thin braided moustache, intense ambitious gaze, agile princely bearing"
+        }
+      }
+    },
+    "yang_lian": {
+      "display_name": "杨涟",
+      "first_episode": 811,
+      "reference_status": "description-based identity; no reliable portrait acquired",
+      "reference_file": "",
+      "reference_url": "",
+      "identity_dna": "lean intense official face with a broad brow, thick straight brows, burning eyes and a short black beard",
+      "costume": "black censor's cap and worn dark blue censor robe with a plain belt",
+      "archetype": "fearless moral prosecutor, austere, relentless and personally incorruptible",
+      "aliases": [
+        "杨涟",
+        "杨文孺",
+        "杨大洪"
+      ],
+      "stages": {
+        "prime": {
+          "label": "左副都御史",
+          "age": "early 50s",
+          "prompt": "early 50s, short black beard, burning righteous gaze, lean unbending censor bearing"
+        }
+      }
+    },
+    "zuo_guangdou": {
+      "display_name": "左光斗",
+      "first_episode": 816,
+      "reference_status": "description-based identity; no reliable portrait acquired",
+      "reference_file": "",
+      "reference_url": "",
+      "identity_dna": "angular severe official face, high cheekbones, heavy brows, clear penetrating eyes and a thin black beard",
+      "costume": "black censor's cap and dark grey-blue official robe with a narrow leather belt",
+      "archetype": "fierce Donglin official, disciplined, proud and unbreakable under torture",
+      "aliases": [
+        "左光斗",
+        "左遗直"
+      ],
+      "stages": {
+        "prime": {
+          "label": "左佥都御史",
+          "age": "late 40s",
+          "prompt": "late 40s, thin black beard, penetrating defiant gaze, severe censor's bearing"
+        }
+      }
+    },
+    "wang_an": {
+      "display_name": "王安",
+      "first_episode": 815,
+      "reference_status": "description-based identity; no reliable portrait acquired",
+      "reference_file": "",
+      "reference_url": "",
+      "identity_dna": "round elderly eunuch face with soft cheeks, shrewd calm eyes, no beard and a small neat mouth",
+      "costume": "dark blue senior eunuch's robe with restrained silver trim and a black palace hat",
+      "archetype": "institutional palace survivor, cautious, pragmatic and kingmaking",
+      "aliases": [
+        "王安"
+      ],
+      "stages": {
+        "prime": {
+          "label": "司礼监太监",
+          "age": "early 60s",
+          "prompt": "early 60s, beardless soft face, calm kingmaking gaze, cautious palace authority"
+        }
+      }
+    },
+    "wei_zhongxian": {
+      "display_name": "魏忠贤",
+      "first_episode": 827,
+      "reference_status": "description-based identity; no reliable portrait acquired",
+      "reference_file": "",
+      "reference_url": "",
+      "identity_dna": "broad hard-faced eunuch with heavy jowls, thick brows, narrow domineering eyes and no beard",
+      "costume": "lavish black and crimson eunuch's robe with gold embroidery, black gauze hat and a jade ring",
+      "archetype": "brutal palace dictator, shrewd, theatrical and absolutely power-hungry",
+      "aliases": [
+        "魏忠贤",
+        "魏公公",
+        "九千岁",
+        "九千九百岁"
+      ],
+      "stages": {
+        "prime": {
+          "label": "东厂提督",
+          "age": "late 50s",
+          "prompt": "late 50s, beardless heavy face, domineering narrow gaze, terrifying palace-dictator bearing"
+        }
+      }
+    },
+    "ke_shi": {
+      "display_name": "客氏",
+      "first_episode": 828,
+      "reference_status": "description-based identity; no reliable portrait acquired",
+      "reference_file": "",
+      "reference_url": "",
+      "identity_dna": "handsome sharp palace woman face, high brows, forceful almond eyes, straight nose and a small hard mouth",
+      "costume": "lavish dark plum palace robe with gold embroidery, elaborate hairpins and a fur collar",
+      "archetype": "imperious imperial wet nurse, possessive, vindictive and politically ruthless",
+      "aliases": [
+        "客氏",
+        "客巴巴",
+        "奉圣夫人"
+      ],
+      "stages": {
+        "prime": {
+          "label": "奉圣夫人",
+          "age": "early 50s",
+          "prompt": "early 50s, forceful almond eyes, possessive imperious beauty, heavily ornamented palace bearing"
+        }
+      }
+    },
+    "cui_chengxiu": {
+      "display_name": "崔呈秀",
+      "first_episode": 846,
+      "reference_status": "description-based identity; no reliable portrait acquired",
+      "reference_file": "",
+      "reference_url": "",
+      "identity_dna": "long cunning official face with arched brows, shifty eyes, sharp nose and a thin black moustache",
+      "costume": "black Ming gauze cap and dark purple eunuch-faction official robe with ornate trim",
+      "archetype": "opportunistic faction broker, smooth, greedy and disloyal under pressure",
+      "aliases": [
+        "崔呈秀"
+      ],
+      "stages": {
+        "prime": {
+          "label": "兵部尚书",
+          "age": "late 40s",
+          "prompt": "late 40s, thin moustache, shifty calculating gaze, polished faction-broker bearing"
+        }
+      }
+    },
+    "zhu_youxiao": {
+      "display_name": "朱由校",
+      "first_episode": 814,
+      "reference_status": "description-based identity; no reliable portrait acquired",
+      "reference_file": "",
+      "reference_url": "",
+      "identity_dna": "young narrow imperial face with a high forehead, restless eyes, weak chin and a faint moustache",
+      "costume": "imperial pale yellow robe with modest dark trim, black cap and a carpenter's measuring cord at the belt",
+      "archetype": "immature emperor and obsessive craftsman, distracted, trusting and politically passive",
+      "aliases": [
+        "朱由校",
+        "天启",
+        "天启帝",
+        "明熹宗",
+        "木匠皇帝"
+      ],
+      "stages": {
+        "prime": {
+          "label": "天启帝",
+          "age": "early 20s",
+          "prompt": "early 20s, faint moustache, restless distracted gaze, boyish imperial craftsman bearing"
+        }
+      }
+    },
+    "li_xuanshi": {
+      "display_name": "李选侍",
+      "first_episode": 810,
+      "reference_status": "description-based identity; no reliable portrait acquired",
+      "reference_file": "",
+      "reference_url": "",
+      "identity_dna": "sharp pale palace woman face with high brows, narrowed willful eyes, small nose and a tight mouth",
+      "costume": "elaborate dark green Ming palace robe with flowered embroidery and heavy silver hairpins",
+      "archetype": "entitled palace schemer, willful, frightened and politically reckless",
+      "aliases": [
+        "李选侍",
+        "李康妃",
+        "西李"
+      ],
+      "stages": {
+        "prime": {
+          "label": "选侍",
+          "age": "late 20s",
+          "prompt": "late 20s, willful narrowed gaze, brittle palace arrogance, tense negotiating bearing"
+        }
+      }
+    },
+    "zhu_youjian": {
+      "display_name": "朱由检",
+      "first_episode": 845,
+      "reference_status": "description-based identity; no reliable portrait acquired",
+      "reference_file": "",
+      "reference_url": "",
+      "identity_dna": "long thin imperial face with a high brow, anxious resolute eyes, straight nose and a sparse moustache",
+      "costume": "muted imperial yellow robe with dark trim, plain black cap and a sword at the belt",
+      "archetype": "tragic reformist emperor, vigilant, proud and consumed by duty",
+      "aliases": [
+        "朱由检",
+        "崇祯",
+        "崇祯帝",
+        "明思宗",
+        "信王"
+      ],
+      "stages": {
+        "prime": {
+          "label": "崇祯帝",
+          "age": "late 20s",
+          "prompt": "late 20s, sparse moustache, anxious resolute gaze, austere embattled imperial bearing"
+        }
+      }
+    },
+    "wen_tiren": {
+      "display_name": "温体仁",
+      "first_episode": 862,
+      "reference_status": "description-based identity; no reliable portrait acquired",
+      "reference_file": "",
+      "reference_url": "",
+      "identity_dna": "smooth narrow official face with high brows, soft hooded eyes, thin nose and a neat moustache",
+      "costume": "black Ming gauze cap and dark green grand-secretary's robe with restrained gold trim",
+      "archetype": "subtle bureaucratic destroyer, patient, soft-spoken and mercilessly calculating",
+      "aliases": [
+        "温体仁",
+        "温长卿"
+      ],
+      "stages": {
+        "prime": {
+          "label": "内阁首辅",
+          "age": "late 50s",
+          "prompt": "late 50s, neat moustache, soft malignant gaze, immaculate bureaucratic bearing"
+        }
+      }
+    },
+    "qian_qianyi": {
+      "display_name": "钱谦益",
+      "first_episode": 862,
+      "reference_status": "description-based identity; no reliable portrait acquired",
+      "reference_file": "",
+      "reference_url": "",
+      "identity_dna": "long cultured scholar face with a high brow, elegant brows, observant eyes and a thin black beard",
+      "costume": "black scholar's cap and pale blue-grey literati robe with fine silver embroidery",
+      "archetype": "celebrated literary politician, brilliant, adaptable and reputation-conscious",
+      "aliases": [
+        "钱谦益",
+        "钱受之"
+      ],
+      "stages": {
+        "prime": {
+          "label": "礼部侍郎",
+          "age": "late 40s",
+          "prompt": "late 40s, thin black beard, cultured calculating gaze, elegant literati bearing"
+        }
+      }
+    },
+    "zhou_yanru": {
+      "display_name": "周延儒",
+      "first_episode": 875,
+      "reference_status": "description-based identity; no reliable portrait acquired",
+      "reference_file": "",
+      "reference_url": "",
+      "identity_dna": "handsome narrow official face, arched brows, clever eyes, refined nose and a thin moustache",
+      "costume": "black Ming gauze cap and dark blue grand-secretary's robe with a simple jade belt",
+      "archetype": "charismatic political operator, clever, risk-taking and morally flexible",
+      "aliases": [
+        "周延儒",
+        "周玉绳"
+      ],
+      "stages": {
+        "prime": {
+          "label": "内阁首辅",
+          "age": "late 40s",
+          "prompt": "late 40s, thin moustache, clever political gaze, polished risk-taking bearing"
+        }
+      }
+    },
+    "yang_sichang": {
+      "display_name": "杨嗣昌",
+      "first_episode": 876,
+      "reference_status": "description-based identity; no reliable portrait acquired",
+      "reference_file": "",
+      "reference_url": "",
+      "identity_dna": "lean intense official face with a high forehead, sharp brows, deep-set eyes and a short black beard",
+      "costume": "black Ming gauze cap and dark crimson war minister's robe over a plain leather harness",
+      "archetype": "strategic centralizer, brilliant, obsessive and burdened by impossible wars",
+      "aliases": [
+        "杨嗣昌",
+        "杨子厚"
+      ],
+      "stages": {
+        "prime": {
+          "label": "兵部尚书",
+          "age": "mid 40s",
+          "prompt": "mid 40s, short black beard, deep-set obsessive gaze, austere war-strategist bearing"
+        }
+      }
+    },
+    "xiong_wencan": {
+      "display_name": "熊文灿",
+      "first_episode": 877,
+      "reference_status": "description-based identity; no reliable portrait acquired",
+      "reference_file": "",
+      "reference_url": "",
+      "identity_dna": "broad relaxed official face with heavy cheeks, sleepy eyes, thick nose and a full moustache",
+      "costume": "black Ming gauze cap and loose dark blue governor's robe with a worn belt",
+      "archetype": "self-assured political appointee, complacent and disastrously overconfident",
+      "aliases": [
+        "熊文灿"
+      ],
+      "stages": {
+        "prime": {
+          "label": "总理军务",
+          "age": "late 50s",
+          "prompt": "late 50s, full moustache, sleepy complacent gaze, soft overconfident official bearing"
+        }
+      }
+    },
+    "chen_qiyu": {
+      "display_name": "陈奇瑜",
+      "first_episode": 869,
+      "reference_status": "description-based identity; no reliable portrait acquired",
+      "reference_file": "",
+      "reference_url": "",
+      "identity_dna": "narrow cautious official face with high brows, worried eyes, narrow nose and a sparse black beard",
+      "costume": "black Ming gauze cap and dark green governor's robe with a plain belt",
+      "archetype": "procedural counterinsurgency official, cautious, credulous and politically exposed",
+      "aliases": [
+        "陈奇瑜",
+        "陈玉铉"
+      ],
+      "stages": {
+        "prime": {
+          "label": "五省总督",
+          "age": "mid 40s",
+          "prompt": "mid 40s, sparse black beard, worried cautious gaze, rigid governor bearing"
+        }
+      }
+    },
+    "lu_xiangsheng": {
+      "display_name": "卢象升",
+      "first_episode": 871,
+      "reference_status": "description-based identity; no reliable portrait acquired",
+      "reference_file": "",
+      "reference_url": "",
+      "identity_dna": "lean heroic general face with strong cheekbones, bold brows, clear eyes and a short black beard",
+      "costume": "dark steel Ming field armor over white mourning cloth, red sash and a heavy sword",
+      "archetype": "ascetic loyalist commander, fearless, disciplined and fatally honorable",
+      "aliases": [
+        "卢象升",
+        "卢建斗",
+        "卢阎王"
+      ],
+      "stages": {
+        "prime": {
+          "label": "宣大总督",
+          "age": "late 30s",
+          "prompt": "late 30s, short black beard, fearless loyal gaze, white-cloth armored commander bearing"
+        }
+      }
+    },
+    "sun_chuanting": {
+      "display_name": "孙传庭",
+      "first_episode": 873,
+      "reference_status": "description-based identity; no reliable portrait acquired",
+      "reference_file": "",
+      "reference_url": "",
+      "identity_dna": "square determined official-general face, heavy brows, clear focused eyes and a dense black beard",
+      "costume": "dark indigo Ming field armor over crimson robe, practical helmet and a long sword",
+      "archetype": "relentless organizer and commander, severe, pragmatic and strategically decisive",
+      "aliases": [
+        "孙传庭",
+        "孙伯雅",
+        "孙白谷"
+      ],
+      "stages": {
+        "prime": {
+          "label": "陕西巡抚",
+          "age": "early 40s",
+          "prompt": "early 40s, dense black beard, focused decisive gaze, disciplined army-builder bearing"
+        }
+      }
+    },
+    "hong_chengchou": {
+      "display_name": "洪承畴",
+      "first_episode": 866,
+      "reference_status": "description-based identity; no reliable portrait acquired",
+      "reference_file": "",
+      "reference_url": "",
+      "identity_dna": "long severe official-general face with high cheekbones, heavy brows, penetrating eyes and a short grey-black beard",
+      "costume": "dark steel Ming field armor over dark crimson commander's robe and a plain iron helmet",
+      "archetype": "ruthless counterinsurgency commander, intellectually sharp and morally pragmatic",
+      "aliases": [
+        "洪承畴",
+        "洪亨九"
+      ],
+      "stages": {
+        "prime": {
+          "label": "三边总督",
+          "age": "late 40s",
+          "prompt": "late 40s, short grey-black beard, penetrating ruthless gaze, disciplined commander bearing"
+        }
+      }
+    },
+    "cao_wenzhao": {
+      "display_name": "曹文诏",
+      "first_episode": 866,
+      "reference_status": "description-based identity; no reliable portrait acquired",
+      "reference_file": "",
+      "reference_url": "",
+      "identity_dna": "lean hawk-like cavalry general face, sharp brows, intense eyes, hooked nose and a thin black moustache",
+      "costume": "dark red Ming cavalry armor, black cloak and a long lance",
+      "archetype": "legendary fast cavalry commander, fearless, aggressive and devastating in pursuit",
+      "aliases": [
+        "曹文诏",
+        "曹变蛟族叔"
+      ],
+      "stages": {
+        "prime": {
+          "label": "临洮总兵",
+          "age": "late 30s",
+          "prompt": "late 30s, thin black moustache, hawk-like pursuit gaze, streamlined cavalry bearing"
+        }
+      }
+    },
+    "gao_yingxiang": {
+      "display_name": "高迎祥",
+      "first_episode": 870,
+      "reference_status": "description-based identity; no reliable portrait acquired",
+      "reference_file": "",
+      "reference_url": "",
+      "identity_dna": "broad peasant-leader face with weathered cheeks, heavy brows, bold eyes and a thick black beard",
+      "costume": "patchwork rebel armor over brown peasant coat, red headband and a heavy broadsword",
+      "archetype": "charismatic rebel king, aggressive, resilient and overconfident in open battle",
+      "aliases": [
+        "高迎祥",
+        "高闯王",
+        "闯王"
+      ],
+      "stages": {
+        "prime": {
+          "label": "闯王",
+          "age": "late 40s",
+          "prompt": "late 40s, thick black beard, bold rebel-king gaze, weathered field authority"
+        }
+      }
+    },
+    "li_zicheng": {
+      "display_name": "李自成",
+      "first_episode": 865,
+      "reference_status": "description-based identity; no reliable portrait acquired",
+      "reference_file": "",
+      "reference_url": "",
+      "identity_dna": "strong square peasant face with high cheekbones, heavy brows, deep eyes and a dense black beard",
+      "costume": "worn brown rebel armor over padded coat, red sash and a heavy sword",
+      "archetype": "ascendant rebel leader, stubborn, pragmatic and increasingly ambitious",
+      "aliases": [
+        "李自成",
+        "李闯",
+        "闯王",
+        "闯将"
+      ],
+      "stages": {
+        "prime": {
+          "label": "闯将",
+          "age": "late 20s",
+          "prompt": "late 20s, dense black beard, stubborn calculating gaze, hardened rebel-rider bearing"
+        }
+      }
+    },
+    "zhang_xianzhong": {
+      "display_name": "张献忠",
+      "first_episode": 865,
+      "reference_status": "description-based identity; no reliable portrait acquired",
+      "reference_file": "",
+      "reference_url": "",
+      "identity_dna": "broad cunning rebel face with round cheeks, arched brows, sharp bright eyes and a thick black moustache",
+      "costume": "dark yellow rebel armor over brown coat, tiger-fur trim and a curved sword",
+      "archetype": "volatile rebel warlord, charismatic, cruel and impossible to bind by agreement",
+      "aliases": [
+        "张献忠",
+        "八大王",
+        "黄虎"
+      ],
+      "stages": {
+        "prime": {
+          "label": "八大王",
+          "age": "late 30s",
+          "prompt": "late 30s, thick black moustache, sharp volatile gaze, flamboyant rebel-warlord bearing"
+        }
+      }
+    },
+    "huang_daozhou": {
+      "display_name": "黄道周",
+      "first_episode": 877,
+      "reference_status": "description-based identity; no reliable portrait acquired",
+      "reference_file": "",
+      "reference_url": "",
+      "identity_dna": "lean ascetic scholar-official face with a high forehead, severe brows, burning eyes and a thin black beard",
+      "costume": "black censor's cap, worn dark blue official robe and a plain white inner collar",
+      "archetype": "uncompromising moralist, learned, stubborn and courageously inflexible",
+      "aliases": [
+        "黄道周",
+        "黄石斋"
+      ],
+      "stages": {
+        "prime": {
+          "label": "少詹事",
+          "age": "late 50s",
+          "prompt": "late 50s, thin black beard, burning inflexible gaze, austere moralist bearing"
+        }
+      }
+    },
+    "kong_youde": {
+      "display_name": "孔有德",
+      "first_episode": 864,
+      "reference_status": "description-based identity; no reliable portrait acquired",
+      "reference_file": "",
+      "reference_url": "",
+      "identity_dna": "broad hard frontier-soldier face with rough cheeks, heavy brows, suspicious eyes and a thick black moustache",
+      "costume": "soiled dark red Ming field armor over miner's brown clothes and a battered helmet",
+      "archetype": "embittered frontier soldier, brave, aggrieved and prone to violent betrayal",
+      "aliases": [
+        "孔有德"
+      ],
+      "stages": {
+        "prime": {
+          "label": "登州参将",
+          "age": "late 30s",
+          "prompt": "late 30s, thick black moustache, suspicious aggrieved gaze, rough soldierly bearing"
+        }
+      }
+    },
+    "xu_xiake": {
+      "display_name": "徐霞客",
+      "first_episode": 882,
+      "reference_status": "description-based identity; no reliable portrait acquired",
+      "reference_file": "",
+      "reference_url": "",
+      "identity_dna": "lean weathered traveller's face with a broad brow, calm curious eyes, sun-darkened cheeks and a sparse black beard",
+      "costume": "faded brown travel robe, straw sandals, cloth leg wraps, a bamboo walking staff and a weathered pack",
+      "archetype": "independent wanderer and geographer, curious, stubborn and serenely self-directed",
+      "aliases": [
+        "徐霞客",
+        "徐宏祖",
+        "徐弘祖"
+      ],
+      "stages": {
+        "prime": {
+          "label": "游圣",
+          "age": "late 40s",
+          "prompt": "late 40s, sparse black beard, calm curious gaze, road-worn independent traveller bearing"
+        }
+      }
+    },
+    "jingwen": {
+      "display_name": "静闻",
+      "first_episode": 882,
+      "reference_status": "description-based identity; no reliable portrait acquired",
+      "reference_file": "",
+      "reference_url": "",
+      "identity_dna": "gentle thin monk's face with a high forehead, calm lowered eyes, modest nose and a shaved head",
+      "costume": "worn grey Buddhist monk's robe, prayer beads and a simple cloth travel satchel",
+      "archetype": "devout and gentle travelling monk, patient and grateful",
+      "aliases": [
+        "静闻"
+      ],
+      "stages": {
+        "prime": {
+          "label": "行脚僧",
+          "age": "late 30s",
+          "prompt": "late 30s, shaved head, gentle patient gaze, frail but resolute pilgrim bearing"
+        }
+      }
+    }
+  }
+}

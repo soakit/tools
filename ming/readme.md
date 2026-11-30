@@ -118,6 +118,20 @@ python scripts/gen_titles.py
 - 输入：`明朝那些事儿 (全7册).epub`、`srts_whisper_large-v3/`
 - 输出：`data/episode_titles.json`
 
+## AI 生图
+
+用 `scripts/generate_images.py` 调用 `xiadeng-image-1`。API Key 保存在 `.env.local`，该文件已加入 `.gitignore`。
+
+```powershell
+# 单图
+py -3 scripts/generate_images.py --prompt "扁平二维历史动画：明代宫殿，两名官员，无文字，无真人肖像" --size "1920*1080" --output assets/generated/example.png
+
+# 批量：准备 manifest.csv，字段为 name,prompt,size
+py -3 scripts/generate_images.py --manifest manifest.csv --output-dir assets/generated
+```
+
+支持的尺寸：`1*1`、`9*16`、`16*9`、`2K`、`2048*2048`、`2048*1080`、`1920*1080`、`4K`、`4096*4096`、`3840*2160`、`2160*3840`。接口没有模型列表，不要尝试拉取模型。
+
 ## 字幕（srts/）
 
 `srts/` 下存放各集 SRT 字幕文件，命名格式为 `第XXX集.srt`。
@@ -131,6 +145,54 @@ cd ..\get-media-srt
 py -3.11 transcribe_to_srt.py "mp3"
 ```
 
+
+### 5. 后续视频制作简报 — `scripts/gen_muse_briefs.py`
+
+基于 `srts_continued/` 的 609–882 集文稿，逐集生成 Muse/人工制作简报到 `muse_briefs/`，并输出 `_manifest.json` 汇总字数、预计时长和批次信息。Meta Muse 负责任务协调、资料检索和进度跟踪；视频生成本身仍走本地 TTS、分镜、剪辑流水线。详见 `docs/MUSE_PRODUCTION_GUIDE.md` 与 `docs/MUSE_PROMPT_TEMPLATE.md`。
+
+```powershell
+py -3 scripts/gen_muse_briefs.py
+```
 ## 局限
 
 仍是 AI 自动识别字幕，非人工官方校对；专有名词已大幅修正，但偶发的断句不当或漏句难以完全避免，仅供学习参考。
+
+
+
+## 611-620 批量渲染与验收
+
+本批采用已验收的扁平二维剪纸板级基线，先完成稳定批产；AI 生图保留为后续风格增强。
+
+```powershell
+# 渲染并生成时长/编码/抽帧 QA
+py -3 scripts/batch_render_qa.py --from 611 --to 620
+
+# 只重新生成抽帧与媒体记录
+py -3 scripts/batch_render_qa.py --episodes 611 612 613 --skip-render
+```
+
+- 成片：`renders/第611集_隐藏的精英.mp4` 至 `renders/第620集_奇才胡宗宪.mp4`
+- QA：`reference_381/_6XX_render_sheet.jpg`、`reference_381/_6XX_media_check.json`
+- 批产汇总：`final/_611_620_production_report.json`
+- 风格基线：`reference_381/_style_baseline.json`
+- AI 生图结果：长中文提示词易超时，且当前输出偏写实暗色，未用于本批；后续用英文短提示词串行重试并按剪纸风格预筛。
+
+## 621-630 人物图与分镜
+
+本批续接历史画像锚点与固定角色 DNA 路线，新增 15 个角色定型头像，并根据对齐 SRT 生成 10 集、181 个连续分镜节拍。
+
+```powershell
+py -3 scripts\build_character_manifest.py
+py -3 scripts\build_continued_storyboards.py --write
+py -3 scripts\batch_render_qa.py --from 621 --to 630
+py -3 scripts\build_continuation_report.py --strict
+```
+
+- 渲染与 QA：`docs/RENDER_QA_621_630.md`
+- 最终 QA 总览：`reference_381/_621_630_final_qa_sheet.jpg`
+- 生产报告：`final/_621_630_production_report.json`
+
+- 角色拼版：`character_refs/_621_630_character_heads_contact.jpg`
+- 分镜表：`storyboards/第621集_v3.csv` 至 `storyboards/第630集_v3.csv`
+- 分镜素材：仅保留 CSV 中的逻辑 `asset` ID；几何分镜 JPEG 已废弃，不再作为交付或发布门槛
+- 详细说明：`docs/CHARACTERS_AND_STORYBOARDS_621_630.md`

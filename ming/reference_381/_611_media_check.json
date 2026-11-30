@@ -1,0 +1,9 @@
+{
+  "episode": 611,
+  "expected_duration_seconds": 475.02,
+  "actual_duration_seconds": 475.02,
+  "duration_delta_seconds": 0.0,
+  "duration_ok": true,
+  "video": "renders\\第611集_隐藏的精英.mp4",
+  "qa_sheet": "reference_381\\_611_render_sheet.jpg"
+}

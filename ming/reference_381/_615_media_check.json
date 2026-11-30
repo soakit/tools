@@ -1,0 +1,9 @@
+{
+  "episode": 615,
+  "expected_duration_seconds": 586.34,
+  "actual_duration_seconds": 586.34,
+  "duration_delta_seconds": 0.0,
+  "duration_ok": true,
+  "video": "renders\\第615集_沈链之勇.mp4",
+  "qa_sheet": "reference_381\\_615_render_sheet.jpg"
+}

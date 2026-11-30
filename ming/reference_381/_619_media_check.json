@@ -1,0 +1,9 @@
+{
+  "episode": 619,
+  "expected_duration_seconds": 472.66,
+  "actual_duration_seconds": 472.65999999999997,
+  "duration_delta_seconds": -0.0,
+  "duration_ok": true,
+  "video": "renders\\第619集_赵文华祭海.mp4",
+  "qa_sheet": "reference_381\\_619_render_sheet.jpg"
+}

@@ -1,0 +1,6 @@
+{
+  "duration": 610.07,
+  "video": "Stream #0:0[0x1](und): Video: h264 (High) (avc1 / 0x31637661), yuv420p(progressive), 450x360 [SAR 1:1 DAR 5:4], 124 kb/s, 25 fps, 25 tbr, 16k tbn (default)",
+  "audio": "Stream #0:1[0x2](und): Audio: aac (LC) (mp4a / 0x6134706D), 48000 Hz, stereo, fltp, 65 kb/s (default)",
+  "size": 14948821
+}

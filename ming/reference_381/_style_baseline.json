@@ -1,0 +1,20 @@
+{
+  "reference_average_shot_seconds": 5.091,
+  "episode_609_v2_shots": 16,
+  "episode_609_v2_duration": 460.18,
+  "episode_610_v2_shots": 18,
+  "episode_610_v2_duration": 484.26,
+  "cue_count": 113,
+  "asset_count": 34,
+  "final_shot_gap_seconds": 0.3,
+  "v2_baseline_approved": true,
+  "style": "扁平二维剪纸/板级镜头：palace/interior/field场景轮换，双人物标签，底部字幕安全区",
+  "known_gap": "当前25秒/镜，参考片约5.091秒/镜；本批保持板级镜头稳定性，批产可后续细化",
+  "batch_611_620": {
+    "approved_baseline": true,
+    "storyboards": 229,
+    "duration_seconds": 5174.12,
+    "render_report": "final/_611_620_production_report.json",
+    "final_qa_sheet": "reference_381/_611_620_final_qa_sheet.jpg"
+  }
+}

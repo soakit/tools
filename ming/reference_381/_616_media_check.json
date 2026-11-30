@@ -1,0 +1,9 @@
+{
+  "episode": 616,
+  "expected_duration_seconds": 452.66,
+  "actual_duration_seconds": 452.65999999999997,
+  "duration_delta_seconds": -0.0,
+  "duration_ok": true,
+  "video": "renders\\第616集_杨继盛.mp4",
+  "qa_sheet": "reference_381\\_616_render_sheet.jpg"
+}

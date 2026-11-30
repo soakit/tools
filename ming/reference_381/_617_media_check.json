@@ -1,0 +1,9 @@
+{
+  "episode": 617,
+  "expected_duration_seconds": 521.82,
+  "actual_duration_seconds": 521.82,
+  "duration_delta_seconds": 0.0,
+  "duration_ok": true,
+  "video": "renders\\第617集_死劾严嵩.mp4",
+  "qa_sheet": "reference_381\\_617_render_sheet.jpg"
+}

@@ -1,0 +1,8 @@
+{
+  "duration": 456.93,
+  "expected": 460.18,
+  "delta": -3.25,
+  "video": "Stream #0:0[0x1](und): Video: h264 (High) (avc1 / 0x31637661), yuvj420p(pc, bt470bg/unknown/unknown, progressive), 1920x1080 [SAR 1:1 DAR 16:9], 236 kb/s, 30 fps, 30 tbr, 1000k tbn (default)",
+  "audio": "Stream #0:1[0x2](und): Audio: aac (LC) (mp4a / 0x6134706D), 48000 Hz, mono, fltp, 140 kb/s (default)",
+  "size": 22130630
+}

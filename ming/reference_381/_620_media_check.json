@@ -1,0 +1,9 @@
+{
+  "episode": 620,
+  "expected_duration_seconds": 494.82,
+  "actual_duration_seconds": 494.82,
+  "duration_delta_seconds": 0.0,
+  "duration_ok": true,
+  "video": "renders\\第620集_奇才胡宗宪.mp4",
+  "qa_sheet": "reference_381\\_620_render_sheet.jpg"
+}

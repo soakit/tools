@@ -1,0 +1,6 @@
+[retry] attempt 1/7 failed: HTTP 502: error code: 502; sleeping 4.0s
+[retry] attempt 2/7 failed: HTTP 502: error code: 502; sleeping 8.0s
+[retry] attempt 3/7 failed: API response was interrupted: Remote end closed connection without response; sleeping 16.0s
+[retry] attempt 4/7 failed: API response was interrupted: Remote end closed connection without response; sleeping 32.0s
+[retry] attempt 5/7 failed: HTTP 502: error code: 502; sleeping 60.0s
+[retry] attempt 6/7 failed: API response was interrupted: Remote end closed connection without response; sleeping 60.0s

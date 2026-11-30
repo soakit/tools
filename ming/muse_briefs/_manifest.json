@@ -1,0 +1,2475 @@
+{
+  "baseline_episode": 608,
+  "characters_per_second": 3.86,
+  "episode_count": 274,
+  "total_characters": 481609,
+  "total_estimated_minutes": 2081.8,
+  "episodes": [
+    {
+      "episode": 609,
+      "title": "夏言的死穴",
+      "source": "第609集_夏言的死穴.txt",
+      "brief": "第609集_夏言的死穴.md",
+      "characters": 1427,
+      "estimated_seconds": 370,
+      "estimated_minutes": 6.2
+    },
+    {
+      "episode": 610,
+      "title": "夏言弃市",
+      "source": "第610集_夏言弃市.txt",
+      "brief": "第610集_夏言弃市.md",
+      "characters": 1476,
+      "estimated_seconds": 383,
+      "estimated_minutes": 6.4
+    },
+    {
+      "episode": 611,
+      "title": "隐藏的精英",
+      "source": "第611集_隐藏的精英.txt",
+      "brief": "第611集_隐藏的精英.md",
+      "characters": 1395,
+      "estimated_seconds": 362,
+      "estimated_minutes": 6.0
+    },
+    {
+      "episode": 612,
+      "title": "徐阶的隐忍",
+      "source": "第612集_徐阶的隐忍.txt",
+      "brief": "第612集_徐阶的隐忍.md",
+      "characters": 1549,
+      "estimated_seconds": 402,
+      "estimated_minutes": 6.7
+    },
+    {
+      "episode": 613,
+      "title": "仇鸾覆灭",
+      "source": "第613集_仇鸾覆灭.txt",
+      "brief": "第613集_仇鸾覆灭.md",
+      "characters": 1275,
+      "estimated_seconds": 331,
+      "estimated_minutes": 5.5
+    },
+    {
+      "episode": 614,
+      "title": "五龙潜渊",
+      "source": "第614集_五龙潜渊.txt",
+      "brief": "第614集_五龙潜渊.md",
+      "characters": 1426,
+      "estimated_seconds": 370,
+      "estimated_minutes": 6.2
+    },
+    {
+      "episode": 615,
+      "title": "沈链之勇",
+      "source": "第615集_沈链之勇.txt",
+      "brief": "第615集_沈链之勇.md",
+      "characters": 1697,
+      "estimated_seconds": 440,
+      "estimated_minutes": 7.3
+    },
+    {
+      "episode": 616,
+      "title": "杨继盛",
+      "source": "第616集_杨继盛.txt",
+      "brief": "第616集_杨继盛.md",
+      "characters": 1376,
+      "estimated_seconds": 357,
+      "estimated_minutes": 6.0
+    },
+    {
+      "episode": 617,
+      "title": "死劾严嵩",
+      "source": "第617集_死劾严嵩.txt",
+      "brief": "第617集_死劾严嵩.md",
+      "characters": 1507,
+      "estimated_seconds": 391,
+      "estimated_minutes": 6.5
+    },
+    {
+      "episode": 618,
+      "title": "椒山就义",
+      "source": "第618集_椒山就义.txt",
+      "brief": "第618集_椒山就义.md",
+      "characters": 2211,
+      "estimated_seconds": 573,
+      "estimated_minutes": 9.6
+    },
+    {
+      "episode": 619,
+      "title": "赵文华祭海",
+      "source": "第619集_赵文华祭海.txt",
+      "brief": "第619集_赵文华祭海.md",
+      "characters": 1390,
+      "estimated_seconds": 361,
+      "estimated_minutes": 6.0
+    },
+    {
+      "episode": 620,
+      "title": "奇才胡宗宪",
+      "source": "第620集_奇才胡宗宪.txt",
+      "brief": "第620集_奇才胡宗宪.md",
+      "characters": 1479,
+      "estimated_seconds": 384,
+      "estimated_minutes": 6.4
+    },
+    {
+      "episode": 621,
+      "title": "胡宗宪上任",
+      "source": "第621集_胡宗宪上任.txt",
+      "brief": "第621集_胡宗宪上任.md",
+      "characters": 1375,
+      "estimated_seconds": 357,
+      "estimated_minutes": 6.0
+    },
+    {
+      "episode": 622,
+      "title": "绝世高手俞大猷",
+      "source": "第622集_绝世高手俞大猷.txt",
+      "brief": "第622集_绝世高手俞大猷.md",
+      "characters": 1234,
+      "estimated_seconds": 320,
+      "estimated_minutes": 5.3
+    },
+    {
+      "episode": 623,
+      "title": "天下第一幕僚",
+      "source": "第623集_天下第一幕僚.txt",
+      "brief": "第623集_天下第一幕僚.md",
+      "characters": 1625,
+      "estimated_seconds": 421,
+      "estimated_minutes": 7.0
+    },
+    {
+      "episode": 624,
+      "title": "海盗汪直",
+      "source": "第624集_海盗汪直.txt",
+      "brief": "第624集_海盗汪直.md",
+      "characters": 1488,
+      "estimated_seconds": 386,
+      "estimated_minutes": 6.4
+    },
+    {
+      "episode": 625,
+      "title": "和尚徐海",
+      "source": "第625集_和尚徐海.txt",
+      "brief": "第625集_和尚徐海.md",
+      "characters": 1123,
+      "estimated_seconds": 291,
+      "estimated_minutes": 4.8
+    },
+    {
+      "episode": 626,
+      "title": "王翠翘",
+      "source": "第626集_王翠翘.txt",
+      "brief": "第626集_王翠翘.md",
+      "characters": 1142,
+      "estimated_seconds": 296,
+      "estimated_minutes": 4.9
+    },
+    {
+      "episode": 627,
+      "title": "徐海入侵",
+      "source": "第627集_徐海入侵.txt",
+      "brief": "第627集_徐海入侵.md",
+      "characters": 1468,
+      "estimated_seconds": 381,
+      "estimated_minutes": 6.3
+    },
+    {
+      "episode": 628,
+      "title": "徐海覆灭",
+      "source": "第628集_徐海覆灭.txt",
+      "brief": "第628集_徐海覆灭.md",
+      "characters": 2048,
+      "estimated_seconds": 531,
+      "estimated_minutes": 8.8
+    },
+    {
+      "episode": 629,
+      "title": "汪直上岸",
+      "source": "第629集_汪直上岸.txt",
+      "brief": "第629集_汪直上岸.md",
+      "characters": 1290,
+      "estimated_seconds": 335,
+      "estimated_minutes": 5.6
+    },
+    {
+      "episode": 630,
+      "title": "戚继光登场",
+      "source": "第630集_戚继光登场.txt",
+      "brief": "第630集_戚继光登场.md",
+      "characters": 1796,
+      "estimated_seconds": 466,
+      "estimated_minutes": 7.8
+    },
+    {
+      "episode": 631,
+      "title": "戚继光从军",
+      "source": "第631集_戚继光从军.txt",
+      "brief": "第631集_戚继光从军.md",
+      "characters": 1775,
+      "estimated_seconds": 460,
+      "estimated_minutes": 7.7
+    },
+    {
+      "episode": 632,
+      "title": "戚家军",
+      "source": "第632集_戚家军.txt",
+      "brief": "第632集_戚家军.md",
+      "characters": 1580,
+      "estimated_seconds": 410,
+      "estimated_minutes": 6.8
+    },
+    {
+      "episode": 633,
+      "title": "赵文华之死",
+      "source": "第633集_赵文华之死.txt",
+      "brief": "第633集_赵文华之死.md",
+      "characters": 1458,
+      "estimated_seconds": 378,
+      "estimated_minutes": 6.3
+    },
+    {
+      "episode": 634,
+      "title": "鸳鸯阵",
+      "source": "第634集_鸳鸯阵.txt",
+      "brief": "第634集_鸳鸯阵.md",
+      "characters": 1501,
+      "estimated_seconds": 389,
+      "estimated_minutes": 6.5
+    },
+    {
+      "episode": 635,
+      "title": "台州大捷",
+      "source": "第635集_台州大捷.txt",
+      "brief": "第635集_台州大捷.md",
+      "characters": 2192,
+      "estimated_seconds": 568,
+      "estimated_minutes": 9.5
+    },
+    {
+      "episode": 636,
+      "title": "俞大猷冤狱",
+      "source": "第636集_俞大猷冤狱.txt",
+      "brief": "第636集_俞大猷冤狱.md",
+      "characters": 1541,
+      "estimated_seconds": 400,
+      "estimated_minutes": 6.7
+    },
+    {
+      "episode": 637,
+      "title": "横屿之战",
+      "source": "第637集_横屿之战.txt",
+      "brief": "第637集_横屿之战.md",
+      "characters": 1610,
+      "estimated_seconds": 418,
+      "estimated_minutes": 7.0
+    },
+    {
+      "episode": 638,
+      "title": "凯歌",
+      "source": "第638集_凯歌.txt",
+      "brief": "第638集_凯歌.md",
+      "characters": 1343,
+      "estimated_seconds": 348,
+      "estimated_minutes": 5.8
+    },
+    {
+      "episode": 639,
+      "title": "胡宗宪之死",
+      "source": "第639集_胡宗宪之死.txt",
+      "brief": "第639集_胡宗宪之死.md",
+      "characters": 1258,
+      "estimated_seconds": 326,
+      "estimated_minutes": 5.4
+    },
+    {
+      "episode": 640,
+      "title": "徐渭之殇",
+      "source": "第640集_徐渭之殇.txt",
+      "brief": "第640集_徐渭之殇.md",
+      "characters": 1087,
+      "estimated_seconds": 282,
+      "estimated_minutes": 4.7
+    },
+    {
+      "episode": 641,
+      "title": "北上辽东",
+      "source": "第641集_北上辽东.txt",
+      "brief": "第641集_北上辽东.md",
+      "characters": 1184,
+      "estimated_seconds": 307,
+      "estimated_minutes": 5.1
+    },
+    {
+      "episode": 642,
+      "title": "纪效新书",
+      "source": "第642集_纪效新书.txt",
+      "brief": "第642集_纪效新书.md",
+      "characters": 1318,
+      "estimated_seconds": 342,
+      "estimated_minutes": 5.7
+    },
+    {
+      "episode": 643,
+      "title": "王世贞之痛",
+      "source": "第643集_王世贞之痛.txt",
+      "brief": "第643集_王世贞之痛.md",
+      "characters": 1345,
+      "estimated_seconds": 349,
+      "estimated_minutes": 5.8
+    },
+    {
+      "episode": 644,
+      "title": "隐忍待发",
+      "source": "第644集_隐忍待发.txt",
+      "brief": "第644集_隐忍待发.md",
+      "characters": 1041,
+      "estimated_seconds": 270,
+      "estimated_minutes": 4.5
+    },
+    {
+      "episode": 645,
+      "title": "陆炳之死",
+      "source": "第645集_陆炳之死.txt",
+      "brief": "第645集_陆炳之死.md",
+      "characters": 1399,
+      "estimated_seconds": 363,
+      "estimated_minutes": 6.0
+    },
+    {
+      "episode": 646,
+      "title": "严世蕃之能",
+      "source": "第646集_严世蕃之能.txt",
+      "brief": "第646集_严世蕃之能.md",
+      "characters": 1385,
+      "estimated_seconds": 359,
+      "estimated_minutes": 6.0
+    },
+    {
+      "episode": 647,
+      "title": "严嵩跪徐阶",
+      "source": "第647集_严嵩跪徐阶.txt",
+      "brief": "第647集_严嵩跪徐阶.md",
+      "characters": 1915,
+      "estimated_seconds": 497,
+      "estimated_minutes": 8.3
+    },
+    {
+      "episode": 648,
+      "title": "何心隐",
+      "source": "第648集_何心隐.txt",
+      "brief": "第648集_何心隐.md",
+      "characters": 1282,
+      "estimated_seconds": 333,
+      "estimated_minutes": 5.5
+    },
+    {
+      "episode": 649,
+      "title": "严嵩倒台",
+      "source": "第649集_严嵩倒台.txt",
+      "brief": "第649集_严嵩倒台.md",
+      "characters": 1842,
+      "estimated_seconds": 478,
+      "estimated_minutes": 8.0
+    },
+    {
+      "episode": 650,
+      "title": "严嵩的反击",
+      "source": "第650集_严嵩的反击.txt",
+      "brief": "第650集_严嵩的反击.md",
+      "characters": 1376,
+      "estimated_seconds": 357,
+      "estimated_minutes": 6.0
+    },
+    {
+      "episode": 651,
+      "title": "砖头血案",
+      "source": "第651集_砖头血案.txt",
+      "brief": "第651集_砖头血案.md",
+      "characters": 1321,
+      "estimated_seconds": 343,
+      "estimated_minutes": 5.7
+    },
+    {
+      "episode": 652,
+      "title": "严嵩之死",
+      "source": "第652集_严嵩之死.txt",
+      "brief": "第652集_严嵩之死.md",
+      "characters": 1865,
+      "estimated_seconds": 484,
+      "estimated_minutes": 8.1
+    },
+    {
+      "episode": 653,
+      "title": "海瑞骂皇帝",
+      "source": "第653集_海瑞骂皇帝.txt",
+      "brief": "第653集_海瑞骂皇帝.md",
+      "characters": 1609,
+      "estimated_seconds": 417,
+      "estimated_minutes": 7.0
+    },
+    {
+      "episode": 654,
+      "title": "海笔架",
+      "source": "第654集_海笔架.txt",
+      "brief": "第654集_海笔架.md",
+      "characters": 1773,
+      "estimated_seconds": 460,
+      "estimated_minutes": 7.7
+    },
+    {
+      "episode": 655,
+      "title": "痛打胡公子",
+      "source": "第655集_痛打胡公子.txt",
+      "brief": "第655集_痛打胡公子.md",
+      "characters": 1927,
+      "estimated_seconds": 500,
+      "estimated_minutes": 8.3
+    },
+    {
+      "episode": 656,
+      "title": "海瑞死谏",
+      "source": "第656集_海瑞死谏.txt",
+      "brief": "第656集_海瑞死谏.md",
+      "characters": 1850,
+      "estimated_seconds": 480,
+      "estimated_minutes": 8.0
+    },
+    {
+      "episode": 657,
+      "title": "高拱入阁",
+      "source": "第657集_高拱入阁.txt",
+      "brief": "第657集_高拱入阁.md",
+      "characters": 1679,
+      "estimated_seconds": 435,
+      "estimated_minutes": 7.2
+    },
+    {
+      "episode": 658,
+      "title": "顾璘解带",
+      "source": "第658集_顾璘解带.txt",
+      "brief": "第658集_顾璘解带.md",
+      "characters": 1791,
+      "estimated_seconds": 464,
+      "estimated_minutes": 7.7
+    },
+    {
+      "episode": 659,
+      "title": "与严嵩决裂",
+      "source": "第659集_与严嵩决裂.txt",
+      "brief": "第659集_与严嵩决裂.md",
+      "characters": 1806,
+      "estimated_seconds": 468,
+      "estimated_minutes": 7.8
+    },
+    {
+      "episode": 660,
+      "title": "天下为己任",
+      "source": "第660集_天下为己任.txt",
+      "brief": "第660集_天下为己任.md",
+      "characters": 1362,
+      "estimated_seconds": 353,
+      "estimated_minutes": 5.9
+    },
+    {
+      "episode": 661,
+      "title": "高拱之约",
+      "source": "第661集_高拱之约.txt",
+      "brief": "第661集_高拱之约.md",
+      "characters": 1539,
+      "estimated_seconds": 399,
+      "estimated_minutes": 6.7
+    },
+    {
+      "episode": 662,
+      "title": "嘉靖落幕",
+      "source": "第662集_嘉靖落幕.txt",
+      "brief": "第662集_嘉靖落幕.md",
+      "characters": 1159,
+      "estimated_seconds": 301,
+      "estimated_minutes": 5.0
+    },
+    {
+      "episode": 663,
+      "title": "隆庆登基",
+      "source": "第663集_隆庆登基.txt",
+      "brief": "第663集_隆庆登基.md",
+      "characters": 1322,
+      "estimated_seconds": 343,
+      "estimated_minutes": 5.7
+    },
+    {
+      "episode": 664,
+      "title": "徐阶归隐",
+      "source": "第664集_徐阶归隐.txt",
+      "brief": "第664集_徐阶归隐.md",
+      "characters": 1364,
+      "estimated_seconds": 354,
+      "estimated_minutes": 5.9
+    },
+    {
+      "episode": 665,
+      "title": "邵大侠出山",
+      "source": "第665集_邵大侠出山.txt",
+      "brief": "第665集_邵大侠出山.md",
+      "characters": 924,
+      "estimated_seconds": 240,
+      "estimated_minutes": 4.0
+    },
+    {
+      "episode": 666,
+      "title": "高拱归来",
+      "source": "第666集_高拱归来.txt",
+      "brief": "第666集_高拱归来.md",
+      "characters": 1021,
+      "estimated_seconds": 265,
+      "estimated_minutes": 4.4
+    },
+    {
+      "episode": 667,
+      "title": "高赵死斗",
+      "source": "第667集_高赵死斗.txt",
+      "brief": "第667集_高赵死斗.md",
+      "characters": 963,
+      "estimated_seconds": 250,
+      "estimated_minutes": 4.2
+    },
+    {
+      "episode": 668,
+      "title": "海瑞应天",
+      "source": "第668集_海瑞应天.txt",
+      "brief": "第668集_海瑞应天.md",
+      "characters": 1009,
+      "estimated_seconds": 262,
+      "estimated_minutes": 4.4
+    },
+    {
+      "episode": 669,
+      "title": "借刀杀人",
+      "source": "第669集_借刀杀人.txt",
+      "brief": "第669集_借刀杀人.md",
+      "characters": 948,
+      "estimated_seconds": 246,
+      "estimated_minutes": 4.1
+    },
+    {
+      "episode": 670,
+      "title": "隆庆新政",
+      "source": "第670集_隆庆新政.txt",
+      "brief": "第670集_隆庆新政.md",
+      "characters": 927,
+      "estimated_seconds": 241,
+      "estimated_minutes": 4.0
+    },
+    {
+      "episode": 671,
+      "title": "用人三绝",
+      "source": "第671集_用人三绝.txt",
+      "brief": "第671集_用人三绝.md",
+      "characters": 1000,
+      "estimated_seconds": 260,
+      "estimated_minutes": 4.3
+    },
+    {
+      "episode": 672,
+      "title": "把汉那吉来降",
+      "source": "第672集_把汉那吉来降.txt",
+      "brief": "第672集_把汉那吉来降.md",
+      "characters": 803,
+      "estimated_seconds": 209,
+      "estimated_minutes": 3.5
+    },
+    {
+      "episode": 673,
+      "title": "换汉奸赵全",
+      "source": "第673集_换汉奸赵全.txt",
+      "brief": "第673集_换汉奸赵全.md",
+      "characters": 1061,
+      "estimated_seconds": 275,
+      "estimated_minutes": 4.6
+    },
+    {
+      "episode": 674,
+      "title": "封贡互市",
+      "source": "第674集_封贡互市.txt",
+      "brief": "第674集_封贡互市.md",
+      "characters": 1148,
+      "estimated_seconds": 298,
+      "estimated_minutes": 5.0
+    },
+    {
+      "episode": 675,
+      "title": "殷士儋大闹内阁",
+      "source": "第675集_殷士儋大闹内阁.txt",
+      "brief": "第675集_殷士儋大闹内阁.md",
+      "characters": 1217,
+      "estimated_seconds": 316,
+      "estimated_minutes": 5.3
+    },
+    {
+      "episode": 676,
+      "title": "冯保结盟",
+      "source": "第676集_冯保结盟.txt",
+      "brief": "第676集_冯保结盟.md",
+      "characters": 1273,
+      "estimated_seconds": 330,
+      "estimated_minutes": 5.5
+    },
+    {
+      "episode": 677,
+      "title": "隆庆驾崩",
+      "source": "第677集_隆庆驾崩.txt",
+      "brief": "第677集_隆庆驾崩.md",
+      "characters": 1243,
+      "estimated_seconds": 323,
+      "estimated_minutes": 5.4
+    },
+    {
+      "episode": 678,
+      "title": "高拱的攻势",
+      "source": "第678集_高拱的攻势.txt",
+      "brief": "第678集_高拱的攻势.md",
+      "characters": 909,
+      "estimated_seconds": 236,
+      "estimated_minutes": 3.9
+    },
+    {
+      "episode": 679,
+      "title": "一语定乾坤",
+      "source": "第679集_一语定乾坤.txt",
+      "brief": "第679集_一语定乾坤.md",
+      "characters": 1145,
+      "estimated_seconds": 297,
+      "estimated_minutes": 5.0
+    },
+    {
+      "episode": 680,
+      "title": "张居正独裁",
+      "source": "第680集_张居正独裁.txt",
+      "brief": "第680集_张居正独裁.md",
+      "characters": 1190,
+      "estimated_seconds": 309,
+      "estimated_minutes": 5.2
+    },
+    {
+      "episode": 681,
+      "title": "一条鞭法",
+      "source": "第681集_一条鞭法.txt",
+      "brief": "第681集_一条鞭法.md",
+      "characters": 1260,
+      "estimated_seconds": 327,
+      "estimated_minutes": 5.5
+    },
+    {
+      "episode": 682,
+      "title": "考成法",
+      "source": "第682集_考成法.txt",
+      "brief": "第682集_考成法.md",
+      "characters": 1221,
+      "estimated_seconds": 317,
+      "estimated_minutes": 5.3
+    },
+    {
+      "episode": 683,
+      "title": "王大臣案",
+      "source": "第683集_王大臣案.txt",
+      "brief": "第683集_王大臣案.md",
+      "characters": 955,
+      "estimated_seconds": 248,
+      "estimated_minutes": 4.1
+    },
+    {
+      "episode": 684,
+      "title": "冯保丢脸",
+      "source": "第684集_冯保丢脸.txt",
+      "brief": "第684集_冯保丢脸.md",
+      "characters": 1076,
+      "estimated_seconds": 279,
+      "estimated_minutes": 4.7
+    },
+    {
+      "episode": 685,
+      "title": "有仇必报",
+      "source": "第685集_有仇必报.txt",
+      "brief": "第685集_有仇必报.md",
+      "characters": 1009,
+      "estimated_seconds": 262,
+      "estimated_minutes": 4.4
+    },
+    {
+      "episode": 686,
+      "title": "封禁书院",
+      "source": "第686集_封禁书院.txt",
+      "brief": "第686集_封禁书院.md",
+      "characters": 1222,
+      "estimated_seconds": 317,
+      "estimated_minutes": 5.3
+    },
+    {
+      "episode": 687,
+      "title": "夺情风波",
+      "source": "第687集_夺情风波.txt",
+      "brief": "第687集_夺情风波.md",
+      "characters": 1019,
+      "estimated_seconds": 264,
+      "estimated_minutes": 4.4
+    },
+    {
+      "episode": 688,
+      "title": "权谋之下",
+      "source": "第688集_权谋之下.txt",
+      "brief": "第688集_权谋之下.md",
+      "characters": 1282,
+      "estimated_seconds": 333,
+      "estimated_minutes": 5.5
+    },
+    {
+      "episode": 689,
+      "title": "廷杖技术",
+      "source": "第689集_廷杖技术.txt",
+      "brief": "第689集_廷杖技术.md",
+      "characters": 1151,
+      "estimated_seconds": 299,
+      "estimated_minutes": 5.0
+    },
+    {
+      "episode": 690,
+      "title": "矢志不改",
+      "source": "第690集_矢志不改.txt",
+      "brief": "第690集_矢志不改.md",
+      "characters": 1254,
+      "estimated_seconds": 325,
+      "estimated_minutes": 5.4
+    },
+    {
+      "episode": 691,
+      "title": "君臣父子",
+      "source": "第691集_君臣父子.txt",
+      "brief": "第691集_君臣父子.md",
+      "characters": 1120,
+      "estimated_seconds": 291,
+      "estimated_minutes": 4.8
+    },
+    {
+      "episode": 692,
+      "title": "霍光传",
+      "source": "第692集_霍光传.txt",
+      "brief": "第692集_霍光传.md",
+      "characters": 1195,
+      "estimated_seconds": 310,
+      "estimated_minutes": 5.2
+    },
+    {
+      "episode": 693,
+      "title": "张居正之死",
+      "source": "第693集_张居正之死.txt",
+      "brief": "第693集_张居正之死.md",
+      "characters": 1208,
+      "estimated_seconds": 313,
+      "estimated_minutes": 5.2
+    },
+    {
+      "episode": 694,
+      "title": "死后清算",
+      "source": "第694集_死后清算.txt",
+      "brief": "第694集_死后清算.md",
+      "characters": 1547,
+      "estimated_seconds": 401,
+      "estimated_minutes": 6.7
+    },
+    {
+      "episode": 695,
+      "title": "世间已无张居正",
+      "source": "第695集_世间已无张居正.txt",
+      "brief": "第695集_世间已无张居正.md",
+      "characters": 1039,
+      "estimated_seconds": 270,
+      "estimated_minutes": 4.5
+    },
+    {
+      "episode": 696,
+      "title": "万历十五年",
+      "source": "第696集_万历十五年.txt",
+      "brief": "第696集_万历十五年.md",
+      "characters": 1041,
+      "estimated_seconds": 270,
+      "estimated_minutes": 4.5
+    },
+    {
+      "episode": 697,
+      "title": "倭寇入侵",
+      "source": "第697集_倭寇入侵.txt",
+      "brief": "第697集_倭寇入侵.md",
+      "characters": 1210,
+      "estimated_seconds": 314,
+      "estimated_minutes": 5.2
+    },
+    {
+      "episode": 698,
+      "title": "丰臣秀吉",
+      "source": "第698集_丰臣秀吉.txt",
+      "brief": "第698集_丰臣秀吉.md",
+      "characters": 1230,
+      "estimated_seconds": 319,
+      "estimated_minutes": 5.3
+    },
+    {
+      "episode": 699,
+      "title": "九军侵朝",
+      "source": "第699集_九军侵朝.txt",
+      "brief": "第699集_九军侵朝.md",
+      "characters": 1258,
+      "estimated_seconds": 326,
+      "estimated_minutes": 5.4
+    },
+    {
+      "episode": 700,
+      "title": "龟船扬威",
+      "source": "第700集_龟船扬威.txt",
+      "brief": "第700集_龟船扬威.md",
+      "characters": 1319,
+      "estimated_seconds": 342,
+      "estimated_minutes": 5.7
+    },
+    {
+      "episode": 701,
+      "title": "朝廷争吵出兵",
+      "source": "第701集_朝廷争吵出兵.txt",
+      "brief": "第701集_朝廷争吵出兵.md",
+      "characters": 1341,
+      "estimated_seconds": 348,
+      "estimated_minutes": 5.8
+    },
+    {
+      "episode": 702,
+      "title": "祖承训惨败平壤",
+      "source": "第702集_祖承训惨败平壤.txt",
+      "brief": "第702集_祖承训惨败平壤.md",
+      "characters": 1374,
+      "estimated_seconds": 356,
+      "estimated_minutes": 5.9
+    },
+    {
+      "episode": 703,
+      "title": "沈惟敬单骑入营",
+      "source": "第703集_沈惟敬单骑入营.txt",
+      "brief": "第703集_沈惟敬单骑入营.md",
+      "characters": 1681,
+      "estimated_seconds": 436,
+      "estimated_minutes": 7.3
+    },
+    {
+      "episode": 704,
+      "title": "宋应昌主战拒和",
+      "source": "第704集_宋应昌主战拒和.txt",
+      "brief": "第704集_宋应昌主战拒和.md",
+      "characters": 1182,
+      "estimated_seconds": 307,
+      "estimated_minutes": 5.1
+    },
+    {
+      "episode": 705,
+      "title": "李如松高干子弟",
+      "source": "第705集_李如松高干子弟.txt",
+      "brief": "第705集_李如松高干子弟.md",
+      "characters": 1755,
+      "estimated_seconds": 455,
+      "estimated_minutes": 7.6
+    },
+    {
+      "episode": 706,
+      "title": "宁夏平叛露锋芒",
+      "source": "第706集_宁夏平叛露锋芒.txt",
+      "brief": "第706集_宁夏平叛露锋芒.md",
+      "characters": 1756,
+      "estimated_seconds": 455,
+      "estimated_minutes": 7.6
+    },
+    {
+      "episode": 707,
+      "title": "四万大军聚辽东",
+      "source": "第707集_四万大军聚辽东.txt",
+      "brief": "第707集_四万大军聚辽东.md",
+      "characters": 1369,
+      "estimated_seconds": 355,
+      "estimated_minutes": 5.9
+    },
+    {
+      "episode": 708,
+      "title": "误会杀使诈平壤",
+      "source": "第708集_误会杀使诈平壤.txt",
+      "brief": "第708集_误会杀使诈平壤.md",
+      "characters": 1669,
+      "estimated_seconds": 433,
+      "estimated_minutes": 7.2
+    },
+    {
+      "episode": 709,
+      "title": "围师必缺布疑阵",
+      "source": "第709集_围师必缺布疑阵.txt",
+      "brief": "第709集_围师必缺布疑阵.md",
+      "characters": 1530,
+      "estimated_seconds": 397,
+      "estimated_minutes": 6.6
+    },
+    {
+      "episode": 710,
+      "title": "佟养正与清室血脉",
+      "source": "第710集_佟养正与清室血脉.txt",
+      "brief": "第710集_佟养正与清室血脉.md",
+      "characters": 1339,
+      "estimated_seconds": 347,
+      "estimated_minutes": 5.8
+    },
+    {
+      "episode": 711,
+      "title": "大炮轰开平壤城",
+      "source": "第711集_大炮轰开平壤城.txt",
+      "brief": "第711集_大炮轰开平壤城.md",
+      "characters": 1251,
+      "estimated_seconds": 325,
+      "estimated_minutes": 5.4
+    },
+    {
+      "episode": 712,
+      "title": "戚家军血战北城",
+      "source": "第712集_戚家军血战北城.txt",
+      "brief": "第712集_戚家军血战北城.md",
+      "characters": 1789,
+      "estimated_seconds": 464,
+      "estimated_minutes": 7.7
+    },
+    {
+      "episode": 713,
+      "title": "东城跳水大溃逃",
+      "source": "第713集_东城跳水大溃逃.txt",
+      "brief": "第713集_东城跳水大溃逃.md",
+      "characters": 2749,
+      "estimated_seconds": 713,
+      "estimated_minutes": 11.9
+    },
+    {
+      "episode": 714,
+      "title": "兵锋直指王京",
+      "source": "第714集_兵锋直指王京.txt",
+      "brief": "第714集_兵锋直指王京.md",
+      "characters": 1710,
+      "estimated_seconds": 444,
+      "estimated_minutes": 7.4
+    },
+    {
+      "episode": 715,
+      "title": "碧蹄馆血战",
+      "source": "第715集_碧蹄馆血战.txt",
+      "brief": "第715集_碧蹄馆血战.md",
+      "characters": 2088,
+      "estimated_seconds": 541,
+      "estimated_minutes": 9.0
+    },
+    {
+      "episode": 716,
+      "title": "火烧龙山复王京",
+      "source": "第716集_火烧龙山复王京.txt",
+      "brief": "第716集_火烧龙山复王京.md",
+      "characters": 2113,
+      "estimated_seconds": 548,
+      "estimated_minutes": 9.1
+    },
+    {
+      "episode": 717,
+      "title": "稀里糊涂的和谈",
+      "source": "第717集_稀里糊涂的和谈.txt",
+      "brief": "第717集_稀里糊涂的和谈.md",
+      "characters": 2472,
+      "estimated_seconds": 641,
+      "estimated_minutes": 10.7
+    },
+    {
+      "episode": 718,
+      "title": "名将李如松之死",
+      "source": "第718集_名将李如松之死.txt",
+      "brief": "第718集_名将李如松之死.md",
+      "characters": 1134,
+      "estimated_seconds": 294,
+      "estimated_minutes": 4.9
+    },
+    {
+      "episode": 719,
+      "title": "二次摊牌",
+      "source": "第719集_二次摊牌.txt",
+      "brief": "第719集_二次摊牌.md",
+      "characters": 1876,
+      "estimated_seconds": 487,
+      "estimated_minutes": 8.1
+    },
+    {
+      "episode": 720,
+      "title": "大阪城册封闹剧",
+      "source": "第720集_大阪城册封闹剧.txt",
+      "brief": "第720集_大阪城册封闹剧.md",
+      "characters": 1883,
+      "estimated_seconds": 488,
+      "estimated_minutes": 8.1
+    },
+    {
+      "episode": 721,
+      "title": "烽火再起",
+      "source": "第721集_烽火再起.txt",
+      "brief": "第721集_烽火再起.md",
+      "characters": 1878,
+      "estimated_seconds": 487,
+      "estimated_minutes": 8.1
+    },
+    {
+      "episode": 722,
+      "title": "南原血战",
+      "source": "第722集_南原血战.txt",
+      "brief": "第722集_南原血战.md",
+      "characters": 1861,
+      "estimated_seconds": 483,
+      "estimated_minutes": 8.1
+    },
+    {
+      "episode": 723,
+      "title": "稷山大捷",
+      "source": "第723集_稷山大捷.txt",
+      "brief": "第723集_稷山大捷.md",
+      "characters": 1739,
+      "estimated_seconds": 451,
+      "estimated_minutes": 7.5
+    },
+    {
+      "episode": 724,
+      "title": "蔚山围城",
+      "source": "第724集_蔚山围城.txt",
+      "brief": "第724集_蔚山围城.md",
+      "characters": 1921,
+      "estimated_seconds": 498,
+      "estimated_minutes": 8.3
+    },
+    {
+      "episode": 725,
+      "title": "功亏一篑",
+      "source": "第725集_功亏一篑.txt",
+      "brief": "第725集_功亏一篑.md",
+      "characters": 1880,
+      "estimated_seconds": 488,
+      "estimated_minutes": 8.1
+    },
+    {
+      "episode": 726,
+      "title": "丰臣秀吉之死",
+      "source": "第726集_丰臣秀吉之死.txt",
+      "brief": "第726集_丰臣秀吉之死.md",
+      "characters": 1015,
+      "estimated_seconds": 263,
+      "estimated_minutes": 4.4
+    },
+    {
+      "episode": 727,
+      "title": "刘大刀",
+      "source": "第727集_刘大刀.txt",
+      "brief": "第727集_刘大刀.md",
+      "characters": 2048,
+      "estimated_seconds": 531,
+      "estimated_minutes": 8.8
+    },
+    {
+      "episode": 728,
+      "title": "泗川之败",
+      "source": "第728集_泗川之败.txt",
+      "brief": "第728集_泗川之败.md",
+      "characters": 1892,
+      "estimated_seconds": 491,
+      "estimated_minutes": 8.2
+    },
+    {
+      "episode": 729,
+      "title": "陈璘与邓子龙",
+      "source": "第729集_陈璘与邓子龙.txt",
+      "brief": "第729集_陈璘与邓子龙.md",
+      "characters": 1944,
+      "estimated_seconds": 504,
+      "estimated_minutes": 8.4
+    },
+    {
+      "episode": 730,
+      "title": "关门打狗",
+      "source": "第730集_关门打狗.txt",
+      "brief": "第730集_关门打狗.md",
+      "characters": 1830,
+      "estimated_seconds": 475,
+      "estimated_minutes": 7.9
+    },
+    {
+      "episode": 731,
+      "title": "最后的圈套",
+      "source": "第731集_最后的圈套.txt",
+      "brief": "第731集_最后的圈套.md",
+      "characters": 1776,
+      "estimated_seconds": 461,
+      "estimated_minutes": 7.7
+    },
+    {
+      "episode": 732,
+      "title": "露梁海设伏",
+      "source": "第732集_露梁海设伏.txt",
+      "brief": "第732集_露梁海设伏.md",
+      "characters": 669,
+      "estimated_seconds": 174,
+      "estimated_minutes": 2.9
+    },
+    {
+      "episode": 733,
+      "title": "露梁海大战",
+      "source": "第733集_露梁海大战.txt",
+      "brief": "第733集_露梁海大战.md",
+      "characters": 1752,
+      "estimated_seconds": 454,
+      "estimated_minutes": 7.6
+    },
+    {
+      "episode": 734,
+      "title": "水雷与伏盾",
+      "source": "第734集_水雷与伏盾.txt",
+      "brief": "第734集_水雷与伏盾.md",
+      "characters": 1959,
+      "estimated_seconds": 508,
+      "estimated_minutes": 8.5
+    },
+    {
+      "episode": 735,
+      "title": "将星陨落",
+      "source": "第735集_将星陨落.txt",
+      "brief": "第735集_将星陨落.md",
+      "characters": 2329,
+      "estimated_seconds": 604,
+      "estimated_minutes": 10.1
+    },
+    {
+      "episode": 736,
+      "title": "虽强必戮",
+      "source": "第736集_虽强必戮.txt",
+      "brief": "第736集_虽强必戮.md",
+      "characters": 2702,
+      "estimated_seconds": 700,
+      "estimated_minutes": 11.7
+    },
+    {
+      "episode": 737,
+      "title": "绝顶的官僚",
+      "source": "第737集_绝顶的官僚.txt",
+      "brief": "第737集_绝顶的官僚.md",
+      "characters": 2064,
+      "estimated_seconds": 535,
+      "estimated_minutes": 8.9
+    },
+    {
+      "episode": 738,
+      "title": "做人要厚道",
+      "source": "第738集_做人要厚道.txt",
+      "brief": "第738集_做人要厚道.md",
+      "characters": 2524,
+      "estimated_seconds": 654,
+      "estimated_minutes": 10.9
+    },
+    {
+      "episode": 739,
+      "title": "骂仗铁三角",
+      "source": "第739集_骂仗铁三角.txt",
+      "brief": "第739集_骂仗铁三角.md",
+      "characters": 2795,
+      "estimated_seconds": 725,
+      "estimated_minutes": 12.1
+    },
+    {
+      "episode": 740,
+      "title": "小丑跳梁",
+      "source": "第740集_小丑跳梁.txt",
+      "brief": "第740集_小丑跳梁.md",
+      "characters": 1616,
+      "estimated_seconds": 419,
+      "estimated_minutes": 7.0
+    },
+    {
+      "episode": 741,
+      "title": "和稀泥的艺术",
+      "source": "第741集_和稀泥的艺术.txt",
+      "brief": "第741集_和稀泥的艺术.md",
+      "characters": 1910,
+      "estimated_seconds": 495,
+      "estimated_minutes": 8.2
+    },
+    {
+      "episode": 742,
+      "title": "开闸放狗",
+      "source": "第742集_开闸放狗.txt",
+      "brief": "第742集_开闸放狗.md",
+      "characters": 1469,
+      "estimated_seconds": 381,
+      "estimated_minutes": 6.3
+    },
+    {
+      "episode": 743,
+      "title": "六十棍",
+      "source": "第743集_六十棍.txt",
+      "brief": "第743集_六十棍.md",
+      "characters": 2080,
+      "estimated_seconds": 539,
+      "estimated_minutes": 9.0
+    },
+    {
+      "episode": 744,
+      "title": "四箴疏",
+      "source": "第744集_四箴疏.txt",
+      "brief": "第744集_四箴疏.md",
+      "characters": 1862,
+      "estimated_seconds": 483,
+      "estimated_minutes": 8.1
+    },
+    {
+      "episode": 745,
+      "title": "端盆的宫女",
+      "source": "第745集_端盆的宫女.txt",
+      "brief": "第745集_端盆的宫女.md",
+      "characters": 2773,
+      "estimated_seconds": 719,
+      "estimated_minutes": 12.0
+    },
+    {
+      "episode": 746,
+      "title": "册封风波",
+      "source": "第746集_册封风波.txt",
+      "brief": "第746集_册封风波.md",
+      "characters": 2469,
+      "estimated_seconds": 640,
+      "estimated_minutes": 10.7
+    },
+    {
+      "episode": 747,
+      "title": "正月初一",
+      "source": "第747集_正月初一.txt",
+      "brief": "第747集_正月初一.md",
+      "characters": 2372,
+      "estimated_seconds": 615,
+      "estimated_minutes": 10.2
+    },
+    {
+      "episode": 748,
+      "title": "王家屏",
+      "source": "第748集_王家屏.txt",
+      "brief": "第748集_王家屏.md",
+      "characters": 1298,
+      "estimated_seconds": 337,
+      "estimated_minutes": 5.6
+    },
+    {
+      "episode": 749,
+      "title": "口谕变圣旨",
+      "source": "第749集_口谕变圣旨.txt",
+      "brief": "第749集_口谕变圣旨.md",
+      "characters": 1222,
+      "estimated_seconds": 317,
+      "estimated_minutes": 5.3
+    },
+    {
+      "episode": 750,
+      "title": "汤显祖",
+      "source": "第750集_汤显祖.txt",
+      "brief": "第750集_汤显祖.md",
+      "characters": 1297,
+      "estimated_seconds": 337,
+      "estimated_minutes": 5.6
+    },
+    {
+      "episode": 751,
+      "title": "代人签名",
+      "source": "第751集_代人签名.txt",
+      "brief": "第751集_代人签名.md",
+      "characters": 1143,
+      "estimated_seconds": 297,
+      "estimated_minutes": 5.0
+    },
+    {
+      "episode": 752,
+      "title": "密信外泄",
+      "source": "第752集_密信外泄.txt",
+      "brief": "第752集_密信外泄.md",
+      "characters": 1161,
+      "estimated_seconds": 301,
+      "estimated_minutes": 5.0
+    },
+    {
+      "episode": 753,
+      "title": "封还圣旨",
+      "source": "第753集_封还圣旨.txt",
+      "brief": "第753集_封还圣旨.md",
+      "characters": 1143,
+      "estimated_seconds": 297,
+      "estimated_minutes": 5.0
+    },
+    {
+      "episode": 754,
+      "title": "十二官员",
+      "source": "第754集_十二官员.txt",
+      "brief": "第754集_十二官员.md",
+      "characters": 1129,
+      "estimated_seconds": 293,
+      "estimated_minutes": 4.9
+    },
+    {
+      "episode": 755,
+      "title": "三王并封",
+      "source": "第755集_三王并封.txt",
+      "brief": "第755集_三王并封.md",
+      "characters": 1027,
+      "estimated_seconds": 267,
+      "estimated_minutes": 4.5
+    },
+    {
+      "episode": 756,
+      "title": "该信哪一句",
+      "source": "第756集_该信哪一句.txt",
+      "brief": "第756集_该信哪一句.md",
+      "characters": 1054,
+      "estimated_seconds": 274,
+      "estimated_minutes": 4.6
+    },
+    {
+      "episode": 757,
+      "title": "写我的名字",
+      "source": "第757集_写我的名字.txt",
+      "brief": "第757集_写我的名字.md",
+      "characters": 923,
+      "estimated_seconds": 240,
+      "estimated_minutes": 4.0
+    },
+    {
+      "episode": 758,
+      "title": "无论谁赢",
+      "source": "第758集_无论谁赢.txt",
+      "brief": "第758集_无论谁赢.md",
+      "characters": 1361,
+      "estimated_seconds": 353,
+      "estimated_minutes": 5.9
+    },
+    {
+      "episode": 759,
+      "title": "京察风云",
+      "source": "第759集_京察风云.txt",
+      "brief": "第759集_京察风云.md",
+      "characters": 1201,
+      "estimated_seconds": 312,
+      "estimated_minutes": 5.2
+    },
+    {
+      "episode": 760,
+      "title": "幕后人物",
+      "source": "第760集_幕后人物.txt",
+      "brief": "第760集_幕后人物.md",
+      "characters": 1007,
+      "estimated_seconds": 261,
+      "estimated_minutes": 4.3
+    },
+    {
+      "episode": 761,
+      "title": "东林书院",
+      "source": "第761集_东林书院.txt",
+      "brief": "第761集_东林书院.md",
+      "characters": 1175,
+      "estimated_seconds": 305,
+      "estimated_minutes": 5.1
+    },
+    {
+      "episode": 762,
+      "title": "天字号滑头",
+      "source": "第762集_天字号滑头.txt",
+      "brief": "第762集_天字号滑头.md",
+      "characters": 992,
+      "estimated_seconds": 257,
+      "estimated_minutes": 4.3
+    },
+    {
+      "episode": 763,
+      "title": "即日册立",
+      "source": "第763集_即日册立.txt",
+      "brief": "第763集_即日册立.md",
+      "characters": 999,
+      "estimated_seconds": 259,
+      "estimated_minutes": 4.3
+    },
+    {
+      "episode": 764,
+      "title": "你也是宫女",
+      "source": "第764集_你也是宫女.txt",
+      "brief": "第764集_你也是宫女.md",
+      "characters": 1295,
+      "estimated_seconds": 336,
+      "estimated_minutes": 5.6
+    },
+    {
+      "episode": 765,
+      "title": "儿长大如此",
+      "source": "第765集_儿长大如此.txt",
+      "brief": "第765集_儿长大如此.md",
+      "characters": 990,
+      "estimated_seconds": 257,
+      "estimated_minutes": 4.3
+    },
+    {
+      "episode": 766,
+      "title": "妖书现世",
+      "source": "第766集_妖书现世.txt",
+      "brief": "第766集_妖书现世.md",
+      "characters": 943,
+      "estimated_seconds": 245,
+      "estimated_minutes": 4.1
+    },
+    {
+      "episode": 767,
+      "title": "郑福成",
+      "source": "第767集_郑福成.txt",
+      "brief": "第767集_郑福成.md",
+      "characters": 1124,
+      "estimated_seconds": 292,
+      "estimated_minutes": 4.9
+    },
+    {
+      "episode": 768,
+      "title": "谁是受益者",
+      "source": "第768集_谁是受益者.txt",
+      "brief": "第768集_谁是受益者.md",
+      "characters": 968,
+      "estimated_seconds": 251,
+      "estimated_minutes": 4.2
+    },
+    {
+      "episode": 769,
+      "title": "皦生光",
+      "source": "第769集_皦生光.txt",
+      "brief": "第769集_皦生光.md",
+      "characters": 915,
+      "estimated_seconds": 238,
+      "estimated_minutes": 4.0
+    },
+    {
+      "episode": 770,
+      "title": "三法司会审",
+      "source": "第770集_三法司会审.txt",
+      "brief": "第770集_三法司会审.md",
+      "characters": 1130,
+      "estimated_seconds": 293,
+      "estimated_minutes": 4.9
+    },
+    {
+      "episode": 771,
+      "title": "观音菩萨",
+      "source": "第771集_观音菩萨.txt",
+      "brief": "第771集_观音菩萨.md",
+      "characters": 928,
+      "estimated_seconds": 241,
+      "estimated_minutes": 4.0
+    },
+    {
+      "episode": 772,
+      "title": "都滚吧",
+      "source": "第772集_都滚吧.txt",
+      "brief": "第772集_都滚吧.md",
+      "characters": 1110,
+      "estimated_seconds": 288,
+      "estimated_minutes": 4.8
+    },
+    {
+      "episode": 773,
+      "title": "千山鸟飞绝",
+      "source": "第773集_千山鸟飞绝.txt",
+      "brief": "第773集_千山鸟飞绝.md",
+      "characters": 897,
+      "estimated_seconds": 233,
+      "estimated_minutes": 3.9
+    },
+    {
+      "episode": 774,
+      "title": "托塔天王",
+      "source": "第774集_托塔天王.txt",
+      "brief": "第774集_托塔天王.md",
+      "characters": 852,
+      "estimated_seconds": 221,
+      "estimated_minutes": 3.7
+    },
+    {
+      "episode": 775,
+      "title": "木偶与婴儿",
+      "source": "第775集_木偶与婴儿.txt",
+      "brief": "第775集_木偶与婴儿.md",
+      "characters": 1141,
+      "estimated_seconds": 296,
+      "estimated_minutes": 4.9
+    },
+    {
+      "episode": 776,
+      "title": "纸人铁钉",
+      "source": "第776集_纸人铁钉.txt",
+      "brief": "第776集_纸人铁钉.md",
+      "characters": 981,
+      "estimated_seconds": 255,
+      "estimated_minutes": 4.2
+    },
+    {
+      "episode": 777,
+      "title": "死因待查",
+      "source": "第777集_死因待查.txt",
+      "brief": "第777集_死因待查.md",
+      "characters": 889,
+      "estimated_seconds": 231,
+      "estimated_minutes": 3.9
+    },
+    {
+      "episode": 778,
+      "title": "梃击慈庆宫",
+      "source": "第778集_梃击慈庆宫.txt",
+      "brief": "第778集_梃击慈庆宫.md",
+      "characters": 906,
+      "estimated_seconds": 235,
+      "estimated_minutes": 3.9
+    },
+    {
+      "episode": 779,
+      "title": "难得糊涂",
+      "source": "第779集_难得糊涂.txt",
+      "brief": "第779集_难得糊涂.md",
+      "characters": 848,
+      "estimated_seconds": 220,
+      "estimated_minutes": 3.7
+    },
+    {
+      "episode": 780,
+      "title": "一碗饭",
+      "source": "第780集_一碗饭.txt",
+      "brief": "第780集_一碗饭.md",
+      "characters": 1000,
+      "estimated_seconds": 260,
+      "estimated_minutes": 4.3
+    },
+    {
+      "episode": 781,
+      "title": "对号入座",
+      "source": "第781集_对号入座.txt",
+      "brief": "第781集_对号入座.md",
+      "characters": 982,
+      "estimated_seconds": 255,
+      "estimated_minutes": 4.2
+    },
+    {
+      "episode": 782,
+      "title": "浙党",
+      "source": "第782集_浙党.txt",
+      "brief": "第782集_浙党.md",
+      "characters": 917,
+      "estimated_seconds": 238,
+      "estimated_minutes": 4.0
+    },
+    {
+      "episode": 783,
+      "title": "齐楚浙三党",
+      "source": "第783集_齐楚浙三党.txt",
+      "brief": "第783集_齐楚浙三党.md",
+      "characters": 1032,
+      "estimated_seconds": 268,
+      "estimated_minutes": 4.5
+    },
+    {
+      "episode": 784,
+      "title": "叶向高",
+      "source": "第784集_叶向高.txt",
+      "brief": "第784集_叶向高.md",
+      "characters": 997,
+      "estimated_seconds": 259,
+      "estimated_minutes": 4.3
+    },
+    {
+      "episode": 785,
+      "title": "二甲十二名",
+      "source": "第785集_二甲十二名.txt",
+      "brief": "第785集_二甲十二名.md",
+      "characters": 1097,
+      "estimated_seconds": 285,
+      "estimated_minutes": 4.8
+    },
+    {
+      "episode": 786,
+      "title": "打小爷",
+      "source": "第786集_打小爷.txt",
+      "brief": "第786集_打小爷.md",
+      "characters": 828,
+      "estimated_seconds": 215,
+      "estimated_minutes": 3.6
+    },
+    {
+      "episode": 787,
+      "title": "十三司会审",
+      "source": "第787集_十三司会审.txt",
+      "brief": "第787集_十三司会审.md",
+      "characters": 1058,
+      "estimated_seconds": 275,
+      "estimated_minutes": 4.6
+    },
+    {
+      "episode": 788,
+      "title": "我帮不了你",
+      "source": "第788集_我帮不了你.txt",
+      "brief": "第788集_我帮不了你.md",
+      "characters": 968,
+      "estimated_seconds": 251,
+      "estimated_minutes": 4.2
+    },
+    {
+      "episode": 789,
+      "title": "稀罕见怪",
+      "source": "第789集_稀罕见怪.txt",
+      "brief": "第789集_稀罕见怪.md",
+      "characters": 812,
+      "estimated_seconds": 211,
+      "estimated_minutes": 3.5
+    },
+    {
+      "episode": 790,
+      "title": "无政府",
+      "source": "第790集_无政府.txt",
+      "brief": "第790集_无政府.md",
+      "characters": 1092,
+      "estimated_seconds": 283,
+      "estimated_minutes": 4.7
+    },
+    {
+      "episode": 791,
+      "title": "万历盛世",
+      "source": "第791集_万历盛世.txt",
+      "brief": "第791集_万历盛世.md",
+      "characters": 1031,
+      "estimated_seconds": 268,
+      "estimated_minutes": 4.5
+    },
+    {
+      "episode": 792,
+      "title": "李成梁",
+      "source": "第792集_李成梁.txt",
+      "brief": "第792集_李成梁.md",
+      "characters": 961,
+      "estimated_seconds": 249,
+      "estimated_minutes": 4.2
+    },
+    {
+      "episode": 793,
+      "title": "辽东静土",
+      "source": "第793集_辽东静土.txt",
+      "brief": "第793集_辽东静土.md",
+      "characters": 1110,
+      "estimated_seconds": 288,
+      "estimated_minutes": 4.8
+    },
+    {
+      "episode": 794,
+      "title": "古勒寨",
+      "source": "第794集_古勒寨.txt",
+      "brief": "第794集_古勒寨.md",
+      "characters": 1162,
+      "estimated_seconds": 302,
+      "estimated_minutes": 5.0
+    },
+    {
+      "episode": 795,
+      "title": "十三铠甲",
+      "source": "第795集_十三铠甲.txt",
+      "brief": "第795集_十三铠甲.md",
+      "characters": 903,
+      "estimated_seconds": 234,
+      "estimated_minutes": 3.9
+    },
+    {
+      "episode": 796,
+      "title": "非常诡异",
+      "source": "第796集_非常诡异.txt",
+      "brief": "第796集_非常诡异.md",
+      "characters": 885,
+      "estimated_seconds": 230,
+      "estimated_minutes": 3.8
+    },
+    {
+      "episode": 797,
+      "title": "养虎为患",
+      "source": "第797集_养虎为患.txt",
+      "brief": "第797集_养虎为患.md",
+      "characters": 918,
+      "estimated_seconds": 238,
+      "estimated_minutes": 4.0
+    },
+    {
+      "episode": 798,
+      "title": "七大恨",
+      "source": "第798集_七大恨.txt",
+      "brief": "第798集_七大恨.md",
+      "characters": 1123,
+      "estimated_seconds": 291,
+      "estimated_minutes": 4.8
+    },
+    {
+      "episode": 799,
+      "title": "抚顺之殇",
+      "source": "第799集_抚顺之殇.txt",
+      "brief": "第799集_抚顺之殇.md",
+      "characters": 1284,
+      "estimated_seconds": 333,
+      "estimated_minutes": 5.5
+    },
+    {
+      "episode": 800,
+      "title": "四路进兵",
+      "source": "第800集_四路进兵.txt",
+      "brief": "第800集_四路进兵.md",
+      "characters": 957,
+      "estimated_seconds": 248,
+      "estimated_minutes": 4.1
+    },
+    {
+      "episode": 801,
+      "title": "杜太师",
+      "source": "第801集_杜太师.txt",
+      "brief": "第801集_杜太师.md",
+      "characters": 931,
+      "estimated_seconds": 242,
+      "estimated_minutes": 4.0
+    },
+    {
+      "episode": 802,
+      "title": "尚方宝剑",
+      "source": "第802集_尚方宝剑.txt",
+      "brief": "第802集_尚方宝剑.md",
+      "characters": 934,
+      "estimated_seconds": 242,
+      "estimated_minutes": 4.0
+    },
+    {
+      "episode": 803,
+      "title": "凭尔几路来",
+      "source": "第803集_凭尔几路来.txt",
+      "brief": "第803集_凭尔几路来.md",
+      "characters": 841,
+      "estimated_seconds": 218,
+      "estimated_minutes": 3.6
+    },
+    {
+      "episode": 804,
+      "title": "吉林崖",
+      "source": "第804集_吉林崖.txt",
+      "brief": "第804集_吉林崖.md",
+      "characters": 743,
+      "estimated_seconds": 193,
+      "estimated_minutes": 3.2
+    },
+    {
+      "episode": 805,
+      "title": "阿布达里岗",
+      "source": "第805集_阿布达里岗.txt",
+      "brief": "第805集_阿布达里岗.md",
+      "characters": 854,
+      "estimated_seconds": 222,
+      "estimated_minutes": 3.7
+    },
+    {
+      "episode": 806,
+      "title": "宁战而死",
+      "source": "第806集_宁战而死.txt",
+      "brief": "第806集_宁战而死.md",
+      "characters": 1024,
+      "estimated_seconds": 266,
+      "estimated_minutes": 4.4
+    },
+    {
+      "episode": 807,
+      "title": "熊廷弼",
+      "source": "第807集_熊廷弼.txt",
+      "brief": "第807集_熊廷弼.md",
+      "characters": 1003,
+      "estimated_seconds": 260,
+      "estimated_minutes": 4.3
+    },
+    {
+      "episode": 808,
+      "title": "抚顺吹角",
+      "source": "第808集_抚顺吹角.txt",
+      "brief": "第808集_抚顺吹角.md",
+      "characters": 1035,
+      "estimated_seconds": 269,
+      "estimated_minutes": 4.5
+    },
+    {
+      "episode": 809,
+      "title": "万历归天",
+      "source": "第809集_万历归天.txt",
+      "brief": "第809集_万历归天.md",
+      "characters": 2191,
+      "estimated_seconds": 568,
+      "estimated_minutes": 9.5
+    },
+    {
+      "episode": 810,
+      "title": "八美入宫",
+      "source": "第810集_八美入宫.txt",
+      "brief": "第810集_八美入宫.md",
+      "characters": 1875,
+      "estimated_seconds": 486,
+      "estimated_minutes": 8.1
+    },
+    {
+      "episode": 811,
+      "title": "杨涟",
+      "source": "第811集_杨涟.txt",
+      "brief": "第811集_杨涟.md",
+      "characters": 2025,
+      "estimated_seconds": 525,
+      "estimated_minutes": 8.8
+    },
+    {
+      "episode": 812,
+      "title": "以死相报",
+      "source": "第812集_以死相报.txt",
+      "brief": "第812集_以死相报.md",
+      "characters": 2159,
+      "estimated_seconds": 560,
+      "estimated_minutes": 9.3
+    },
+    {
+      "episode": 813,
+      "title": "红丸",
+      "source": "第813集_红丸.txt",
+      "brief": "第813集_红丸.md",
+      "characters": 2079,
+      "estimated_seconds": 539,
+      "estimated_minutes": 9.0
+    },
+    {
+      "episode": 814,
+      "title": "暖阁夺储",
+      "source": "第814集_暖阁夺储.txt",
+      "brief": "第814集_暖阁夺储.md",
+      "characters": 2009,
+      "estimated_seconds": 521,
+      "estimated_minutes": 8.7
+    },
+    {
+      "episode": 815,
+      "title": "移宫",
+      "source": "第815集_移宫.txt",
+      "brief": "第815集_移宫.md",
+      "characters": 2345,
+      "estimated_seconds": 608,
+      "estimated_minutes": 10.1
+    },
+    {
+      "episode": 816,
+      "title": "宁死不离",
+      "source": "第816集_宁死不离.txt",
+      "brief": "第816集_宁死不离.md",
+      "characters": 1675,
+      "estimated_seconds": 434,
+      "estimated_minutes": 7.2
+    },
+    {
+      "episode": 817,
+      "title": "众正盈朝",
+      "source": "第817集_众正盈朝.txt",
+      "brief": "第817集_众正盈朝.md",
+      "characters": 1813,
+      "estimated_seconds": 470,
+      "estimated_minutes": 7.8
+    },
+    {
+      "episode": 818,
+      "title": "辽阳陷落",
+      "source": "第818集_辽阳陷落.txt",
+      "brief": "第818集_辽阳陷落.md",
+      "characters": 1928,
+      "estimated_seconds": 500,
+      "estimated_minutes": 8.3
+    },
+    {
+      "episode": 819,
+      "title": "广宁溃败",
+      "source": "第819集_广宁溃败.txt",
+      "brief": "第819集_广宁溃败.md",
+      "characters": 2885,
+      "estimated_seconds": 748,
+      "estimated_minutes": 12.5
+    },
+    {
+      "episode": 820,
+      "title": "孙承宗",
+      "source": "第820集_孙承宗.txt",
+      "brief": "第820集_孙承宗.md",
+      "characters": 2428,
+      "estimated_seconds": 630,
+      "estimated_minutes": 10.5
+    },
+    {
+      "episode": 821,
+      "title": "孙承宗出山",
+      "source": "第821集_孙承宗出山.txt",
+      "brief": "第821集_孙承宗出山.md",
+      "characters": 2717,
+      "estimated_seconds": 704,
+      "estimated_minutes": 11.7
+    },
+    {
+      "episode": 822,
+      "title": "宁远筑城",
+      "source": "第822集_宁远筑城.txt",
+      "brief": "第822集_宁远筑城.md",
+      "characters": 2357,
+      "estimated_seconds": 611,
+      "estimated_minutes": 10.2
+    },
+    {
+      "episode": 823,
+      "title": "毛文龙",
+      "source": "第823集_毛文龙.txt",
+      "brief": "第823集_毛文龙.md",
+      "characters": 2730,
+      "estimated_seconds": 708,
+      "estimated_minutes": 11.8
+    },
+    {
+      "episode": 824,
+      "title": "关宁防线",
+      "source": "第824集_关宁防线.txt",
+      "brief": "第824集_关宁防线.md",
+      "characters": 5871,
+      "estimated_seconds": 1521,
+      "estimated_minutes": 25.4
+    },
+    {
+      "episode": 825,
+      "title": "汪文言",
+      "source": "第825集_汪文言.txt",
+      "brief": "第825集_汪文言.md",
+      "characters": 2019,
+      "estimated_seconds": 524,
+      "estimated_minutes": 8.7
+    },
+    {
+      "episode": 826,
+      "title": "东林掌权",
+      "source": "第826集_东林掌权.txt",
+      "brief": "第826集_东林掌权.md",
+      "characters": 1518,
+      "estimated_seconds": 394,
+      "estimated_minutes": 6.6
+    },
+    {
+      "episode": 827,
+      "title": "魏忠贤发迹",
+      "source": "第827集_魏忠贤发迹.txt",
+      "brief": "第827集_魏忠贤发迹.md",
+      "characters": 3474,
+      "estimated_seconds": 900,
+      "estimated_minutes": 15.0
+    },
+    {
+      "episode": 828,
+      "title": "对食",
+      "source": "第828集_对食.txt",
+      "brief": "第828集_对食.md",
+      "characters": 4839,
+      "estimated_seconds": 1254,
+      "estimated_minutes": 20.9
+    },
+    {
+      "episode": 829,
+      "title": "王安之死",
+      "source": "第829集_王安之死.txt",
+      "brief": "第829集_王安之死.md",
+      "characters": 1950,
+      "estimated_seconds": 506,
+      "estimated_minutes": 8.4
+    },
+    {
+      "episode": 830,
+      "title": "魏阉结党",
+      "source": "第830集_魏阉结党.txt",
+      "brief": "第830集_魏阉结党.md",
+      "characters": 2516,
+      "estimated_seconds": 652,
+      "estimated_minutes": 10.9
+    },
+    {
+      "episode": 831,
+      "title": "道统",
+      "source": "第831集_道统.txt",
+      "brief": "第831集_道统.md",
+      "characters": 3373,
+      "estimated_seconds": 874,
+      "estimated_minutes": 14.6
+    },
+    {
+      "episode": 832,
+      "title": "弹劾魏忠贤",
+      "source": "第832集_弹劾魏忠贤.txt",
+      "brief": "第832集_弹劾魏忠贤.md",
+      "characters": 2802,
+      "estimated_seconds": 726,
+      "estimated_minutes": 12.1
+    },
+    {
+      "episode": 833,
+      "title": "杨涟殉道",
+      "source": "第833集_杨涟殉道.txt",
+      "brief": "第833集_杨涟殉道.md",
+      "characters": 4926,
+      "estimated_seconds": 1277,
+      "estimated_minutes": 21.3
+    },
+    {
+      "episode": 834,
+      "title": "六君子之狱",
+      "source": "第834集_六君子之狱.txt",
+      "brief": "第834集_六君子之狱.md",
+      "characters": 3627,
+      "estimated_seconds": 940,
+      "estimated_minutes": 15.7
+    },
+    {
+      "episode": 835,
+      "title": "五人墓碑记",
+      "source": "第835集_五人墓碑记.txt",
+      "brief": "第835集_五人墓碑记.md",
+      "characters": 4220,
+      "estimated_seconds": 1094,
+      "estimated_minutes": 18.2
+    },
+    {
+      "episode": 836,
+      "title": "独卧孤城",
+      "source": "第836集_独卧孤城.txt",
+      "brief": "第836集_独卧孤城.md",
+      "characters": 3060,
+      "estimated_seconds": 793,
+      "estimated_minutes": 13.2
+    },
+    {
+      "episode": 837,
+      "title": "袁崇焕",
+      "source": "第837集_袁崇焕.txt",
+      "brief": "第837集_袁崇焕.md",
+      "characters": 4470,
+      "estimated_seconds": 1159,
+      "estimated_minutes": 19.3
+    },
+    {
+      "episode": 838,
+      "title": "宁远血战",
+      "source": "第838集_宁远血战.txt",
+      "brief": "第838集_宁远血战.md",
+      "characters": 4672,
+      "estimated_seconds": 1211,
+      "estimated_minutes": 20.2
+    },
+    {
+      "episode": 839,
+      "title": "宁远大捷",
+      "source": "第839集_宁远大捷.txt",
+      "brief": "第839集_宁远大捷.md",
+      "characters": 5228,
+      "estimated_seconds": 1355,
+      "estimated_minutes": 22.6
+    },
+    {
+      "episode": 840,
+      "title": "皇太极",
+      "source": "第840集_皇太极.txt",
+      "brief": "第840集_皇太极.md",
+      "characters": 3821,
+      "estimated_seconds": 990,
+      "estimated_minutes": 16.5
+    },
+    {
+      "episode": 841,
+      "title": "宁锦大战",
+      "source": "第841集_宁锦大战.txt",
+      "brief": "第841集_宁锦大战.md",
+      "characters": 3642,
+      "estimated_seconds": 944,
+      "estimated_minutes": 15.7
+    },
+    {
+      "episode": 842,
+      "title": "宁锦大捷",
+      "source": "第842集_宁锦大捷.txt",
+      "brief": "第842集_宁锦大捷.md",
+      "characters": 3938,
+      "estimated_seconds": 1021,
+      "estimated_minutes": 17.0
+    },
+    {
+      "episode": 843,
+      "title": "九千岁",
+      "source": "第843集_九千岁.txt",
+      "brief": "第843集_九千岁.md",
+      "characters": 5009,
+      "estimated_seconds": 1298,
+      "estimated_minutes": 21.6
+    },
+    {
+      "episode": 844,
+      "title": "吾弟当为尧舜",
+      "source": "第844集_吾弟当为尧舜.txt",
+      "brief": "第844集_吾弟当为尧舜.md",
+      "characters": 4663,
+      "estimated_seconds": 1209,
+      "estimated_minutes": 20.1
+    },
+    {
+      "episode": 845,
+      "title": "温水煮蛙",
+      "source": "第845集_温水煮蛙.txt",
+      "brief": "第845集_温水煮蛙.md",
+      "characters": 5383,
+      "estimated_seconds": 1395,
+      "estimated_minutes": 23.2
+    },
+    {
+      "episode": 846,
+      "title": "阉党瓦解",
+      "source": "第846集_阉党瓦解.txt",
+      "brief": "第846集_阉党瓦解.md",
+      "characters": 3763,
+      "estimated_seconds": 975,
+      "estimated_minutes": 16.2
+    },
+    {
+      "episode": 847,
+      "title": "夜半歌声",
+      "source": "第847集_夜半歌声.txt",
+      "brief": "第847集_夜半歌声.md",
+      "characters": 3081,
+      "estimated_seconds": 799,
+      "estimated_minutes": 13.3
+    },
+    {
+      "episode": 848,
+      "title": "算账",
+      "source": "第848集_算账.txt",
+      "brief": "第848集_算账.md",
+      "characters": 2857,
+      "estimated_seconds": 741,
+      "estimated_minutes": 12.3
+    },
+    {
+      "episode": 849,
+      "title": "督师蓟辽",
+      "source": "第849集_督师蓟辽.txt",
+      "brief": "第849集_督师蓟辽.md",
+      "characters": 2695,
+      "estimated_seconds": 699,
+      "estimated_minutes": 11.7
+    },
+    {
+      "episode": 850,
+      "title": "宁远兵变",
+      "source": "第850集_宁远兵变.txt",
+      "brief": "第850集_宁远兵变.md",
+      "characters": 1967,
+      "estimated_seconds": 510,
+      "estimated_minutes": 8.5
+    },
+    {
+      "episode": 851,
+      "title": "毛文龙",
+      "source": "第851集_毛文龙.txt",
+      "brief": "第851集_毛文龙.md",
+      "characters": 1896,
+      "estimated_seconds": 492,
+      "estimated_minutes": 8.2
+    },
+    {
+      "episode": 852,
+      "title": "双岛杀毛",
+      "source": "第852集_双岛杀毛.txt",
+      "brief": "第852集_双岛杀毛.md",
+      "characters": 2494,
+      "estimated_seconds": 647,
+      "estimated_minutes": 10.8
+    },
+    {
+      "episode": 853,
+      "title": "杀人后果",
+      "source": "第853集_杀人后果.txt",
+      "brief": "第853集_杀人后果.md",
+      "characters": 1946,
+      "estimated_seconds": 505,
+      "estimated_minutes": 8.4
+    },
+    {
+      "episode": 854,
+      "title": "己巳之变",
+      "source": "第854集_己巳之变.txt",
+      "brief": "第854集_己巳之变.md",
+      "characters": 2090,
+      "estimated_seconds": 542,
+      "estimated_minutes": 9.0
+    },
+    {
+      "episode": 855,
+      "title": "京城保卫战",
+      "source": "第855集_京城保卫战.txt",
+      "brief": "第855集_京城保卫战.md",
+      "characters": 2249,
+      "estimated_seconds": 583,
+      "estimated_minutes": 9.7
+    },
+    {
+      "episode": 856,
+      "title": "平台拿袁",
+      "source": "第856集_平台拿袁.txt",
+      "brief": "第856集_平台拿袁.md",
+      "characters": 2347,
+      "estimated_seconds": 609,
+      "estimated_minutes": 10.2
+    },
+    {
+      "episode": 857,
+      "title": "永定门之战",
+      "source": "第857集_永定门之战.txt",
+      "brief": "第857集_永定门之战.md",
+      "characters": 2032,
+      "estimated_seconds": 527,
+      "estimated_minutes": 8.8
+    },
+    {
+      "episode": 858,
+      "title": "袁崇焕之死",
+      "source": "第858集_袁崇焕之死.txt",
+      "brief": "第858集_袁崇焕之死.md",
+      "characters": 1492,
+      "estimated_seconds": 387,
+      "estimated_minutes": 6.5
+    },
+    {
+      "episode": 859,
+      "title": "收复四城",
+      "source": "第859集_收复四城.txt",
+      "brief": "第859集_收复四城.md",
+      "characters": 2131,
+      "estimated_seconds": 553,
+      "estimated_minutes": 9.2
+    },
+    {
+      "episode": 860,
+      "title": "阴谋",
+      "source": "第860集_阴谋.txt",
+      "brief": "第860集_阴谋.md",
+      "characters": 1849,
+      "estimated_seconds": 480,
+      "estimated_minutes": 8.0
+    },
+    {
+      "episode": 861,
+      "title": "党争四起",
+      "source": "第861集_党争四起.txt",
+      "brief": "第861集_党争四起.md",
+      "characters": 1923,
+      "estimated_seconds": 499,
+      "estimated_minutes": 8.3
+    },
+    {
+      "episode": 862,
+      "title": "斗争技术",
+      "source": "第862集_斗争技术.txt",
+      "brief": "第862集_斗争技术.md",
+      "characters": 2631,
+      "estimated_seconds": 682,
+      "estimated_minutes": 11.4
+    },
+    {
+      "episode": 863,
+      "title": "大凌河",
+      "source": "第863集_大凌河.txt",
+      "brief": "第863集_大凌河.md",
+      "characters": 2328,
+      "estimated_seconds": 604,
+      "estimated_minutes": 10.1
+    },
+    {
+      "episode": 864,
+      "title": "一只鸡",
+      "source": "第864集_一只鸡.txt",
+      "brief": "第864集_一只鸡.md",
+      "characters": 2837,
+      "estimated_seconds": 735,
+      "estimated_minutes": 12.2
+    },
+    {
+      "episode": 865,
+      "title": "灾荒",
+      "source": "第865集_灾荒.txt",
+      "brief": "第865集_灾荒.md",
+      "characters": 2567,
+      "estimated_seconds": 666,
+      "estimated_minutes": 11.1
+    },
+    {
+      "episode": 866,
+      "title": "曹文诏",
+      "source": "第866集_曹文诏.txt",
+      "brief": "第866集_曹文诏.md",
+      "characters": 2393,
+      "estimated_seconds": 620,
+      "estimated_minutes": 10.3
+    },
+    {
+      "episode": 867,
+      "title": "天下无双",
+      "source": "第867集_天下无双.txt",
+      "brief": "第867集_天下无双.md",
+      "characters": 2427,
+      "estimated_seconds": 629,
+      "estimated_minutes": 10.5
+    },
+    {
+      "episode": 868,
+      "title": "自毁长城",
+      "source": "第868集_自毁长城.txt",
+      "brief": "第868集_自毁长城.md",
+      "characters": 2041,
+      "estimated_seconds": 529,
+      "estimated_minutes": 8.8
+    },
+    {
+      "episode": 869,
+      "title": "车厢峡",
+      "source": "第869集_车厢峡.txt",
+      "brief": "第869集_车厢峡.md",
+      "characters": 2356,
+      "estimated_seconds": 611,
+      "estimated_minutes": 10.2
+    },
+    {
+      "episode": 870,
+      "title": "刨祖坟",
+      "source": "第870集_刨祖坟.txt",
+      "brief": "第870集_刨祖坟.md",
+      "characters": 2351,
+      "estimated_seconds": 610,
+      "estimated_minutes": 10.2
+    },
+    {
+      "episode": 871,
+      "title": "卢阎王",
+      "source": "第871集_卢阎王.txt",
+      "brief": "第871集_卢阎王.md",
+      "characters": 2859,
+      "estimated_seconds": 741,
+      "estimated_minutes": 12.3
+    },
+    {
+      "episode": 872,
+      "title": "滁州大战",
+      "source": "第872集_滁州大战.txt",
+      "brief": "第872集_滁州大战.md",
+      "characters": 2269,
+      "estimated_seconds": 588,
+      "estimated_minutes": 9.8
+    },
+    {
+      "episode": 873,
+      "title": "孙传庭",
+      "source": "第873集_孙传庭.txt",
+      "brief": "第873集_孙传庭.md",
+      "characters": 2696,
+      "estimated_seconds": 699,
+      "estimated_minutes": 11.7
+    },
+    {
+      "episode": 874,
+      "title": "子午谷",
+      "source": "第874集_子午谷.txt",
+      "brief": "第874集_子午谷.md",
+      "characters": 2222,
+      "estimated_seconds": 576,
+      "estimated_minutes": 9.6
+    },
+    {
+      "episode": 875,
+      "title": "权奸末路",
+      "source": "第875集_权奸末路.txt",
+      "brief": "第875集_权奸末路.md",
+      "characters": 2481,
+      "estimated_seconds": 643,
+      "estimated_minutes": 10.7
+    },
+    {
+      "episode": 876,
+      "title": "十面张网",
+      "source": "第876集_十面张网.txt",
+      "brief": "第876集_十面张网.md",
+      "characters": 2330,
+      "estimated_seconds": 604,
+      "estimated_minutes": 10.1
+    },
+    {
+      "episode": 877,
+      "title": "不妥协",
+      "source": "第877集_不妥协.txt",
+      "brief": "第877集_不妥协.md",
+      "characters": 2152,
+      "estimated_seconds": 558,
+      "estimated_minutes": 9.3
+    },
+    {
+      "episode": 878,
+      "title": "以死报国",
+      "source": "第878集_以死报国.txt",
+      "brief": "第878集_以死报国.md",
+      "characters": 2330,
+      "estimated_seconds": 604,
+      "estimated_minutes": 10.1
+    },
+    {
+      "episode": 879,
+      "title": "知己",
+      "source": "第879集_知己.txt",
+      "brief": "第879集_知己.md",
+      "characters": 2545,
+      "estimated_seconds": 660,
+      "estimated_minutes": 11.0
+    },
+    {
+      "episode": 880,
+      "title": "没有选择",
+      "source": "第880集_没有选择.txt",
+      "brief": "第880集_没有选择.md",
+      "characters": 2594,
+      "estimated_seconds": 673,
+      "estimated_minutes": 11.2
+    },
+    {
+      "episode": 881,
+      "title": "结束了",
+      "source": "第881集_结束了.txt",
+      "brief": "第881集_结束了.md",
+      "characters": 2211,
+      "estimated_seconds": 573,
+      "estimated_minutes": 9.6
+    },
+    {
+      "episode": 882,
+      "title": "按照自己的方式",
+      "source": "第882集_按照自己的方式.txt",
+      "brief": "第882集_按照自己的方式.md",
+      "characters": 3226,
+      "estimated_seconds": 836,
+      "estimated_minutes": 13.9
+    }
+  ]
+}

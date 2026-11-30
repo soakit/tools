@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import http.client
 import io
 import json
 import tempfile
@@ -19,6 +20,11 @@ class MemoryResponse(io.BytesIO):
 
     def __exit__(self, *args: object) -> None:
         self.close()
+
+
+class IncompleteReadResponse(MemoryResponse):
+    def read(self, *args: object, **kwargs: object) -> bytes:
+        raise http.client.IncompleteRead(b"partial response", 109_505)
 
 
 def png_bytes(size: tuple[int, int] = (384, 216)) -> bytes:
@@ -70,6 +76,33 @@ class GenerateImageTests(unittest.TestCase):
             with self.assertRaises(GenerationError):
                 generate_image("prompt", "16*9", retries=5)
         self.assertEqual(request.call_count, 1)
+
+    def test_incomplete_api_response_is_retryable_generation_error(self) -> None:
+        response = IncompleteReadResponse()
+        with mock.patch.object(image_module, "_api_key", return_value="test-key"), \
+                mock.patch.object(
+                    image_module.urllib.request,
+                    "urlopen",
+                    return_value=response,
+                ), \
+                self.assertRaises(GenerationError) as raised:
+            image_module._request_result("prompt", "16*9", timeout=1)
+        self.assertTrue(raised.exception.retryable)
+        self.assertIn("IncompleteRead", str(raised.exception))
+
+    def test_incomplete_image_download_is_retried(self) -> None:
+        image_data = png_bytes()
+        with mock.patch.object(
+            image_module.urllib.request,
+            "urlopen",
+            side_effect=[IncompleteReadResponse(), MemoryResponse(image_data)],
+        ), mock.patch.object(image_module.time, "sleep"):
+            downloaded = image_module._download_bytes(
+                "https://example.test/image.png",
+                timeout=1,
+                retries=1,
+            )
+        self.assertEqual(downloaded, image_data)
 
     def test_save_generation_downloads_and_normalizes_to_png(self) -> None:
         response = MemoryResponse(png_bytes())

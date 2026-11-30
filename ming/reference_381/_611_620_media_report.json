@@ -1,0 +1,102 @@
+{
+  "611": {
+    "episode": 611,
+    "title": "隐藏的精英",
+    "video": "renders\\第611集_隐藏的精英.mp4",
+    "duration_seconds": 475.02,
+    "video_h264_1080p": true,
+    "audio_aac_48k": true,
+    "storyboard_count": 21,
+    "media_ok": true
+  },
+  "612": {
+    "episode": 612,
+    "title": "徐阶的隐忍",
+    "video": "renders\\第612集_徐阶的隐忍.mp4",
+    "duration_seconds": 520.18,
+    "video_h264_1080p": true,
+    "audio_aac_48k": true,
+    "storyboard_count": 23,
+    "media_ok": true
+  },
+  "613": {
+    "episode": 613,
+    "title": "仇鸾覆灭",
+    "video": "renders\\第613集_仇鸾覆灭.mp4",
+    "duration_seconds": 430.14,
+    "video_h264_1080p": true,
+    "audio_aac_48k": true,
+    "storyboard_count": 19,
+    "media_ok": true
+  },
+  "614": {
+    "episode": 614,
+    "title": "五龙潜渊",
+    "video": "renders\\第614集_五龙潜渊.mp4",
+    "duration_seconds": 479.94,
+    "video_h264_1080p": true,
+    "audio_aac_48k": true,
+    "storyboard_count": 21,
+    "media_ok": true
+  },
+  "615": {
+    "episode": 615,
+    "title": "沈链之勇",
+    "video": "renders\\第615集_沈链之勇.mp4",
+    "duration_seconds": 586.34,
+    "video_h264_1080p": true,
+    "audio_aac_48k": true,
+    "storyboard_count": 26,
+    "media_ok": true
+  },
+  "616": {
+    "episode": 616,
+    "title": "杨继盛",
+    "video": "renders\\第616集_杨继盛.mp4",
+    "duration_seconds": 452.66,
+    "video_h264_1080p": true,
+    "audio_aac_48k": true,
+    "storyboard_count": 20,
+    "media_ok": true
+  },
+  "617": {
+    "episode": 617,
+    "title": "死劾严嵩",
+    "video": "renders\\第617集_死劾严嵩.mp4",
+    "duration_seconds": 521.82,
+    "video_h264_1080p": true,
+    "audio_aac_48k": true,
+    "storyboard_count": 23,
+    "media_ok": true
+  },
+  "618": {
+    "episode": 618,
+    "title": "椒山就义",
+    "video": "renders\\第618集_椒山就义.mp4",
+    "duration_seconds": 740.54,
+    "video_h264_1080p": true,
+    "audio_aac_48k": true,
+    "storyboard_count": 33,
+    "media_ok": true
+  },
+  "619": {
+    "episode": 619,
+    "title": "赵文华祭海",
+    "video": "renders\\第619集_赵文华祭海.mp4",
+    "duration_seconds": 472.66,
+    "video_h264_1080p": true,
+    "audio_aac_48k": true,
+    "storyboard_count": 21,
+    "media_ok": true
+  },
+  "620": {
+    "episode": 620,
+    "title": "奇才胡宗宪",
+    "video": "renders\\第620集_奇才胡宗宪.mp4",
+    "duration_seconds": 494.82,
+    "video_h264_1080p": true,
+    "audio_aac_48k": true,
+    "storyboard_count": 22,
+    "media_ok": true
+  }
+}

@@ -1,0 +1,55 @@
+{
+  "episodes": [
+    {
+      "episode": 621,
+      "boards": 18,
+      "duration": 482.74
+    },
+    {
+      "episode": 622,
+      "boards": 15,
+      "duration": 410.06
+    },
+    {
+      "episode": 623,
+      "boards": 20,
+      "duration": 548.34
+    },
+    {
+      "episode": 624,
+      "boards": 18,
+      "duration": 487.1
+    },
+    {
+      "episode": 625,
+      "boards": 14,
+      "duration": 376.26
+    },
+    {
+      "episode": 626,
+      "boards": 14,
+      "duration": 385.38
+    },
+    {
+      "episode": 627,
+      "boards": 19,
+      "duration": 497.94
+    },
+    {
+      "episode": 628,
+      "boards": 26,
+      "duration": 715.1
+    },
+    {
+      "episode": 629,
+      "boards": 15,
+      "duration": 416.54
+    },
+    {
+      "episode": 630,
+      "boards": 22,
+      "duration": 603.66
+    }
+  ],
+  "rendered_boards": 181
+}

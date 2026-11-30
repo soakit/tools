@@ -1,0 +1,21 @@
+{
+  "episodes": [
+    "第609集_夏言的死穴",
+    "第610集_夏言弃市"
+  ],
+  "style": "historical ink-parchment storyboard boards",
+  "assets": [
+    "609_cover.jpg",
+    "609_map.jpg",
+    "609_relation.jpg",
+    "609_timeline.jpg",
+    "610_cover.jpg",
+    "610_map.jpg",
+    "610_relation.jpg",
+    "610_timeline.jpg"
+  ],
+  "storyboards": [
+    "第609集.csv",
+    "第610集.csv"
+  ]
+}

@@ -4,6 +4,7 @@ import argparse
 import base64
 import csv
 import hashlib
+import http.client
 import io
 import json
 import os
@@ -127,6 +128,10 @@ def _request_result(
         raise GenerationError(
             detail, retryable=error.code in RETRYABLE_HTTP_STATUS
         ) from error
+    except http.client.HTTPException as error:
+        raise GenerationError(
+            f"API response was interrupted: {error}", retryable=True
+        ) from error
     except (urllib.error.URLError, TimeoutError, OSError) as error:
         raise GenerationError(f"network request failed: {error}", retryable=True) from error
 
@@ -196,7 +201,13 @@ def _download_bytes(
             if len(data) < 128:
                 raise GenerationError(f"downloaded image is too small: {len(data)} bytes")
             return data
-        except (urllib.error.URLError, TimeoutError, OSError, GenerationError) as error:
+        except (
+            urllib.error.URLError,
+            http.client.HTTPException,
+            TimeoutError,
+            OSError,
+            GenerationError,
+        ) as error:
             last_error = error
             if attempt < retries:
                 delay = min(30.0, 2.0 * (2**attempt))

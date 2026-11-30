@@ -1,0 +1,21 @@
+{
+  "episode": 621,
+  "duration_seconds": 482.74,
+  "video_codec": "h264",
+  "width": 1920,
+  "height": 1080,
+  "fps": 30.0,
+  "audio_codec": "aac",
+  "audio_sample_rate_hz": 48000,
+  "expected_duration_seconds": 482.74,
+  "duration_delta_seconds": 0.0,
+  "duration_ok": true,
+  "video_codec_ok": true,
+  "video_size_ok": true,
+  "fps_ok": true,
+  "audio_codec_ok": true,
+  "audio_sample_rate_ok": true,
+  "media_ok": true,
+  "video": "renders\\第621集_胡宗宪上任.mp4",
+  "qa_sheet": "reference_381\\_621_render_sheet.jpg"
+}
