@@ -6,188 +6,170 @@
   },
   "summary": {
     "images": 286,
-    "heads_detected": 141,
-    "figures_detected": 141,
-    "pairs": 139,
-    "similarity_min": -0.1331,
-    "p10": 0.0875,
-    "median": 0.2986,
-    "p90": 0.4942,
+    "heads_detected": 143,
+    "figures_detected": 143,
+    "pairs": 143,
+    "similarity_min": -0.0097,
+    "p10": 0.2207,
+    "median": 0.3823,
+    "p90": 0.509,
     "max": 0.7406,
-    "below_sface_threshold": 96,
-    "face_review_count": 4,
-    "composition_review_count": 57,
+    "below_sface_threshold": 58,
+    "face_review_count": 0,
+    "composition_review_count": 0,
     "image_qa_problems": 0
   },
   "lowest_signature_pairs": [
     {
-      "name": "zhu_jianshen_emperor",
-      "similarity": -0.1331
-    },
-    {
-      "name": "zhang_shicheng_prime",
-      "similarity": -0.0918
-    },
-    {
-      "name": "yuan_shundi_prime",
-      "similarity": -0.0592
-    },
-    {
-      "name": "wang_yue_prime",
-      "similarity": -0.0246
-    },
-    {
-      "name": "ma_shun_prime",
-      "similarity": 0.0021
-    },
-    {
-      "name": "ye_xian_prime",
-      "similarity": 0.0301
-    },
-    {
-      "name": "zhu_di_prince",
-      "similarity": 0.0311
-    },
-    {
-      "name": "zhu_houcong_emperor",
-      "similarity": 0.0379
-    },
-    {
-      "name": "zhu_gaoxu_prince",
-      "similarity": 0.0494
-    },
-    {
-      "name": "yang_tinghe_prime",
-      "similarity": 0.0543
-    },
-    {
       "name": "zhu_wenzheng_prime",
-      "similarity": 0.0572
-    },
-    {
-      "name": "chang_yuchun_prime",
-      "similarity": 0.0771
-    },
-    {
-      "name": "zhang_jing_prime",
-      "similarity": 0.0804
-    },
-    {
-      "name": "lan_yu_prime",
-      "similarity": 0.0873
-    },
-    {
-      "name": "sun_taihou_prime",
-      "similarity": 0.0875
-    },
-    {
-      "name": "zhu_jianshen_elder",
-      "similarity": 0.0881
-    },
-    {
-      "name": "zhang_fu_prime",
-      "similarity": 0.1133
-    },
-    {
-      "name": "yuan_bin_prime",
-      "similarity": 0.125
-    },
-    {
-      "name": "li_jinglong_prime",
-      "similarity": 0.1261
-    },
-    {
-      "name": "wang_shouren_philosopher",
-      "similarity": 0.1262
-    },
-    {
-      "name": "xu_da_prime",
-      "similarity": 0.1316
-    },
-    {
-      "name": "wang_zhen_prime",
-      "similarity": 0.1368
+      "similarity": -0.0097
     },
     {
       "name": "wang_baobao_prime",
-      "similarity": 0.1378
+      "similarity": 0.0226
     },
     {
-      "name": "liang_fang_prime",
-      "similarity": 0.1378
+      "name": "jiang_taihou_prime",
+      "similarity": 0.0723
+    },
+    {
+      "name": "zhu_jianshen_elder",
+      "similarity": 0.0878
+    },
+    {
+      "name": "chang_yuchun_prime",
+      "similarity": 0.0944
     },
     {
       "name": "xu_tai_prime",
-      "similarity": 0.1392
+      "similarity": 0.1006
+    },
+    {
+      "name": "zhang_dingbian_prime",
+      "similarity": 0.1177
+    },
+    {
+      "name": "xingxian_wang_prime",
+      "similarity": 0.1211
+    },
+    {
+      "name": "xu_huizu_prime",
+      "similarity": 0.1346
+    },
+    {
+      "name": "zhu_houcong_emperor",
+      "similarity": 0.1505
+    },
+    {
+      "name": "zhu_jianshen_emperor",
+      "similarity": 0.1682
+    },
+    {
+      "name": "zhu_houzhao_emperor",
+      "similarity": 0.1989
     },
     {
       "name": "zhu_di_elder",
-      "similarity": 0.1407
+      "similarity": 0.2164
     },
     {
-      "name": "zhu_liangzu_prime",
-      "similarity": 0.1468
+      "name": "lan_yu_prime",
+      "similarity": 0.2191
     },
     {
-      "name": "zhu_biao_prime",
-      "similarity": 0.1509
+      "name": "liang_fang_prime",
+      "similarity": 0.2195
     },
     {
       "name": "li_xian_prime",
-      "similarity": 0.1513
+      "similarity": 0.2257
     },
     {
-      "name": "xu_shouhui_prime",
-      "similarity": 0.177
+      "name": "sun_taihou_prime",
+      "similarity": 0.2289
+    },
+    {
+      "name": "yang_bo_prime",
+      "similarity": 0.2365
+    },
+    {
+      "name": "zhu_houzhao_general",
+      "similarity": 0.2455
+    },
+    {
+      "name": "yuan_shundi_prime",
+      "similarity": 0.2581
+    },
+    {
+      "name": "li_menyang_prime",
+      "similarity": 0.2708
+    },
+    {
+      "name": "zhang_zhong_prime",
+      "similarity": 0.2725
+    },
+    {
+      "name": "ji_gang_prime",
+      "similarity": 0.2796
+    },
+    {
+      "name": "yang_xian_prime",
+      "similarity": 0.2852
+    },
+    {
+      "name": "zeng_xian_prime",
+      "similarity": 0.288
+    },
+    {
+      "name": "xie_jin_prime",
+      "similarity": 0.2944
+    },
+    {
+      "name": "zhang_cai_prime",
+      "similarity": 0.299
+    },
+    {
+      "name": "xu_jie_elder",
+      "similarity": 0.2994
+    },
+    {
+      "name": "zhang_min_prime",
+      "similarity": 0.3041
+    },
+    {
+      "name": "tie_xuan_prime",
+      "similarity": 0.3054
     }
   ],
   "multi_stage": [
     {
-      "role_id": "zhu_yuanzhang",
-      "min": 0.1015,
-      "mean": 0.1715,
-      "pairs": 6
-    },
-    {
       "role_id": "zhu_qizhen",
-      "min": 0.1349,
-      "mean": 0.2302,
+      "min": 0.2412,
+      "mean": 0.3061,
       "pairs": 3
     },
     {
-      "role_id": "zhu_houcong",
-      "min": 0.1735,
-      "mean": 0.1735,
-      "pairs": 1
-    },
-    {
-      "role_id": "zhu_qiyu",
-      "min": 0.2237,
-      "mean": 0.2237,
-      "pairs": 1
-    },
-    {
-      "role_id": "xu_jie",
-      "min": 0.2594,
-      "mean": 0.2594,
-      "pairs": 1
-    },
-    {
-      "role_id": "zhu_di",
-      "min": 0.2782,
-      "mean": 0.3338,
-      "pairs": 3
-    },
-    {
-      "role_id": "zhu_zhanji",
-      "min": 0.2879,
-      "mean": 0.2879,
-      "pairs": 1
+      "role_id": "zhu_yuanzhang",
+      "min": 0.3664,
+      "mean": 0.4647,
+      "pairs": 6
     },
     {
       "role_id": "zhu_houzhao",
       "min": 0.3923,
       "mean": 0.3923,
+      "pairs": 1
+    },
+    {
+      "role_id": "zhu_houcong",
+      "min": 0.3943,
+      "mean": 0.3943,
+      "pairs": 1
+    },
+    {
+      "role_id": "zhu_zhanji",
+      "min": 0.416,
+      "mean": 0.416,
       "pairs": 1
     },
     {
@@ -203,6 +185,24 @@
       "pairs": 1
     },
     {
+      "role_id": "zhu_di",
+      "min": 0.4238,
+      "mean": 0.4457,
+      "pairs": 3
+    },
+    {
+      "role_id": "zhu_qiyu",
+      "min": 0.4282,
+      "mean": 0.4282,
+      "pairs": 1
+    },
+    {
+      "role_id": "xu_jie",
+      "min": 0.4418,
+      "mean": 0.4418,
+      "pairs": 1
+    },
+    {
       "role_id": "zhu_jianshen",
       "min": 0.446,
       "mean": 0.446,
@@ -210,193 +210,173 @@
     },
     {
       "role_id": "yan_song",
-      "min": 0.4863,
-      "mean": 0.4863,
+      "min": 0.5651,
+      "mean": 0.5651,
       "pairs": 1
     }
   ],
   "top_head_pairs": [
-    {
-      "first": "shen_lian_prime",
-      "second": "yang_bo_prime",
-      "similarity": 0.7832
-    },
-    {
-      "first": "shen_lian_prime",
-      "second": "zeng_xian_prime",
-      "similarity": 0.7633
-    },
-    {
-      "first": "lu_bing_prime",
-      "second": "zeng_xian_prime",
-      "similarity": 0.7453
-    },
-    {
-      "first": "yang_bo_prime",
-      "second": "zhang_jing_prime",
-      "similarity": 0.7441
-    },
-    {
-      "first": "lu_bing_prime",
-      "second": "shen_lian_prime",
-      "similarity": 0.7387
-    },
-    {
-      "first": "yang_bo_prime",
-      "second": "zeng_xian_prime",
-      "similarity": 0.7321
-    },
-    {
-      "first": "lu_bing_prime",
-      "second": "yang_bo_prime",
-      "similarity": 0.7252
-    },
-    {
-      "first": "hu_zongxian_prime",
-      "second": "yan_song_elder",
-      "similarity": 0.7188
-    },
-    {
-      "first": "chou_luan_prime",
-      "second": "yan_shifan_prime",
-      "similarity": 0.7097
-    },
-    {
-      "first": "hu_zongxian_prime",
-      "second": "xu_jie_prime",
-      "similarity": 0.7049
-    },
-    {
-      "first": "xu_jie_prime",
-      "second": "yan_song_elder",
-      "similarity": 0.704
-    },
-    {
-      "first": "hu_zongxian_prime",
-      "second": "zeng_xian_prime",
-      "similarity": 0.6977
-    },
-    {
-      "first": "yang_jisheng_prime",
-      "second": "zhang_jing_prime",
-      "similarity": 0.6862
-    },
-    {
-      "first": "xu_jie_prime",
-      "second": "yang_bo_prime",
-      "similarity": 0.6734
-    },
-    {
-      "first": "qiu_fu_prime",
-      "second": "zhang_jing_prime",
-      "similarity": 0.6694
-    },
-    {
-      "first": "yang_bo_prime",
-      "second": "yang_jisheng_prime",
-      "similarity": 0.6684
-    },
-    {
-      "first": "chou_luan_prime",
-      "second": "yang_jisheng_prime",
-      "similarity": 0.6657
-    },
     {
       "first": "fang_xiaoru_prime",
       "second": "liu_yangzheng_prime",
       "similarity": 0.6642
     },
     {
-      "first": "shen_lian_prime",
-      "second": "xu_jie_prime",
-      "similarity": 0.6613
-    },
-    {
-      "first": "xu_jie_prime",
-      "second": "zeng_xian_prime",
-      "similarity": 0.6542
-    },
-    {
-      "first": "xu_jie_prime",
-      "second": "zhao_wenhua_prime",
-      "similarity": 0.6513
-    },
-    {
-      "first": "hu_zongxian_prime",
-      "second": "zhao_wenhua_prime",
-      "similarity": 0.6495
-    },
-    {
-      "first": "hu_zongxian_prime",
-      "second": "shen_lian_prime",
-      "similarity": 0.6478
-    },
-    {
-      "first": "ye_xian_prime",
-      "second": "zhang_jing_prime",
-      "similarity": 0.642
+      "first": "fang_xiaoru_prime",
+      "second": "qi_tai_prime",
+      "similarity": 0.6439
     },
     {
       "first": "fu_youde_prime",
-      "second": "zhang_jing_prime",
-      "similarity": 0.6247
+      "second": "zhu_yuanzhang_elder",
+      "similarity": 0.6325
+    },
+    {
+      "first": "han_yong_prime",
+      "second": "hu_zongxian_prime",
+      "similarity": 0.6306
+    },
+    {
+      "first": "zhu_di_elder",
+      "second": "zhu_yuanzhang_rebel",
+      "similarity": 0.6301
+    },
+    {
+      "first": "chen_youliang_prime",
+      "second": "lan_yu_prime",
+      "similarity": 0.6293
+    },
+    {
+      "first": "qi_tai_prime",
+      "second": "wang_shouren_general",
+      "similarity": 0.6276
+    },
+    {
+      "first": "fu_youde_prime",
+      "second": "zhu_qizhen_restored",
+      "similarity": 0.6272
+    },
+    {
+      "first": "chang_yuchun_prime",
+      "second": "zhu_gaoxu_rebel",
+      "similarity": 0.6169
+    },
+    {
+      "first": "liu_qiu_prime",
+      "second": "zhang_yu_prime",
+      "similarity": 0.6149
+    },
+    {
+      "first": "fang_xiaoru_prime",
+      "second": "ma_shun_prime",
+      "similarity": 0.6124
+    },
+    {
+      "first": "fang_xiaoru_prime",
+      "second": "yang_shen_prime",
+      "similarity": 0.6096
+    },
+    {
+      "first": "huai_en_prime",
+      "second": "zhang_cong_prime",
+      "similarity": 0.6077
+    },
+    {
+      "first": "zhao_wenhua_prime",
+      "second": "zhu_zhanji_prince",
+      "similarity": 0.6056
+    },
+    {
+      "first": "fang_xiaoru_prime",
+      "second": "zhu_yuanzhang_emperor",
+      "similarity": 0.6052
+    },
+    {
+      "first": "fang_xiaoru_prime",
+      "second": "zhu_yuanzhang_elder",
+      "similarity": 0.6045
+    },
+    {
+      "first": "zhu_yuanzhang_elder",
+      "second": "zhu_yuanzhang_emperor",
+      "similarity": 0.6019
+    },
+    {
+      "first": "ma_shun_prime",
+      "second": "xia_yuanji_prime",
+      "similarity": 0.6016
+    },
+    {
+      "first": "fu_youde_prime",
+      "second": "ye_xian_prime",
+      "similarity": 0.6007
+    },
+    {
+      "first": "huai_en_prime",
+      "second": "zhu_yuanzhang_emperor",
+      "similarity": 0.5998
+    },
+    {
+      "first": "chang_yuchun_prime",
+      "second": "lan_yu_prime",
+      "similarity": 0.5948
+    },
+    {
+      "first": "huo_tao_prime",
+      "second": "yang_xian_prime",
+      "similarity": 0.5927
+    },
+    {
+      "first": "hu_weiyong_prime",
+      "second": "shang_ming_prime",
+      "similarity": 0.588
+    },
+    {
+      "first": "zhu_houcong_emperor",
+      "second": "zhu_houzhao_general",
+      "similarity": 0.5866
+    },
+    {
+      "first": "gui_e_prime",
+      "second": "zhang_cong_prime",
+      "similarity": 0.5854
+    },
+    {
+      "first": "fang_xiaoru_prime",
+      "second": "fu_youde_prime",
+      "similarity": 0.5843
+    },
+    {
+      "first": "tang_yin_prime",
+      "second": "zhu_houcong_young",
+      "similarity": 0.5834
+    },
+    {
+      "first": "fang_xiaoru_prime",
+      "second": "yan_song_minister",
+      "similarity": 0.5825
+    },
+    {
+      "first": "han_yong_prime",
+      "second": "zhu_neng_prime",
+      "similarity": 0.5819
+    },
+    {
+      "first": "lan_yu_prime",
+      "second": "zhu_gaoxu_rebel",
+      "similarity": 0.5816
     }
   ],
   "top_figure_pairs": [
     {
-      "first": "zhu_jianshen_elder",
-      "second": "zhu_jianshen_emperor",
-      "similarity": 0.8571
+      "first": "li_xian_prime",
+      "second": "zhang_dingbian_prime",
+      "similarity": 0.7445
     },
     {
-      "first": "zhang_shicheng_prime",
+      "first": "zhang_dingbian_prime",
       "second": "zhu_jianshen_elder",
-      "similarity": 0.7701
-    },
-    {
-      "first": "yang_tinghe_prime",
-      "second": "zhu_jianshen_elder",
-      "similarity": 0.7565
-    },
-    {
-      "first": "hu_zongxian_prime",
-      "second": "zeng_xian_prime",
-      "similarity": 0.7443
-    },
-    {
-      "first": "yang_tinghe_prime",
-      "second": "zhang_shicheng_prime",
-      "similarity": 0.7246
-    },
-    {
-      "first": "wang_yue_prime",
-      "second": "zhu_jianshen_elder",
-      "similarity": 0.7151
-    },
-    {
-      "first": "yuan_shundi_prime",
-      "second": "zhang_shicheng_prime",
-      "similarity": 0.7112
-    },
-    {
-      "first": "wan_guifei_prime",
-      "second": "yang_tinghe_prime",
-      "similarity": 0.7058
-    },
-    {
-      "first": "wan_guifei_prime",
-      "second": "zhu_jianshen_elder",
-      "similarity": 0.7028
-    },
-    {
-      "first": "jiao_fang_prime",
-      "second": "liu_qiu_prime",
-      "similarity": 0.6996
-    },
-    {
-      "first": "wang_hua_prime",
-      "second": "xu_youzhen_prime",
-      "similarity": 0.6991
+      "similarity": 0.7173
     },
     {
       "first": "lu_bing_prime",
@@ -404,19 +384,9 @@
       "similarity": 0.6958
     },
     {
-      "first": "yuan_bin_prime",
-      "second": "zhang_shicheng_prime",
-      "similarity": 0.6927
-    },
-    {
-      "first": "zhang_shicheng_prime",
-      "second": "zhu_jianshen_emperor",
-      "similarity": 0.6906
-    },
-    {
-      "first": "yang_tinghe_prime",
-      "second": "zhu_jianshen_emperor",
-      "similarity": 0.6899
+      "first": "li_shizhen_prime",
+      "second": "zhu_qiyu_emperor",
+      "similarity": 0.6952
     },
     {
       "first": "shen_lian_prime",
@@ -424,767 +394,186 @@
       "similarity": 0.6893
     },
     {
-      "first": "ye_xian_prime",
-      "second": "zhu_houcong_emperor",
-      "similarity": 0.6861
-    },
-    {
-      "first": "yuan_bin_prime",
-      "second": "yuan_shundi_prime",
-      "similarity": 0.6811
-    },
-    {
-      "first": "feng_sheng_prime",
-      "second": "zhu_gaoxu_rebel",
-      "similarity": 0.6779
-    },
-    {
-      "first": "yuan_shundi_prime",
+      "first": "li_xian_prime",
       "second": "zhu_jianshen_elder",
-      "similarity": 0.6728
+      "similarity": 0.6845
     },
     {
-      "first": "wan_guifei_prime",
-      "second": "zhang_shicheng_prime",
-      "similarity": 0.6685
+      "first": "chang_yuchun_prime",
+      "second": "li_xian_prime",
+      "similarity": 0.6809
     },
     {
-      "first": "yang_tinghe_prime",
-      "second": "zhu_houcong_emperor",
-      "similarity": 0.6624
+      "first": "li_xian_prime",
+      "second": "xu_huizu_prime",
+      "similarity": 0.6794
+    },
+    {
+      "first": "wang_zhen_prime",
+      "second": "zhang_yong_prime",
+      "similarity": 0.672
     },
     {
       "first": "li_dongyang_prime",
-      "second": "xu_youzhen_prime",
-      "similarity": 0.6605
+      "second": "xia_yuanji_prime",
+      "similarity": 0.6704
     },
     {
       "first": "liu_ji_prime",
+      "second": "zhang_yong_prime",
+      "similarity": 0.6703
+    },
+    {
+      "first": "chang_yuchun_prime",
+      "second": "zhang_dingbian_prime",
+      "similarity": 0.6654
+    },
+    {
+      "first": "li_shizhen_prime",
+      "second": "wang_hua_prime",
+      "similarity": 0.665
+    },
+    {
+      "first": "xu_youzhen_prime",
+      "second": "yang_tinghe_prime",
+      "similarity": 0.6605
+    },
+    {
+      "first": "jiao_fang_prime",
+      "second": "wang_ao_prime",
+      "similarity": 0.6603
+    },
+    {
+      "first": "li_shizhen_prime",
+      "second": "xu_youzhen_prime",
+      "similarity": 0.6583
+    },
+    {
+      "first": "wang_zhen_prime",
       "second": "zhu_qiyu_emperor",
+      "similarity": 0.6576
+    },
+    {
+      "first": "jiao_fang_prime",
+      "second": "yan_song_minister",
+      "similarity": 0.6562
+    },
+    {
+      "first": "yang_pu_prime",
+      "second": "zhang_jing_prime",
+      "similarity": 0.6558
+    },
+    {
+      "first": "ji_gang_prime",
+      "second": "jiao_fang_prime",
       "similarity": 0.6553
     },
     {
-      "first": "zhang_shicheng_prime",
+      "first": "sun_sui_prime",
+      "second": "wang_zhen_prime",
+      "similarity": 0.6535
+    },
+    {
+      "first": "xia_yuanji_prime",
+      "second": "yao_guangxiao_prime",
+      "similarity": 0.6511
+    },
+    {
+      "first": "jiao_fang_prime",
+      "second": "li_dongyang_prime",
+      "similarity": 0.6492
+    },
+    {
+      "first": "qian_ning_prime",
+      "second": "wang_zhen_prime",
+      "similarity": 0.6475
+    },
+    {
+      "first": "yang_jisheng_prime",
+      "second": "zeng_xian_prime",
+      "similarity": 0.6466
+    },
+    {
+      "first": "chang_yuchun_prime",
+      "second": "xu_huizu_prime",
+      "similarity": 0.6452
+    },
+    {
+      "first": "lu_bing_prime",
+      "second": "yang_jisheng_prime",
+      "similarity": 0.6449
+    },
+    {
+      "first": "li_dongyang_prime",
+      "second": "yao_guangxiao_prime",
+      "similarity": 0.6445
+    },
+    {
+      "first": "zhang_dingbian_prime",
       "second": "zhu_houcong_emperor",
-      "similarity": 0.6532
+      "similarity": 0.6435
+    },
+    {
+      "first": "liu_ji_prime",
+      "second": "xu_youzhen_prime",
+      "similarity": 0.6426
     }
   ],
-  "face_review": [
-    {
-      "name": "zhu_gaochi_prime",
-      "kind": "figure",
-      "issue": "low_confidence_or_no_face"
-    },
-    {
-      "name": "zhu_qizhen_young_emperor",
-      "kind": "figure",
-      "issue": "low_confidence_or_no_face"
-    },
-    {
-      "name": "zhang_zhong_prime",
-      "kind": "head",
-      "issue": "low_confidence_or_no_face"
-    },
-    {
-      "name": "xingxian_wang_prime",
-      "kind": "head",
-      "issue": "low_confidence_or_no_face"
-    }
-  ],
-  "composition_review": [
-    {
-      "name": "zhu_yuanzhang_monk",
-      "reasons": [
-        "bottom_edge_contact",
-        "large_head_ratio"
-      ],
-      "height_ratio": 1.0,
-      "top_margin": 0,
-      "bottom_margin": 0,
-      "face_to_body_height_ratio": 0.369,
-      "coverage": 0.8582
-    },
-    {
-      "name": "zhu_yuanzhang_emperor",
-      "reasons": [
-        "bottom_edge_contact"
-      ],
-      "height_ratio": 1.0,
-      "top_margin": 0,
-      "bottom_margin": 0,
-      "face_to_body_height_ratio": 0.1427,
-      "coverage": 0.9386
-    },
-    {
-      "name": "zhu_yuanzhang_elder",
-      "reasons": [
-        "bottom_edge_contact"
-      ],
-      "height_ratio": 1.0,
-      "top_margin": 0,
-      "bottom_margin": 0,
-      "face_to_body_height_ratio": 0.3388,
-      "coverage": 0.6553
-    },
-    {
-      "name": "chang_yuchun_prime",
-      "reasons": [
-        "bottom_edge_contact"
-      ],
-      "height_ratio": 0.9673,
-      "top_margin": 44,
-      "bottom_margin": 0,
-      "face_to_body_height_ratio": 0.0911,
-      "coverage": 0.531
-    },
-    {
-      "name": "hu_weiyong_prime",
-      "reasons": [
-        "bottom_edge_contact"
-      ],
-      "height_ratio": 1.0,
-      "top_margin": 0,
-      "bottom_margin": 0,
-      "face_to_body_height_ratio": 0.2743,
-      "coverage": 0.6679
-    },
-    {
-      "name": "zhu_biao_prime",
-      "reasons": [
-        "bottom_edge_contact"
-      ],
-      "height_ratio": 0.9665,
-      "top_margin": 44,
-      "bottom_margin": 1,
-      "face_to_body_height_ratio": 0.3031,
-      "coverage": 0.4844
-    },
-    {
-      "name": "lan_yu_prime",
-      "reasons": [
-        "bottom_edge_contact"
-      ],
-      "height_ratio": 0.9903,
-      "top_margin": 13,
-      "bottom_margin": 0,
-      "face_to_body_height_ratio": 0.0545,
-      "coverage": 0.4341
-    },
-    {
-      "name": "feng_sheng_prime",
-      "reasons": [
-        "bottom_edge_contact"
-      ],
-      "height_ratio": 1.0,
-      "top_margin": 0,
-      "bottom_margin": 0,
-      "face_to_body_height_ratio": 0.1134,
-      "coverage": 0.7814
-    },
-    {
-      "name": "xu_shouhui_prime",
-      "reasons": [
-        "bottom_edge_contact"
-      ],
-      "height_ratio": 0.9993,
-      "top_margin": 0,
-      "bottom_margin": 1,
-      "face_to_body_height_ratio": 0.2544,
-      "coverage": 0.491
-    },
-    {
-      "name": "zhang_shicheng_prime",
-      "reasons": [
-        "bottom_edge_contact"
-      ],
-      "height_ratio": 0.9993,
-      "top_margin": 0,
-      "bottom_margin": 1,
-      "face_to_body_height_ratio": 0.1476,
-      "coverage": 0.7634
-    },
-    {
-      "name": "wang_baobao_prime",
-      "reasons": [
-        "bottom_edge_contact"
-      ],
-      "height_ratio": 0.9293,
-      "top_margin": 95,
-      "bottom_margin": 0,
-      "face_to_body_height_ratio": 0.0822,
-      "coverage": 0.7389
-    },
-    {
-      "name": "zhang_dingbian_prime",
-      "reasons": [
-        "bottom_edge_contact"
-      ],
-      "height_ratio": 0.9048,
-      "top_margin": 128,
-      "bottom_margin": 0,
-      "face_to_body_height_ratio": 0.1572,
-      "coverage": 0.5449
-    },
-    {
-      "name": "han_lin_er_prime",
-      "reasons": [
-        "bottom_edge_contact"
-      ],
-      "height_ratio": 1.0,
-      "top_margin": 0,
-      "bottom_margin": 0,
-      "face_to_body_height_ratio": 0.1102,
-      "coverage": 0.5407
-    },
-    {
-      "name": "huang_zicheng_prime",
-      "reasons": [
-        "bottom_edge_contact"
-      ],
-      "height_ratio": 0.9955,
-      "top_margin": 6,
-      "bottom_margin": 0,
-      "face_to_body_height_ratio": 0.2702,
-      "coverage": 0.4921
-    },
-    {
-      "name": "zhu_di_elder",
-      "reasons": [
-        "bottom_edge_contact"
-      ],
-      "height_ratio": 1.0,
-      "top_margin": 0,
-      "bottom_margin": 0,
-      "face_to_body_height_ratio": 0.0705,
-      "coverage": 0.3897
-    },
-    {
-      "name": "zhu_gaoxu_prince",
-      "reasons": [
-        "bottom_edge_contact"
-      ],
-      "height_ratio": 1.0,
-      "top_margin": 0,
-      "bottom_margin": 0,
-      "face_to_body_height_ratio": 0.1149,
-      "coverage": 0.9657
-    },
-    {
-      "name": "zhu_gaoxu_rebel",
-      "reasons": [
-        "bottom_edge_contact"
-      ],
-      "height_ratio": 0.9896,
-      "top_margin": 13,
-      "bottom_margin": 1,
-      "face_to_body_height_ratio": 0.1102,
-      "coverage": 0.5879
-    },
-    {
-      "name": "xie_jin_prime",
-      "reasons": [
-        "large_head_ratio"
-      ],
-      "height_ratio": 0.933,
-      "top_margin": 80,
-      "bottom_margin": 10,
-      "face_to_body_height_ratio": 0.3919,
-      "coverage": 0.5799
-    },
-    {
-      "name": "zhang_yu_prime",
-      "reasons": [
-        "bottom_edge_contact"
-      ],
-      "height_ratio": 0.9784,
-      "top_margin": 29,
-      "bottom_margin": 0,
-      "face_to_body_height_ratio": 0.1003,
-      "coverage": 0.5984
-    },
-    {
-      "name": "ji_gang_prime",
-      "reasons": [
-        "bottom_edge_contact"
-      ],
-      "height_ratio": 0.9673,
-      "top_margin": 44,
-      "bottom_margin": 0,
-      "face_to_body_height_ratio": 0.1937,
-      "coverage": 0.3383
-    },
-    {
-      "name": "xia_yuanji_prime",
-      "reasons": [
-        "large_head_ratio"
-      ],
-      "height_ratio": 0.9598,
-      "top_margin": 44,
-      "bottom_margin": 10,
-      "face_to_body_height_ratio": 0.3644,
-      "coverage": 0.5069
-    },
-    {
-      "name": "chen_zuyi_prime",
-      "reasons": [
-        "bottom_edge_contact"
-      ],
-      "height_ratio": 0.994,
-      "top_margin": 8,
-      "bottom_margin": 0,
-      "face_to_body_height_ratio": 0.158,
-      "coverage": 0.903
-    },
-    {
-      "name": "zhu_zhanji_emperor",
-      "reasons": [
-        "bottom_edge_contact"
-      ],
-      "height_ratio": 0.9821,
-      "top_margin": 24,
-      "bottom_margin": 0,
-      "face_to_body_height_ratio": 0.2383,
-      "coverage": 0.5226
-    },
-    {
-      "name": "yang_shiqi_prime",
-      "reasons": [
-        "bottom_edge_contact"
-      ],
-      "height_ratio": 0.9963,
-      "top_margin": 5,
-      "bottom_margin": 0,
-      "face_to_body_height_ratio": 0.2989,
-      "coverage": 0.7015
-    },
-    {
-      "name": "yang_rong_prime",
-      "reasons": [
-        "bottom_edge_contact"
-      ],
-      "height_ratio": 0.9464,
-      "top_margin": 72,
-      "bottom_margin": 0,
-      "face_to_body_height_ratio": 0.1812,
-      "coverage": 0.4354
-    },
-    {
-      "name": "hu_guang_prime",
-      "reasons": [
-        "bottom_edge_contact"
-      ],
-      "height_ratio": 0.9844,
-      "top_margin": 21,
-      "bottom_margin": 0,
-      "face_to_body_height_ratio": 0.1383,
-      "coverage": 0.2952
-    },
-    {
-      "name": "zhang_fu_prime",
-      "reasons": [
-        "bottom_edge_contact"
-      ],
-      "height_ratio": 1.0,
-      "top_margin": 0,
-      "bottom_margin": 0,
-      "face_to_body_height_ratio": 0.0973,
-      "coverage": 0.8905
-    },
-    {
-      "name": "sun_taihou_prime",
-      "reasons": [
-        "bottom_edge_contact"
-      ],
-      "height_ratio": 0.9568,
-      "top_margin": 58,
-      "bottom_margin": 0,
-      "face_to_body_height_ratio": 0.1658,
-      "coverage": 0.5618
-    },
-    {
-      "name": "zhu_qizhen_restored",
-      "reasons": [
-        "bottom_edge_contact"
-      ],
-      "height_ratio": 0.9955,
-      "top_margin": 6,
-      "bottom_margin": 0,
-      "face_to_body_height_ratio": 0.2454,
-      "coverage": 0.4669
-    },
-    {
-      "name": "zhu_qiyu_emperor",
-      "reasons": [
-        "bottom_edge_contact"
-      ],
-      "height_ratio": 0.9836,
-      "top_margin": 22,
-      "bottom_margin": 0,
-      "face_to_body_height_ratio": 0.3273,
-      "coverage": 0.5877
-    },
-    {
-      "name": "yu_qian_prime",
-      "reasons": [
-        "bottom_edge_contact"
-      ],
-      "height_ratio": 0.9509,
-      "top_margin": 66,
-      "bottom_margin": 0,
-      "face_to_body_height_ratio": 0.3222,
-      "coverage": 0.5983
-    },
-    {
-      "name": "shi_heng_prime",
-      "reasons": [
-        "bottom_edge_contact"
-      ],
-      "height_ratio": 0.9769,
-      "top_margin": 31,
-      "bottom_margin": 0,
-      "face_to_body_height_ratio": 0.1032,
-      "coverage": 0.8438
-    },
-    {
-      "name": "xu_youzhen_prime",
-      "reasons": [
-        "bottom_edge_contact"
-      ],
-      "height_ratio": 1.0,
-      "top_margin": 0,
-      "bottom_margin": 0,
-      "face_to_body_height_ratio": 0.2397,
-      "coverage": 0.971
-    },
-    {
-      "name": "wang_zhi_eunuch_prime",
-      "reasons": [
-        "bottom_edge_contact"
-      ],
-      "height_ratio": 0.9628,
-      "top_margin": 50,
-      "bottom_margin": 0,
-      "face_to_body_height_ratio": 0.1791,
-      "coverage": 0.3971
-    },
-    {
-      "name": "shang_ming_prime",
-      "reasons": [
-        "bottom_edge_contact"
-      ],
-      "height_ratio": 0.9754,
-      "top_margin": 33,
-      "bottom_margin": 0,
-      "face_to_body_height_ratio": 0.153,
-      "coverage": 0.4445
-    },
-    {
-      "name": "wan_guifei_prime",
-      "reasons": [
-        "bottom_edge_contact"
-      ],
-      "height_ratio": 0.9754,
-      "top_margin": 33,
-      "bottom_margin": 0,
-      "face_to_body_height_ratio": 0.0853,
-      "coverage": 0.5821
-    },
-    {
-      "name": "huai_en_prime",
-      "reasons": [
-        "bottom_edge_contact"
-      ],
-      "height_ratio": 0.9107,
-      "top_margin": 120,
-      "bottom_margin": 0,
-      "face_to_body_height_ratio": 0.1311,
-      "coverage": 0.3127
-    },
-    {
-      "name": "ma_shun_prime",
-      "reasons": [
-        "bottom_edge_contact"
-      ],
-      "height_ratio": 0.9814,
-      "top_margin": 25,
-      "bottom_margin": 0,
-      "face_to_body_height_ratio": 0.2263,
-      "coverage": 0.4017
-    },
-    {
-      "name": "shang_lu_prime",
-      "reasons": [
-        "large_head_ratio"
-      ],
-      "height_ratio": 0.9978,
-      "top_margin": 0,
-      "bottom_margin": 3,
-      "face_to_body_height_ratio": 0.3425,
-      "coverage": 0.4143
-    },
-    {
-      "name": "han_yong_prime",
-      "reasons": [
-        "bottom_edge_contact"
-      ],
-      "height_ratio": 0.9182,
-      "top_margin": 110,
-      "bottom_margin": 0,
-      "face_to_body_height_ratio": 0.229,
-      "coverage": 0.3502
-    },
-    {
-      "name": "liu_qiu_prime",
-      "reasons": [
-        "bottom_edge_contact"
-      ],
-      "height_ratio": 0.9621,
-      "top_margin": 51,
-      "bottom_margin": 0,
-      "face_to_body_height_ratio": 0.2528,
-      "coverage": 0.367
-    },
-    {
-      "name": "liu_jin_prime",
-      "reasons": [
-        "bottom_edge_contact"
-      ],
-      "height_ratio": 0.997,
-      "top_margin": 3,
-      "bottom_margin": 1,
-      "face_to_body_height_ratio": 0.1875,
-      "coverage": 0.4054
-    },
-    {
-      "name": "zhang_yong_prime",
-      "reasons": [
-        "bottom_edge_contact"
-      ],
-      "height_ratio": 1.0,
-      "top_margin": 0,
-      "bottom_margin": 0,
-      "face_to_body_height_ratio": 0.2867,
-      "coverage": 0.6102
-    },
-    {
-      "name": "zhu_houzhao_emperor",
-      "reasons": [
-        "bottom_edge_contact"
-      ],
-      "height_ratio": 1.0,
-      "top_margin": 0,
-      "bottom_margin": 0,
-      "face_to_body_height_ratio": 0.3061,
-      "coverage": 0.5195
-    },
-    {
-      "name": "zhu_houzhao_general",
-      "reasons": [
-        "large_head_ratio"
-      ],
-      "height_ratio": 0.9702,
-      "top_margin": 30,
-      "bottom_margin": 10,
-      "face_to_body_height_ratio": 0.362,
-      "coverage": 0.4802
-    },
-    {
-      "name": "gu_dayong_prime",
-      "reasons": [
-        "large_head_ratio"
-      ],
-      "height_ratio": 0.9278,
-      "top_margin": 88,
-      "bottom_margin": 9,
-      "face_to_body_height_ratio": 0.3884,
-      "coverage": 0.592
-    },
-    {
-      "name": "wang_qiong_prime",
-      "reasons": [
-        "bottom_edge_contact"
-      ],
-      "height_ratio": 1.0,
-      "top_margin": 0,
-      "bottom_margin": 0,
-      "face_to_body_height_ratio": 0.1406,
-      "coverage": 0.8622
-    },
-    {
-      "name": "yang_yiqing_prime",
-      "reasons": [
-        "large_head_ratio"
-      ],
-      "height_ratio": 0.9695,
-      "top_margin": 31,
-      "bottom_margin": 10,
-      "face_to_body_height_ratio": 0.3646,
-      "coverage": 0.6136
-    },
-    {
-      "name": "sun_sui_prime",
-      "reasons": [
-        "bottom_edge_contact"
-      ],
-      "height_ratio": 0.8743,
-      "top_margin": 168,
-      "bottom_margin": 1,
-      "face_to_body_height_ratio": 0.1244,
-      "coverage": 0.2896
-    },
-    {
-      "name": "wang_hua_prime",
-      "reasons": [
-        "bottom_edge_contact",
-        "large_head_ratio"
-      ],
-      "height_ratio": 0.9561,
-      "top_margin": 59,
-      "bottom_margin": 0,
-      "face_to_body_height_ratio": 0.3415,
-      "coverage": 0.7675
-    },
-    {
-      "name": "xingxian_wang_prime",
-      "reasons": [
-        "bottom_edge_contact"
-      ],
-      "height_ratio": 0.9747,
-      "top_margin": 34,
-      "bottom_margin": 0,
-      "face_to_body_height_ratio": 0.1169,
-      "coverage": 0.3792
-    },
-    {
-      "name": "gui_e_prime",
-      "reasons": [
-        "bottom_edge_contact",
-        "large_head_ratio"
-      ],
-      "height_ratio": 0.9777,
-      "top_margin": 30,
-      "bottom_margin": 0,
-      "face_to_body_height_ratio": 0.413,
-      "coverage": 0.6105
-    },
-    {
-      "name": "xia_yan_prime",
-      "reasons": [
-        "bottom_edge_contact"
-      ],
-      "height_ratio": 0.9918,
-      "top_margin": 11,
-      "bottom_margin": 0,
-      "face_to_body_height_ratio": 0.2692,
-      "coverage": 0.4131
-    },
-    {
-      "name": "yan_song_minister",
-      "reasons": [
-        "bottom_edge_contact"
-      ],
-      "height_ratio": 0.997,
-      "top_margin": 3,
-      "bottom_margin": 1,
-      "face_to_body_height_ratio": 0.2631,
-      "coverage": 0.4687
-    },
-    {
-      "name": "guo_xun_prime",
-      "reasons": [
-        "bottom_edge_contact"
-      ],
-      "height_ratio": 0.9643,
-      "top_margin": 48,
-      "bottom_margin": 0,
-      "face_to_body_height_ratio": 0.285,
-      "coverage": 0.6801
-    },
-    {
-      "name": "yang_shen_prime",
-      "reasons": [
-        "bottom_edge_contact",
-        "large_head_ratio"
-      ],
-      "height_ratio": 0.9226,
-      "top_margin": 104,
-      "bottom_margin": 0,
-      "face_to_body_height_ratio": 0.4168,
-      "coverage": 0.3771
-    },
-    {
-      "name": "xi_shu_prime",
-      "reasons": [
-        "bottom_edge_contact"
-      ],
-      "height_ratio": 0.9911,
-      "top_margin": 10,
-      "bottom_margin": 2,
-      "face_to_body_height_ratio": 0.1321,
-      "coverage": 0.4792
-    }
-  ],
+  "face_review": [],
+  "composition_review": [],
   "image_qa_problems": [],
   "records": [
     {
       "name": "zhu_yuanzhang_monk",
       "role_id": "zhu_yuanzhang",
       "stage_id": "monk",
-      "head_faces": 1,
+      "head_faces": 2,
       "figure_faces": 3,
-      "stage_similarity": 0.2403,
-      "head_score": 0.9121,
-      "figure_score": 0.8413,
-      "height_ratio": 1.0,
-      "top_margin": 0,
-      "bottom_margin": 0,
-      "coverage": 0.8582,
-      "face_to_body_height_ratio": 0.369
+      "stage_similarity": 0.4231,
+      "height_ratio": 0.8951,
+      "top_margin": 86,
+      "bottom_margin": 55,
+      "coverage": 0.4636,
+      "width_ratio": 0.918
     },
     {
       "name": "zhu_yuanzhang_rebel",
       "role_id": "zhu_yuanzhang",
       "stage_id": "rebel",
-      "head_faces": 1,
+      "head_faces": 3,
       "figure_faces": 2,
-      "stage_similarity": 0.3073,
-      "head_score": 0.9303,
-      "figure_score": 0.9093,
+      "stage_similarity": 0.4669,
       "height_ratio": 0.9695,
       "top_margin": 31,
       "bottom_margin": 10,
       "coverage": 0.4652,
-      "face_to_body_height_ratio": 0.2467
+      "width_ratio": 0.9896
     },
     {
       "name": "zhu_yuanzhang_emperor",
       "role_id": "zhu_yuanzhang",
       "stage_id": "emperor",
       "head_faces": 1,
-      "figure_faces": 2,
-      "stage_similarity": 0.2104,
-      "head_score": 0.3429,
-      "figure_score": 0.8132,
-      "height_ratio": 1.0,
-      "top_margin": 0,
-      "bottom_margin": 0,
-      "coverage": 0.9386,
-      "face_to_body_height_ratio": 0.1427
+      "figure_faces": 1,
+      "stage_similarity": 0.604,
+      "height_ratio": 0.8973,
+      "top_margin": 83,
+      "bottom_margin": 55,
+      "coverage": 0.3909,
+      "width_ratio": 0.8398
     },
     {
       "name": "zhu_yuanzhang_elder",
       "role_id": "zhu_yuanzhang",
       "stage_id": "elder",
       "head_faces": 1,
-      "figure_faces": 4,
-      "stage_similarity": 0.4573,
-      "head_score": 0.8828,
-      "figure_score": 0.9031,
-      "height_ratio": 1.0,
-      "top_margin": 0,
-      "bottom_margin": 0,
-      "coverage": 0.6553,
-      "face_to_body_height_ratio": 0.3388
+      "figure_faces": 3,
+      "stage_similarity": 0.5305,
+      "height_ratio": 0.9129,
+      "top_margin": 62,
+      "bottom_margin": 55,
+      "coverage": 0.4238,
+      "width_ratio": 0.918
     },
     {
       "name": "ma_huanghou_prime",
@@ -1193,13 +582,11 @@
       "head_faces": 1,
       "figure_faces": 1,
       "stage_similarity": 0.3303,
-      "head_score": 0.9278,
-      "figure_score": 0.9271,
       "height_ratio": 0.9323,
       "top_margin": 81,
       "bottom_margin": 10,
       "coverage": 0.326,
-      "face_to_body_height_ratio": 0.2286
+      "width_ratio": 0.8112
     },
     {
       "name": "guo_zixing_prime",
@@ -1208,58 +595,50 @@
       "head_faces": 2,
       "figure_faces": 2,
       "stage_similarity": 0.4168,
-      "head_score": 0.8279,
-      "figure_score": 0.9123,
       "height_ratio": 0.9576,
       "top_margin": 47,
       "bottom_margin": 10,
       "coverage": 0.4617,
-      "face_to_body_height_ratio": 0.1453
+      "width_ratio": 0.8841
     },
     {
       "name": "xu_da_prime",
       "role_id": "xu_da",
       "stage_id": "prime",
       "head_faces": 1,
-      "figure_faces": 1,
-      "stage_similarity": 0.1316,
-      "head_score": 0.907,
-      "figure_score": 0.9239,
-      "height_ratio": 0.9412,
-      "top_margin": 69,
+      "figure_faces": 4,
+      "stage_similarity": 0.3365,
+      "height_ratio": 0.9807,
+      "top_margin": 16,
       "bottom_margin": 10,
-      "coverage": 0.3773,
-      "face_to_body_height_ratio": 0.123
+      "coverage": 0.362,
+      "width_ratio": 0.9245
     },
     {
       "name": "chang_yuchun_prime",
       "role_id": "chang_yuchun",
       "stage_id": "prime",
       "head_faces": 1,
-      "figure_faces": 2,
-      "stage_similarity": 0.0771,
-      "head_score": 0.7769,
-      "figure_score": 0.4459,
-      "height_ratio": 0.9673,
-      "top_margin": 44,
-      "bottom_margin": 0,
-      "coverage": 0.531,
-      "face_to_body_height_ratio": 0.0911
+      "figure_faces": 3,
+      "stage_similarity": 0.0944,
+      "height_ratio": 0.8914,
+      "top_margin": 91,
+      "bottom_margin": 55,
+      "coverage": 0.466,
+      "width_ratio": 0.9023
     },
     {
       "name": "li_shanzhang_prime",
       "role_id": "li_shanzhang",
       "stage_id": "prime",
       "head_faces": 1,
-      "figure_faces": 1,
-      "stage_similarity": 0.2624,
-      "head_score": 0.901,
-      "figure_score": 0.9197,
-      "height_ratio": 0.9405,
-      "top_margin": 70,
-      "bottom_margin": 10,
-      "coverage": 0.3362,
-      "face_to_body_height_ratio": 0.1157
+      "figure_faces": 2,
+      "stage_similarity": 0.5747,
+      "height_ratio": 0.8676,
+      "top_margin": 123,
+      "bottom_margin": 55,
+      "coverage": 0.342,
+      "width_ratio": 0.918
     },
     {
       "name": "liu_ji_prime",
@@ -1268,13 +647,11 @@
       "head_faces": 1,
       "figure_faces": 1,
       "stage_similarity": 0.398,
-      "head_score": 0.8237,
-      "figure_score": 0.9163,
       "height_ratio": 0.9673,
       "top_margin": 34,
       "bottom_margin": 10,
       "coverage": 0.3256,
-      "face_to_body_height_ratio": 0.1623
+      "width_ratio": 0.9766
     },
     {
       "name": "hu_weiyong_prime",
@@ -1282,14 +659,12 @@
       "stage_id": "prime",
       "head_faces": 1,
       "figure_faces": 1,
-      "stage_similarity": 0.2932,
-      "head_score": 0.927,
-      "figure_score": 0.8821,
-      "height_ratio": 1.0,
-      "top_margin": 0,
-      "bottom_margin": 0,
-      "coverage": 0.6679,
-      "face_to_body_height_ratio": 0.2743
+      "stage_similarity": 0.4849,
+      "height_ratio": 0.9635,
+      "top_margin": 39,
+      "bottom_margin": 10,
+      "coverage": 0.4224,
+      "width_ratio": 0.9753
     },
     {
       "name": "yang_xian_prime",
@@ -1298,13 +673,11 @@
       "head_faces": 2,
       "figure_faces": 1,
       "stage_similarity": 0.2852,
-      "head_score": 0.8537,
-      "figure_score": 0.9194,
       "height_ratio": 0.9487,
       "top_margin": 59,
       "bottom_margin": 10,
       "coverage": 0.3551,
-      "face_to_body_height_ratio": 0.2124
+      "width_ratio": 0.7513
     },
     {
       "name": "zhu_biao_prime",
@@ -1312,74 +685,64 @@
       "stage_id": "prime",
       "head_faces": 1,
       "figure_faces": 1,
-      "stage_similarity": 0.1509,
-      "head_score": 0.5896,
-      "figure_score": 0.9034,
-      "height_ratio": 0.9665,
-      "top_margin": 44,
-      "bottom_margin": 1,
-      "coverage": 0.4844,
-      "face_to_body_height_ratio": 0.3031
+      "stage_similarity": 0.3081,
+      "height_ratio": 0.9903,
+      "top_margin": 3,
+      "bottom_margin": 10,
+      "coverage": 0.3014,
+      "width_ratio": 0.9557
     },
     {
       "name": "zhu_wenzheng_prime",
       "role_id": "zhu_wenzheng",
       "stage_id": "prime",
       "head_faces": 1,
-      "figure_faces": 2,
-      "stage_similarity": 0.0572,
-      "head_score": 0.8907,
-      "figure_score": 0.93,
-      "height_ratio": 0.9591,
-      "top_margin": 45,
-      "bottom_margin": 10,
-      "coverage": 0.84,
-      "face_to_body_height_ratio": 0.126
+      "figure_faces": 1,
+      "stage_similarity": -0.0097,
+      "height_ratio": 0.9107,
+      "top_margin": 112,
+      "bottom_margin": 8,
+      "coverage": 0.5115,
+      "width_ratio": 0.9805
     },
     {
       "name": "zhu_liangzu_prime",
       "role_id": "zhu_liangzu",
       "stage_id": "prime",
       "head_faces": 2,
-      "figure_faces": 3,
-      "stage_similarity": 0.1468,
-      "head_score": 0.893,
-      "figure_score": 0.6635,
-      "height_ratio": 0.9844,
-      "top_margin": 13,
-      "bottom_margin": 8,
-      "coverage": 0.7994,
-      "face_to_body_height_ratio": 0.0856
+      "figure_faces": 1,
+      "stage_similarity": 0.3201,
+      "height_ratio": 0.9695,
+      "top_margin": 32,
+      "bottom_margin": 9,
+      "coverage": 0.4435,
+      "width_ratio": 0.9818
     },
     {
       "name": "lan_yu_prime",
       "role_id": "lan_yu",
       "stage_id": "prime",
-      "head_faces": 1,
-      "figure_faces": 2,
-      "stage_similarity": 0.0873,
-      "head_score": 0.8992,
-      "figure_score": 0.3254,
-      "height_ratio": 0.9903,
-      "top_margin": 13,
-      "bottom_margin": 0,
-      "coverage": 0.4341,
-      "face_to_body_height_ratio": 0.0545
+      "head_faces": 2,
+      "figure_faces": 1,
+      "stage_similarity": 0.2191,
+      "height_ratio": 0.9896,
+      "top_margin": 6,
+      "bottom_margin": 8,
+      "coverage": 0.482,
+      "width_ratio": 0.9674
     },
     {
       "name": "fu_youde_prime",
       "role_id": "fu_youde",
       "stage_id": "prime",
       "head_faces": 1,
-      "figure_faces": 2,
-      "stage_similarity": 0.2634,
-      "head_score": 0.9042,
-      "figure_score": 0.8668,
-      "height_ratio": 0.974,
-      "top_margin": 25,
-      "bottom_margin": 10,
-      "coverage": 0.6026,
-      "face_to_body_height_ratio": 0.2826
+      "figure_faces": 4,
+      "stage_similarity": 0.4474,
+      "height_ratio": 0.933,
+      "top_margin": 81,
+      "bottom_margin": 9,
+      "coverage": 0.4319,
+      "width_ratio": 0.918
     },
     {
       "name": "feng_sheng_prime",
@@ -1387,14 +750,12 @@
       "stage_id": "prime",
       "head_faces": 1,
       "figure_faces": 1,
-      "stage_similarity": 0.3837,
-      "head_score": 0.8225,
-      "figure_score": 0.9075,
-      "height_ratio": 1.0,
-      "top_margin": 0,
-      "bottom_margin": 0,
-      "coverage": 0.7814,
-      "face_to_body_height_ratio": 0.1134
+      "stage_similarity": 0.3803,
+      "height_ratio": 0.9196,
+      "top_margin": 54,
+      "bottom_margin": 54,
+      "coverage": 0.663,
+      "width_ratio": 0.9206
     },
     {
       "name": "xu_shouhui_prime",
@@ -1402,14 +763,12 @@
       "stage_id": "prime",
       "head_faces": 1,
       "figure_faces": 1,
-      "stage_similarity": 0.177,
-      "head_score": 0.7792,
-      "figure_score": 0.9008,
-      "height_ratio": 0.9993,
-      "top_margin": 0,
-      "bottom_margin": 1,
-      "coverage": 0.491,
-      "face_to_body_height_ratio": 0.2544
+      "stage_similarity": 0.339,
+      "height_ratio": 0.9665,
+      "top_margin": 35,
+      "bottom_margin": 10,
+      "coverage": 0.4026,
+      "width_ratio": 0.9023
     },
     {
       "name": "chen_youliang_prime",
@@ -1418,13 +777,11 @@
       "head_faces": 1,
       "figure_faces": 1,
       "stage_similarity": 0.5244,
-      "head_score": 0.911,
-      "figure_score": 0.9087,
       "height_ratio": 0.9702,
       "top_margin": 32,
       "bottom_margin": 8,
       "coverage": 0.5015,
-      "face_to_body_height_ratio": 0.2204
+      "width_ratio": 1.0
     },
     {
       "name": "zhang_shicheng_prime",
@@ -1432,14 +789,12 @@
       "stage_id": "prime",
       "head_faces": 1,
       "figure_faces": 1,
-      "stage_similarity": -0.0918,
-      "head_score": 0.8564,
-      "figure_score": 0.9196,
-      "height_ratio": 0.9993,
-      "top_margin": 0,
-      "bottom_margin": 1,
-      "coverage": 0.7634,
-      "face_to_body_height_ratio": 0.1476
+      "stage_similarity": 0.4297,
+      "height_ratio": 0.9122,
+      "top_margin": 108,
+      "bottom_margin": 10,
+      "coverage": 0.4977,
+      "width_ratio": 0.9089
     },
     {
       "name": "wang_baobao_prime",
@@ -1447,29 +802,25 @@
       "stage_id": "prime",
       "head_faces": 1,
       "figure_faces": 1,
-      "stage_similarity": 0.1378,
-      "head_score": 0.9316,
-      "figure_score": 0.9218,
-      "height_ratio": 0.9293,
-      "top_margin": 95,
-      "bottom_margin": 0,
-      "coverage": 0.7389,
-      "face_to_body_height_ratio": 0.0822
+      "stage_similarity": 0.0226,
+      "height_ratio": 0.9799,
+      "top_margin": 24,
+      "bottom_margin": 3,
+      "coverage": 0.515,
+      "width_ratio": 0.9805
     },
     {
       "name": "zhang_dingbian_prime",
       "role_id": "zhang_dingbian",
       "stage_id": "prime",
       "head_faces": 1,
-      "figure_faces": 1,
-      "stage_similarity": 0.3479,
-      "head_score": 0.8733,
-      "figure_score": 0.8875,
-      "height_ratio": 0.9048,
-      "top_margin": 128,
-      "bottom_margin": 0,
-      "coverage": 0.5449,
-      "face_to_body_height_ratio": 0.1572
+      "figure_faces": 2,
+      "stage_similarity": 0.1177,
+      "height_ratio": 0.8326,
+      "top_margin": 171,
+      "bottom_margin": 54,
+      "coverage": 0.4625,
+      "width_ratio": 0.9206
     },
     {
       "name": "han_lin_er_prime",
@@ -1477,14 +828,12 @@
       "stage_id": "prime",
       "head_faces": 1,
       "figure_faces": 1,
-      "stage_similarity": 0.3087,
-      "head_score": 0.9167,
-      "figure_score": 0.927,
-      "height_ratio": 1.0,
-      "top_margin": 0,
-      "bottom_margin": 0,
-      "coverage": 0.5407,
-      "face_to_body_height_ratio": 0.1102
+      "stage_similarity": 0.319,
+      "height_ratio": 0.9196,
+      "top_margin": 54,
+      "bottom_margin": 54,
+      "coverage": 0.4599,
+      "width_ratio": 0.9102
     },
     {
       "name": "kang_maocai_prime",
@@ -1492,14 +841,12 @@
       "stage_id": "prime",
       "head_faces": 1,
       "figure_faces": 1,
-      "stage_similarity": 0.2756,
-      "head_score": 0.9135,
-      "figure_score": 0.6043,
-      "height_ratio": 0.8713,
-      "top_margin": 163,
-      "bottom_margin": 10,
-      "coverage": 0.3058,
-      "face_to_body_height_ratio": 0.3332
+      "stage_similarity": 0.3686,
+      "height_ratio": 0.9673,
+      "top_margin": 41,
+      "bottom_margin": 3,
+      "coverage": 0.3848,
+      "width_ratio": 0.8255
     },
     {
       "name": "yuan_shundi_prime",
@@ -1507,14 +854,12 @@
       "stage_id": "prime",
       "head_faces": 1,
       "figure_faces": 1,
-      "stage_similarity": -0.0592,
-      "head_score": 0.9231,
-      "figure_score": 0.9001,
-      "height_ratio": 0.9807,
-      "top_margin": 18,
+      "stage_similarity": 0.2581,
+      "height_ratio": 0.8921,
+      "top_margin": 137,
       "bottom_margin": 8,
-      "coverage": 0.4688,
-      "face_to_body_height_ratio": 0.1498
+      "coverage": 0.2998,
+      "width_ratio": 0.931
     },
     {
       "name": "zhu_yunwen_prime",
@@ -1523,13 +868,11 @@
       "head_faces": 2,
       "figure_faces": 1,
       "stage_similarity": 0.3215,
-      "head_score": 0.9133,
-      "figure_score": 0.9314,
       "height_ratio": 0.9717,
       "top_margin": 28,
       "bottom_margin": 10,
       "coverage": 0.8679,
-      "face_to_body_height_ratio": 0.1138
+      "width_ratio": 0.9492
     },
     {
       "name": "fang_xiaoru_prime",
@@ -1538,13 +881,11 @@
       "head_faces": 1,
       "figure_faces": 1,
       "stage_similarity": 0.4154,
-      "head_score": 0.8992,
-      "figure_score": 0.9065,
       "height_ratio": 0.9792,
       "top_margin": 19,
       "bottom_margin": 9,
       "coverage": 0.523,
-      "face_to_body_height_ratio": 0.1958
+      "width_ratio": 0.9766
     },
     {
       "name": "huang_zicheng_prime",
@@ -1552,14 +893,12 @@
       "stage_id": "prime",
       "head_faces": 1,
       "figure_faces": 1,
-      "stage_similarity": 0.2542,
-      "head_score": 0.913,
-      "figure_score": 0.9184,
-      "height_ratio": 0.9955,
-      "top_margin": 6,
-      "bottom_margin": 0,
-      "coverage": 0.4921,
-      "face_to_body_height_ratio": 0.2702
+      "stage_similarity": 0.3372,
+      "height_ratio": 0.9568,
+      "top_margin": 49,
+      "bottom_margin": 9,
+      "coverage": 0.3062,
+      "width_ratio": 0.75
     },
     {
       "name": "qi_tai_prime",
@@ -1567,14 +906,12 @@
       "stage_id": "prime",
       "head_faces": 1,
       "figure_faces": 1,
-      "stage_similarity": 0.2358,
-      "head_score": 0.4298,
-      "figure_score": 0.9061,
-      "height_ratio": 0.994,
-      "top_margin": 0,
-      "bottom_margin": 8,
-      "coverage": 0.3673,
-      "face_to_body_height_ratio": 0.0768
+      "stage_similarity": 0.4175,
+      "height_ratio": 0.9092,
+      "top_margin": 67,
+      "bottom_margin": 55,
+      "coverage": 0.3559,
+      "width_ratio": 0.8034
     },
     {
       "name": "tie_xuan_prime",
@@ -1583,28 +920,24 @@
       "head_faces": 1,
       "figure_faces": 3,
       "stage_similarity": 0.3054,
-      "head_score": 0.8871,
-      "figure_score": 0.8796,
       "height_ratio": 0.9561,
       "top_margin": 49,
       "bottom_margin": 10,
       "coverage": 0.4035,
-      "face_to_body_height_ratio": 0.1247
+      "width_ratio": 0.8255
     },
     {
       "name": "sheng_yong_prime",
       "role_id": "sheng_yong",
       "stage_id": "prime",
       "head_faces": 1,
-      "figure_faces": 1,
-      "stage_similarity": 0.2995,
-      "head_score": 0.8949,
-      "figure_score": 0.9018,
-      "height_ratio": 0.9576,
-      "top_margin": 47,
-      "bottom_margin": 10,
-      "coverage": 0.7366,
-      "face_to_body_height_ratio": 0.092
+      "figure_faces": 2,
+      "stage_similarity": 0.4393,
+      "height_ratio": 0.8802,
+      "top_margin": 106,
+      "bottom_margin": 55,
+      "coverage": 0.4945,
+      "width_ratio": 0.918
     },
     {
       "name": "zhu_di_prince",
@@ -1612,14 +945,12 @@
       "stage_id": "prince",
       "head_faces": 1,
       "figure_faces": 2,
-      "stage_similarity": 0.0311,
-      "head_score": 0.4117,
-      "figure_score": 0.8633,
-      "height_ratio": 0.9435,
-      "top_margin": 66,
+      "stage_similarity": 0.3428,
+      "height_ratio": 0.974,
+      "top_margin": 25,
       "bottom_margin": 10,
-      "coverage": 0.473,
-      "face_to_body_height_ratio": 0.2687
+      "coverage": 0.3409,
+      "width_ratio": 0.9883
     },
     {
       "name": "zhu_di_emperor",
@@ -1627,88 +958,77 @@
       "stage_id": "emperor",
       "head_faces": 1,
       "figure_faces": 1,
-      "stage_similarity": 0.4176,
-      "head_score": 0.7516,
-      "figure_score": 0.8976,
+      "stage_similarity": 0.4252,
       "height_ratio": 0.9613,
       "top_margin": 42,
       "bottom_margin": 10,
       "coverage": 0.3703,
-      "face_to_body_height_ratio": 0.1227
+      "width_ratio": 0.8294
     },
     {
       "name": "zhu_di_elder",
       "role_id": "zhu_di",
       "stage_id": "elder",
-      "head_faces": 1,
-      "figure_faces": 3,
-      "stage_similarity": 0.1407,
-      "head_score": 0.8581,
-      "figure_score": 0.6764,
-      "height_ratio": 1.0,
-      "top_margin": 0,
-      "bottom_margin": 0,
-      "coverage": 0.3897,
-      "face_to_body_height_ratio": 0.0705
+      "head_faces": 3,
+      "figure_faces": 4,
+      "stage_similarity": 0.2164,
+      "height_ratio": 0.9196,
+      "top_margin": 54,
+      "bottom_margin": 54,
+      "coverage": 0.3318,
+      "width_ratio": 0.9206
     },
     {
       "name": "zhu_gaochi_prime",
       "role_id": "zhu_gaochi",
       "stage_id": "prime",
       "head_faces": 1,
-      "figure_faces": 0,
-      "stage_similarity": null,
-      "head_score": 0.887,
-      "figure_score": null,
-      "height_ratio": 0.9747,
-      "top_margin": 25,
-      "bottom_margin": 9,
-      "coverage": 0.4992
+      "figure_faces": 4,
+      "stage_similarity": 0.3509,
+      "height_ratio": 0.9688,
+      "top_margin": 32,
+      "bottom_margin": 10,
+      "coverage": 0.5394,
+      "width_ratio": 0.9583
     },
     {
       "name": "zhu_gaoxu_prince",
       "role_id": "zhu_gaoxu",
       "stage_id": "prince",
       "head_faces": 1,
-      "figure_faces": 1,
-      "stage_similarity": 0.0494,
-      "head_score": 0.8925,
-      "figure_score": 0.9182,
-      "height_ratio": 1.0,
-      "top_margin": 0,
-      "bottom_margin": 0,
-      "coverage": 0.9657,
-      "face_to_body_height_ratio": 0.1149
+      "figure_faces": 2,
+      "stage_similarity": 0.4445,
+      "height_ratio": 0.9702,
+      "top_margin": 8,
+      "bottom_margin": 32,
+      "coverage": 0.5455,
+      "width_ratio": 0.987
     },
     {
       "name": "zhu_gaoxu_rebel",
       "role_id": "zhu_gaoxu",
       "stage_id": "rebel",
       "head_faces": 1,
-      "figure_faces": 1,
-      "stage_similarity": 0.4505,
-      "head_score": 0.9182,
-      "figure_score": 0.9008,
-      "height_ratio": 0.9896,
-      "top_margin": 13,
-      "bottom_margin": 1,
-      "coverage": 0.5879,
-      "face_to_body_height_ratio": 0.1102
+      "figure_faces": 3,
+      "stage_similarity": 0.6119,
+      "height_ratio": 0.9814,
+      "top_margin": 16,
+      "bottom_margin": 9,
+      "coverage": 0.5312,
+      "width_ratio": 0.944
     },
     {
       "name": "xie_jin_prime",
       "role_id": "xie_jin",
       "stage_id": "prime",
       "head_faces": 1,
-      "figure_faces": 3,
-      "stage_similarity": 0.2433,
-      "head_score": 0.864,
-      "figure_score": 0.872,
-      "height_ratio": 0.933,
-      "top_margin": 80,
+      "figure_faces": 1,
+      "stage_similarity": 0.2944,
+      "height_ratio": 0.9308,
+      "top_margin": 83,
       "bottom_margin": 10,
-      "coverage": 0.5799,
-      "face_to_body_height_ratio": 0.3919
+      "coverage": 0.3487,
+      "width_ratio": 0.8971
     },
     {
       "name": "yao_guangxiao_prime",
@@ -1716,74 +1036,64 @@
       "stage_id": "prime",
       "head_faces": 1,
       "figure_faces": 1,
-      "stage_similarity": 0.3488,
-      "head_score": 0.8696,
-      "figure_score": 0.9005,
-      "height_ratio": 0.9859,
-      "top_margin": 11,
-      "bottom_margin": 8,
-      "coverage": 0.6329,
-      "face_to_body_height_ratio": 0.1349
+      "stage_similarity": 0.3954,
+      "height_ratio": 0.8936,
+      "top_margin": 133,
+      "bottom_margin": 10,
+      "coverage": 0.4081,
+      "width_ratio": 0.8581
     },
     {
       "name": "zhang_yu_prime",
       "role_id": "zhang_yu",
       "stage_id": "prime",
       "head_faces": 1,
-      "figure_faces": 1,
-      "stage_similarity": 0.1929,
-      "head_score": 0.8721,
-      "figure_score": 0.9149,
-      "height_ratio": 0.9784,
-      "top_margin": 29,
-      "bottom_margin": 0,
-      "coverage": 0.5984,
-      "face_to_body_height_ratio": 0.1003
+      "figure_faces": 3,
+      "stage_similarity": 0.3077,
+      "height_ratio": 0.9695,
+      "top_margin": 32,
+      "bottom_margin": 9,
+      "coverage": 0.3966,
+      "width_ratio": 0.9857
     },
     {
       "name": "zhu_neng_prime",
       "role_id": "zhu_neng",
       "stage_id": "prime",
       "head_faces": 1,
-      "figure_faces": 3,
-      "stage_similarity": 0.2538,
-      "head_score": 0.9277,
-      "figure_score": 0.9099,
-      "height_ratio": 0.9926,
-      "top_margin": 0,
+      "figure_faces": 2,
+      "stage_similarity": 0.4166,
+      "height_ratio": 0.974,
+      "top_margin": 25,
       "bottom_margin": 10,
-      "coverage": 0.5026,
-      "face_to_body_height_ratio": 0.1248
+      "coverage": 0.4936,
+      "width_ratio": 0.9922
     },
     {
       "name": "qiu_fu_prime",
       "role_id": "qiu_fu",
       "stage_id": "prime",
       "head_faces": 1,
-      "figure_faces": 3,
-      "stage_similarity": 0.3561,
-      "head_score": 0.8811,
-      "figure_score": 0.3791,
-      "height_ratio": 0.9509,
-      "top_margin": 56,
-      "bottom_margin": 10,
-      "coverage": 0.5834,
-      "face_to_body_height_ratio": 0.0672
+      "figure_faces": 2,
+      "stage_similarity": 0.3984,
+      "height_ratio": 0.9933,
+      "top_margin": 1,
+      "bottom_margin": 8,
+      "coverage": 0.6092,
+      "width_ratio": 0.9857
     },
     {
       "name": "ji_gang_prime",
       "role_id": "ji_gang",
       "stage_id": "prime",
       "head_faces": 1,
-      "figure_faces": 2,
-      "stage_similarity": 0.2659,
-      "head_score": 0.9189,
-      "figure_score": 0.908,
-      "height_ratio": 0.9673,
-      "top_margin": 44,
-      "bottom_margin": 0,
-      "coverage": 0.3383,
-      "face_to_body_height_ratio": 0.1937
+      "figure_faces": 1,
+      "stage_similarity": 0.2796,
+      "height_ratio": 0.9509,
+      "top_margin": 61,
+      "bottom_margin": 5,
+      "coverage": 0.3839,
+      "width_ratio": 0.8958
     },
     {
       "name": "zheng_he_prime",
@@ -1792,88 +1102,76 @@
       "head_faces": 1,
       "figure_faces": 1,
       "stage_similarity": 0.3908,
-      "head_score": 0.9204,
-      "figure_score": 0.9092,
       "height_ratio": 0.939,
       "top_margin": 72,
       "bottom_margin": 10,
       "coverage": 0.5184,
-      "face_to_body_height_ratio": 0.2405
+      "width_ratio": 1.0
     },
     {
       "name": "xia_yuanji_prime",
       "role_id": "xia_yuanji",
       "stage_id": "prime",
       "head_faces": 1,
-      "figure_faces": 2,
-      "stage_similarity": 0.3317,
-      "head_score": 0.9039,
-      "figure_score": 0.8895,
-      "height_ratio": 0.9598,
-      "top_margin": 44,
+      "figure_faces": 4,
+      "stage_similarity": 0.4189,
+      "height_ratio": 0.9561,
+      "top_margin": 49,
       "bottom_margin": 10,
-      "coverage": 0.5069,
-      "face_to_body_height_ratio": 0.3644
+      "coverage": 0.4947,
+      "width_ratio": 0.9596
     },
     {
       "name": "chen_zuyi_prime",
       "role_id": "chen_zuyi",
       "stage_id": "prime",
       "head_faces": 1,
-      "figure_faces": 1,
-      "stage_similarity": 0.4137,
-      "head_score": 0.9,
-      "figure_score": 0.9189,
-      "height_ratio": 0.994,
-      "top_margin": 8,
-      "bottom_margin": 0,
-      "coverage": 0.903,
-      "face_to_body_height_ratio": 0.158
+      "figure_faces": 2,
+      "stage_similarity": 0.5408,
+      "height_ratio": 0.9628,
+      "top_margin": 40,
+      "bottom_margin": 10,
+      "coverage": 0.6511,
+      "width_ratio": 0.9727
     },
     {
       "name": "zhu_zhanji_prince",
       "role_id": "zhu_zhanji",
       "stage_id": "prince",
       "head_faces": 1,
-      "figure_faces": 2,
-      "stage_similarity": 0.1836,
-      "head_score": 0.9091,
-      "figure_score": 0.9128,
-      "height_ratio": 0.9516,
-      "top_margin": 55,
-      "bottom_margin": 10,
-      "coverage": 0.7814,
-      "face_to_body_height_ratio": 0.2722
+      "figure_faces": 1,
+      "stage_similarity": 0.3072,
+      "height_ratio": 0.9122,
+      "top_margin": 62,
+      "bottom_margin": 56,
+      "coverage": 0.3412,
+      "width_ratio": 0.7266
     },
     {
       "name": "zhu_zhanji_emperor",
       "role_id": "zhu_zhanji",
       "stage_id": "emperor",
       "head_faces": 1,
-      "figure_faces": 1,
-      "stage_similarity": 0.2653,
-      "head_score": 0.4448,
-      "figure_score": 0.9115,
-      "height_ratio": 0.9821,
-      "top_margin": 24,
-      "bottom_margin": 0,
-      "coverage": 0.5226,
-      "face_to_body_height_ratio": 0.2383
+      "figure_faces": 2,
+      "stage_similarity": 0.5064,
+      "height_ratio": 0.9784,
+      "top_margin": 23,
+      "bottom_margin": 6,
+      "coverage": 0.3924,
+      "width_ratio": 0.9896
     },
     {
       "name": "yang_shiqi_prime",
       "role_id": "yang_shiqi",
       "stage_id": "prime",
       "head_faces": 1,
-      "figure_faces": 3,
-      "stage_similarity": 0.2243,
-      "head_score": 0.9183,
-      "figure_score": 0.905,
-      "height_ratio": 0.9963,
-      "top_margin": 5,
-      "bottom_margin": 0,
-      "coverage": 0.7015,
-      "face_to_body_height_ratio": 0.2989
+      "figure_faces": 1,
+      "stage_similarity": 0.3983,
+      "height_ratio": 0.9635,
+      "top_margin": 40,
+      "bottom_margin": 9,
+      "coverage": 0.3195,
+      "width_ratio": 0.8229
     },
     {
       "name": "yang_rong_prime",
@@ -1881,14 +1179,12 @@
       "stage_id": "prime",
       "head_faces": 1,
       "figure_faces": 1,
-      "stage_similarity": 0.3083,
-      "head_score": 0.9,
-      "figure_score": 0.6828,
-      "height_ratio": 0.9464,
-      "top_margin": 72,
-      "bottom_margin": 0,
-      "coverage": 0.4354,
-      "face_to_body_height_ratio": 0.1812
+      "stage_similarity": 0.367,
+      "height_ratio": 0.8787,
+      "top_margin": 155,
+      "bottom_margin": 8,
+      "coverage": 0.3247,
+      "width_ratio": 0.819
     },
     {
       "name": "yang_pu_prime",
@@ -1897,13 +1193,11 @@
       "head_faces": 1,
       "figure_faces": 1,
       "stage_similarity": 0.4937,
-      "head_score": 0.9269,
-      "figure_score": 0.9317,
       "height_ratio": 0.9576,
       "top_margin": 48,
       "bottom_margin": 9,
       "coverage": 0.3726,
-      "face_to_body_height_ratio": 0.2037
+      "width_ratio": 0.9896
     },
     {
       "name": "hu_guang_prime",
@@ -1911,14 +1205,12 @@
       "stage_id": "prime",
       "head_faces": 1,
       "figure_faces": 2,
-      "stage_similarity": 0.1967,
-      "head_score": 0.8887,
-      "figure_score": 0.9066,
-      "height_ratio": 0.9844,
-      "top_margin": 21,
-      "bottom_margin": 0,
-      "coverage": 0.2952,
-      "face_to_body_height_ratio": 0.1383
+      "stage_similarity": 0.3992,
+      "height_ratio": 0.9531,
+      "top_margin": 53,
+      "bottom_margin": 10,
+      "coverage": 0.4205,
+      "width_ratio": 0.832
     },
     {
       "name": "li_jinglong_prime",
@@ -1926,44 +1218,38 @@
       "stage_id": "prime",
       "head_faces": 2,
       "figure_faces": 1,
-      "stage_similarity": 0.1261,
-      "head_score": 0.9349,
-      "figure_score": 0.9322,
-      "height_ratio": 0.9568,
+      "stage_similarity": 0.4407,
+      "height_ratio": 0.9621,
       "top_margin": 48,
-      "bottom_margin": 10,
-      "coverage": 0.3149,
-      "face_to_body_height_ratio": 0.1073
+      "bottom_margin": 3,
+      "coverage": 0.3649,
+      "width_ratio": 0.9792
     },
     {
       "name": "xu_huizu_prime",
       "role_id": "xu_huizu",
       "stage_id": "prime",
-      "head_faces": 1,
-      "figure_faces": 1,
-      "stage_similarity": 0.2358,
-      "head_score": 0.8862,
-      "figure_score": 0.9045,
-      "height_ratio": 0.9754,
-      "top_margin": 23,
+      "head_faces": 2,
+      "figure_faces": 2,
+      "stage_similarity": 0.1346,
+      "height_ratio": 0.9747,
+      "top_margin": 24,
       "bottom_margin": 10,
-      "coverage": 0.4929,
-      "face_to_body_height_ratio": 0.1652
+      "coverage": 0.4731,
+      "width_ratio": 0.9375
     },
     {
       "name": "zhang_fu_prime",
       "role_id": "zhang_fu",
       "stage_id": "prime",
       "head_faces": 1,
-      "figure_faces": 1,
-      "stage_similarity": 0.1133,
-      "head_score": 0.9252,
-      "figure_score": 0.9189,
-      "height_ratio": 1.0,
-      "top_margin": 0,
-      "bottom_margin": 0,
-      "coverage": 0.8905,
-      "face_to_body_height_ratio": 0.0973
+      "figure_faces": 2,
+      "stage_similarity": 0.3886,
+      "height_ratio": 0.9539,
+      "top_margin": 52,
+      "bottom_margin": 10,
+      "coverage": 0.4103,
+      "width_ratio": 0.8815
     },
     {
       "name": "sun_taihou_prime",
@@ -1971,43 +1257,38 @@
       "stage_id": "prime",
       "head_faces": 1,
       "figure_faces": 1,
-      "stage_similarity": 0.0875,
-      "head_score": 0.9246,
-      "figure_score": 0.9266,
-      "height_ratio": 0.9568,
-      "top_margin": 58,
-      "bottom_margin": 0,
-      "coverage": 0.5618,
-      "face_to_body_height_ratio": 0.1658
+      "stage_similarity": 0.2289,
+      "height_ratio": 0.9576,
+      "top_margin": 47,
+      "bottom_margin": 10,
+      "coverage": 0.3917,
+      "width_ratio": 0.8503
     },
     {
       "name": "zhu_qizhen_young_emperor",
       "role_id": "zhu_qizhen",
       "stage_id": "young_emperor",
       "head_faces": 2,
-      "figure_faces": 0,
-      "stage_similarity": null,
-      "head_score": 0.7212,
-      "figure_score": null,
-      "height_ratio": 0.9769,
-      "top_margin": 21,
+      "figure_faces": 1,
+      "stage_similarity": 0.4113,
+      "height_ratio": 0.9747,
+      "top_margin": 24,
       "bottom_margin": 10,
-      "coverage": 0.4099
+      "coverage": 0.3408,
+      "width_ratio": 0.8477
     },
     {
       "name": "zhu_qizhen_captive",
       "role_id": "zhu_qizhen",
       "stage_id": "captive",
-      "head_faces": 2,
+      "head_faces": 1,
       "figure_faces": 1,
-      "stage_similarity": 0.2375,
-      "head_score": 0.815,
-      "figure_score": 0.915,
+      "stage_similarity": 0.4067,
       "height_ratio": 0.9621,
       "top_margin": 41,
       "bottom_margin": 10,
       "coverage": 0.3995,
-      "face_to_body_height_ratio": 0.1062
+      "width_ratio": 0.8268
     },
     {
       "name": "zhu_qizhen_restored",
@@ -2015,14 +1296,12 @@
       "stage_id": "restored",
       "head_faces": 1,
       "figure_faces": 1,
-      "stage_similarity": 0.2986,
-      "head_score": 0.8779,
-      "figure_score": 0.9185,
-      "height_ratio": 0.9955,
-      "top_margin": 6,
-      "bottom_margin": 0,
-      "coverage": 0.4669,
-      "face_to_body_height_ratio": 0.2454
+      "stage_similarity": 0.4843,
+      "height_ratio": 0.933,
+      "top_margin": 81,
+      "bottom_margin": 9,
+      "coverage": 0.3944,
+      "width_ratio": 0.9766
     },
     {
       "name": "zhu_qiyu_regent",
@@ -2030,14 +1309,12 @@
       "stage_id": "regent",
       "head_faces": 1,
       "figure_faces": 1,
-      "stage_similarity": 0.2329,
-      "head_score": 0.9017,
-      "figure_score": 0.9163,
-      "height_ratio": 0.8854,
-      "top_margin": 144,
-      "bottom_margin": 10,
-      "coverage": 0.2611,
-      "face_to_body_height_ratio": 0.1163
+      "stage_similarity": 0.3408,
+      "height_ratio": 0.9174,
+      "top_margin": 56,
+      "bottom_margin": 55,
+      "coverage": 0.774,
+      "width_ratio": 0.918
     },
     {
       "name": "zhu_qiyu_emperor",
@@ -2045,14 +1322,12 @@
       "stage_id": "emperor",
       "head_faces": 1,
       "figure_faces": 1,
-      "stage_similarity": 0.3199,
-      "head_score": 0.902,
-      "figure_score": 0.8997,
-      "height_ratio": 0.9836,
-      "top_margin": 22,
-      "bottom_margin": 0,
-      "coverage": 0.5877,
-      "face_to_body_height_ratio": 0.3273
+      "stage_similarity": 0.5097,
+      "height_ratio": 0.7507,
+      "top_margin": 280,
+      "bottom_margin": 55,
+      "coverage": 0.1709,
+      "width_ratio": 0.8854
     },
     {
       "name": "wang_zhen_prime",
@@ -2060,89 +1335,77 @@
       "stage_id": "prime",
       "head_faces": 1,
       "figure_faces": 1,
-      "stage_similarity": 0.1368,
-      "head_score": 0.9226,
-      "figure_score": 0.9169,
-      "height_ratio": 0.8854,
-      "top_margin": 144,
-      "bottom_margin": 10,
-      "coverage": 0.4307,
-      "face_to_body_height_ratio": 0.1187
+      "stage_similarity": 0.3554,
+      "height_ratio": 0.8914,
+      "top_margin": 91,
+      "bottom_margin": 55,
+      "coverage": 0.3783,
+      "width_ratio": 0.918
     },
     {
       "name": "yu_qian_prime",
       "role_id": "yu_qian",
       "stage_id": "prime",
       "head_faces": 1,
-      "figure_faces": 1,
-      "stage_similarity": 0.4161,
-      "head_score": 0.8396,
-      "figure_score": 0.8932,
-      "height_ratio": 0.9509,
-      "top_margin": 66,
-      "bottom_margin": 0,
-      "coverage": 0.5983,
-      "face_to_body_height_ratio": 0.3222
+      "figure_faces": 2,
+      "stage_similarity": 0.4149,
+      "height_ratio": 0.9688,
+      "top_margin": 32,
+      "bottom_margin": 10,
+      "coverage": 0.3965,
+      "width_ratio": 0.9518
     },
     {
       "name": "yang_hong_prime",
       "role_id": "yang_hong",
       "stage_id": "prime",
       "head_faces": 1,
-      "figure_faces": 2,
-      "stage_similarity": 0.2106,
-      "head_score": 0.9156,
-      "figure_score": 0.9051,
-      "height_ratio": 0.9702,
-      "top_margin": 32,
-      "bottom_margin": 8,
-      "coverage": 0.5947,
-      "face_to_body_height_ratio": 0.1445
+      "figure_faces": 1,
+      "stage_similarity": 0.3439,
+      "height_ratio": 0.9457,
+      "top_margin": 63,
+      "bottom_margin": 10,
+      "coverage": 0.4279,
+      "width_ratio": 0.9766
     },
     {
       "name": "shi_heng_prime",
       "role_id": "shi_heng",
       "stage_id": "prime",
       "head_faces": 1,
-      "figure_faces": 3,
-      "stage_similarity": 0.2587,
-      "head_score": 0.9056,
-      "figure_score": 0.9076,
-      "height_ratio": 0.9769,
-      "top_margin": 31,
-      "bottom_margin": 0,
-      "coverage": 0.8438,
-      "face_to_body_height_ratio": 0.1032
+      "figure_faces": 2,
+      "stage_similarity": 0.3291,
+      "height_ratio": 0.9226,
+      "top_margin": 96,
+      "bottom_margin": 8,
+      "coverage": 0.4691,
+      "width_ratio": 0.9974
     },
     {
       "name": "xu_youzhen_prime",
       "role_id": "xu_youzhen",
       "stage_id": "prime",
       "head_faces": 1,
-      "figure_faces": 1,
-      "stage_similarity": 0.2858,
-      "head_score": 0.9085,
-      "figure_score": 0.9154,
-      "height_ratio": 1.0,
-      "top_margin": 0,
-      "bottom_margin": 0,
-      "coverage": 0.971,
-      "face_to_body_height_ratio": 0.2397
+      "figure_faces": 3,
+      "stage_similarity": 0.4094,
+      "height_ratio": 0.9591,
+      "top_margin": 45,
+      "bottom_margin": 10,
+      "coverage": 0.58,
+      "width_ratio": 0.9779
     },
     {
       "name": "cao_jixiang_prime",
       "role_id": "cao_jixiang",
       "stage_id": "prime",
       "head_faces": 2,
-      "figure_faces": 5,
-      "stage_similarity": 0.3031,
-      "head_score": 0.3744,
-      "figure_score": 0.3929,
-      "height_ratio": 0.942,
-      "top_margin": 68,
+      "figure_faces": 2,
+      "stage_similarity": 0.5358,
+      "height_ratio": 0.9435,
+      "top_margin": 66,
       "bottom_margin": 10,
-      "coverage": 0.5852,
-      "face_to_body_height_ratio": 0.0772
+      "coverage": 0.4987,
+      "width_ratio": 0.9805
     },
     {
       "name": "wang_zhi_eunuch_prime",
@@ -2150,14 +1413,12 @@
       "stage_id": "prime",
       "head_faces": 1,
       "figure_faces": 1,
-      "stage_similarity": 0.234,
-      "head_score": 0.9112,
-      "figure_score": 0.9259,
-      "height_ratio": 0.9628,
-      "top_margin": 50,
-      "bottom_margin": 0,
-      "coverage": 0.3971,
-      "face_to_body_height_ratio": 0.1791
+      "stage_similarity": 0.3656,
+      "height_ratio": 0.9449,
+      "top_margin": 64,
+      "bottom_margin": 10,
+      "coverage": 0.4028,
+      "width_ratio": 0.9128
     },
     {
       "name": "shang_ming_prime",
@@ -2165,14 +1426,12 @@
       "stage_id": "prime",
       "head_faces": 1,
       "figure_faces": 1,
-      "stage_similarity": 0.1911,
-      "head_score": 0.9225,
-      "figure_score": 0.9299,
-      "height_ratio": 0.9754,
-      "top_margin": 33,
-      "bottom_margin": 0,
-      "coverage": 0.4445,
-      "face_to_body_height_ratio": 0.153
+      "stage_similarity": 0.4617,
+      "height_ratio": 0.901,
+      "top_margin": 78,
+      "bottom_margin": 55,
+      "coverage": 0.3267,
+      "width_ratio": 0.8411
     },
     {
       "name": "wan_guifei_prime",
@@ -2180,14 +1439,12 @@
       "stage_id": "prime",
       "head_faces": 1,
       "figure_faces": 3,
-      "stage_similarity": 0.202,
-      "head_score": 0.9289,
-      "figure_score": 0.9198,
-      "height_ratio": 0.9754,
-      "top_margin": 33,
-      "bottom_margin": 0,
-      "coverage": 0.5821,
-      "face_to_body_height_ratio": 0.0853
+      "stage_similarity": 0.4718,
+      "height_ratio": 0.8646,
+      "top_margin": 127,
+      "bottom_margin": 55,
+      "coverage": 0.3998,
+      "width_ratio": 0.918
     },
     {
       "name": "zhu_jianshen_emperor",
@@ -2195,29 +1452,25 @@
       "stage_id": "emperor",
       "head_faces": 1,
       "figure_faces": 1,
-      "stage_similarity": -0.1331,
-      "head_score": 0.8363,
-      "figure_score": 0.8974,
-      "height_ratio": 0.8326,
-      "top_margin": 216,
-      "bottom_margin": 9,
-      "coverage": 0.3652,
-      "face_to_body_height_ratio": 0.1737
+      "stage_similarity": 0.1682,
+      "height_ratio": 0.8832,
+      "top_margin": 102,
+      "bottom_margin": 55,
+      "coverage": 0.445,
+      "width_ratio": 0.8451
     },
     {
       "name": "zhu_jianshen_elder",
       "role_id": "zhu_jianshen",
       "stage_id": "elder",
       "head_faces": 1,
-      "figure_faces": 1,
-      "stage_similarity": 0.0881,
-      "head_score": 0.9159,
-      "figure_score": 0.9397,
-      "height_ratio": 0.8906,
-      "top_margin": 137,
-      "bottom_margin": 10,
-      "coverage": 0.3453,
-      "face_to_body_height_ratio": 0.1292
+      "figure_faces": 2,
+      "stage_similarity": 0.0878,
+      "height_ratio": 0.9449,
+      "top_margin": 66,
+      "bottom_margin": 8,
+      "coverage": 0.4914,
+      "width_ratio": 0.8997
     },
     {
       "name": "ji_fei_prime",
@@ -2226,13 +1479,11 @@
       "head_faces": 1,
       "figure_faces": 1,
       "stage_similarity": 0.369,
-      "head_score": 0.887,
-      "figure_score": 0.9093,
       "height_ratio": 0.9807,
       "top_margin": 16,
       "bottom_margin": 10,
       "coverage": 0.5772,
-      "face_to_body_height_ratio": 0.2324
+      "width_ratio": 0.862
     },
     {
       "name": "huai_en_prime",
@@ -2240,14 +1491,12 @@
       "stage_id": "prime",
       "head_faces": 1,
       "figure_faces": 1,
-      "stage_similarity": 0.4394,
-      "head_score": 0.9165,
-      "figure_score": 0.9188,
-      "height_ratio": 0.9107,
-      "top_margin": 120,
-      "bottom_margin": 0,
-      "coverage": 0.3127,
-      "face_to_body_height_ratio": 0.1311
+      "stage_similarity": 0.5601,
+      "height_ratio": 0.9717,
+      "top_margin": 28,
+      "bottom_margin": 10,
+      "coverage": 0.4911,
+      "width_ratio": 0.9792
     },
     {
       "name": "qian_huanghou_prime",
@@ -2256,13 +1505,11 @@
       "head_faces": 1,
       "figure_faces": 1,
       "stage_similarity": 0.4369,
-      "head_score": 0.9129,
-      "figure_score": 0.921,
       "height_ratio": 0.968,
       "top_margin": 33,
       "bottom_margin": 10,
       "coverage": 0.3266,
-      "face_to_body_height_ratio": 0.2257
+      "width_ratio": 0.7591
     },
     {
       "name": "yuan_bin_prime",
@@ -2270,29 +1517,25 @@
       "stage_id": "prime",
       "head_faces": 1,
       "figure_faces": 1,
-      "stage_similarity": 0.125,
-      "head_score": 0.8757,
-      "figure_score": 0.9345,
-      "height_ratio": 0.9405,
-      "top_margin": 70,
-      "bottom_margin": 10,
-      "coverage": 0.6682,
-      "face_to_body_height_ratio": 0.1268
+      "stage_similarity": 0.4128,
+      "height_ratio": 0.9747,
+      "top_margin": 25,
+      "bottom_margin": 9,
+      "coverage": 0.4891,
+      "width_ratio": 0.957
     },
     {
       "name": "ye_xian_prime",
       "role_id": "ye_xian",
       "stage_id": "prime",
       "head_faces": 1,
-      "figure_faces": 2,
-      "stage_similarity": 0.0301,
-      "head_score": 0.9343,
-      "figure_score": 0.9213,
-      "height_ratio": 0.9665,
-      "top_margin": 35,
-      "bottom_margin": 10,
-      "coverage": 0.6779,
-      "face_to_body_height_ratio": 0.0993
+      "figure_faces": 1,
+      "stage_similarity": 0.4254,
+      "height_ratio": 0.9583,
+      "top_margin": 50,
+      "bottom_margin": 6,
+      "coverage": 0.4532,
+      "width_ratio": 0.9427
     },
     {
       "name": "ma_shun_prime",
@@ -2300,14 +1543,12 @@
       "stage_id": "prime",
       "head_faces": 1,
       "figure_faces": 1,
-      "stage_similarity": 0.0021,
-      "head_score": 0.9215,
-      "figure_score": 0.8097,
-      "height_ratio": 0.9814,
-      "top_margin": 25,
-      "bottom_margin": 0,
-      "coverage": 0.4017,
-      "face_to_body_height_ratio": 0.2263
+      "stage_similarity": 0.3184,
+      "height_ratio": 0.9457,
+      "top_margin": 63,
+      "bottom_margin": 10,
+      "coverage": 0.3059,
+      "width_ratio": 0.7969
     },
     {
       "name": "zhang_min_prime",
@@ -2316,43 +1557,37 @@
       "head_faces": 1,
       "figure_faces": 1,
       "stage_similarity": 0.3041,
-      "head_score": 0.8581,
-      "figure_score": 0.9416,
       "height_ratio": 0.8936,
       "top_margin": 133,
       "bottom_margin": 10,
       "coverage": 0.3543,
-      "face_to_body_height_ratio": 0.234
+      "width_ratio": 0.763
     },
     {
       "name": "li_xian_prime",
       "role_id": "li_xian",
       "stage_id": "prime",
       "head_faces": 1,
-      "figure_faces": 3,
-      "stage_similarity": 0.1513,
-      "head_score": 0.8564,
-      "figure_score": 0.9165,
-      "height_ratio": 0.9747,
-      "top_margin": 24,
+      "figure_faces": 1,
+      "stage_similarity": 0.2257,
+      "height_ratio": 0.9628,
+      "top_margin": 40,
       "bottom_margin": 10,
-      "coverage": 0.3764,
-      "face_to_body_height_ratio": 0.0995
+      "coverage": 0.3897,
+      "width_ratio": 0.806
     },
     {
       "name": "shang_lu_prime",
       "role_id": "shang_lu",
       "stage_id": "prime",
       "head_faces": 1,
-      "figure_faces": 3,
-      "stage_similarity": 0.3136,
-      "head_score": 0.8891,
-      "figure_score": 0.8592,
-      "height_ratio": 0.9978,
-      "top_margin": 0,
-      "bottom_margin": 3,
-      "coverage": 0.4143,
-      "face_to_body_height_ratio": 0.3425
+      "figure_faces": 1,
+      "stage_similarity": 0.3614,
+      "height_ratio": 0.9263,
+      "top_margin": 89,
+      "bottom_margin": 10,
+      "coverage": 0.336,
+      "width_ratio": 0.8789
     },
     {
       "name": "han_yong_prime",
@@ -2360,14 +1595,12 @@
       "stage_id": "prime",
       "head_faces": 1,
       "figure_faces": 1,
-      "stage_similarity": 0.4165,
-      "head_score": 0.9247,
-      "figure_score": 0.9283,
-      "height_ratio": 0.9182,
-      "top_margin": 110,
-      "bottom_margin": 0,
-      "coverage": 0.3502,
-      "face_to_body_height_ratio": 0.229
+      "stage_similarity": 0.4073,
+      "height_ratio": 0.8445,
+      "top_margin": 155,
+      "bottom_margin": 54,
+      "coverage": 0.297,
+      "width_ratio": 0.7669
     },
     {
       "name": "wang_yue_prime",
@@ -2375,44 +1608,38 @@
       "stage_id": "prime",
       "head_faces": 1,
       "figure_faces": 1,
-      "stage_similarity": -0.0246,
-      "head_score": 0.6525,
-      "figure_score": 0.8788,
-      "height_ratio": 0.9896,
-      "top_margin": 4,
-      "bottom_margin": 10,
-      "coverage": 0.7001,
-      "face_to_body_height_ratio": 0.1574
+      "stage_similarity": 0.3527,
+      "height_ratio": 0.9174,
+      "top_margin": 55,
+      "bottom_margin": 56,
+      "coverage": 0.4351,
+      "width_ratio": 0.918
     },
     {
       "name": "liu_qiu_prime",
       "role_id": "liu_qiu",
       "stage_id": "prime",
       "head_faces": 1,
-      "figure_faces": 1,
-      "stage_similarity": 0.3094,
-      "head_score": 0.9018,
-      "figure_score": 0.8072,
-      "height_ratio": 0.9621,
-      "top_margin": 51,
-      "bottom_margin": 0,
-      "coverage": 0.367,
-      "face_to_body_height_ratio": 0.2528
+      "figure_faces": 3,
+      "stage_similarity": 0.3931,
+      "height_ratio": 0.9695,
+      "top_margin": 31,
+      "bottom_margin": 10,
+      "coverage": 0.5624,
+      "width_ratio": 0.9831
     },
     {
       "name": "liang_fang_prime",
       "role_id": "liang_fang",
       "stage_id": "prime",
-      "head_faces": 2,
+      "head_faces": 1,
       "figure_faces": 1,
-      "stage_similarity": 0.1378,
-      "head_score": 0.8885,
-      "figure_score": 0.9136,
-      "height_ratio": 0.9368,
-      "top_margin": 75,
-      "bottom_margin": 10,
-      "coverage": 0.3313,
-      "face_to_body_height_ratio": 0.31
+      "stage_similarity": 0.2195,
+      "height_ratio": 0.9769,
+      "top_margin": 23,
+      "bottom_margin": 8,
+      "coverage": 0.7973,
+      "width_ratio": 0.9714
     },
     {
       "name": "zhu_youtang_prime",
@@ -2421,13 +1648,11 @@
       "head_faces": 1,
       "figure_faces": 1,
       "stage_similarity": 0.3135,
-      "head_score": 0.9242,
-      "figure_score": 0.9191,
       "height_ratio": 0.9338,
       "top_margin": 79,
       "bottom_margin": 10,
       "coverage": 0.4227,
-      "face_to_body_height_ratio": 0.2108
+      "width_ratio": 0.8516
     },
     {
       "name": "zhang_huanghou_prime",
@@ -2436,13 +1661,11 @@
       "head_faces": 1,
       "figure_faces": 1,
       "stage_similarity": 0.3747,
-      "head_score": 0.9066,
-      "figure_score": 0.9445,
       "height_ratio": 0.9926,
       "top_margin": 0,
       "bottom_margin": 10,
       "coverage": 0.3852,
-      "face_to_body_height_ratio": 0.1942
+      "width_ratio": 0.9284
     },
     {
       "name": "liu_jin_prime",
@@ -2450,14 +1673,12 @@
       "stage_id": "prime",
       "head_faces": 1,
       "figure_faces": 1,
-      "stage_similarity": 0.2996,
-      "head_score": 0.8528,
-      "figure_score": 0.9079,
-      "height_ratio": 0.997,
-      "top_margin": 3,
-      "bottom_margin": 1,
-      "coverage": 0.4054,
-      "face_to_body_height_ratio": 0.1875
+      "stage_similarity": 0.4347,
+      "height_ratio": 0.9814,
+      "top_margin": 15,
+      "bottom_margin": 10,
+      "coverage": 0.3459,
+      "width_ratio": 0.8307
     },
     {
       "name": "liu_jian_minister_prime",
@@ -2465,29 +1686,25 @@
       "stage_id": "prime",
       "head_faces": 1,
       "figure_faces": 1,
-      "stage_similarity": 0.3202,
-      "head_score": 0.8848,
-      "figure_score": 0.9117,
-      "height_ratio": 0.9382,
-      "top_margin": 73,
+      "stage_similarity": 0.384,
+      "height_ratio": 0.968,
+      "top_margin": 33,
       "bottom_margin": 10,
-      "coverage": 0.3576,
-      "face_to_body_height_ratio": 0.2
+      "coverage": 0.4022,
+      "width_ratio": 0.8203
     },
     {
       "name": "zhang_yong_prime",
       "role_id": "zhang_yong",
       "stage_id": "prime",
       "head_faces": 1,
-      "figure_faces": 1,
-      "stage_similarity": 0.2571,
-      "head_score": 0.7032,
-      "figure_score": 0.8856,
-      "height_ratio": 1.0,
-      "top_margin": 0,
-      "bottom_margin": 0,
-      "coverage": 0.6102,
-      "face_to_body_height_ratio": 0.2867
+      "figure_faces": 2,
+      "stage_similarity": 0.4661,
+      "height_ratio": 0.9814,
+      "top_margin": 16,
+      "bottom_margin": 9,
+      "coverage": 0.4355,
+      "width_ratio": 0.9766
     },
     {
       "name": "yang_tinghe_prime",
@@ -2495,14 +1712,12 @@
       "stage_id": "prime",
       "head_faces": 1,
       "figure_faces": 1,
-      "stage_similarity": 0.0543,
-      "head_score": 0.9035,
-      "figure_score": 0.9266,
-      "height_ratio": 0.9204,
-      "top_margin": 97,
-      "bottom_margin": 10,
-      "coverage": 0.3458,
-      "face_to_body_height_ratio": 0.1275
+      "stage_similarity": 0.3462,
+      "height_ratio": 0.9874,
+      "top_margin": 8,
+      "bottom_margin": 9,
+      "coverage": 0.5956,
+      "width_ratio": 0.987
     },
     {
       "name": "li_dongyang_prime",
@@ -2511,13 +1726,11 @@
       "head_faces": 1,
       "figure_faces": 1,
       "stage_similarity": 0.3647,
-      "head_score": 0.8942,
-      "figure_score": 0.9096,
       "height_ratio": 0.971,
       "top_margin": 31,
       "bottom_margin": 8,
       "coverage": 0.4035,
-      "face_to_body_height_ratio": 0.2116
+      "width_ratio": 0.8203
     },
     {
       "name": "jiao_fang_prime",
@@ -2525,14 +1738,12 @@
       "stage_id": "prime",
       "head_faces": 1,
       "figure_faces": 2,
-      "stage_similarity": 0.2777,
-      "head_score": 0.4432,
-      "figure_score": 0.9151,
-      "height_ratio": 0.9747,
-      "top_margin": 24,
+      "stage_similarity": 0.4186,
+      "height_ratio": 0.936,
+      "top_margin": 76,
       "bottom_margin": 10,
-      "coverage": 0.8562,
-      "face_to_body_height_ratio": 0.2243
+      "coverage": 0.3653,
+      "width_ratio": 0.7956
     },
     {
       "name": "zhang_cai_prime",
@@ -2540,29 +1751,25 @@
       "stage_id": "prime",
       "head_faces": 1,
       "figure_faces": 1,
-      "stage_similarity": 0.2489,
-      "head_score": 0.6667,
-      "figure_score": 0.9237,
-      "height_ratio": 0.9821,
-      "top_margin": 16,
-      "bottom_margin": 8,
-      "coverage": 0.9058,
-      "face_to_body_height_ratio": 0.1902
+      "stage_similarity": 0.299,
+      "height_ratio": 0.9643,
+      "top_margin": 38,
+      "bottom_margin": 10,
+      "coverage": 0.4,
+      "width_ratio": 0.875
     },
     {
       "name": "zhu_houzhao_emperor",
       "role_id": "zhu_houzhao",
       "stage_id": "emperor",
       "head_faces": 1,
-      "figure_faces": 4,
-      "stage_similarity": 0.2127,
-      "head_score": 0.9277,
-      "figure_score": 0.8067,
-      "height_ratio": 1.0,
-      "top_margin": 0,
-      "bottom_margin": 0,
-      "coverage": 0.5195,
-      "face_to_body_height_ratio": 0.3061
+      "figure_faces": 1,
+      "stage_similarity": 0.1989,
+      "height_ratio": 0.9635,
+      "top_margin": 40,
+      "bottom_margin": 9,
+      "coverage": 0.5933,
+      "width_ratio": 0.9362
     },
     {
       "name": "zhu_houzhao_general",
@@ -2571,13 +1778,11 @@
       "head_faces": 1,
       "figure_faces": 3,
       "stage_similarity": 0.2455,
-      "head_score": 0.9241,
-      "figure_score": 0.8925,
       "height_ratio": 0.9702,
       "top_margin": 30,
       "bottom_margin": 10,
       "coverage": 0.4802,
-      "face_to_body_height_ratio": 0.362
+      "width_ratio": 0.918
     },
     {
       "name": "jiang_bin_prime",
@@ -2586,13 +1791,11 @@
       "head_faces": 1,
       "figure_faces": 2,
       "stage_similarity": 0.3441,
-      "head_score": 0.7651,
-      "figure_score": 0.8107,
       "height_ratio": 0.9866,
       "top_margin": 13,
       "bottom_margin": 5,
       "coverage": 0.469,
-      "face_to_body_height_ratio": 0.1742
+      "width_ratio": 0.9831
     },
     {
       "name": "qian_ning_prime",
@@ -2600,29 +1803,25 @@
       "stage_id": "prime",
       "head_faces": 1,
       "figure_faces": 1,
-      "stage_similarity": 0.1796,
-      "head_score": 0.9097,
-      "figure_score": 0.8123,
-      "height_ratio": 0.9688,
-      "top_margin": 32,
-      "bottom_margin": 10,
-      "coverage": 0.3664,
-      "face_to_body_height_ratio": 0.2378
+      "stage_similarity": 0.3121,
+      "height_ratio": 0.8951,
+      "top_margin": 86,
+      "bottom_margin": 55,
+      "coverage": 0.4387,
+      "width_ratio": 0.918
     },
     {
       "name": "zhang_zhong_prime",
       "role_id": "zhang_zhong",
       "stage_id": "prime",
-      "head_faces": 0,
+      "head_faces": 1,
       "figure_faces": 2,
-      "stage_similarity": null,
-      "head_score": null,
-      "figure_score": 0.7558,
+      "stage_similarity": 0.2725,
       "height_ratio": 0.9799,
       "top_margin": 17,
       "bottom_margin": 10,
       "coverage": 0.8191,
-      "face_to_body_height_ratio": 0.3259
+      "width_ratio": 1.0
     },
     {
       "name": "gu_dayong_prime",
@@ -2631,28 +1830,24 @@
       "head_faces": 1,
       "figure_faces": 3,
       "stage_similarity": 0.5676,
-      "head_score": 0.9071,
-      "figure_score": 0.8458,
       "height_ratio": 0.9278,
       "top_margin": 88,
       "bottom_margin": 9,
       "coverage": 0.592,
-      "face_to_body_height_ratio": 0.3884
+      "width_ratio": 1.0
     },
     {
       "name": "wang_qiong_prime",
       "role_id": "wang_qiong",
       "stage_id": "prime",
       "head_faces": 1,
-      "figure_faces": 2,
-      "stage_similarity": 0.4057,
-      "head_score": 0.8868,
-      "figure_score": 0.8893,
-      "height_ratio": 1.0,
-      "top_margin": 0,
-      "bottom_margin": 0,
-      "coverage": 0.8622,
-      "face_to_body_height_ratio": 0.1406
+      "figure_faces": 1,
+      "stage_similarity": 0.4386,
+      "height_ratio": 0.936,
+      "top_margin": 76,
+      "bottom_margin": 10,
+      "coverage": 0.3969,
+      "width_ratio": 0.9779
     },
     {
       "name": "yang_yiqing_prime",
@@ -2661,13 +1856,11 @@
       "head_faces": 1,
       "figure_faces": 4,
       "stage_similarity": 0.3683,
-      "head_score": 0.9039,
-      "figure_score": 0.892,
       "height_ratio": 0.9695,
       "top_margin": 31,
       "bottom_margin": 10,
       "coverage": 0.6136,
-      "face_to_body_height_ratio": 0.3646
+      "width_ratio": 0.9206
     },
     {
       "name": "wang_shouren_philosopher",
@@ -2675,14 +1868,12 @@
       "stage_id": "philosopher",
       "head_faces": 1,
       "figure_faces": 2,
-      "stage_similarity": 0.1262,
-      "head_score": 0.9245,
-      "figure_score": 0.8999,
-      "height_ratio": 0.9732,
-      "top_margin": 26,
+      "stage_similarity": 0.3081,
+      "height_ratio": 0.9338,
+      "top_margin": 79,
       "bottom_margin": 10,
-      "coverage": 0.4097,
-      "face_to_body_height_ratio": 0.2978
+      "coverage": 0.3226,
+      "width_ratio": 0.9258
     },
     {
       "name": "wang_shouren_general",
@@ -2691,13 +1882,11 @@
       "head_faces": 1,
       "figure_faces": 1,
       "stage_similarity": 0.4286,
-      "head_score": 0.9043,
-      "figure_score": 0.9308,
       "height_ratio": 0.9382,
       "top_margin": 73,
       "bottom_margin": 10,
       "coverage": 0.497,
-      "face_to_body_height_ratio": 0.1662
+      "width_ratio": 1.0
     },
     {
       "name": "tang_yin_prime",
@@ -2706,13 +1895,11 @@
       "head_faces": 1,
       "figure_faces": 1,
       "stage_similarity": 0.3395,
-      "head_score": 0.8462,
-      "figure_score": 0.9323,
       "height_ratio": 0.9442,
       "top_margin": 65,
       "bottom_margin": 10,
       "coverage": 0.2543,
-      "face_to_body_height_ratio": 0.2038
+      "width_ratio": 0.7878
     },
     {
       "name": "zhu_chenhao_prime",
@@ -2720,14 +1907,12 @@
       "stage_id": "prime",
       "head_faces": 1,
       "figure_faces": 2,
-      "stage_similarity": 0.2706,
-      "head_score": 0.9245,
-      "figure_score": 0.7358,
-      "height_ratio": 0.9926,
-      "top_margin": 0,
+      "stage_similarity": 0.392,
+      "height_ratio": 0.9866,
+      "top_margin": 8,
       "bottom_margin": 10,
-      "coverage": 0.4417,
-      "face_to_body_height_ratio": 0.1601
+      "coverage": 0.5179,
+      "width_ratio": 0.9518
     },
     {
       "name": "li_shishi_prime",
@@ -2736,13 +1921,11 @@
       "head_faces": 1,
       "figure_faces": 1,
       "stage_similarity": 0.3724,
-      "head_score": 0.8745,
-      "figure_score": 0.9137,
       "height_ratio": 0.9702,
       "top_margin": 32,
       "bottom_margin": 8,
       "coverage": 0.7411,
-      "face_to_body_height_ratio": 0.1783
+      "width_ratio": 1.0
     },
     {
       "name": "liu_yangzheng_prime",
@@ -2751,13 +1934,11 @@
       "head_faces": 2,
       "figure_faces": 1,
       "stage_similarity": 0.4376,
-      "head_score": 0.7641,
-      "figure_score": 0.9036,
       "height_ratio": 0.9442,
       "top_margin": 65,
       "bottom_margin": 10,
       "coverage": 0.5351,
-      "face_to_body_height_ratio": 0.2302
+      "width_ratio": 1.0
     },
     {
       "name": "sun_sui_prime",
@@ -2765,14 +1946,12 @@
       "stage_id": "prime",
       "head_faces": 1,
       "figure_faces": 1,
-      "stage_similarity": 0.2942,
-      "head_score": 0.8947,
-      "figure_score": 0.9327,
-      "height_ratio": 0.8743,
-      "top_margin": 168,
-      "bottom_margin": 1,
-      "coverage": 0.2896,
-      "face_to_body_height_ratio": 0.1244
+      "stage_similarity": 0.3823,
+      "height_ratio": 0.9494,
+      "top_margin": 58,
+      "bottom_margin": 10,
+      "coverage": 0.3191,
+      "width_ratio": 0.9688
     },
     {
       "name": "xu_tai_prime",
@@ -2780,14 +1959,12 @@
       "stage_id": "prime",
       "head_faces": 1,
       "figure_faces": 1,
-      "stage_similarity": 0.1392,
-      "head_score": 0.8295,
-      "figure_score": 0.9082,
-      "height_ratio": 0.971,
-      "top_margin": 29,
-      "bottom_margin": 10,
-      "coverage": 0.4365,
-      "face_to_body_height_ratio": 0.1065
+      "stage_similarity": 0.1006,
+      "height_ratio": 0.8862,
+      "top_margin": 144,
+      "bottom_margin": 9,
+      "coverage": 0.4276,
+      "width_ratio": 0.9115
     },
     {
       "name": "liu_daxia_prime",
@@ -2796,28 +1973,24 @@
       "head_faces": 1,
       "figure_faces": 1,
       "stage_similarity": 0.4224,
-      "head_score": 0.9169,
-      "figure_score": 0.8937,
       "height_ratio": 0.9643,
       "top_margin": 38,
       "bottom_margin": 10,
       "coverage": 0.3315,
-      "face_to_body_height_ratio": 0.1834
+      "width_ratio": 0.8359
     },
     {
       "name": "xie_qian_prime",
       "role_id": "xie_qian",
       "stage_id": "prime",
       "head_faces": 1,
-      "figure_faces": 1,
-      "stage_similarity": 0.2807,
-      "head_score": 0.8986,
-      "figure_score": 0.9214,
-      "height_ratio": 0.9561,
-      "top_margin": 50,
-      "bottom_margin": 9,
-      "coverage": 0.4255,
-      "face_to_body_height_ratio": 0.2538
+      "figure_faces": 3,
+      "stage_similarity": 0.4476,
+      "height_ratio": 0.9688,
+      "top_margin": 32,
+      "bottom_margin": 10,
+      "coverage": 0.3948,
+      "width_ratio": 0.8698
     },
     {
       "name": "li_menyang_prime",
@@ -2826,28 +1999,24 @@
       "head_faces": 1,
       "figure_faces": 2,
       "stage_similarity": 0.2708,
-      "head_score": 0.9122,
-      "figure_score": 0.8955,
       "height_ratio": 0.9137,
       "top_margin": 106,
       "bottom_margin": 10,
       "coverage": 0.5413,
-      "face_to_body_height_ratio": 0.3365
+      "width_ratio": 1.0
     },
     {
       "name": "wang_hua_prime",
       "role_id": "wang_hua",
       "stage_id": "prime",
       "head_faces": 1,
-      "figure_faces": 2,
-      "stage_similarity": 0.4837,
-      "head_score": 0.6664,
-      "figure_score": 0.8768,
-      "height_ratio": 0.9561,
-      "top_margin": 59,
-      "bottom_margin": 0,
-      "coverage": 0.7675,
-      "face_to_body_height_ratio": 0.3415
+      "figure_faces": 3,
+      "stage_similarity": 0.4804,
+      "height_ratio": 0.8795,
+      "top_margin": 108,
+      "bottom_margin": 54,
+      "coverage": 0.6499,
+      "width_ratio": 0.8542
     },
     {
       "name": "wang_ao_prime",
@@ -2856,43 +2025,37 @@
       "head_faces": 1,
       "figure_faces": 1,
       "stage_similarity": 0.4437,
-      "head_score": 0.7307,
-      "figure_score": 0.896,
       "height_ratio": 0.933,
       "top_margin": 81,
       "bottom_margin": 9,
       "coverage": 0.5205,
-      "face_to_body_height_ratio": 0.3003
+      "width_ratio": 1.0
     },
     {
       "name": "xingxian_wang_prime",
       "role_id": "xingxian_wang",
       "stage_id": "prime",
-      "head_faces": 0,
-      "figure_faces": 1,
-      "stage_similarity": null,
-      "head_score": null,
-      "figure_score": 0.937,
-      "height_ratio": 0.9747,
-      "top_margin": 34,
-      "bottom_margin": 0,
-      "coverage": 0.3792,
-      "face_to_body_height_ratio": 0.1169
+      "head_faces": 1,
+      "figure_faces": 2,
+      "stage_similarity": 0.1211,
+      "height_ratio": 0.9606,
+      "top_margin": 45,
+      "bottom_margin": 8,
+      "coverage": 0.3426,
+      "width_ratio": 0.8529
     },
     {
       "name": "jiang_taihou_prime",
       "role_id": "jiang_taihou",
       "stage_id": "prime",
       "head_faces": 1,
-      "figure_faces": 2,
-      "stage_similarity": 0.1806,
-      "head_score": 0.8839,
-      "figure_score": 0.9268,
-      "height_ratio": 0.9211,
-      "top_margin": 96,
-      "bottom_margin": 10,
-      "coverage": 0.4195,
-      "face_to_body_height_ratio": 0.089
+      "figure_faces": 3,
+      "stage_similarity": 0.0723,
+      "height_ratio": 0.9546,
+      "top_margin": 53,
+      "bottom_margin": 8,
+      "coverage": 0.3947,
+      "width_ratio": 0.8854
     },
     {
       "name": "zhu_houcong_young",
@@ -2900,14 +2063,12 @@
       "stage_id": "young",
       "head_faces": 1,
       "figure_faces": 1,
-      "stage_similarity": 0.2872,
-      "head_score": 0.8684,
-      "figure_score": 0.9313,
+      "stage_similarity": 0.3665,
       "height_ratio": 0.9271,
       "top_margin": 88,
       "bottom_margin": 10,
       "coverage": 0.4817,
-      "face_to_body_height_ratio": 0.1349
+      "width_ratio": 1.0
     },
     {
       "name": "zhu_houcong_emperor",
@@ -2915,14 +2076,12 @@
       "stage_id": "emperor",
       "head_faces": 1,
       "figure_faces": 1,
-      "stage_similarity": 0.0379,
-      "head_score": 0.9157,
-      "figure_score": 0.9087,
-      "height_ratio": 0.9159,
-      "top_margin": 103,
-      "bottom_margin": 10,
-      "coverage": 0.3637,
-      "face_to_body_height_ratio": 0.1838
+      "stage_similarity": 0.1505,
+      "height_ratio": 0.9747,
+      "top_margin": 25,
+      "bottom_margin": 9,
+      "coverage": 0.3868,
+      "width_ratio": 0.9453
     },
     {
       "name": "zhang_cong_prime",
@@ -2931,43 +2090,37 @@
       "head_faces": 1,
       "figure_faces": 1,
       "stage_similarity": 0.4964,
-      "head_score": 0.8371,
-      "figure_score": 0.8971,
       "height_ratio": 0.9137,
       "top_margin": 106,
       "bottom_margin": 10,
       "coverage": 0.3117,
-      "face_to_body_height_ratio": 0.2925
+      "width_ratio": 0.862
     },
     {
       "name": "gui_e_prime",
       "role_id": "gui_e",
       "stage_id": "prime",
       "head_faces": 1,
-      "figure_faces": 4,
-      "stage_similarity": 0.3445,
-      "head_score": 0.9234,
-      "figure_score": 0.8135,
-      "height_ratio": 0.9777,
-      "top_margin": 30,
-      "bottom_margin": 0,
-      "coverage": 0.6105,
-      "face_to_body_height_ratio": 0.413
+      "figure_faces": 1,
+      "stage_similarity": 0.4333,
+      "height_ratio": 0.965,
+      "top_margin": 39,
+      "bottom_margin": 8,
+      "coverage": 0.3886,
+      "width_ratio": 0.974
     },
     {
       "name": "xia_yan_prime",
       "role_id": "xia_yan",
       "stage_id": "prime",
       "head_faces": 1,
-      "figure_faces": 3,
-      "stage_similarity": 0.3794,
-      "head_score": 0.9211,
-      "figure_score": 0.9197,
-      "height_ratio": 0.9918,
-      "top_margin": 11,
-      "bottom_margin": 0,
-      "coverage": 0.4131,
-      "face_to_body_height_ratio": 0.2692
+      "figure_faces": 1,
+      "stage_similarity": 0.3752,
+      "height_ratio": 0.9487,
+      "top_margin": 59,
+      "bottom_margin": 10,
+      "coverage": 0.4129,
+      "width_ratio": 0.8372
     },
     {
       "name": "yan_song_minister",
@@ -2975,14 +2128,12 @@
       "stage_id": "minister",
       "head_faces": 1,
       "figure_faces": 1,
-      "stage_similarity": 0.3379,
-      "head_score": 0.9239,
-      "figure_score": 0.9177,
-      "height_ratio": 0.997,
-      "top_margin": 3,
-      "bottom_margin": 1,
-      "coverage": 0.4687,
-      "face_to_body_height_ratio": 0.2631
+      "stage_similarity": 0.3454,
+      "height_ratio": 0.9688,
+      "top_margin": 32,
+      "bottom_margin": 10,
+      "coverage": 0.3228,
+      "width_ratio": 0.9805
     },
     {
       "name": "yan_song_elder",
@@ -2990,14 +2141,12 @@
       "stage_id": "elder",
       "head_faces": 1,
       "figure_faces": 1,
-      "stage_similarity": 0.6224,
-      "head_score": 0.9054,
-      "figure_score": 0.8957,
+      "stage_similarity": 0.5821,
       "height_ratio": 0.9619,
       "top_margin": 29,
       "bottom_margin": 21,
       "coverage": 0.3303,
-      "face_to_body_height_ratio": 0.1362
+      "width_ratio": 0.5163
     },
     {
       "name": "yan_shifan_prime",
@@ -3005,14 +2154,12 @@
       "stage_id": "prime",
       "head_faces": 1,
       "figure_faces": 1,
-      "stage_similarity": 0.6915,
-      "head_score": 0.9211,
-      "figure_score": 0.9287,
-      "height_ratio": 0.9177,
-      "top_margin": 63,
-      "bottom_margin": 45,
-      "coverage": 0.5199,
-      "face_to_body_height_ratio": 0.1346
+      "stage_similarity": 0.3335,
+      "height_ratio": 0.9747,
+      "top_margin": 24,
+      "bottom_margin": 10,
+      "coverage": 0.3453,
+      "width_ratio": 0.9844
     },
     {
       "name": "lu_bing_prime",
@@ -3020,44 +2167,38 @@
       "stage_id": "prime",
       "head_faces": 1,
       "figure_faces": 1,
-      "stage_similarity": 0.721,
-      "head_score": 0.926,
-      "figure_score": 0.9419,
+      "stage_similarity": 0.3863,
       "height_ratio": 0.9649,
       "top_margin": 26,
       "bottom_margin": 20,
       "coverage": 0.3848,
-      "face_to_body_height_ratio": 0.1051
+      "width_ratio": 0.6332
     },
     {
       "name": "guo_xun_prime",
       "role_id": "guo_xun",
       "stage_id": "prime",
       "head_faces": 1,
-      "figure_faces": 2,
-      "stage_similarity": 0.4759,
-      "head_score": 0.9079,
-      "figure_score": 0.8454,
-      "height_ratio": 0.9643,
-      "top_margin": 48,
-      "bottom_margin": 0,
-      "coverage": 0.6801,
-      "face_to_body_height_ratio": 0.285
+      "figure_faces": 1,
+      "stage_similarity": 0.4396,
+      "height_ratio": 0.8869,
+      "top_margin": 98,
+      "bottom_margin": 54,
+      "coverage": 0.5758,
+      "width_ratio": 0.9206
     },
     {
       "name": "yang_shen_prime",
       "role_id": "yang_shen",
       "stage_id": "prime",
       "head_faces": 1,
-      "figure_faces": 1,
-      "stage_similarity": 0.1996,
-      "head_score": 0.9026,
-      "figure_score": 0.6909,
-      "height_ratio": 0.9226,
-      "top_margin": 104,
-      "bottom_margin": 0,
-      "coverage": 0.3771,
-      "face_to_body_height_ratio": 0.4168
+      "figure_faces": 2,
+      "stage_similarity": 0.4915,
+      "height_ratio": 0.8862,
+      "top_margin": 97,
+      "bottom_margin": 56,
+      "coverage": 0.3225,
+      "width_ratio": 0.763
     },
     {
       "name": "xu_jie_prime",
@@ -3065,14 +2206,12 @@
       "stage_id": "prime",
       "head_faces": 1,
       "figure_faces": 1,
-      "stage_similarity": 0.6065,
-      "head_score": 0.9127,
-      "figure_score": 0.9209,
+      "stage_similarity": 0.4205,
       "height_ratio": 0.9726,
       "top_margin": 26,
       "bottom_margin": 10,
       "coverage": 0.4056,
-      "face_to_body_height_ratio": 0.1254
+      "width_ratio": 0.6318
     },
     {
       "name": "xu_jie_elder",
@@ -3080,14 +2219,12 @@
       "stage_id": "elder",
       "head_faces": 1,
       "figure_faces": 1,
-      "stage_similarity": 0.3953,
-      "head_score": 0.916,
-      "figure_score": 0.9119,
+      "stage_similarity": 0.2994,
       "height_ratio": 0.9627,
       "top_margin": 29,
       "bottom_margin": 20,
       "coverage": 0.3921,
-      "face_to_body_height_ratio": 0.1053
+      "width_ratio": 0.572
     },
     {
       "name": "huo_tao_prime",
@@ -3095,14 +2232,12 @@
       "stage_id": "prime",
       "head_faces": 1,
       "figure_faces": 2,
-      "stage_similarity": 0.3079,
-      "head_score": 0.6873,
-      "figure_score": 0.8997,
-      "height_ratio": 0.9219,
-      "top_margin": 95,
-      "bottom_margin": 10,
-      "coverage": 0.3916,
-      "face_to_body_height_ratio": 0.3306
+      "stage_similarity": 0.417,
+      "height_ratio": 0.9821,
+      "top_margin": 16,
+      "bottom_margin": 8,
+      "coverage": 0.5841,
+      "width_ratio": 0.9557
     },
     {
       "name": "xi_shu_prime",
@@ -3110,29 +2245,25 @@
       "stage_id": "prime",
       "head_faces": 1,
       "figure_faces": 1,
-      "stage_similarity": 0.308,
-      "head_score": 0.77,
-      "figure_score": 0.9206,
-      "height_ratio": 0.9911,
-      "top_margin": 10,
-      "bottom_margin": 2,
-      "coverage": 0.4792,
-      "face_to_body_height_ratio": 0.1321
+      "stage_similarity": 0.3598,
+      "height_ratio": 0.9308,
+      "top_margin": 84,
+      "bottom_margin": 9,
+      "coverage": 0.3172,
+      "width_ratio": 0.9948
     },
     {
       "name": "zhang_jing_prime",
       "role_id": "zhang_jing",
       "stage_id": "prime",
       "head_faces": 1,
-      "figure_faces": 1,
-      "stage_similarity": 0.0804,
-      "head_score": 0.924,
-      "figure_score": 0.9239,
-      "height_ratio": 0.9322,
-      "top_margin": 55,
-      "bottom_margin": 34,
-      "coverage": 0.3833,
-      "face_to_body_height_ratio": 0.1329
+      "figure_faces": 3,
+      "stage_similarity": 0.5415,
+      "height_ratio": 0.875,
+      "top_margin": 113,
+      "bottom_margin": 55,
+      "coverage": 0.3718,
+      "width_ratio": 0.8516
     },
     {
       "name": "li_tianchong_prime",
@@ -3141,13 +2272,11 @@
       "head_faces": 1,
       "figure_faces": 1,
       "stage_similarity": 0.5859,
-      "head_score": 0.8871,
-      "figure_score": 0.9213,
       "height_ratio": 0.9169,
       "top_margin": 68,
       "bottom_margin": 41,
       "coverage": 0.309,
-      "face_to_body_height_ratio": 0.1037
+      "width_ratio": 0.5516
     },
     {
       "name": "zhao_wenhua_prime",
@@ -3156,28 +2285,24 @@
       "head_faces": 1,
       "figure_faces": 1,
       "stage_similarity": 0.3668,
-      "head_score": 0.9124,
-      "figure_score": 0.8911,
       "height_ratio": 0.9405,
       "top_margin": 43,
       "bottom_margin": 35,
       "coverage": 0.2754,
-      "face_to_body_height_ratio": 0.1369
+      "width_ratio": 0.4755
     },
     {
       "name": "hu_zongxian_prime",
       "role_id": "hu_zongxian",
       "stage_id": "prime",
       "head_faces": 1,
-      "figure_faces": 1,
-      "stage_similarity": 0.7022,
-      "head_score": 0.9169,
-      "figure_score": 0.9151,
-      "height_ratio": 0.9245,
-      "top_margin": 59,
-      "bottom_margin": 40,
-      "coverage": 0.3589,
-      "face_to_body_height_ratio": 0.1321
+      "figure_faces": 5,
+      "stage_similarity": 0.5127,
+      "height_ratio": 0.9606,
+      "top_margin": 48,
+      "bottom_margin": 5,
+      "coverage": 0.4477,
+      "width_ratio": 0.9766
     },
     {
       "name": "yang_jisheng_prime",
@@ -3186,13 +2311,11 @@
       "head_faces": 1,
       "figure_faces": 1,
       "stage_similarity": 0.7406,
-      "head_score": 0.9196,
-      "figure_score": 0.9289,
       "height_ratio": 0.9367,
       "top_margin": 48,
       "bottom_margin": 35,
       "coverage": 0.4305,
-      "face_to_body_height_ratio": 0.15
+      "width_ratio": 0.7133
     },
     {
       "name": "shen_lian_prime",
@@ -3200,14 +2323,12 @@
       "stage_id": "prime",
       "head_faces": 1,
       "figure_faces": 1,
-      "stage_similarity": 0.7349,
-      "head_score": 0.9145,
-      "figure_score": 0.9298,
+      "stage_similarity": 0.4567,
       "height_ratio": 0.9367,
       "top_margin": 61,
       "bottom_margin": 22,
       "coverage": 0.3982,
-      "face_to_body_height_ratio": 0.1057
+      "width_ratio": 0.6997
     },
     {
       "name": "chou_luan_prime",
@@ -3215,14 +2336,12 @@
       "stage_id": "prime",
       "head_faces": 1,
       "figure_faces": 1,
-      "stage_similarity": 0.5473,
-      "head_score": 0.9005,
-      "figure_score": 0.7785,
+      "stage_similarity": 0.4569,
       "height_ratio": 0.9024,
       "top_margin": 81,
       "bottom_margin": 47,
       "coverage": 0.5156,
-      "face_to_body_height_ratio": 0.1624
+      "width_ratio": 0.8519
     },
     {
       "name": "zeng_xian_prime",
@@ -3230,14 +2349,12 @@
       "stage_id": "prime",
       "head_faces": 1,
       "figure_faces": 1,
-      "stage_similarity": 0.7161,
-      "head_score": 0.9136,
-      "figure_score": 0.9288,
+      "stage_similarity": 0.288,
       "height_ratio": 0.9733,
       "top_margin": 23,
       "bottom_margin": 12,
       "coverage": 0.42,
-      "face_to_body_height_ratio": 0.1247
+      "width_ratio": 0.6685
     },
     {
       "name": "yang_bo_prime",
@@ -3245,14 +2362,12 @@
       "stage_id": "prime",
       "head_faces": 1,
       "figure_faces": 1,
-      "stage_similarity": 0.6617,
-      "head_score": 0.9233,
-      "figure_score": 0.9096,
+      "stage_similarity": 0.2365,
       "height_ratio": 0.9512,
       "top_margin": 45,
       "bottom_margin": 19,
       "coverage": 0.434,
-      "face_to_body_height_ratio": 0.1509
+      "width_ratio": 0.7188
     },
     {
       "name": "li_shizhen_prime",
@@ -3260,14 +2375,12 @@
       "stage_id": "prime",
       "head_faces": 1,
       "figure_faces": 1,
-      "stage_similarity": 0.3596,
-      "head_score": 0.9177,
-      "figure_score": 0.9091,
-      "height_ratio": 0.9606,
-      "top_margin": 43,
-      "bottom_margin": 10,
-      "coverage": 0.6094,
-      "face_to_body_height_ratio": 0.1583
+      "stage_similarity": 0.3783,
+      "height_ratio": 0.9859,
+      "top_margin": 14,
+      "bottom_margin": 5,
+      "coverage": 0.4288,
+      "width_ratio": 0.987
     }
   ]
 }

@@ -1,5 +1,5 @@
 {
-  "schema_version": 1,
+  "schema_version": 2,
   "batch": {
     "start_episode": 1,
     "end_episode": 608,
@@ -8,17 +8,23 @@
   },
   "characters": {
     "role_count": 127,
-    "stage_count": 143,
-    "reused_from_609_882": 14,
-    "newly_generated": 129
+    "stage_count": 143
+  },
+  "remediation": {
+    "abnormal_heads_reworked": 41,
+    "abnormal_figures_reworked": 124,
+    "head_candidates_generated": 90,
+    "figure_candidates_generated": 235,
+    "joint_head_candidates": 30,
+    "joint_pair_replacements": 11,
+    "composition_reframes": 52
   },
   "heads": {
     "expected": 143,
     "valid": 143,
     "missing": 0,
     "near_white_background_outliers": 0,
-    "unique_sha256": 143,
-    "metadata": "character_refs/_character_heads_1_608_metadata.json"
+    "unique_sha256": 143
   },
   "figures": {
     "expected": 143,
@@ -34,8 +40,22 @@
       150
     ],
     "unique_sha256": 143,
-    "ready": true,
-    "metadata": "character_refs/_character_figures_1_608_metadata.json"
+    "ready": true
+  },
+  "visual_consistency": {
+    "images": 286,
+    "heads_detected": 143,
+    "figures_detected": 143,
+    "pairs": 143,
+    "similarity_min": -0.0097,
+    "p10": 0.2207,
+    "median": 0.3823,
+    "p90": 0.509,
+    "max": 0.7406,
+    "below_sface_threshold": 58,
+    "face_review_count": 0,
+    "composition_review_count": 0,
+    "image_qa_problems": 0
   },
   "contact_sheets": [
     "character_refs/_character_heads_1_608_contact.jpg",
