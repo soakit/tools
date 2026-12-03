@@ -47,9 +47,11 @@ NEAR_DUPLICATE_AHASH_DISTANCE = 4
 NEAR_DUPLICATE_RGB_DIMENSION = 64
 NEAR_DUPLICATE_RGB_MEAN_DIFF = 10.0
 BACKGROUND_SAMPLE_RATIO = 0.03
-BACKGROUND_OUTLIER_RGB_DISTANCE = 70.0
 WHITE_BACKGROUND_LUMA = 245.0
 WHITE_BACKGROUND_FRACTION = 0.95
+NEUTRAL_BACKGROUND_MAX_CHROMA = 24
+NEUTRAL_BACKGROUND_MIN_LUMA = 90.0
+NEUTRAL_BACKGROUND_MAX_LUMA = 225.0
 SAMPLE_NAMES = (
     "hu_zongxian_prime",
     "wang_cuiqiao_prime",
@@ -95,6 +97,7 @@ def compose_figure_prompt(
         if role["reference_file"]
         else "Ming full-body 2D figure:"
     )
+
     def render(identity_budget: int, stage_budget: int, costume_budget: int) -> str:
         return " ".join(
             [
@@ -394,9 +397,19 @@ def _background_audit(
             )
         )
         reasons: list[str] = []
+        luminance = (
+            0.2126 * background[0]
+            + 0.7152 * background[1]
+            + 0.0722 * background[2]
+        )
+        chroma = max(background) - min(background)
         if signature["near_white_fraction"] >= WHITE_BACKGROUND_FRACTION:
             reasons.append("near_white_background")
-        if distance >= BACKGROUND_OUTLIER_RGB_DISTANCE:
+        if (
+            chroma > NEUTRAL_BACKGROUND_MAX_CHROMA
+            or luminance < NEUTRAL_BACKGROUND_MIN_LUMA
+            or luminance > NEUTRAL_BACKGROUND_MAX_LUMA
+        ):
             reasons.append("inconsistent_background")
         if reasons:
             outliers.append(

@@ -91,5 +91,51 @@ py -3 -m unittest discover -s tests
 当前验收结果：
 
 - 头像：`143/143` 可解码，SHA-256 全部唯一，近白背景异常 `0`。
-- 全身图：`143/143` 可解码，SHA-256 全部唯一，重复 `0`，近重复对 `0`，背景异常 `0`。
-- 全身图 QA：`ready: true`。
+- 全身图：`143/143` 为 `736x1312 RGBA`，SHA-256 全部唯一，重复 `0`，近重复对 `0`，背景异常 `0`。
+- 全身图 QA：`ready: true`，背景统一为 `157,156,150`。
+
+## 609-620 风格契约返工
+
+`1-608` 的 129 个非复用阶段已按 `609-620` 契约重新生成：
+
+- 正向词、负向词和 `9*16` 构图直接复用 `character_figures_v1.csv` 的 609-620 模板。
+- 每个阶段使用同名定型头像作为身份参考。
+- 候选先做 `736x1312 RGBA`、背景、整身构图、SFace 身份分和身份差筛选。
+- 未达标脸区使用定型头像做局部相似变换融合，只有身份分明确提高且结构检查通过才采用。
+- 复用阶段与生成阶段统一做边缘连通背景归一，避免纯白、米色和矩形背景残留。
+
+可复现流程：
+
+```powershell
+py -3 scripts/produce_609_style_figures.py plan `
+  --manifest ai_manifests/character_figures_1_608.csv `
+  --heads-dir assets/character_heads_1_608 `
+  --work-dir tmp/609_style_round1_1_608 `
+  --candidates 1 --agents 8 `
+  --exclude-from ai_manifests/character_figures_v1.csv
+
+py -3 scripts/generate_images.py `
+  --manifest tmp/609_style_round1_1_608/agent_1.csv `
+  --output-dir tmp/609_style_round1_1_608/agent_1 `
+  --state-file tmp/609_style_round1_1_608/agent_1_state.jsonl `
+  --retries 6 --timeout 180 --min-interval 3 --max-consecutive-failures 5
+
+py -3 scripts/produce_609_style_figures.py package `
+  --work-dir tmp/609_style_round1_1_608 `
+  --assets-dir assets/character_figures_v1_1_608 `
+  --existing-assets-dir assets/character_figures_v1 `
+  --model-dir tmp/identity_models --face-lock
+
+py -3 scripts/produce_609_style_figures.py normalize-backgrounds `
+  --assets-dir assets/character_figures_v1_1_608 `
+  --report character_refs/_character_figures_1_608_background_normalization.json
+
+py -3 scripts/produce_609_style_figures.py audit `
+  --manifest ai_manifests/character_figures_1_608.csv `
+  --assets-dir assets/character_figures_v1_1_608 `
+  --heads-dir assets/character_heads_1_608 `
+  --model-dir tmp/identity_models `
+  --report character_refs/_character_visual_consistency_1_608.json
+```
+
+最终身份验收：`143/143` 通过，最低 SFace `0.4617`，中位 `0.8933`，低于 `0.40` 的图 `0`。

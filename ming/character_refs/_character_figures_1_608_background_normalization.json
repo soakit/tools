@@ -1,0 +1,2300 @@
+{
+  "schema_version": 1,
+  "target_rgb": [
+    157,
+    156,
+    150
+  ],
+  "figure_count": 143,
+  "changed_count": 0,
+  "results": [
+    {
+      "path": "assets\\character_figures_v1_1_608\\cao_jixiang_prime.png",
+      "changed": false,
+      "pixels": 0,
+      "target_rgb": [
+        157,
+        156,
+        150
+      ],
+      "size": [
+        736,
+        1312
+      ],
+      "mode": "RGBA",
+      "sha256": "4976894d4c155c64508fa62b681f2c9d8f5cc031bf22f5d3a6e002d675c6f6aa"
+    },
+    {
+      "path": "assets\\character_figures_v1_1_608\\chang_yuchun_prime.png",
+      "changed": false,
+      "pixels": 0,
+      "target_rgb": [
+        157,
+        156,
+        150
+      ],
+      "size": [
+        736,
+        1312
+      ],
+      "mode": "RGBA",
+      "sha256": "d3ada518f36581be8cdbf3238c234f1eb6ac83a23b92bb52825b6d275c096f56"
+    },
+    {
+      "path": "assets\\character_figures_v1_1_608\\chen_youliang_prime.png",
+      "changed": false,
+      "pixels": 0,
+      "target_rgb": [
+        157,
+        156,
+        150
+      ],
+      "size": [
+        736,
+        1312
+      ],
+      "mode": "RGBA",
+      "sha256": "a3803906e4c7a4af6938c3639503696be88aa672828b10989505e7fa0e1743b2"
+    },
+    {
+      "path": "assets\\character_figures_v1_1_608\\chen_zuyi_prime.png",
+      "changed": false,
+      "pixels": 0,
+      "target_rgb": [
+        157,
+        156,
+        150
+      ],
+      "size": [
+        736,
+        1312
+      ],
+      "mode": "RGBA",
+      "sha256": "d923c9e144fd674859852034c7546cb818d084e7b1d1c863553f5935cf56ff3e"
+    },
+    {
+      "path": "assets\\character_figures_v1_1_608\\chou_luan_prime.png",
+      "changed": false,
+      "pixels": 0,
+      "target_rgb": [
+        157,
+        156,
+        150
+      ],
+      "size": [
+        736,
+        1312
+      ],
+      "mode": "RGBA",
+      "sha256": "fc8dd78941fd7c4ea2cd56ba4dc75178710e7298f8f851b5ef9c53cea9615904"
+    },
+    {
+      "path": "assets\\character_figures_v1_1_608\\fang_xiaoru_prime.png",
+      "changed": false,
+      "pixels": 0,
+      "target_rgb": [
+        157,
+        156,
+        150
+      ],
+      "size": [
+        736,
+        1312
+      ],
+      "mode": "RGBA",
+      "sha256": "0edb33060a36f025c4a011b15b4500dc2ce2b5c08c86ed4cebbc78d4c5aafcca"
+    },
+    {
+      "path": "assets\\character_figures_v1_1_608\\feng_sheng_prime.png",
+      "changed": false,
+      "pixels": 0,
+      "target_rgb": [
+        157,
+        156,
+        150
+      ],
+      "size": [
+        736,
+        1312
+      ],
+      "mode": "RGBA",
+      "sha256": "9123f7d8ff0a384fe03404d2e469db256739b932198ec67dab04ed1eded09777"
+    },
+    {
+      "path": "assets\\character_figures_v1_1_608\\fu_youde_prime.png",
+      "changed": false,
+      "pixels": 0,
+      "target_rgb": [
+        157,
+        156,
+        150
+      ],
+      "size": [
+        736,
+        1312
+      ],
+      "mode": "RGBA",
+      "sha256": "8f4c08937767c9607b09e4b5c75f238e9abe4aafdd59f06168bdf828aac2fc65"
+    },
+    {
+      "path": "assets\\character_figures_v1_1_608\\gu_dayong_prime.png",
+      "changed": false,
+      "pixels": 0,
+      "target_rgb": [
+        157,
+        156,
+        150
+      ],
+      "size": [
+        736,
+        1312
+      ],
+      "mode": "RGBA",
+      "sha256": "753ca0a7cbba8176eb4d5f3e031fe1718033ebfa07bf727bf7231bccec111b1a"
+    },
+    {
+      "path": "assets\\character_figures_v1_1_608\\gui_e_prime.png",
+      "changed": false,
+      "pixels": 0,
+      "target_rgb": [
+        157,
+        156,
+        150
+      ],
+      "size": [
+        736,
+        1312
+      ],
+      "mode": "RGBA",
+      "sha256": "49216eb6ff5a48a4dc2dc82289d4c3d71d2f5bcd6f26d83d08dcc9b152e0f470"
+    },
+    {
+      "path": "assets\\character_figures_v1_1_608\\guo_xun_prime.png",
+      "changed": false,
+      "pixels": 0,
+      "target_rgb": [
+        157,
+        156,
+        150
+      ],
+      "size": [
+        736,
+        1312
+      ],
+      "mode": "RGBA",
+      "sha256": "7823349df046b86da9350c92559b2a9b6b72944500cbfff58aae44b2d77400d5"
+    },
+    {
+      "path": "assets\\character_figures_v1_1_608\\guo_zixing_prime.png",
+      "changed": false,
+      "pixels": 0,
+      "target_rgb": [
+        157,
+        156,
+        150
+      ],
+      "size": [
+        736,
+        1312
+      ],
+      "mode": "RGBA",
+      "sha256": "254a8f30d6db350f49b169dc896d6a5776ac6b927f9c1f5f8648f28984233acf"
+    },
+    {
+      "path": "assets\\character_figures_v1_1_608\\han_lin_er_prime.png",
+      "changed": false,
+      "pixels": 0,
+      "target_rgb": [
+        157,
+        156,
+        150
+      ],
+      "size": [
+        736,
+        1312
+      ],
+      "mode": "RGBA",
+      "sha256": "22fb7f3444a12e46b7eac0a33e64d46b89c14ef737769ca307d65726ae76d8f9"
+    },
+    {
+      "path": "assets\\character_figures_v1_1_608\\han_yong_prime.png",
+      "changed": false,
+      "pixels": 0,
+      "target_rgb": [
+        157,
+        156,
+        150
+      ],
+      "size": [
+        736,
+        1312
+      ],
+      "mode": "RGBA",
+      "sha256": "d51ab89fe7ca8faffb61e7713e9abd9eb539718633c7abc89c68ed4ad03ac015"
+    },
+    {
+      "path": "assets\\character_figures_v1_1_608\\hu_guang_prime.png",
+      "changed": false,
+      "pixels": 0,
+      "target_rgb": [
+        157,
+        156,
+        150
+      ],
+      "size": [
+        736,
+        1312
+      ],
+      "mode": "RGBA",
+      "sha256": "c8a67f78a44e3265cfc8f15b3f64fc97db6d1a2e996f5d3eb050ad6f21423404"
+    },
+    {
+      "path": "assets\\character_figures_v1_1_608\\hu_weiyong_prime.png",
+      "changed": false,
+      "pixels": 0,
+      "target_rgb": [
+        157,
+        156,
+        150
+      ],
+      "size": [
+        736,
+        1312
+      ],
+      "mode": "RGBA",
+      "sha256": "0b3945f4409f79037d1b3059ff71e7f0ef1802197e81ea97f01c0555e6863d2f"
+    },
+    {
+      "path": "assets\\character_figures_v1_1_608\\hu_zongxian_prime.png",
+      "changed": false,
+      "pixels": 0,
+      "target_rgb": [
+        157,
+        156,
+        150
+      ],
+      "size": [
+        736,
+        1312
+      ],
+      "mode": "RGBA",
+      "sha256": "ebcb77019c65e58e44154a15c02363b49e2e3192a327d248dcbc9e3893ebf786"
+    },
+    {
+      "path": "assets\\character_figures_v1_1_608\\huai_en_prime.png",
+      "changed": false,
+      "pixels": 0,
+      "target_rgb": [
+        157,
+        156,
+        150
+      ],
+      "size": [
+        736,
+        1312
+      ],
+      "mode": "RGBA",
+      "sha256": "cf37d13d12ad33b8dcbef9856c9f5bf79f24e2b065813646d34dc8e6373ac7fb"
+    },
+    {
+      "path": "assets\\character_figures_v1_1_608\\huang_zicheng_prime.png",
+      "changed": false,
+      "pixels": 0,
+      "target_rgb": [
+        157,
+        156,
+        150
+      ],
+      "size": [
+        736,
+        1312
+      ],
+      "mode": "RGBA",
+      "sha256": "151ed3295acfcf132546f8178542b9eba98105a6d97a89555d8bc667f6e550d8"
+    },
+    {
+      "path": "assets\\character_figures_v1_1_608\\huo_tao_prime.png",
+      "changed": false,
+      "pixels": 0,
+      "target_rgb": [
+        157,
+        156,
+        150
+      ],
+      "size": [
+        736,
+        1312
+      ],
+      "mode": "RGBA",
+      "sha256": "fa28d15fdfc03adcf4878120c2d4350a3b6cf99be0a41fc19eb9c370fca5e1bd"
+    },
+    {
+      "path": "assets\\character_figures_v1_1_608\\ji_fei_prime.png",
+      "changed": false,
+      "pixels": 0,
+      "target_rgb": [
+        157,
+        156,
+        150
+      ],
+      "size": [
+        736,
+        1312
+      ],
+      "mode": "RGBA",
+      "sha256": "3b2761345617e253706352bbf6e18aeccd1aea8daa8d02701244a16db3dbcc13"
+    },
+    {
+      "path": "assets\\character_figures_v1_1_608\\ji_gang_prime.png",
+      "changed": false,
+      "pixels": 0,
+      "target_rgb": [
+        157,
+        156,
+        150
+      ],
+      "size": [
+        736,
+        1312
+      ],
+      "mode": "RGBA",
+      "sha256": "ad6ff17ba2c6cd7455e276275ab228d08fb7e4c611282cabc38a5d4f3e6ed03f"
+    },
+    {
+      "path": "assets\\character_figures_v1_1_608\\jiang_bin_prime.png",
+      "changed": false,
+      "pixels": 0,
+      "target_rgb": [
+        157,
+        156,
+        150
+      ],
+      "size": [
+        736,
+        1312
+      ],
+      "mode": "RGBA",
+      "sha256": "025589f151fd094ee0f3896584d13f84011ee461ce5285782db11ef65af4d15a"
+    },
+    {
+      "path": "assets\\character_figures_v1_1_608\\jiang_taihou_prime.png",
+      "changed": false,
+      "pixels": 0,
+      "target_rgb": [
+        157,
+        156,
+        150
+      ],
+      "size": [
+        736,
+        1312
+      ],
+      "mode": "RGBA",
+      "sha256": "e1b5506decec973b2fa6447a7e232d794fd9f01c0ab5f02fff22f66113344bb0"
+    },
+    {
+      "path": "assets\\character_figures_v1_1_608\\jiao_fang_prime.png",
+      "changed": false,
+      "pixels": 0,
+      "target_rgb": [
+        157,
+        156,
+        150
+      ],
+      "size": [
+        736,
+        1312
+      ],
+      "mode": "RGBA",
+      "sha256": "7d6cad6c08325655856208c57b3a5e0ab5df6a2674cdaaab7d550a8cae75edb1"
+    },
+    {
+      "path": "assets\\character_figures_v1_1_608\\kang_maocai_prime.png",
+      "changed": false,
+      "pixels": 0,
+      "target_rgb": [
+        157,
+        156,
+        150
+      ],
+      "size": [
+        736,
+        1312
+      ],
+      "mode": "RGBA",
+      "sha256": "62cc101602945c971c505d4ec22b68456f6e2cc09df61824f5d02b996c86ce1e"
+    },
+    {
+      "path": "assets\\character_figures_v1_1_608\\lan_yu_prime.png",
+      "changed": false,
+      "pixels": 0,
+      "target_rgb": [
+        157,
+        156,
+        150
+      ],
+      "size": [
+        736,
+        1312
+      ],
+      "mode": "RGBA",
+      "sha256": "31071dd6795e16559be7cbd1f676ccf2f937fea3d3336032d1b4739d55945629"
+    },
+    {
+      "path": "assets\\character_figures_v1_1_608\\li_dongyang_prime.png",
+      "changed": false,
+      "pixels": 0,
+      "target_rgb": [
+        157,
+        156,
+        150
+      ],
+      "size": [
+        736,
+        1312
+      ],
+      "mode": "RGBA",
+      "sha256": "a9038ee85307966e13efcb86da468004d3cc8772bade54ebf7b74ef4614a7675"
+    },
+    {
+      "path": "assets\\character_figures_v1_1_608\\li_jinglong_prime.png",
+      "changed": false,
+      "pixels": 0,
+      "target_rgb": [
+        157,
+        156,
+        150
+      ],
+      "size": [
+        736,
+        1312
+      ],
+      "mode": "RGBA",
+      "sha256": "e7da20bcbecbe8afaf46a60619efc4424216c6f67bede29c960bed0da19c74ef"
+    },
+    {
+      "path": "assets\\character_figures_v1_1_608\\li_menyang_prime.png",
+      "changed": false,
+      "pixels": 0,
+      "target_rgb": [
+        157,
+        156,
+        150
+      ],
+      "size": [
+        736,
+        1312
+      ],
+      "mode": "RGBA",
+      "sha256": "bd76069a506b6d5f4d1164645ed32063209cf7fed2b04846ff191fbcb6bf709e"
+    },
+    {
+      "path": "assets\\character_figures_v1_1_608\\li_shanzhang_prime.png",
+      "changed": false,
+      "pixels": 0,
+      "target_rgb": [
+        157,
+        156,
+        150
+      ],
+      "size": [
+        736,
+        1312
+      ],
+      "mode": "RGBA",
+      "sha256": "6a382201c8611845bc56bff89a5eb4dafe6eb5c239c8388724b343a3a9b97843"
+    },
+    {
+      "path": "assets\\character_figures_v1_1_608\\li_shishi_prime.png",
+      "changed": false,
+      "pixels": 0,
+      "target_rgb": [
+        157,
+        156,
+        150
+      ],
+      "size": [
+        736,
+        1312
+      ],
+      "mode": "RGBA",
+      "sha256": "6d4da2a71e2b93e8ba0847be4b7a4736454d33e414d335aae646a994d77316e4"
+    },
+    {
+      "path": "assets\\character_figures_v1_1_608\\li_shizhen_prime.png",
+      "changed": false,
+      "pixels": 0,
+      "target_rgb": [
+        157,
+        156,
+        150
+      ],
+      "size": [
+        736,
+        1312
+      ],
+      "mode": "RGBA",
+      "sha256": "864d02060bc57a5953cad502fa7ce669867ae1b79872d34b374b66a5670fcf5f"
+    },
+    {
+      "path": "assets\\character_figures_v1_1_608\\li_tianchong_prime.png",
+      "changed": false,
+      "pixels": 0,
+      "target_rgb": [
+        157,
+        156,
+        150
+      ],
+      "size": [
+        736,
+        1312
+      ],
+      "mode": "RGBA",
+      "sha256": "4209a800e8c50cdff83d7caad9925290e4e8946420fe562206c46c5b275d9ac9"
+    },
+    {
+      "path": "assets\\character_figures_v1_1_608\\li_xian_prime.png",
+      "changed": false,
+      "pixels": 0,
+      "target_rgb": [
+        157,
+        156,
+        150
+      ],
+      "size": [
+        736,
+        1312
+      ],
+      "mode": "RGBA",
+      "sha256": "5f5fb275df677e42d567ba246116f6e55379a462e698003a348eeb8f8142f903"
+    },
+    {
+      "path": "assets\\character_figures_v1_1_608\\liang_fang_prime.png",
+      "changed": false,
+      "pixels": 0,
+      "target_rgb": [
+        157,
+        156,
+        150
+      ],
+      "size": [
+        736,
+        1312
+      ],
+      "mode": "RGBA",
+      "sha256": "ad5d5c7471015c467214e6ba40d6f49e363702b17521b0cd15ff03d0c77ca2e2"
+    },
+    {
+      "path": "assets\\character_figures_v1_1_608\\liu_daxia_prime.png",
+      "changed": false,
+      "pixels": 0,
+      "target_rgb": [
+        157,
+        156,
+        150
+      ],
+      "size": [
+        736,
+        1312
+      ],
+      "mode": "RGBA",
+      "sha256": "9c1c4649ae45d8d0a67ccf0d5b3d6a4cf82f9dd72ac277a88146eb8ab5caa828"
+    },
+    {
+      "path": "assets\\character_figures_v1_1_608\\liu_ji_prime.png",
+      "changed": false,
+      "pixels": 0,
+      "target_rgb": [
+        157,
+        156,
+        150
+      ],
+      "size": [
+        736,
+        1312
+      ],
+      "mode": "RGBA",
+      "sha256": "c3fa95fd46d119708f3dcd5f7cc026a91291c28092db1c8c6dd3eb2c80c64c5f"
+    },
+    {
+      "path": "assets\\character_figures_v1_1_608\\liu_jian_minister_prime.png",
+      "changed": false,
+      "pixels": 0,
+      "target_rgb": [
+        157,
+        156,
+        150
+      ],
+      "size": [
+        736,
+        1312
+      ],
+      "mode": "RGBA",
+      "sha256": "793c4b3d8eaa1bf866cf721c4c8581f18c3ec1c7864c87dad99bbe51ecad5c70"
+    },
+    {
+      "path": "assets\\character_figures_v1_1_608\\liu_jin_prime.png",
+      "changed": false,
+      "pixels": 0,
+      "target_rgb": [
+        157,
+        156,
+        150
+      ],
+      "size": [
+        736,
+        1312
+      ],
+      "mode": "RGBA",
+      "sha256": "7dfae6af7c22258900a24999e50a943a4e915daadab57d373963f54b8a3c8d4d"
+    },
+    {
+      "path": "assets\\character_figures_v1_1_608\\liu_qiu_prime.png",
+      "changed": false,
+      "pixels": 0,
+      "target_rgb": [
+        157,
+        156,
+        150
+      ],
+      "size": [
+        736,
+        1312
+      ],
+      "mode": "RGBA",
+      "sha256": "f876d5f808a9d23a7e6eb0a66946d8db0cc37a58bbb177c8f6f09e4edfb03da6"
+    },
+    {
+      "path": "assets\\character_figures_v1_1_608\\liu_yangzheng_prime.png",
+      "changed": false,
+      "pixels": 0,
+      "target_rgb": [
+        157,
+        156,
+        150
+      ],
+      "size": [
+        736,
+        1312
+      ],
+      "mode": "RGBA",
+      "sha256": "a9ea2c22df1aeffa500444330ef36862d6d3b26ebb5bfb857309b2a072c64b37"
+    },
+    {
+      "path": "assets\\character_figures_v1_1_608\\lu_bing_prime.png",
+      "changed": false,
+      "pixels": 0,
+      "target_rgb": [
+        157,
+        156,
+        150
+      ],
+      "size": [
+        736,
+        1312
+      ],
+      "mode": "RGBA",
+      "sha256": "9d1acdccf45b5cbede71a3b614fb47cae712d3bcb257c0e8e0a74f70b3ddb485"
+    },
+    {
+      "path": "assets\\character_figures_v1_1_608\\ma_huanghou_prime.png",
+      "changed": false,
+      "pixels": 0,
+      "target_rgb": [
+        157,
+        156,
+        150
+      ],
+      "size": [
+        736,
+        1312
+      ],
+      "mode": "RGBA",
+      "sha256": "72db61f0a7a1dca97d9e69410e62888db06ded8fe443d93f72bcbee20aa8c6d9"
+    },
+    {
+      "path": "assets\\character_figures_v1_1_608\\ma_shun_prime.png",
+      "changed": false,
+      "pixels": 0,
+      "target_rgb": [
+        157,
+        156,
+        150
+      ],
+      "size": [
+        736,
+        1312
+      ],
+      "mode": "RGBA",
+      "sha256": "18a960fe9ae5ab647368c5a57741c288b7caf56a81ebeaca86af404f32f1ee6a"
+    },
+    {
+      "path": "assets\\character_figures_v1_1_608\\qi_tai_prime.png",
+      "changed": false,
+      "pixels": 0,
+      "target_rgb": [
+        157,
+        156,
+        150
+      ],
+      "size": [
+        736,
+        1312
+      ],
+      "mode": "RGBA",
+      "sha256": "0ed365e394b7635d29c97d351ac7dcb4b3033f1be577c486f2e3c639ed329cce"
+    },
+    {
+      "path": "assets\\character_figures_v1_1_608\\qian_huanghou_prime.png",
+      "changed": false,
+      "pixels": 0,
+      "target_rgb": [
+        157,
+        156,
+        150
+      ],
+      "size": [
+        736,
+        1312
+      ],
+      "mode": "RGBA",
+      "sha256": "bbd2910510ffff62413b9aa781407d1b3fc36cdb79877157bf03d271bc73debc"
+    },
+    {
+      "path": "assets\\character_figures_v1_1_608\\qian_ning_prime.png",
+      "changed": false,
+      "pixels": 0,
+      "target_rgb": [
+        157,
+        156,
+        150
+      ],
+      "size": [
+        736,
+        1312
+      ],
+      "mode": "RGBA",
+      "sha256": "62ab227c61cbd339f746c5570f704f5cd399dda1c079afd508de6d24537ca3c0"
+    },
+    {
+      "path": "assets\\character_figures_v1_1_608\\qiu_fu_prime.png",
+      "changed": false,
+      "pixels": 0,
+      "target_rgb": [
+        157,
+        156,
+        150
+      ],
+      "size": [
+        736,
+        1312
+      ],
+      "mode": "RGBA",
+      "sha256": "42fb10879021eabfe4f3d9cbac8ab0ea5390abb6039fba89c28c0b7aef916d71"
+    },
+    {
+      "path": "assets\\character_figures_v1_1_608\\shang_lu_prime.png",
+      "changed": false,
+      "pixels": 0,
+      "target_rgb": [
+        157,
+        156,
+        150
+      ],
+      "size": [
+        736,
+        1312
+      ],
+      "mode": "RGBA",
+      "sha256": "eb4c5e90279df5f08eecc8847fc96951756f3873477e63ee9e17ff19766a2a36"
+    },
+    {
+      "path": "assets\\character_figures_v1_1_608\\shang_ming_prime.png",
+      "changed": false,
+      "pixels": 0,
+      "target_rgb": [
+        157,
+        156,
+        150
+      ],
+      "size": [
+        736,
+        1312
+      ],
+      "mode": "RGBA",
+      "sha256": "9f9b7503f6a52fbf4191b92c358be2909dbf9fa700e6cc46b951ccdb5bb91d22"
+    },
+    {
+      "path": "assets\\character_figures_v1_1_608\\shen_lian_prime.png",
+      "changed": false,
+      "pixels": 0,
+      "target_rgb": [
+        157,
+        156,
+        150
+      ],
+      "size": [
+        736,
+        1312
+      ],
+      "mode": "RGBA",
+      "sha256": "80685de9382d42fc5330410d44b86d64aa89c6ac2b6c03018fc5735e55f481db"
+    },
+    {
+      "path": "assets\\character_figures_v1_1_608\\sheng_yong_prime.png",
+      "changed": false,
+      "pixels": 0,
+      "target_rgb": [
+        157,
+        156,
+        150
+      ],
+      "size": [
+        736,
+        1312
+      ],
+      "mode": "RGBA",
+      "sha256": "f55365fdb7992c9704fd0811c71835a4581be2bdda7bfe3f360cb402386470a4"
+    },
+    {
+      "path": "assets\\character_figures_v1_1_608\\shi_heng_prime.png",
+      "changed": false,
+      "pixels": 0,
+      "target_rgb": [
+        157,
+        156,
+        150
+      ],
+      "size": [
+        736,
+        1312
+      ],
+      "mode": "RGBA",
+      "sha256": "a6b0fcb0d849e1a0cfdd58959d9b1be79167f9f162971259faf597d7a4c1be7f"
+    },
+    {
+      "path": "assets\\character_figures_v1_1_608\\sun_sui_prime.png",
+      "changed": false,
+      "pixels": 0,
+      "target_rgb": [
+        157,
+        156,
+        150
+      ],
+      "size": [
+        736,
+        1312
+      ],
+      "mode": "RGBA",
+      "sha256": "c58cce42174059245043742633911cc4cd3d9c16105d90cb20c3f6bc8b98f984"
+    },
+    {
+      "path": "assets\\character_figures_v1_1_608\\sun_taihou_prime.png",
+      "changed": false,
+      "pixels": 0,
+      "target_rgb": [
+        157,
+        156,
+        150
+      ],
+      "size": [
+        736,
+        1312
+      ],
+      "mode": "RGBA",
+      "sha256": "c7912f525b679d89c945e169d558d42bb2d834cce49c848076fb27c4ffee3bd3"
+    },
+    {
+      "path": "assets\\character_figures_v1_1_608\\tang_yin_prime.png",
+      "changed": false,
+      "pixels": 0,
+      "target_rgb": [
+        157,
+        156,
+        150
+      ],
+      "size": [
+        736,
+        1312
+      ],
+      "mode": "RGBA",
+      "sha256": "3e79b1307643c1713766a6eb2c1388d02dd04bfb6363881b5d1fc03942768cc7"
+    },
+    {
+      "path": "assets\\character_figures_v1_1_608\\tie_xuan_prime.png",
+      "changed": false,
+      "pixels": 0,
+      "target_rgb": [
+        157,
+        156,
+        150
+      ],
+      "size": [
+        736,
+        1312
+      ],
+      "mode": "RGBA",
+      "sha256": "25e7c8037d0ddce18658facab22667b8e076c61ee2250d95b9060c888118fed3"
+    },
+    {
+      "path": "assets\\character_figures_v1_1_608\\wan_guifei_prime.png",
+      "changed": false,
+      "pixels": 0,
+      "target_rgb": [
+        157,
+        156,
+        150
+      ],
+      "size": [
+        736,
+        1312
+      ],
+      "mode": "RGBA",
+      "sha256": "6a00b69ebcf9fff51d090da0b8eb8975c7e14618b4f33a76eed55257a6ee01a5"
+    },
+    {
+      "path": "assets\\character_figures_v1_1_608\\wang_ao_prime.png",
+      "changed": false,
+      "pixels": 0,
+      "target_rgb": [
+        157,
+        156,
+        150
+      ],
+      "size": [
+        736,
+        1312
+      ],
+      "mode": "RGBA",
+      "sha256": "a424c0fef420cdb9d4740f9699009a92aed4c057b057b0165cac3a88560846aa"
+    },
+    {
+      "path": "assets\\character_figures_v1_1_608\\wang_baobao_prime.png",
+      "changed": false,
+      "pixels": 0,
+      "target_rgb": [
+        157,
+        156,
+        150
+      ],
+      "size": [
+        736,
+        1312
+      ],
+      "mode": "RGBA",
+      "sha256": "8eef673642a8f985624cb8ac44d5bc0d8b6895a5dee97d5bf50732de4605b9a9"
+    },
+    {
+      "path": "assets\\character_figures_v1_1_608\\wang_hua_prime.png",
+      "changed": false,
+      "pixels": 0,
+      "target_rgb": [
+        157,
+        156,
+        150
+      ],
+      "size": [
+        736,
+        1312
+      ],
+      "mode": "RGBA",
+      "sha256": "fcba80af293311e59b6dd6ee5a8165c0ef83a7ad66dd7699f6cc0dee01713ecb"
+    },
+    {
+      "path": "assets\\character_figures_v1_1_608\\wang_qiong_prime.png",
+      "changed": false,
+      "pixels": 0,
+      "target_rgb": [
+        157,
+        156,
+        150
+      ],
+      "size": [
+        736,
+        1312
+      ],
+      "mode": "RGBA",
+      "sha256": "536332f3c89df42ba4027686f8eb1c5ca1ecf6ce6013de180ddda2467aaeb029"
+    },
+    {
+      "path": "assets\\character_figures_v1_1_608\\wang_shouren_general.png",
+      "changed": false,
+      "pixels": 0,
+      "target_rgb": [
+        157,
+        156,
+        150
+      ],
+      "size": [
+        736,
+        1312
+      ],
+      "mode": "RGBA",
+      "sha256": "2f66e22dd1031f9d9f91378d0046f8c772cf35da315f9925991ea871b94e3d98"
+    },
+    {
+      "path": "assets\\character_figures_v1_1_608\\wang_shouren_philosopher.png",
+      "changed": false,
+      "pixels": 0,
+      "target_rgb": [
+        157,
+        156,
+        150
+      ],
+      "size": [
+        736,
+        1312
+      ],
+      "mode": "RGBA",
+      "sha256": "8ebe65b3bcd1a99f6e648de776f9ef5d1f41e329e5443c29f5197edee2f89452"
+    },
+    {
+      "path": "assets\\character_figures_v1_1_608\\wang_yue_prime.png",
+      "changed": false,
+      "pixels": 0,
+      "target_rgb": [
+        157,
+        156,
+        150
+      ],
+      "size": [
+        736,
+        1312
+      ],
+      "mode": "RGBA",
+      "sha256": "f47b9aa7ddf4be683530cfe057fcc87425c55bf24a38807f915ffd1eb429ccc0"
+    },
+    {
+      "path": "assets\\character_figures_v1_1_608\\wang_zhen_prime.png",
+      "changed": false,
+      "pixels": 0,
+      "target_rgb": [
+        157,
+        156,
+        150
+      ],
+      "size": [
+        736,
+        1312
+      ],
+      "mode": "RGBA",
+      "sha256": "0ad823feb72239c7421af9d978f52e71f8afb032bce56ca15904dc27a261d2c3"
+    },
+    {
+      "path": "assets\\character_figures_v1_1_608\\wang_zhi_eunuch_prime.png",
+      "changed": false,
+      "pixels": 0,
+      "target_rgb": [
+        157,
+        156,
+        150
+      ],
+      "size": [
+        736,
+        1312
+      ],
+      "mode": "RGBA",
+      "sha256": "e437a00753049f33bccb17139f54d5d342b842c4bae0be3e708571004315539d"
+    },
+    {
+      "path": "assets\\character_figures_v1_1_608\\xi_shu_prime.png",
+      "changed": false,
+      "pixels": 0,
+      "target_rgb": [
+        157,
+        156,
+        150
+      ],
+      "size": [
+        736,
+        1312
+      ],
+      "mode": "RGBA",
+      "sha256": "b20f17894dd135b8c2bfea69c81a611007368b4c026d00a29d59192200eeea17"
+    },
+    {
+      "path": "assets\\character_figures_v1_1_608\\xia_yan_prime.png",
+      "changed": false,
+      "pixels": 0,
+      "target_rgb": [
+        157,
+        156,
+        150
+      ],
+      "size": [
+        736,
+        1312
+      ],
+      "mode": "RGBA",
+      "sha256": "6a7178e06d06de5ad4653ce5ac4421c1c58f2f96de506ad0387c38db0e9af325"
+    },
+    {
+      "path": "assets\\character_figures_v1_1_608\\xia_yuanji_prime.png",
+      "changed": false,
+      "pixels": 0,
+      "target_rgb": [
+        157,
+        156,
+        150
+      ],
+      "size": [
+        736,
+        1312
+      ],
+      "mode": "RGBA",
+      "sha256": "a84cbd4a8cfeb60387acf02a27c4ce9c65b7d5e07e6881408a04546b19d33c9b"
+    },
+    {
+      "path": "assets\\character_figures_v1_1_608\\xie_jin_prime.png",
+      "changed": false,
+      "pixels": 0,
+      "target_rgb": [
+        157,
+        156,
+        150
+      ],
+      "size": [
+        736,
+        1312
+      ],
+      "mode": "RGBA",
+      "sha256": "805b37174dff57a2911ce21495fbd51b4ea9abf1abfb52bc5df1ff613328661f"
+    },
+    {
+      "path": "assets\\character_figures_v1_1_608\\xie_qian_prime.png",
+      "changed": false,
+      "pixels": 0,
+      "target_rgb": [
+        157,
+        156,
+        150
+      ],
+      "size": [
+        736,
+        1312
+      ],
+      "mode": "RGBA",
+      "sha256": "551ea962ad6ac232385207239b6b74803ba67f614338019d4ce2e1500680e873"
+    },
+    {
+      "path": "assets\\character_figures_v1_1_608\\xingxian_wang_prime.png",
+      "changed": false,
+      "pixels": 0,
+      "target_rgb": [
+        157,
+        156,
+        150
+      ],
+      "size": [
+        736,
+        1312
+      ],
+      "mode": "RGBA",
+      "sha256": "d58aa2ca918f6af602af9d1eed241a6fae9ee262a3b7a094dcd1c27a7040adf2"
+    },
+    {
+      "path": "assets\\character_figures_v1_1_608\\xu_da_prime.png",
+      "changed": false,
+      "pixels": 0,
+      "target_rgb": [
+        157,
+        156,
+        150
+      ],
+      "size": [
+        736,
+        1312
+      ],
+      "mode": "RGBA",
+      "sha256": "2ddb68a5e23e7e58ec698931eff0c3ce863989907115a87486640f97566ea304"
+    },
+    {
+      "path": "assets\\character_figures_v1_1_608\\xu_huizu_prime.png",
+      "changed": false,
+      "pixels": 0,
+      "target_rgb": [
+        157,
+        156,
+        150
+      ],
+      "size": [
+        736,
+        1312
+      ],
+      "mode": "RGBA",
+      "sha256": "5d220ae1e55cc1bad6af29e6d160a4bf38e282eee8bc32a0f00cbc10315b2dd5"
+    },
+    {
+      "path": "assets\\character_figures_v1_1_608\\xu_jie_elder.png",
+      "changed": false,
+      "pixels": 0,
+      "target_rgb": [
+        157,
+        156,
+        150
+      ],
+      "size": [
+        736,
+        1312
+      ],
+      "mode": "RGBA",
+      "sha256": "bee41eb895b4a9d346e35145ff497450ee85f62b86ba5a89e17d85c29c23ba5c"
+    },
+    {
+      "path": "assets\\character_figures_v1_1_608\\xu_jie_prime.png",
+      "changed": false,
+      "pixels": 0,
+      "target_rgb": [
+        157,
+        156,
+        150
+      ],
+      "size": [
+        736,
+        1312
+      ],
+      "mode": "RGBA",
+      "sha256": "3d5bd4e547996c0d2bb9f115298b1ed4655d83a721106e3a8cce9739d96d44cc"
+    },
+    {
+      "path": "assets\\character_figures_v1_1_608\\xu_shouhui_prime.png",
+      "changed": false,
+      "pixels": 0,
+      "target_rgb": [
+        157,
+        156,
+        150
+      ],
+      "size": [
+        736,
+        1312
+      ],
+      "mode": "RGBA",
+      "sha256": "2788336b2c560e1397fccf83ac8eb5af3c06940598f85ceca2e2fdf54d72db48"
+    },
+    {
+      "path": "assets\\character_figures_v1_1_608\\xu_tai_prime.png",
+      "changed": false,
+      "pixels": 0,
+      "target_rgb": [
+        157,
+        156,
+        150
+      ],
+      "size": [
+        736,
+        1312
+      ],
+      "mode": "RGBA",
+      "sha256": "49163d798e6de88555482064eacb62521d1705ee0acf2794219c54039aec5eda"
+    },
+    {
+      "path": "assets\\character_figures_v1_1_608\\xu_youzhen_prime.png",
+      "changed": false,
+      "pixels": 0,
+      "target_rgb": [
+        157,
+        156,
+        150
+      ],
+      "size": [
+        736,
+        1312
+      ],
+      "mode": "RGBA",
+      "sha256": "075853ec91503ad03b3b8cf1a70273a85e37bfcdfeaeba4a09236542bd1f07a1"
+    },
+    {
+      "path": "assets\\character_figures_v1_1_608\\yan_shifan_prime.png",
+      "changed": false,
+      "pixels": 0,
+      "target_rgb": [
+        157,
+        156,
+        150
+      ],
+      "size": [
+        736,
+        1312
+      ],
+      "mode": "RGBA",
+      "sha256": "32580184be6d094440125ac0b26fe445d192bfcac6482ff66196bb64f320baeb"
+    },
+    {
+      "path": "assets\\character_figures_v1_1_608\\yan_song_elder.png",
+      "changed": false,
+      "pixels": 0,
+      "target_rgb": [
+        157,
+        156,
+        150
+      ],
+      "size": [
+        736,
+        1312
+      ],
+      "mode": "RGBA",
+      "sha256": "c3b9b500724776b001c61dc2b2e15e5375a3aa1847ebcb61140727b095828b7c"
+    },
+    {
+      "path": "assets\\character_figures_v1_1_608\\yan_song_minister.png",
+      "changed": false,
+      "pixels": 0,
+      "target_rgb": [
+        157,
+        156,
+        150
+      ],
+      "size": [
+        736,
+        1312
+      ],
+      "mode": "RGBA",
+      "sha256": "9b480c7a156def37e1a45a371c2dd24833376a5439d5f2c52c1170438c98c6ad"
+    },
+    {
+      "path": "assets\\character_figures_v1_1_608\\yang_bo_prime.png",
+      "changed": false,
+      "pixels": 0,
+      "target_rgb": [
+        157,
+        156,
+        150
+      ],
+      "size": [
+        736,
+        1312
+      ],
+      "mode": "RGBA",
+      "sha256": "69e874cda3e5bd3520ab3187cc82f28e37a4cfd7a28782047fad43ceb3d853ac"
+    },
+    {
+      "path": "assets\\character_figures_v1_1_608\\yang_hong_prime.png",
+      "changed": false,
+      "pixels": 0,
+      "target_rgb": [
+        157,
+        156,
+        150
+      ],
+      "size": [
+        736,
+        1312
+      ],
+      "mode": "RGBA",
+      "sha256": "f4ae87fb62c2123122e672cfc9db816b85185c40f72d8b741529fa141a28b1cd"
+    },
+    {
+      "path": "assets\\character_figures_v1_1_608\\yang_jisheng_prime.png",
+      "changed": false,
+      "pixels": 0,
+      "target_rgb": [
+        157,
+        156,
+        150
+      ],
+      "size": [
+        736,
+        1312
+      ],
+      "mode": "RGBA",
+      "sha256": "5789b34dd62ab985e6fbe955750732ae93c18082df1eae2c77e056be05808537"
+    },
+    {
+      "path": "assets\\character_figures_v1_1_608\\yang_pu_prime.png",
+      "changed": false,
+      "pixels": 0,
+      "target_rgb": [
+        157,
+        156,
+        150
+      ],
+      "size": [
+        736,
+        1312
+      ],
+      "mode": "RGBA",
+      "sha256": "9aa548f5b4dd3f3124e9d3d27c5414c0486de7bea26d4f9a4b636593a9013b1b"
+    },
+    {
+      "path": "assets\\character_figures_v1_1_608\\yang_rong_prime.png",
+      "changed": false,
+      "pixels": 0,
+      "target_rgb": [
+        157,
+        156,
+        150
+      ],
+      "size": [
+        736,
+        1312
+      ],
+      "mode": "RGBA",
+      "sha256": "cc0f4c9429147e009935fe071c5ecda39b7e38f8bb18c822d300745fd085b2e9"
+    },
+    {
+      "path": "assets\\character_figures_v1_1_608\\yang_shen_prime.png",
+      "changed": false,
+      "pixels": 0,
+      "target_rgb": [
+        157,
+        156,
+        150
+      ],
+      "size": [
+        736,
+        1312
+      ],
+      "mode": "RGBA",
+      "sha256": "9a9fcd604d2bba1686de6344d742473b86970d3cb40193764db7d03d81bef62a"
+    },
+    {
+      "path": "assets\\character_figures_v1_1_608\\yang_shiqi_prime.png",
+      "changed": false,
+      "pixels": 0,
+      "target_rgb": [
+        157,
+        156,
+        150
+      ],
+      "size": [
+        736,
+        1312
+      ],
+      "mode": "RGBA",
+      "sha256": "4dbef55e792f9265f82bf10e1334fce73e2ecc6873e081751abe04ebf0e83c52"
+    },
+    {
+      "path": "assets\\character_figures_v1_1_608\\yang_tinghe_prime.png",
+      "changed": false,
+      "pixels": 0,
+      "target_rgb": [
+        157,
+        156,
+        150
+      ],
+      "size": [
+        736,
+        1312
+      ],
+      "mode": "RGBA",
+      "sha256": "78fe469f8689bd1989f36351c8bb5c47207ba5679c7f5a0fdf4e1d1be4718718"
+    },
+    {
+      "path": "assets\\character_figures_v1_1_608\\yang_xian_prime.png",
+      "changed": false,
+      "pixels": 0,
+      "target_rgb": [
+        157,
+        156,
+        150
+      ],
+      "size": [
+        736,
+        1312
+      ],
+      "mode": "RGBA",
+      "sha256": "b85ca486de451895c49793f8d80df3a3b42477dacebb35f0deaaa6f34f231829"
+    },
+    {
+      "path": "assets\\character_figures_v1_1_608\\yang_yiqing_prime.png",
+      "changed": false,
+      "pixels": 0,
+      "target_rgb": [
+        157,
+        156,
+        150
+      ],
+      "size": [
+        736,
+        1312
+      ],
+      "mode": "RGBA",
+      "sha256": "1ee802d3f8c1b50877e085ea4bb051f3b389f152ee86647820fcf6bac77f0264"
+    },
+    {
+      "path": "assets\\character_figures_v1_1_608\\yao_guangxiao_prime.png",
+      "changed": false,
+      "pixels": 0,
+      "target_rgb": [
+        157,
+        156,
+        150
+      ],
+      "size": [
+        736,
+        1312
+      ],
+      "mode": "RGBA",
+      "sha256": "922cd9c8c2d5441259b93610fd112251a0c72380a0491e290c86923b2ac2b9d4"
+    },
+    {
+      "path": "assets\\character_figures_v1_1_608\\ye_xian_prime.png",
+      "changed": false,
+      "pixels": 0,
+      "target_rgb": [
+        157,
+        156,
+        150
+      ],
+      "size": [
+        736,
+        1312
+      ],
+      "mode": "RGBA",
+      "sha256": "2abb3bb2701b723c126cd01474ca3fbf8a6a26327ef0a1240d4046eb0628ff5a"
+    },
+    {
+      "path": "assets\\character_figures_v1_1_608\\yu_qian_prime.png",
+      "changed": false,
+      "pixels": 0,
+      "target_rgb": [
+        157,
+        156,
+        150
+      ],
+      "size": [
+        736,
+        1312
+      ],
+      "mode": "RGBA",
+      "sha256": "1890825bc5badf127e13daa65197ff5309b34b95657193d8fcae0390b4ff163e"
+    },
+    {
+      "path": "assets\\character_figures_v1_1_608\\yuan_bin_prime.png",
+      "changed": false,
+      "pixels": 0,
+      "target_rgb": [
+        157,
+        156,
+        150
+      ],
+      "size": [
+        736,
+        1312
+      ],
+      "mode": "RGBA",
+      "sha256": "d468feeadfe61fce2167237497e7313b7336e947c6cddacb0d956edb91a4ddaf"
+    },
+    {
+      "path": "assets\\character_figures_v1_1_608\\yuan_shundi_prime.png",
+      "changed": false,
+      "pixels": 0,
+      "target_rgb": [
+        157,
+        156,
+        150
+      ],
+      "size": [
+        736,
+        1312
+      ],
+      "mode": "RGBA",
+      "sha256": "518d1fb4f9215353684bb72784fd7401439fd58120094fe689497d2aee8424c8"
+    },
+    {
+      "path": "assets\\character_figures_v1_1_608\\zeng_xian_prime.png",
+      "changed": false,
+      "pixels": 0,
+      "target_rgb": [
+        157,
+        156,
+        150
+      ],
+      "size": [
+        736,
+        1312
+      ],
+      "mode": "RGBA",
+      "sha256": "6c7fc23bc0b4fcbf5d0ffaac5d93b70e6aafaa06505c838163359d7c00211435"
+    },
+    {
+      "path": "assets\\character_figures_v1_1_608\\zhang_cai_prime.png",
+      "changed": false,
+      "pixels": 0,
+      "target_rgb": [
+        157,
+        156,
+        150
+      ],
+      "size": [
+        736,
+        1312
+      ],
+      "mode": "RGBA",
+      "sha256": "62f1b501a2b9278ad567f36b0f822c555dbec71c6483a1cd68af3be052116ffa"
+    },
+    {
+      "path": "assets\\character_figures_v1_1_608\\zhang_cong_prime.png",
+      "changed": false,
+      "pixels": 0,
+      "target_rgb": [
+        157,
+        156,
+        150
+      ],
+      "size": [
+        736,
+        1312
+      ],
+      "mode": "RGBA",
+      "sha256": "a71f47c331f065332a084b5f8a159cbb9830eef5c0f70e4d232977041daa0076"
+    },
+    {
+      "path": "assets\\character_figures_v1_1_608\\zhang_dingbian_prime.png",
+      "changed": false,
+      "pixels": 0,
+      "target_rgb": [
+        157,
+        156,
+        150
+      ],
+      "size": [
+        736,
+        1312
+      ],
+      "mode": "RGBA",
+      "sha256": "e3e4c4d2621e0614e930e1febdf6b125de5571b41bc6b50895b1459bca59b64d"
+    },
+    {
+      "path": "assets\\character_figures_v1_1_608\\zhang_fu_prime.png",
+      "changed": false,
+      "pixels": 0,
+      "target_rgb": [
+        157,
+        156,
+        150
+      ],
+      "size": [
+        736,
+        1312
+      ],
+      "mode": "RGBA",
+      "sha256": "fb7daa4f177d35fae84c81a04b1881e989110170728cd12a6e0850ada55ede9e"
+    },
+    {
+      "path": "assets\\character_figures_v1_1_608\\zhang_huanghou_prime.png",
+      "changed": false,
+      "pixels": 0,
+      "target_rgb": [
+        157,
+        156,
+        150
+      ],
+      "size": [
+        736,
+        1312
+      ],
+      "mode": "RGBA",
+      "sha256": "3aef1cf67a71e21174da7247cec2c36dfcec65040dbe3e35566387efcb20787c"
+    },
+    {
+      "path": "assets\\character_figures_v1_1_608\\zhang_jing_prime.png",
+      "changed": false,
+      "pixels": 0,
+      "target_rgb": [
+        157,
+        156,
+        150
+      ],
+      "size": [
+        736,
+        1312
+      ],
+      "mode": "RGBA",
+      "sha256": "bd7422f1f255db8287d1a1a19dd7ede0eadcd12b1df2d4bb1274e61bf1813363"
+    },
+    {
+      "path": "assets\\character_figures_v1_1_608\\zhang_min_prime.png",
+      "changed": false,
+      "pixels": 0,
+      "target_rgb": [
+        157,
+        156,
+        150
+      ],
+      "size": [
+        736,
+        1312
+      ],
+      "mode": "RGBA",
+      "sha256": "cd4092bc33f2f5c78dbf26389650979325c0afce7c59c2f53700fc21c2569564"
+    },
+    {
+      "path": "assets\\character_figures_v1_1_608\\zhang_shicheng_prime.png",
+      "changed": false,
+      "pixels": 0,
+      "target_rgb": [
+        157,
+        156,
+        150
+      ],
+      "size": [
+        736,
+        1312
+      ],
+      "mode": "RGBA",
+      "sha256": "e8169b188092c24402b19ce4c9b717a0bb1551d0e73f181752a0b3e8557c743e"
+    },
+    {
+      "path": "assets\\character_figures_v1_1_608\\zhang_yong_prime.png",
+      "changed": false,
+      "pixels": 0,
+      "target_rgb": [
+        157,
+        156,
+        150
+      ],
+      "size": [
+        736,
+        1312
+      ],
+      "mode": "RGBA",
+      "sha256": "7ad3388b6f06ebf20f50feecbb4591a7156d22c4352fad62eb1ad1246bcecb58"
+    },
+    {
+      "path": "assets\\character_figures_v1_1_608\\zhang_yu_prime.png",
+      "changed": false,
+      "pixels": 0,
+      "target_rgb": [
+        157,
+        156,
+        150
+      ],
+      "size": [
+        736,
+        1312
+      ],
+      "mode": "RGBA",
+      "sha256": "3e78ad5a9ce0f1aacc51fa9507832a7e7a84dc2d15efdf70adeb7c7e9aef2720"
+    },
+    {
+      "path": "assets\\character_figures_v1_1_608\\zhang_zhong_prime.png",
+      "changed": false,
+      "pixels": 0,
+      "target_rgb": [
+        157,
+        156,
+        150
+      ],
+      "size": [
+        736,
+        1312
+      ],
+      "mode": "RGBA",
+      "sha256": "917bf8aab3522ae94ce1240a8a41212f334ed7b39b283f91bc83009747566ac6"
+    },
+    {
+      "path": "assets\\character_figures_v1_1_608\\zhao_wenhua_prime.png",
+      "changed": false,
+      "pixels": 0,
+      "target_rgb": [
+        157,
+        156,
+        150
+      ],
+      "size": [
+        736,
+        1312
+      ],
+      "mode": "RGBA",
+      "sha256": "2dd0fb9e7c1171b6a6bd2c85ca6a67ac8c944cc1ca877ad1bd1edc2720c19120"
+    },
+    {
+      "path": "assets\\character_figures_v1_1_608\\zheng_he_prime.png",
+      "changed": false,
+      "pixels": 0,
+      "target_rgb": [
+        157,
+        156,
+        150
+      ],
+      "size": [
+        736,
+        1312
+      ],
+      "mode": "RGBA",
+      "sha256": "6b10e5d510c2dfde7c946e57d32274d3b003067b006d30413eebab9aedc68f03"
+    },
+    {
+      "path": "assets\\character_figures_v1_1_608\\zhu_biao_prime.png",
+      "changed": false,
+      "pixels": 0,
+      "target_rgb": [
+        157,
+        156,
+        150
+      ],
+      "size": [
+        736,
+        1312
+      ],
+      "mode": "RGBA",
+      "sha256": "925788c0da04632ba1481d343fdb324c9284de17920a37a5991271176b236b37"
+    },
+    {
+      "path": "assets\\character_figures_v1_1_608\\zhu_chenhao_prime.png",
+      "changed": false,
+      "pixels": 0,
+      "target_rgb": [
+        157,
+        156,
+        150
+      ],
+      "size": [
+        736,
+        1312
+      ],
+      "mode": "RGBA",
+      "sha256": "88215b48d1d92c3b5fdb0eb53094d8c10eac9543eecb37f1ff33e19d1eb7414a"
+    },
+    {
+      "path": "assets\\character_figures_v1_1_608\\zhu_di_elder.png",
+      "changed": false,
+      "pixels": 0,
+      "target_rgb": [
+        157,
+        156,
+        150
+      ],
+      "size": [
+        736,
+        1312
+      ],
+      "mode": "RGBA",
+      "sha256": "44d46baabed8e143cf8ecd8b3c6cd8f53bc313cd23ee5d8055d350bc086ae170"
+    },
+    {
+      "path": "assets\\character_figures_v1_1_608\\zhu_di_emperor.png",
+      "changed": false,
+      "pixels": 0,
+      "target_rgb": [
+        157,
+        156,
+        150
+      ],
+      "size": [
+        736,
+        1312
+      ],
+      "mode": "RGBA",
+      "sha256": "4a0a8efda6b33c2d50204ef07bbc3edd65dc105f8810234440b9f6931cb84a42"
+    },
+    {
+      "path": "assets\\character_figures_v1_1_608\\zhu_di_prince.png",
+      "changed": false,
+      "pixels": 0,
+      "target_rgb": [
+        157,
+        156,
+        150
+      ],
+      "size": [
+        736,
+        1312
+      ],
+      "mode": "RGBA",
+      "sha256": "1f016d6ad3a6bcf22c4360b315c1561910a4cb944480ffbfa8445d2a736d8855"
+    },
+    {
+      "path": "assets\\character_figures_v1_1_608\\zhu_gaochi_prime.png",
+      "changed": false,
+      "pixels": 0,
+      "target_rgb": [
+        157,
+        156,
+        150
+      ],
+      "size": [
+        736,
+        1312
+      ],
+      "mode": "RGBA",
+      "sha256": "1a57688fb3765ab98f760bcae5029bc3f89649ac886b9e9093db575259b33cf0"
+    },
+    {
+      "path": "assets\\character_figures_v1_1_608\\zhu_gaoxu_prince.png",
+      "changed": false,
+      "pixels": 0,
+      "target_rgb": [
+        157,
+        156,
+        150
+      ],
+      "size": [
+        736,
+        1312
+      ],
+      "mode": "RGBA",
+      "sha256": "24447d889469beb291edfd254d2481e5e45ece59b2d8d2b8c549955f49aa8845"
+    },
+    {
+      "path": "assets\\character_figures_v1_1_608\\zhu_gaoxu_rebel.png",
+      "changed": false,
+      "pixels": 0,
+      "target_rgb": [
+        157,
+        156,
+        150
+      ],
+      "size": [
+        736,
+        1312
+      ],
+      "mode": "RGBA",
+      "sha256": "d4829d4c776ae77c0f9921526e952999e038fd33a7b2f4e5d57ab71a494c7f0d"
+    },
+    {
+      "path": "assets\\character_figures_v1_1_608\\zhu_houcong_emperor.png",
+      "changed": false,
+      "pixels": 0,
+      "target_rgb": [
+        157,
+        156,
+        150
+      ],
+      "size": [
+        736,
+        1312
+      ],
+      "mode": "RGBA",
+      "sha256": "b58af65fe9130c4750ee7c0233f9cf3bce920d38f8e2a07f4307c3073d7f83bc"
+    },
+    {
+      "path": "assets\\character_figures_v1_1_608\\zhu_houcong_young.png",
+      "changed": false,
+      "pixels": 0,
+      "target_rgb": [
+        157,
+        156,
+        150
+      ],
+      "size": [
+        736,
+        1312
+      ],
+      "mode": "RGBA",
+      "sha256": "0ded6893183b54c4ad9240a181b7dcb5a99993b9cc03b346a993eb36bc992dc6"
+    },
+    {
+      "path": "assets\\character_figures_v1_1_608\\zhu_houzhao_emperor.png",
+      "changed": false,
+      "pixels": 0,
+      "target_rgb": [
+        157,
+        156,
+        150
+      ],
+      "size": [
+        736,
+        1312
+      ],
+      "mode": "RGBA",
+      "sha256": "aee1bf6591e45cce51d818c17bdcdfa5ea1fdcff51c4b43ddc5a696e669e1dfa"
+    },
+    {
+      "path": "assets\\character_figures_v1_1_608\\zhu_houzhao_general.png",
+      "changed": false,
+      "pixels": 0,
+      "target_rgb": [
+        157,
+        156,
+        150
+      ],
+      "size": [
+        736,
+        1312
+      ],
+      "mode": "RGBA",
+      "sha256": "c74f92b4e38cefa6f8592f856dd5d7bfa2f61677040d708493ac7072a2aafab9"
+    },
+    {
+      "path": "assets\\character_figures_v1_1_608\\zhu_jianshen_elder.png",
+      "changed": false,
+      "pixels": 0,
+      "target_rgb": [
+        157,
+        156,
+        150
+      ],
+      "size": [
+        736,
+        1312
+      ],
+      "mode": "RGBA",
+      "sha256": "51504018143bf1f30e610d22c06d7b8d131c41d599e8583e22aa484bc54ee8f4"
+    },
+    {
+      "path": "assets\\character_figures_v1_1_608\\zhu_jianshen_emperor.png",
+      "changed": false,
+      "pixels": 0,
+      "target_rgb": [
+        157,
+        156,
+        150
+      ],
+      "size": [
+        736,
+        1312
+      ],
+      "mode": "RGBA",
+      "sha256": "9825b92e48668b4630735a8e8975e45db46eea43705df4cf5374aa43eb045aac"
+    },
+    {
+      "path": "assets\\character_figures_v1_1_608\\zhu_liangzu_prime.png",
+      "changed": false,
+      "pixels": 0,
+      "target_rgb": [
+        157,
+        156,
+        150
+      ],
+      "size": [
+        736,
+        1312
+      ],
+      "mode": "RGBA",
+      "sha256": "c45dac2c8c4fd9cd09eaf071c5e092a0a0f3f3107813bba246fa1c0cf7d08469"
+    },
+    {
+      "path": "assets\\character_figures_v1_1_608\\zhu_neng_prime.png",
+      "changed": false,
+      "pixels": 0,
+      "target_rgb": [
+        157,
+        156,
+        150
+      ],
+      "size": [
+        736,
+        1312
+      ],
+      "mode": "RGBA",
+      "sha256": "8a2b86b29e998939a7bdf0988947b6115d5ad4d44acd5cc65109ab3d4805bbb9"
+    },
+    {
+      "path": "assets\\character_figures_v1_1_608\\zhu_qiyu_emperor.png",
+      "changed": false,
+      "pixels": 0,
+      "target_rgb": [
+        157,
+        156,
+        150
+      ],
+      "size": [
+        736,
+        1312
+      ],
+      "mode": "RGBA",
+      "sha256": "969e711f8194a559d54184118f8c41ac30b8c3c743dfdaf29af369525e867efe"
+    },
+    {
+      "path": "assets\\character_figures_v1_1_608\\zhu_qiyu_regent.png",
+      "changed": false,
+      "pixels": 0,
+      "target_rgb": [
+        157,
+        156,
+        150
+      ],
+      "size": [
+        736,
+        1312
+      ],
+      "mode": "RGBA",
+      "sha256": "f2380c39718d64cac1e1691702768fe8a9e558d7f028e1b147f29cc76edcdab6"
+    },
+    {
+      "path": "assets\\character_figures_v1_1_608\\zhu_qizhen_captive.png",
+      "changed": false,
+      "pixels": 0,
+      "target_rgb": [
+        157,
+        156,
+        150
+      ],
+      "size": [
+        736,
+        1312
+      ],
+      "mode": "RGBA",
+      "sha256": "f050aefee1d9f65015665ec9001d8661c7e997ac34c39202c84aa4bbc193ac8d"
+    },
+    {
+      "path": "assets\\character_figures_v1_1_608\\zhu_qizhen_restored.png",
+      "changed": false,
+      "pixels": 0,
+      "target_rgb": [
+        157,
+        156,
+        150
+      ],
+      "size": [
+        736,
+        1312
+      ],
+      "mode": "RGBA",
+      "sha256": "996251554d401385970a32871b555f9b0920bd86ef019a9fe4811979ccbe41b3"
+    },
+    {
+      "path": "assets\\character_figures_v1_1_608\\zhu_qizhen_young_emperor.png",
+      "changed": false,
+      "pixels": 0,
+      "target_rgb": [
+        157,
+        156,
+        150
+      ],
+      "size": [
+        736,
+        1312
+      ],
+      "mode": "RGBA",
+      "sha256": "6a33406389bac4c4cdabd993fe639bee3e9d05f18a4b4d2694a04104de37a6f1"
+    },
+    {
+      "path": "assets\\character_figures_v1_1_608\\zhu_wenzheng_prime.png",
+      "changed": false,
+      "pixels": 0,
+      "target_rgb": [
+        157,
+        156,
+        150
+      ],
+      "size": [
+        736,
+        1312
+      ],
+      "mode": "RGBA",
+      "sha256": "ce90643c3f9d3110f1316530dee3465d966aa0ea892548dbcf8a07433ad1b88d"
+    },
+    {
+      "path": "assets\\character_figures_v1_1_608\\zhu_youtang_prime.png",
+      "changed": false,
+      "pixels": 0,
+      "target_rgb": [
+        157,
+        156,
+        150
+      ],
+      "size": [
+        736,
+        1312
+      ],
+      "mode": "RGBA",
+      "sha256": "24c09d8254ce272eb2e2d987ead6e5de01211a768db2c4cefb8a3263c504ac35"
+    },
+    {
+      "path": "assets\\character_figures_v1_1_608\\zhu_yuanzhang_elder.png",
+      "changed": false,
+      "pixels": 0,
+      "target_rgb": [
+        157,
+        156,
+        150
+      ],
+      "size": [
+        736,
+        1312
+      ],
+      "mode": "RGBA",
+      "sha256": "caca71bb844fe4ff445f77fdcf26fea92ee6d5aea61c439bd7615a173ef4c478"
+    },
+    {
+      "path": "assets\\character_figures_v1_1_608\\zhu_yuanzhang_emperor.png",
+      "changed": false,
+      "pixels": 0,
+      "target_rgb": [
+        157,
+        156,
+        150
+      ],
+      "size": [
+        736,
+        1312
+      ],
+      "mode": "RGBA",
+      "sha256": "022de52b9a8097895171ac962637de6b609bdf3b1bf397393eed4f9c5f01a629"
+    },
+    {
+      "path": "assets\\character_figures_v1_1_608\\zhu_yuanzhang_monk.png",
+      "changed": false,
+      "pixels": 0,
+      "target_rgb": [
+        157,
+        156,
+        150
+      ],
+      "size": [
+        736,
+        1312
+      ],
+      "mode": "RGBA",
+      "sha256": "b0457245d0897429a7acd9b7deeb53c95d2dd8d6e74d080a789c7fcb9f1fd553"
+    },
+    {
+      "path": "assets\\character_figures_v1_1_608\\zhu_yuanzhang_rebel.png",
+      "changed": false,
+      "pixels": 0,
+      "target_rgb": [
+        157,
+        156,
+        150
+      ],
+      "size": [
+        736,
+        1312
+      ],
+      "mode": "RGBA",
+      "sha256": "bd1d5b7b09e98465549e3775c70363d4b28ac535a6623775816d94ffe73ee753"
+    },
+    {
+      "path": "assets\\character_figures_v1_1_608\\zhu_yunwen_prime.png",
+      "changed": false,
+      "pixels": 0,
+      "target_rgb": [
+        157,
+        156,
+        150
+      ],
+      "size": [
+        736,
+        1312
+      ],
+      "mode": "RGBA",
+      "sha256": "36f1b04946589db18d867d29275b4e59757b6a2caf935dd9e3704a1e29a292c0"
+    },
+    {
+      "path": "assets\\character_figures_v1_1_608\\zhu_zhanji_emperor.png",
+      "changed": false,
+      "pixels": 0,
+      "target_rgb": [
+        157,
+        156,
+        150
+      ],
+      "size": [
+        736,
+        1312
+      ],
+      "mode": "RGBA",
+      "sha256": "02f8f110588055e72d33d81d68455558725f4a51e00076d7ac5f430eadfa2517"
+    },
+    {
+      "path": "assets\\character_figures_v1_1_608\\zhu_zhanji_prince.png",
+      "changed": false,
+      "pixels": 0,
+      "target_rgb": [
+        157,
+        156,
+        150
+      ],
+      "size": [
+        736,
+        1312
+      ],
+      "mode": "RGBA",
+      "sha256": "d63443f5477c60c735a2f8a615712c542b49bf3fa5da1e2e1f91bb4c6c5cd0d7"
+    }
+  ]
+}

@@ -111,3 +111,11 @@
 - 头像 QA：`character_refs/_character_heads_1_608_report.json`
 - 全身图接触表：`character_refs/_character_figures_1_608_contact.jpg`
 - 头像接触表：`character_refs/_character_heads_1_608_contact.jpg`
+
+## 609-620 契约返工结果
+
+- 全身图统一为 `736x1312 RGBA`。
+- 129 个非复用阶段使用 609-620 原提示词、原负向词和同名定型头像重做。
+- 自适应候选筛选与局部脸部锁定后，SFace 最低分 `0.4617`，中位 `0.8933`，低于 `0.40` 的图 `0`。
+- 边缘连通背景统一为 `157,156,150`，背景异常 `0`。
+- 全量结构 QA：`143/143`，缺失 `0`，无效 `0`，重复 `0`，近重复 `0`。

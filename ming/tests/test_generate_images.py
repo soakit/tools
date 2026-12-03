@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import base64
 from contextlib import redirect_stderr
+import hashlib
 import http.client
 import io
 import json
@@ -52,6 +53,26 @@ class GenerateImageTests(unittest.TestCase):
 
     def test_prompt_at_model_limit_is_accepted(self) -> None:
         image_module.validate_image_request("x" * 500, "n" * 200)
+
+    def test_request_uses_standard_single_image_url_response_fields(self) -> None:
+        response = MemoryResponse(
+            json.dumps(
+                {
+                    "created": 1,
+                    "data": [{"url": "https://example.invalid/image.png"}],
+                }
+            ).encode("utf-8")
+        )
+        with mock.patch.object(
+            image_module.urllib.request,
+            "urlopen",
+            return_value=response,
+        ) as open_url:
+            image_module._request_result("prompt", "1*1", 30.0)
+        request = open_url.call_args.args[0]
+        payload = json.loads(request.data.decode("utf-8"))
+        self.assertEqual(payload["n"], 1)
+        self.assertEqual(payload["response_format"], "url")
 
     def test_prompt_over_model_limit_is_rejected_before_request(self) -> None:
         with mock.patch.object(image_module, "_request_result") as request:
@@ -557,6 +578,43 @@ class GenerateImageTests(unittest.TestCase):
             self.assertEqual(report[0]["status"], "replaced")
             replaced = json.loads(state_file.read_text(encoding="utf-8").splitlines()[-1])
             self.assertEqual(replaced["status"], "replaced")
+
+    def test_skipped_log_with_matching_identity_is_reusable(self) -> None:
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            output = root / "scene.png"
+            output.write_bytes(png_bytes((384, 216)))
+            task = image_module.GenerationTask(
+                "scene",
+                "prompt",
+                "384*216",
+                output,
+                "negative",
+            )
+            logged = {
+                "status": "skipped",
+                "name": task.name,
+                "output": str(task.output),
+                "width": 384,
+                "height": 216,
+                "sha256": hashlib.sha256(output.read_bytes()).hexdigest(),
+                **image_module.image_task_identity(task),
+            }
+            self.assertTrue(image_module._can_reuse_image(task, logged))
+
+    def test_latest_reusable_log_ignores_later_network_failure(self) -> None:
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            state = root / "state.jsonl"
+            state.write_text(
+                json.dumps({"status": "success", "name": "scene"})
+                + "\n"
+                + json.dumps({"status": "failed", "name": "scene", "error": "HTTP 502"})
+                + "\n",
+                encoding="utf-8",
+            )
+            logged = image_module._latest_reusable_generation_log(state).get("scene")
+            self.assertEqual(logged["status"], "success")
 
     def test_direct_generation_uses_compressed_reference_and_records_identity(self) -> None:
         with tempfile.TemporaryDirectory() as directory:

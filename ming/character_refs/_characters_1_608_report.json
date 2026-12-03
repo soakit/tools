@@ -21,7 +21,10 @@
     "round4_severe_roles": 5,
     "round4_head_candidates": 15,
     "round4_figure_candidates": 15,
-    "round4_pair_replacements": 2
+    "round4_pair_replacements": 2,
+    "style_contract_rebuild_rounds": 3,
+    "style_contract_candidates_generated": 168,
+    "final_face_relocks": 15
   },
   "heads": {
     "expected": 143,
@@ -51,15 +54,26 @@
     "heads_detected": 143,
     "figures_detected": 143,
     "pairs": 143,
-    "similarity_min": -0.0097,
-    "p10": 0.2207,
-    "median": 0.3823,
-    "p90": 0.509,
-    "max": 0.7406,
-    "below_sface_threshold": 58,
+    "similarity_min": 0.4617,
+    "p10": 0.7054,
+    "median": 0.8933,
+    "p90": 0.9446,
+    "max": 0.9771,
+    "below_sface_threshold": 0,
     "face_review_count": 0,
     "composition_review_count": 0,
     "image_qa_problems": 0
+  },
+  "figure_contract": {
+    "width": 736,
+    "height": 1312,
+    "mode": "RGBA",
+    "background_rgb": [
+      157,
+      156,
+      150
+    ],
+    "identity_similarity_floor": 0.4
   },
   "contact_sheets": [
     "character_refs/_character_heads_1_608_contact.jpg",

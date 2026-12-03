@@ -159,6 +159,22 @@ class CharacterFigureManifestTests(unittest.TestCase):
             )
             self.assertFalse(report["ready"])
 
+    def test_report_accepts_neutral_grey_range_used_by_609_620_assets(self) -> None:
+        rows = [{"name": "dark_grey"}, {"name": "light_grey"}]
+        with tempfile.TemporaryDirectory() as directory:
+            output_dir = Path(directory)
+            (output_dir / "dark_grey.png").write_bytes(
+                patterned_png_bytes(background=132, offset=-4)
+            )
+            (output_dir / "light_grey.png").write_bytes(
+                patterned_png_bytes(background=214, offset=4)
+            )
+
+            report = figure_module.build_report(self.bible, rows, output_dir)
+
+        self.assertEqual(report["background_outliers"], [])
+        self.assertTrue(report["ready"])
+
     def test_contact_sheet_renders_every_figure_tile(self) -> None:
         rows = [
             {"name": f"figure_{index}"}
@@ -435,6 +451,28 @@ class CharacterFigureManifestTests(unittest.TestCase):
         self.assertNotIn("bust portrait", prompt)
         self.assertNotIn("dark cinnabar ground", prompt)
         self.assertLessEqual(len(prompt), 500)
+
+    def test_figure_prompt_reuses_the_609_620_style_contract(self) -> None:
+        prompt = figure_module.compose_figure_prompt(
+            self.bible, "hu_zongxian", "prime"
+        )
+
+        self.assertTrue(
+            prompt.startswith("Ming historical full-body 2D figure: Hu Zongxian.")
+        )
+        self.assertIn("Face:", prompt)
+        self.assertIn("Age:", prompt)
+        self.assertIn("Wear:", prompt)
+        self.assertIn(
+            "one person, front 3/4, head-to-boots, feet visible.",
+            prompt,
+        )
+        self.assertIn("Ink-cel flat-gouache caricature.", prompt)
+        self.assertIn(
+            "Flat neutral grey background; no scene geometry, no text.",
+            prompt,
+        )
+        self.assertNotIn("381-inspired", prompt)
 
     def test_problem_figures_lock_historical_collars_and_backgrounds(self) -> None:
         luo = figure_module.compose_figure_prompt(

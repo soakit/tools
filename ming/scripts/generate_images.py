@@ -260,6 +260,34 @@ def _latest_generation_log(state_file: Path) -> dict[str, dict[str, Any]]:
     return logs
 
 
+def _latest_reusable_generation_log(
+    state_file: Path,
+) -> dict[str, dict[str, Any]]:
+    logs: dict[str, dict[str, Any]] = {}
+    if not state_file.is_file():
+        return logs
+    with state_file.open(encoding="utf-8") as handle:
+        for line_number, line in enumerate(handle, 1):
+            if not line.strip():
+                continue
+            try:
+                entry = json.loads(line)
+            except json.JSONDecodeError:
+                print(
+                    f"warning: ignoring invalid state JSON at {state_file}:{line_number}",
+                    file=sys.stderr,
+                    flush=True,
+                )
+                continue
+            if (
+                isinstance(entry, dict)
+                and isinstance(entry.get("name"), str)
+                and entry.get("status") in {"success", "replaced", "skipped"}
+            ):
+                logs[str(entry["name"])] = entry
+    return logs
+
+
 def _skipped_log(name: str, task: GenerationTask, width: int, height: int) -> dict[str, Any]:
     return {
         "timestamp": datetime.now(timezone.utc).isoformat(),
@@ -273,7 +301,7 @@ def _skipped_log(name: str, task: GenerationTask, width: int, height: int) -> di
 
 
 def _can_reuse_image(task: GenerationTask, logged: dict[str, Any] | None) -> bool:
-    if not logged or logged.get("status") not in {"success", "replaced"}:
+    if not logged or logged.get("status") not in {"success", "replaced", "skipped"}:
         return False
     identity = image_task_identity(task)
     for key, value in identity.items():
@@ -333,7 +361,13 @@ def _request_result(
     negative_prompt: str = "",
     ref_b64: str = "",
 ) -> dict[str, Any]:
-    payload = {"model": MODEL, "prompt": prompt, "size": size}
+    payload = {
+        "model": MODEL,
+        "prompt": prompt,
+        "size": size,
+        "n": 1,
+        "response_format": "url",
+    }
     if negative_prompt:
         payload["negative_prompt"] = negative_prompt
     if ref_b64:
@@ -729,6 +763,7 @@ def run_batch(
     state_file = state_file or output_dir / "_generation_state.jsonl"
     results: list[dict[str, Any]] = []
     latest_logs = _latest_generation_log(state_file)
+    reusable_logs = _latest_reusable_generation_log(state_file)
     consecutive_failures = 0
     pacer = RequestPacer(min_interval=min_interval)
     for index, task in enumerate(tasks, 1):
@@ -757,7 +792,8 @@ def run_batch(
                     flush=True,
                 )
             logged = latest_logs.get(task.name)
-            if _can_reuse_image(task, logged):
+            reusable_logged = reusable_logs.get(task.name)
+            if _can_reuse_image(task, reusable_logged):
                 width, height = validate_image_file(task.output)
                 skipped = _skipped_log(task.name, task, width, height)
                 results.append(
@@ -768,7 +804,7 @@ def run_batch(
                 _write_log(state_file, skipped)
                 print(f"[{index}/{len(tasks)}] skip existing {task.output}", flush=True)
                 continue
-            if logged and logged.get("status") in {"success", "replaced"} and task.output.is_file():
+            if reusable_logged and task.output.is_file():
                 print(
                     f"[{index}/{len(tasks)}] replace existing {task.output}",
                     file=sys.stderr,
