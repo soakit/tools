@@ -1,0 +1,19 @@
+{
+  "schema_version": 2,
+  "style": "381-inspired ink-cel historical animation",
+  "role_count": 127,
+  "stage_count": 143,
+  "expected_figure_count": 143,
+  "rendered_figure_count": 143,
+  "missing_files": [],
+  "invalid_files": [],
+  "duplicate_files": [],
+  "near_duplicate_pairs": [],
+  "background_median_rgb": [
+    157,
+    156,
+    150
+  ],
+  "background_outliers": [],
+  "ready": true
+}

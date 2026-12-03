@@ -163,21 +163,33 @@ def select_episode_rows(
 ) -> list[dict[str, str]]:
     if start > end:
         raise ValueError("episode range start must not exceed end")
-    return [
-        row
-        for row in rows
-        if start
-        <= data["roles"][row["name"].rsplit("_", 1)[0]]["first_episode"]
-        <= end
-    ]
+    selected: list[dict[str, str]] = []
+    for row in rows:
+        matches = [
+            role_id
+            for role_id, role in data["roles"].items()
+            if row["name"].startswith(f"{role_id}_")
+            and row["name"][len(role_id) + 1 :] in role["stages"]
+        ]
+        if len(matches) != 1:
+            raise ValueError(
+                f"cannot resolve one role for figure row {row['name']!r}: {matches}"
+            )
+        first_episode = data["roles"][matches[0]]["first_episode"]
+        if start <= first_episode <= end:
+            selected.append(row)
+    return selected
 
 
-def select_sample_rows(rows: list[dict[str, str]]) -> list[dict[str, str]]:
+def select_sample_rows(
+    rows: list[dict[str, str]],
+    sample_names: tuple[str, ...] | list[str] = SAMPLE_NAMES,
+) -> list[dict[str, str]]:
     by_name = {row["name"]: row for row in rows}
-    missing = [name for name in SAMPLE_NAMES if name not in by_name]
+    missing = [name for name in sample_names if name not in by_name]
     if missing:
         raise ValueError(f"sample figures missing from manifest: {', '.join(missing)}")
-    return [by_name[name] for name in SAMPLE_NAMES]
+    return [by_name[name] for name in sample_names]
 
 
 def _hash_bits(image: Image.Image, *, average: bool) -> str:
@@ -530,6 +542,12 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--bible", type=Path, default=DEFAULT_BIBLE)
     parser.add_argument("--output", type=Path, default=DEFAULT_OUTPUT)
     parser.add_argument("--sample-output", type=Path, default=DEFAULT_SAMPLE_OUTPUT)
+    parser.add_argument(
+        "--sample-name",
+        action="append",
+        default=None,
+        help="Override a sample figure row name; repeat for each sample.",
+    )
     parser.add_argument("--report", type=Path, default=DEFAULT_REPORT)
     parser.add_argument("--output-dir", type=Path, default=DEFAULT_OUTPUT_DIR)
     parser.add_argument("--contact-sheet", type=Path, default=DEFAULT_CONTACT_SHEET)
@@ -551,8 +569,33 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument(
         "--811-882-contact", dest="contact_811", type=Path, default=DEFAULT_811_CONTACT
     )
+    parser.add_argument(
+        "--contact-range",
+        action="append",
+        default=None,
+        metavar="START-END:PATH",
+        help="Override default contact-sheet ranges; repeat for each sheet.",
+    )
     parser.add_argument("--check", action="store_true", help="Validate without writing files")
     args = parser.parse_args(argv)
+
+    contact_ranges: list[tuple[int, int, Path]] | None = None
+    if args.contact_range:
+        contact_ranges = []
+        for value in args.contact_range:
+            range_text, separator, path_text = value.partition(":")
+            start_text, dash, end_text = range_text.partition("-")
+            try:
+                start = int(start_text)
+                end = int(end_text) if dash else -1
+            except ValueError:
+                start = -1
+                end = -1
+            if not separator or not dash or start < 1 or start > end or not path_text:
+                parser.error(
+                    f"invalid --contact-range {value!r}; expected START-END:PATH"
+                )
+            contact_ranges.append((start, end, Path(path_text)))
 
     data = load_bible(args.bible)
     rows = build_rows(data)
@@ -560,41 +603,40 @@ def main(argv: list[str] | None = None) -> int:
     contact_sheets: list[Path] = []
     if not args.check:
         write_manifest(rows, args.output)
-        write_manifest(select_sample_rows(rows), args.sample_output)
+        write_manifest(
+            select_sample_rows(rows, args.sample_name or SAMPLE_NAMES),
+            args.sample_output,
+        )
         if report["ready"]:
-            contact_sheets = [
-                build_contact_sheet(rows, args.output_dir, args.contact_sheet),
-                build_contact_sheet(
-                    select_episode_rows(data, rows, 609, 620),
-                    args.output_dir,
-                    args.contact_609,
-                ),
-                build_contact_sheet(
-                    select_episode_rows(data, rows, 621, 630),
-                    args.output_dir,
-                    args.contact_621,
-                ),
-                build_contact_sheet(
-                    select_episode_rows(data, rows, 631, 700),
-                    args.output_dir,
-                    args.contact_631,
-                ),
-                build_contact_sheet(
-                    select_episode_rows(data, rows, 701, 750),
-                    args.output_dir,
-                    args.contact_701,
-                ),
-                build_contact_sheet(
-                    select_episode_rows(data, rows, 751, 810),
-                    args.output_dir,
-                    args.contact_751,
-                ),
-                build_contact_sheet(
-                    select_episode_rows(data, rows, 811, 882),
-                    args.output_dir,
-                    args.contact_811,
-                ),
-            ]
+            if contact_ranges is None:
+                plans = [
+                    (None, args.contact_sheet),
+                    ((609, 620), args.contact_609),
+                    ((621, 630), args.contact_621),
+                    ((631, 700), args.contact_631),
+                    ((701, 750), args.contact_701),
+                    ((751, 810), args.contact_751),
+                    ((811, 882), args.contact_811),
+                ]
+            else:
+                plans = [
+                    (None, args.contact_sheet),
+                    *(
+                        ((start, end), path)
+                        for start, end, path in contact_ranges
+                    ),
+                ]
+            for episode_range, path in plans:
+                selected = (
+                    rows
+                    if episode_range is None
+                    else select_episode_rows(
+                        data, rows, episode_range[0], episode_range[1]
+                    )
+                )
+                contact_sheets.append(
+                    build_contact_sheet(selected, args.output_dir, path)
+                )
         args.report.parent.mkdir(parents=True, exist_ok=True)
         args.report.write_text(
             json.dumps(report, ensure_ascii=False, indent=2) + "\n",

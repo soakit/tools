@@ -1,7 +1,10 @@
 from __future__ import annotations
 
 import re
+import copy
+import tempfile
 import unittest
+from pathlib import Path
 
 from scripts import build_character_manifest as manifest_module
 
@@ -61,6 +64,23 @@ class CharacterManifestTests(unittest.TestCase):
         self.assertEqual(self.bible["batch"]["start_episode"], 609)
         self.assertEqual(self.bible["batch"]["end_episode"], 882)
 
+    def test_bible_validation_uses_declared_batch_start(self) -> None:
+        bible = copy.deepcopy(self.bible)
+        bible["batch"]["start_episode"] = 1
+        bible["roles"]["xia_yan"]["first_episode"] = 548
+
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            for role in bible["roles"].values():
+                reference = role["reference_file"]
+                if reference:
+                    source = manifest_module.ROOT / reference
+                    target = root / reference
+                    target.parent.mkdir(parents=True, exist_ok=True)
+                    target.write_bytes(source.read_bytes())
+
+            manifest_module.validate_bible(bible, root)
+
     def test_late_ming_arc_has_locked_character_anchors(self) -> None:
         expected_roles = {
             "hai_rui",
@@ -107,6 +127,22 @@ class CharacterManifestTests(unittest.TestCase):
         )
         self.assertEqual(report["missing_head_files"], [])
 
+    def test_head_report_can_use_an_isolated_output_directory(self) -> None:
+        rows = manifest_module.build_rows(self.bible)
+        with tempfile.TemporaryDirectory() as directory:
+            heads_dir = Path(directory)
+            (heads_dir / f"{rows[0]['name']}.png").write_bytes(b"placeholder")
+
+            report = manifest_module.build_report(
+                self.bible, rows, heads_dir=heads_dir
+            )
+
+        self.assertEqual(report["rendered_head_count"], 1)
+        self.assertIn(f"{rows[0]['name']}.png", report["rendered_head_files"])
+        self.assertEqual(
+            len(report["missing_head_files"]), report["expected_head_count"] - 1
+        )
+
     def test_display_names_are_valid_chinese(self) -> None:
         names = {role["display_name"] for role in self.bible["roles"].values()}
         self.assertTrue(EXPECTED_DISPLAY_NAMES.issubset(names))
@@ -127,6 +163,13 @@ class CharacterManifestTests(unittest.TestCase):
         prompt = manifest_module.compose_head_prompt(self.bible, "yang_jisheng", "prime")
         self.assertIn("adult caricature", prompt)
         self.assertIn("broad full oval", prompt)
+
+    def test_portrait_prompts_lock_a_dark_cinnabar_background(self) -> None:
+        row = manifest_module.build_rows(self.bible)[0]
+
+        self.assertIn("flat very dark cinnabar ground", row["prompt"])
+        self.assertIn("white background", row["negative_prompt"])
+        self.assertIn("pale background", row["negative_prompt"])
 
     def test_problem_heads_keep_historical_costume_details(self) -> None:
         xu_hai = manifest_module.compose_head_prompt(self.bible, "xu_hai", "prime")

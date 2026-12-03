@@ -1,0 +1,50 @@
+{
+  "schema_version": 1,
+  "batch": {
+    "start_episode": 1,
+    "end_episode": 608,
+    "source_srt_count": 608,
+    "missing_source_episodes": []
+  },
+  "characters": {
+    "role_count": 127,
+    "stage_count": 143,
+    "reused_from_609_882": 14,
+    "newly_generated": 129
+  },
+  "heads": {
+    "expected": 143,
+    "valid": 143,
+    "missing": 0,
+    "near_white_background_outliers": 0,
+    "unique_sha256": 143,
+    "metadata": "character_refs/_character_heads_1_608_metadata.json"
+  },
+  "figures": {
+    "expected": 143,
+    "valid": 143,
+    "missing": 0,
+    "invalid": 0,
+    "duplicate": 0,
+    "near_duplicate_pairs": 0,
+    "background_outliers": 0,
+    "background_median_rgb": [
+      157,
+      156,
+      150
+    ],
+    "unique_sha256": 143,
+    "ready": true,
+    "metadata": "character_refs/_character_figures_1_608_metadata.json"
+  },
+  "contact_sheets": [
+    "character_refs/_character_heads_1_608_contact.jpg",
+    "character_refs/_character_figures_1_608_contact.jpg",
+    "character_refs/_character_figures_1_608_001_074_contact.jpg",
+    "character_refs/_character_figures_1_608_075_190_contact.jpg",
+    "character_refs/_character_figures_1_608_191_338_contact.jpg",
+    "character_refs/_character_figures_1_608_339_518_contact.jpg",
+    "character_refs/_character_figures_1_608_519_608_contact.jpg"
+  ],
+  "ready": true
+}

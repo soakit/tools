@@ -1,0 +1,2579 @@
+{
+  "image_count": 143,
+  "images": [
+    {
+      "path": "D:\\workspace\\tools\\ming\\assets\\character_figures_v1_1_608\\cao_jixiang_prime.png",
+      "bytes": 795883,
+      "sha256": "d30dd44fbd20a856331f1fd1038232e444fc41a9e1384df62b33434383cbc854",
+      "format": "PNG",
+      "mode": "RGB",
+      "width": 768,
+      "height": 1344,
+      "aspect_ratio": 0.571429,
+      "border_background": {
+        "median_rgb": [
+          153,
+          142,
+          140
+        ],
+        "near_white_fraction": 0.0
+      }
+    },
+    {
+      "path": "D:\\workspace\\tools\\ming\\assets\\character_figures_v1_1_608\\chang_yuchun_prime.png",
+      "bytes": 858688,
+      "sha256": "0aa1258fe0c001634e11a026e2d26eeff4b1e1408bdab0a207a8904339f06b9c",
+      "format": "PNG",
+      "mode": "RGB",
+      "width": 768,
+      "height": 1344,
+      "aspect_ratio": 0.571429,
+      "border_background": {
+        "median_rgb": [
+          157,
+          156,
+          150
+        ],
+        "near_white_fraction": 0.0001
+      }
+    },
+    {
+      "path": "D:\\workspace\\tools\\ming\\assets\\character_figures_v1_1_608\\chen_youliang_prime.png",
+      "bytes": 597224,
+      "sha256": "562fd5ad31d479e7c1579c28bb7d463683c6fb086475762b615955eced989d7f",
+      "format": "PNG",
+      "mode": "RGB",
+      "width": 768,
+      "height": 1344,
+      "aspect_ratio": 0.571429,
+      "border_background": {
+        "median_rgb": [
+          157,
+          156,
+          150
+        ],
+        "near_white_fraction": 0.0
+      }
+    },
+    {
+      "path": "D:\\workspace\\tools\\ming\\assets\\character_figures_v1_1_608\\chen_zuyi_prime.png",
+      "bytes": 821713,
+      "sha256": "b4c02e4023287d01700ef8262cff0eae1b8b2fee3b02b812336ed3f23652ce90",
+      "format": "PNG",
+      "mode": "RGB",
+      "width": 768,
+      "height": 1344,
+      "aspect_ratio": 0.571429,
+      "border_background": {
+        "median_rgb": [
+          194,
+          192,
+          186
+        ],
+        "near_white_fraction": 0.0
+      }
+    },
+    {
+      "path": "D:\\workspace\\tools\\ming\\assets\\character_figures_v1_1_608\\chou_luan_prime.png",
+      "bytes": 1046333,
+      "sha256": "d29d052c123041c5266aea5d4a24189b7f54f71811074b95a95cc01ba8654049",
+      "format": "PNG",
+      "mode": "RGBA",
+      "width": 736,
+      "height": 1312,
+      "aspect_ratio": 0.560976,
+      "border_background": {
+        "median_rgb": [
+          153,
+          153,
+          148
+        ],
+        "near_white_fraction": 0.0
+      }
+    },
+    {
+      "path": "D:\\workspace\\tools\\ming\\assets\\character_figures_v1_1_608\\fang_xiaoru_prime.png",
+      "bytes": 403715,
+      "sha256": "6caa39e8cbb4433aaab5ea9591c4f52fb883bb0c37074428391875ce4897e3ae",
+      "format": "PNG",
+      "mode": "RGB",
+      "width": 768,
+      "height": 1344,
+      "aspect_ratio": 0.571429,
+      "border_background": {
+        "median_rgb": [
+          157,
+          156,
+          150
+        ],
+        "near_white_fraction": 0.0
+      }
+    },
+    {
+      "path": "D:\\workspace\\tools\\ming\\assets\\character_figures_v1_1_608\\feng_sheng_prime.png",
+      "bytes": 1292372,
+      "sha256": "3bda7dd6571b969b5fc9337a16ec2e048f372ca1e850a2f746e8c205686dd9aa",
+      "format": "PNG",
+      "mode": "RGB",
+      "width": 768,
+      "height": 1344,
+      "aspect_ratio": 0.571429,
+      "border_background": {
+        "median_rgb": [
+          157,
+          156,
+          150
+        ],
+        "near_white_fraction": 0.0008
+      }
+    },
+    {
+      "path": "D:\\workspace\\tools\\ming\\assets\\character_figures_v1_1_608\\fu_youde_prime.png",
+      "bytes": 735923,
+      "sha256": "923cc0b999a0b209be8b321c1bbeda660048d8dfe487aa14b5b3894bf6f5ee4f",
+      "format": "PNG",
+      "mode": "RGB",
+      "width": 768,
+      "height": 1344,
+      "aspect_ratio": 0.571429,
+      "border_background": {
+        "median_rgb": [
+          157,
+          156,
+          150
+        ],
+        "near_white_fraction": 0.0
+      }
+    },
+    {
+      "path": "D:\\workspace\\tools\\ming\\assets\\character_figures_v1_1_608\\gu_dayong_prime.png",
+      "bytes": 609094,
+      "sha256": "581150468ccaa449dfedfe52be447ba7c0ea0c2b985f9dfa5014e7210879c016",
+      "format": "PNG",
+      "mode": "RGB",
+      "width": 768,
+      "height": 1344,
+      "aspect_ratio": 0.571429,
+      "border_background": {
+        "median_rgb": [
+          145,
+          146,
+          150
+        ],
+        "near_white_fraction": 0.0
+      }
+    },
+    {
+      "path": "D:\\workspace\\tools\\ming\\assets\\character_figures_v1_1_608\\gui_e_prime.png",
+      "bytes": 653312,
+      "sha256": "d646fb6b8542c9415081e19c8c15f73866cc1b248be662efeff1a08719d5a09e",
+      "format": "PNG",
+      "mode": "RGB",
+      "width": 768,
+      "height": 1344,
+      "aspect_ratio": 0.571429,
+      "border_background": {
+        "median_rgb": [
+          157,
+          156,
+          150
+        ],
+        "near_white_fraction": 0.002
+      }
+    },
+    {
+      "path": "D:\\workspace\\tools\\ming\\assets\\character_figures_v1_1_608\\guo_xun_prime.png",
+      "bytes": 999951,
+      "sha256": "e5831238839fb582b90875bf71cdaf1e793133c3e43f7746968c09678db61ce7",
+      "format": "PNG",
+      "mode": "RGB",
+      "width": 768,
+      "height": 1344,
+      "aspect_ratio": 0.571429,
+      "border_background": {
+        "median_rgb": [
+          166,
+          166,
+          161
+        ],
+        "near_white_fraction": 0.0008
+      }
+    },
+    {
+      "path": "D:\\workspace\\tools\\ming\\assets\\character_figures_v1_1_608\\guo_zixing_prime.png",
+      "bytes": 853537,
+      "sha256": "eb948db02ca6d744a3a5044860fbdefefd96a8f73a5b8509ae84795531100712",
+      "format": "PNG",
+      "mode": "RGB",
+      "width": 768,
+      "height": 1344,
+      "aspect_ratio": 0.571429,
+      "border_background": {
+        "median_rgb": [
+          157,
+          156,
+          150
+        ],
+        "near_white_fraction": 0.0
+      }
+    },
+    {
+      "path": "D:\\workspace\\tools\\ming\\assets\\character_figures_v1_1_608\\han_lin_er_prime.png",
+      "bytes": 666811,
+      "sha256": "7d861974f239a79051ee151369de842cd9fd6fa32f37eff959200e6005c9258b",
+      "format": "PNG",
+      "mode": "RGB",
+      "width": 768,
+      "height": 1344,
+      "aspect_ratio": 0.571429,
+      "border_background": {
+        "median_rgb": [
+          157,
+          156,
+          150
+        ],
+        "near_white_fraction": 0.0
+      }
+    },
+    {
+      "path": "D:\\workspace\\tools\\ming\\assets\\character_figures_v1_1_608\\han_yong_prime.png",
+      "bytes": 481643,
+      "sha256": "365c3b2af8abd5ac789466146eb887a02f5fab3f4fcd7271df472a3b6e90d511",
+      "format": "PNG",
+      "mode": "RGB",
+      "width": 768,
+      "height": 1344,
+      "aspect_ratio": 0.571429,
+      "border_background": {
+        "median_rgb": [
+          157,
+          156,
+          150
+        ],
+        "near_white_fraction": 0.0003
+      }
+    },
+    {
+      "path": "D:\\workspace\\tools\\ming\\assets\\character_figures_v1_1_608\\hu_guang_prime.png",
+      "bytes": 333208,
+      "sha256": "bbe7ae0e990ae1bcdbf61c62205787ba76966d3711eac68f8727ed04ed3e17cc",
+      "format": "PNG",
+      "mode": "RGB",
+      "width": 768,
+      "height": 1344,
+      "aspect_ratio": 0.571429,
+      "border_background": {
+        "median_rgb": [
+          157,
+          156,
+          150
+        ],
+        "near_white_fraction": 0.0
+      }
+    },
+    {
+      "path": "D:\\workspace\\tools\\ming\\assets\\character_figures_v1_1_608\\hu_weiyong_prime.png",
+      "bytes": 798534,
+      "sha256": "6dc2da534568a00e6b998f49034fe9ae79257cf59f1928e30e73e192f5f14208",
+      "format": "PNG",
+      "mode": "RGB",
+      "width": 768,
+      "height": 1344,
+      "aspect_ratio": 0.571429,
+      "border_background": {
+        "median_rgb": [
+          157,
+          156,
+          150
+        ],
+        "near_white_fraction": 0.0001
+      }
+    },
+    {
+      "path": "D:\\workspace\\tools\\ming\\assets\\character_figures_v1_1_608\\hu_zongxian_prime.png",
+      "bytes": 439574,
+      "sha256": "1dbc84ec3863e464fc99bd928cf24e32d9b619a1d144da3990bd4986a6b2248b",
+      "format": "PNG",
+      "mode": "RGB",
+      "width": 736,
+      "height": 1312,
+      "aspect_ratio": 0.560976,
+      "border_background": {
+        "median_rgb": [
+          157,
+          156,
+          150
+        ],
+        "near_white_fraction": 0.0
+      }
+    },
+    {
+      "path": "D:\\workspace\\tools\\ming\\assets\\character_figures_v1_1_608\\huai_en_prime.png",
+      "bytes": 365783,
+      "sha256": "3c462bd29a34dad29bee4487371fc6f55f8549eae689322f24f0d93ebb5c869d",
+      "format": "PNG",
+      "mode": "RGB",
+      "width": 768,
+      "height": 1344,
+      "aspect_ratio": 0.571429,
+      "border_background": {
+        "median_rgb": [
+          157,
+          156,
+          150
+        ],
+        "near_white_fraction": 0.0
+      }
+    },
+    {
+      "path": "D:\\workspace\\tools\\ming\\assets\\character_figures_v1_1_608\\huang_zicheng_prime.png",
+      "bytes": 474725,
+      "sha256": "df03d1cc17ce0a011f201ccdc08db4001da918f2bf161cdbb438e0e060003b37",
+      "format": "PNG",
+      "mode": "RGB",
+      "width": 768,
+      "height": 1344,
+      "aspect_ratio": 0.571429,
+      "border_background": {
+        "median_rgb": [
+          157,
+          156,
+          150
+        ],
+        "near_white_fraction": 0.0
+      }
+    },
+    {
+      "path": "D:\\workspace\\tools\\ming\\assets\\character_figures_v1_1_608\\huo_tao_prime.png",
+      "bytes": 586485,
+      "sha256": "7db2ba9435cb987ea745bd0b20708ddf1978f2bf31505e6626c39487bde2386a",
+      "format": "PNG",
+      "mode": "RGB",
+      "width": 768,
+      "height": 1344,
+      "aspect_ratio": 0.571429,
+      "border_background": {
+        "median_rgb": [
+          157,
+          156,
+          150
+        ],
+        "near_white_fraction": 0.0
+      }
+    },
+    {
+      "path": "D:\\workspace\\tools\\ming\\assets\\character_figures_v1_1_608\\ji_fei_prime.png",
+      "bytes": 314827,
+      "sha256": "7ebd8f39bd30e4b16a500288f6fea50ee9a0ef699f4e33b13de249daf7ee6b6d",
+      "format": "PNG",
+      "mode": "RGB",
+      "width": 768,
+      "height": 1344,
+      "aspect_ratio": 0.571429,
+      "border_background": {
+        "median_rgb": [
+          157,
+          156,
+          150
+        ],
+        "near_white_fraction": 0.0
+      }
+    },
+    {
+      "path": "D:\\workspace\\tools\\ming\\assets\\character_figures_v1_1_608\\ji_gang_prime.png",
+      "bytes": 498944,
+      "sha256": "415506095b61026fa785807b67d68dc9653a8b421a5a85fd820dab955eb7c322",
+      "format": "PNG",
+      "mode": "RGB",
+      "width": 768,
+      "height": 1344,
+      "aspect_ratio": 0.571429,
+      "border_background": {
+        "median_rgb": [
+          157,
+          156,
+          150
+        ],
+        "near_white_fraction": 0.0
+      }
+    },
+    {
+      "path": "D:\\workspace\\tools\\ming\\assets\\character_figures_v1_1_608\\jiang_bin_prime.png",
+      "bytes": 750700,
+      "sha256": "924c0610e1afb6909bfb1e79cdf8c9673469e3cce6bd95f918379e74dd9c9fe0",
+      "format": "PNG",
+      "mode": "RGB",
+      "width": 768,
+      "height": 1344,
+      "aspect_ratio": 0.571429,
+      "border_background": {
+        "median_rgb": [
+          157,
+          156,
+          150
+        ],
+        "near_white_fraction": 0.0
+      }
+    },
+    {
+      "path": "D:\\workspace\\tools\\ming\\assets\\character_figures_v1_1_608\\jiang_taihou_prime.png",
+      "bytes": 444068,
+      "sha256": "d48d0738511b35018437c1d11ea4c19a9652b6064c834d555de03d3e4b8620f0",
+      "format": "PNG",
+      "mode": "RGB",
+      "width": 768,
+      "height": 1344,
+      "aspect_ratio": 0.571429,
+      "border_background": {
+        "median_rgb": [
+          157,
+          156,
+          150
+        ],
+        "near_white_fraction": 0.0
+      }
+    },
+    {
+      "path": "D:\\workspace\\tools\\ming\\assets\\character_figures_v1_1_608\\jiao_fang_prime.png",
+      "bytes": 561992,
+      "sha256": "ecd612649c00d59f4e7516854accc031924dc85fa1dbc8da83c21bd7c17367d2",
+      "format": "PNG",
+      "mode": "RGB",
+      "width": 768,
+      "height": 1344,
+      "aspect_ratio": 0.571429,
+      "border_background": {
+        "median_rgb": [
+          157,
+          156,
+          150
+        ],
+        "near_white_fraction": 0.0
+      }
+    },
+    {
+      "path": "D:\\workspace\\tools\\ming\\assets\\character_figures_v1_1_608\\kang_maocai_prime.png",
+      "bytes": 411438,
+      "sha256": "a7d9fc4856dcdab05ff38f4ac7373e5634b797dfcf5e9b6de3cd45e7c1c9e97b",
+      "format": "PNG",
+      "mode": "RGB",
+      "width": 768,
+      "height": 1344,
+      "aspect_ratio": 0.571429,
+      "border_background": {
+        "median_rgb": [
+          157,
+          156,
+          150
+        ],
+        "near_white_fraction": 0.0
+      }
+    },
+    {
+      "path": "D:\\workspace\\tools\\ming\\assets\\character_figures_v1_1_608\\lan_yu_prime.png",
+      "bytes": 808851,
+      "sha256": "21b392d2cae09724fa0468fe2b712ab0c57d212f670eb06a012d790df2a6cc56",
+      "format": "PNG",
+      "mode": "RGB",
+      "width": 768,
+      "height": 1344,
+      "aspect_ratio": 0.571429,
+      "border_background": {
+        "median_rgb": [
+          157,
+          156,
+          150
+        ],
+        "near_white_fraction": 0.0003
+      }
+    },
+    {
+      "path": "D:\\workspace\\tools\\ming\\assets\\character_figures_v1_1_608\\li_dongyang_prime.png",
+      "bytes": 432430,
+      "sha256": "004327368de3f1b8bd09aace2e8b41cb3978e1360fc6f9778bb4e28c4f6ed058",
+      "format": "PNG",
+      "mode": "RGB",
+      "width": 768,
+      "height": 1344,
+      "aspect_ratio": 0.571429,
+      "border_background": {
+        "median_rgb": [
+          157,
+          156,
+          150
+        ],
+        "near_white_fraction": 0.0
+      }
+    },
+    {
+      "path": "D:\\workspace\\tools\\ming\\assets\\character_figures_v1_1_608\\li_jinglong_prime.png",
+      "bytes": 615361,
+      "sha256": "2cd8f20e4013e490e031f256bded287126443f6aa00709f758858dda5b138cdc",
+      "format": "PNG",
+      "mode": "RGB",
+      "width": 768,
+      "height": 1344,
+      "aspect_ratio": 0.571429,
+      "border_background": {
+        "median_rgb": [
+          157,
+          156,
+          150
+        ],
+        "near_white_fraction": 0.0
+      }
+    },
+    {
+      "path": "D:\\workspace\\tools\\ming\\assets\\character_figures_v1_1_608\\li_menyang_prime.png",
+      "bytes": 404794,
+      "sha256": "d41570d656b143320a09b333dacb750c58bd8ee783c375b382b617ed762fb208",
+      "format": "PNG",
+      "mode": "RGB",
+      "width": 768,
+      "height": 1344,
+      "aspect_ratio": 0.571429,
+      "border_background": {
+        "median_rgb": [
+          157,
+          156,
+          150
+        ],
+        "near_white_fraction": 0.0
+      }
+    },
+    {
+      "path": "D:\\workspace\\tools\\ming\\assets\\character_figures_v1_1_608\\li_shanzhang_prime.png",
+      "bytes": 357516,
+      "sha256": "ef75536336aaf550ed73c3f45e55cdd15c88f469a172707dc63b12be9edb54b6",
+      "format": "PNG",
+      "mode": "RGB",
+      "width": 768,
+      "height": 1344,
+      "aspect_ratio": 0.571429,
+      "border_background": {
+        "median_rgb": [
+          157,
+          156,
+          150
+        ],
+        "near_white_fraction": 0.0
+      }
+    },
+    {
+      "path": "D:\\workspace\\tools\\ming\\assets\\character_figures_v1_1_608\\li_shishi_prime.png",
+      "bytes": 619013,
+      "sha256": "8396a5c8be4cc352de1b5ebbd2af94d7c1a7e803ced40a42677e6165e0921848",
+      "format": "PNG",
+      "mode": "RGB",
+      "width": 768,
+      "height": 1344,
+      "aspect_ratio": 0.571429,
+      "border_background": {
+        "median_rgb": [
+          157,
+          156,
+          150
+        ],
+        "near_white_fraction": 0.0
+      }
+    },
+    {
+      "path": "D:\\workspace\\tools\\ming\\assets\\character_figures_v1_1_608\\li_shizhen_prime.png",
+      "bytes": 544152,
+      "sha256": "890c472ab3946372d50f639f818300a8821824991b496bb3f37e41560e372d71",
+      "format": "PNG",
+      "mode": "RGB",
+      "width": 768,
+      "height": 1344,
+      "aspect_ratio": 0.571429,
+      "border_background": {
+        "median_rgb": [
+          157,
+          156,
+          150
+        ],
+        "near_white_fraction": 0.0
+      }
+    },
+    {
+      "path": "D:\\workspace\\tools\\ming\\assets\\character_figures_v1_1_608\\li_tianchong_prime.png",
+      "bytes": 528241,
+      "sha256": "fe9a3fb099f19ad20fa639483d522c24d685ee68f2569ded9c04a8caef635a57",
+      "format": "PNG",
+      "mode": "RGB",
+      "width": 736,
+      "height": 1312,
+      "aspect_ratio": 0.560976,
+      "border_background": {
+        "median_rgb": [
+          157,
+          156,
+          150
+        ],
+        "near_white_fraction": 0.0
+      }
+    },
+    {
+      "path": "D:\\workspace\\tools\\ming\\assets\\character_figures_v1_1_608\\li_xian_prime.png",
+      "bytes": 362103,
+      "sha256": "bd97455e8d3acbd8829e0a45523f64eeda0d2b864ef633694754bb989fbcef7c",
+      "format": "PNG",
+      "mode": "RGB",
+      "width": 768,
+      "height": 1344,
+      "aspect_ratio": 0.571429,
+      "border_background": {
+        "median_rgb": [
+          157,
+          156,
+          150
+        ],
+        "near_white_fraction": 0.0
+      }
+    },
+    {
+      "path": "D:\\workspace\\tools\\ming\\assets\\character_figures_v1_1_608\\liang_fang_prime.png",
+      "bytes": 424227,
+      "sha256": "b96f3606954e25209a9cc03d4d51652af486c22e13140a04b555210a14b3dab1",
+      "format": "PNG",
+      "mode": "RGB",
+      "width": 768,
+      "height": 1344,
+      "aspect_ratio": 0.571429,
+      "border_background": {
+        "median_rgb": [
+          157,
+          156,
+          150
+        ],
+        "near_white_fraction": 0.0
+      }
+    },
+    {
+      "path": "D:\\workspace\\tools\\ming\\assets\\character_figures_v1_1_608\\liu_daxia_prime.png",
+      "bytes": 579852,
+      "sha256": "e3856d524ad2343498e5119f89b9be576e9e4b38dfbe80ed17986f1ab0248d30",
+      "format": "PNG",
+      "mode": "RGB",
+      "width": 768,
+      "height": 1344,
+      "aspect_ratio": 0.571429,
+      "border_background": {
+        "median_rgb": [
+          157,
+          156,
+          150
+        ],
+        "near_white_fraction": 0.0
+      }
+    },
+    {
+      "path": "D:\\workspace\\tools\\ming\\assets\\character_figures_v1_1_608\\liu_ji_prime.png",
+      "bytes": 405654,
+      "sha256": "b814139c1a7a0d940f1c0e43ddcc54eb1e34884df362b2f0d599204cd9a3f243",
+      "format": "PNG",
+      "mode": "RGB",
+      "width": 768,
+      "height": 1344,
+      "aspect_ratio": 0.571429,
+      "border_background": {
+        "median_rgb": [
+          157,
+          156,
+          150
+        ],
+        "near_white_fraction": 0.0001
+      }
+    },
+    {
+      "path": "D:\\workspace\\tools\\ming\\assets\\character_figures_v1_1_608\\liu_jian_minister_prime.png",
+      "bytes": 401293,
+      "sha256": "627034881b5d7883c6961488d690dbc3a776c60afb5cb1f85e8f4fe3286f198f",
+      "format": "PNG",
+      "mode": "RGB",
+      "width": 768,
+      "height": 1344,
+      "aspect_ratio": 0.571429,
+      "border_background": {
+        "median_rgb": [
+          157,
+          156,
+          150
+        ],
+        "near_white_fraction": 0.0
+      }
+    },
+    {
+      "path": "D:\\workspace\\tools\\ming\\assets\\character_figures_v1_1_608\\liu_jin_prime.png",
+      "bytes": 732789,
+      "sha256": "358af8b2243374a17a68b166e9fc760d3d1fb441682eac3e953fb23fcf517c8a",
+      "format": "PNG",
+      "mode": "RGB",
+      "width": 768,
+      "height": 1344,
+      "aspect_ratio": 0.571429,
+      "border_background": {
+        "median_rgb": [
+          157,
+          156,
+          150
+        ],
+        "near_white_fraction": 0.0
+      }
+    },
+    {
+      "path": "D:\\workspace\\tools\\ming\\assets\\character_figures_v1_1_608\\liu_qiu_prime.png",
+      "bytes": 376764,
+      "sha256": "25c93a23df02396722b55096f1236c96b02fe68d37263f7ecc97ed75eee49f20",
+      "format": "PNG",
+      "mode": "RGB",
+      "width": 768,
+      "height": 1344,
+      "aspect_ratio": 0.571429,
+      "border_background": {
+        "median_rgb": [
+          157,
+          156,
+          150
+        ],
+        "near_white_fraction": 0.0
+      }
+    },
+    {
+      "path": "D:\\workspace\\tools\\ming\\assets\\character_figures_v1_1_608\\liu_yangzheng_prime.png",
+      "bytes": 603715,
+      "sha256": "88f8c0185737232c9def36494f658a5d53d7c78aceb215f936d8f100b19c7ea4",
+      "format": "PNG",
+      "mode": "RGB",
+      "width": 768,
+      "height": 1344,
+      "aspect_ratio": 0.571429,
+      "border_background": {
+        "median_rgb": [
+          157,
+          156,
+          150
+        ],
+        "near_white_fraction": 0.0
+      }
+    },
+    {
+      "path": "D:\\workspace\\tools\\ming\\assets\\character_figures_v1_1_608\\lu_bing_prime.png",
+      "bytes": 657093,
+      "sha256": "43bbae2b87d7fc36d2aa4ac1a0bf5f9e8abe9ef0c9dca20112c0b6f409200b9c",
+      "format": "PNG",
+      "mode": "RGB",
+      "width": 736,
+      "height": 1312,
+      "aspect_ratio": 0.560976,
+      "border_background": {
+        "median_rgb": [
+          157,
+          156,
+          150
+        ],
+        "near_white_fraction": 0.0
+      }
+    },
+    {
+      "path": "D:\\workspace\\tools\\ming\\assets\\character_figures_v1_1_608\\ma_huanghou_prime.png",
+      "bytes": 467752,
+      "sha256": "f6eb4dd4d67064b69d135e07355b35796f06e5adf75a19843a278988e998df91",
+      "format": "PNG",
+      "mode": "RGB",
+      "width": 768,
+      "height": 1344,
+      "aspect_ratio": 0.571429,
+      "border_background": {
+        "median_rgb": [
+          157,
+          156,
+          150
+        ],
+        "near_white_fraction": 0.0
+      }
+    },
+    {
+      "path": "D:\\workspace\\tools\\ming\\assets\\character_figures_v1_1_608\\ma_shun_prime.png",
+      "bytes": 633774,
+      "sha256": "24ee4d5e545090c37a07fc72c130280a1bdd46d5f0ae0fc8b337eb023ef8f7ee",
+      "format": "PNG",
+      "mode": "RGB",
+      "width": 768,
+      "height": 1344,
+      "aspect_ratio": 0.571429,
+      "border_background": {
+        "median_rgb": [
+          157,
+          156,
+          150
+        ],
+        "near_white_fraction": 0.0
+      }
+    },
+    {
+      "path": "D:\\workspace\\tools\\ming\\assets\\character_figures_v1_1_608\\qi_tai_prime.png",
+      "bytes": 347858,
+      "sha256": "022c701ef40ff529a5bdac6e13cbf766b030f24743fdf7e706dc4d94a5a0813a",
+      "format": "PNG",
+      "mode": "RGB",
+      "width": 768,
+      "height": 1344,
+      "aspect_ratio": 0.571429,
+      "border_background": {
+        "median_rgb": [
+          157,
+          156,
+          150
+        ],
+        "near_white_fraction": 0.0
+      }
+    },
+    {
+      "path": "D:\\workspace\\tools\\ming\\assets\\character_figures_v1_1_608\\qian_huanghou_prime.png",
+      "bytes": 466947,
+      "sha256": "d1258e2083d6df9a2dc97bb24c13039fdd80784cd8dff57586b0e2be90c79f86",
+      "format": "PNG",
+      "mode": "RGB",
+      "width": 768,
+      "height": 1344,
+      "aspect_ratio": 0.571429,
+      "border_background": {
+        "median_rgb": [
+          157,
+          156,
+          150
+        ],
+        "near_white_fraction": 0.0
+      }
+    },
+    {
+      "path": "D:\\workspace\\tools\\ming\\assets\\character_figures_v1_1_608\\qian_ning_prime.png",
+      "bytes": 588460,
+      "sha256": "e0bc01f3ac2bbaa974780da0dec5f641b6e6b23be70e82cb33a4c8de99cf96e9",
+      "format": "PNG",
+      "mode": "RGB",
+      "width": 768,
+      "height": 1344,
+      "aspect_ratio": 0.571429,
+      "border_background": {
+        "median_rgb": [
+          157,
+          156,
+          150
+        ],
+        "near_white_fraction": 0.0
+      }
+    },
+    {
+      "path": "D:\\workspace\\tools\\ming\\assets\\character_figures_v1_1_608\\qiu_fu_prime.png",
+      "bytes": 833825,
+      "sha256": "c0f8b741936295278c9be41ff6b1c3a49dd22beb8e51deb8c78cd74a633acff0",
+      "format": "PNG",
+      "mode": "RGB",
+      "width": 768,
+      "height": 1344,
+      "aspect_ratio": 0.571429,
+      "border_background": {
+        "median_rgb": [
+          157,
+          156,
+          150
+        ],
+        "near_white_fraction": 0.0001
+      }
+    },
+    {
+      "path": "D:\\workspace\\tools\\ming\\assets\\character_figures_v1_1_608\\shang_lu_prime.png",
+      "bytes": 627701,
+      "sha256": "d8b6d2b964552539c2d3afbd4743b1fe7a18c760b522acf43c1d13f578ad7f98",
+      "format": "PNG",
+      "mode": "RGB",
+      "width": 768,
+      "height": 1344,
+      "aspect_ratio": 0.571429,
+      "border_background": {
+        "median_rgb": [
+          157,
+          156,
+          150
+        ],
+        "near_white_fraction": 0.0
+      }
+    },
+    {
+      "path": "D:\\workspace\\tools\\ming\\assets\\character_figures_v1_1_608\\shang_ming_prime.png",
+      "bytes": 529105,
+      "sha256": "092df8b9b4474564d3e676ed84584f132ba6df1c7c3edfc5a9ff96853dc3de62",
+      "format": "PNG",
+      "mode": "RGB",
+      "width": 768,
+      "height": 1344,
+      "aspect_ratio": 0.571429,
+      "border_background": {
+        "median_rgb": [
+          157,
+          156,
+          150
+        ],
+        "near_white_fraction": 0.0
+      }
+    },
+    {
+      "path": "D:\\workspace\\tools\\ming\\assets\\character_figures_v1_1_608\\shen_lian_prime.png",
+      "bytes": 1159459,
+      "sha256": "8fc0ea33066e45f7c3670d8bf4f06cacd24b5051e394cdb2e00c4c87e361cbcd",
+      "format": "PNG",
+      "mode": "RGBA",
+      "width": 736,
+      "height": 1312,
+      "aspect_ratio": 0.560976,
+      "border_background": {
+        "median_rgb": [
+          154,
+          151,
+          145
+        ],
+        "near_white_fraction": 0.0
+      }
+    },
+    {
+      "path": "D:\\workspace\\tools\\ming\\assets\\character_figures_v1_1_608\\sheng_yong_prime.png",
+      "bytes": 568700,
+      "sha256": "52792e1f59ee2a69c15aa6c50955e760e419b56afc3e6f8499f4ac01faa9b0d2",
+      "format": "PNG",
+      "mode": "RGB",
+      "width": 768,
+      "height": 1344,
+      "aspect_ratio": 0.571429,
+      "border_background": {
+        "median_rgb": [
+          157,
+          156,
+          150
+        ],
+        "near_white_fraction": 0.0
+      }
+    },
+    {
+      "path": "D:\\workspace\\tools\\ming\\assets\\character_figures_v1_1_608\\shi_heng_prime.png",
+      "bytes": 700594,
+      "sha256": "df237a21abf84cd22720c8b13dc1965fb3cdb760d759b09f1c70549d4653a0b6",
+      "format": "PNG",
+      "mode": "RGB",
+      "width": 768,
+      "height": 1344,
+      "aspect_ratio": 0.571429,
+      "border_background": {
+        "median_rgb": [
+          157,
+          156,
+          150
+        ],
+        "near_white_fraction": 0.0
+      }
+    },
+    {
+      "path": "D:\\workspace\\tools\\ming\\assets\\character_figures_v1_1_608\\sun_sui_prime.png",
+      "bytes": 254221,
+      "sha256": "97b3c92e35c0341922026b31ba7377040ca5340e7c10ad7d3d32cfe0c3a891bb",
+      "format": "PNG",
+      "mode": "RGB",
+      "width": 768,
+      "height": 1344,
+      "aspect_ratio": 0.571429,
+      "border_background": {
+        "median_rgb": [
+          157,
+          156,
+          150
+        ],
+        "near_white_fraction": 0.0
+      }
+    },
+    {
+      "path": "D:\\workspace\\tools\\ming\\assets\\character_figures_v1_1_608\\sun_taihou_prime.png",
+      "bytes": 641054,
+      "sha256": "224c873c59dbfd3ad474c99c53235b4fadd9e20f55f77cf126bc0ae200ec8ef0",
+      "format": "PNG",
+      "mode": "RGB",
+      "width": 768,
+      "height": 1344,
+      "aspect_ratio": 0.571429,
+      "border_background": {
+        "median_rgb": [
+          157,
+          156,
+          150
+        ],
+        "near_white_fraction": 0.0005
+      }
+    },
+    {
+      "path": "D:\\workspace\\tools\\ming\\assets\\character_figures_v1_1_608\\tang_yin_prime.png",
+      "bytes": 421679,
+      "sha256": "a34732f6f8e34c1e63ef5df45eaa383a7c5e4c772ada7d601ab61b320dd4761c",
+      "format": "PNG",
+      "mode": "RGB",
+      "width": 768,
+      "height": 1344,
+      "aspect_ratio": 0.571429,
+      "border_background": {
+        "median_rgb": [
+          157,
+          156,
+          150
+        ],
+        "near_white_fraction": 0.0
+      }
+    },
+    {
+      "path": "D:\\workspace\\tools\\ming\\assets\\character_figures_v1_1_608\\tie_xuan_prime.png",
+      "bytes": 603009,
+      "sha256": "bcb23117051529578338593b58cbbda8eb34071edaf12778aef463c8713137b2",
+      "format": "PNG",
+      "mode": "RGB",
+      "width": 768,
+      "height": 1344,
+      "aspect_ratio": 0.571429,
+      "border_background": {
+        "median_rgb": [
+          157,
+          156,
+          150
+        ],
+        "near_white_fraction": 0.0
+      }
+    },
+    {
+      "path": "D:\\workspace\\tools\\ming\\assets\\character_figures_v1_1_608\\wan_guifei_prime.png",
+      "bytes": 667240,
+      "sha256": "3bf0aae03454273ac69eab669cc833cdd697f2359a5eae972947ef25ceca97df",
+      "format": "PNG",
+      "mode": "RGB",
+      "width": 768,
+      "height": 1344,
+      "aspect_ratio": 0.571429,
+      "border_background": {
+        "median_rgb": [
+          157,
+          156,
+          150
+        ],
+        "near_white_fraction": 0.0
+      }
+    },
+    {
+      "path": "D:\\workspace\\tools\\ming\\assets\\character_figures_v1_1_608\\wang_ao_prime.png",
+      "bytes": 778331,
+      "sha256": "ff71c888d19eb3f8ca9c9d9e8e38ee150070f799f9e7ff92ae0a85690514fc1f",
+      "format": "PNG",
+      "mode": "RGB",
+      "width": 768,
+      "height": 1344,
+      "aspect_ratio": 0.571429,
+      "border_background": {
+        "median_rgb": [
+          157,
+          156,
+          150
+        ],
+        "near_white_fraction": 0.0
+      }
+    },
+    {
+      "path": "D:\\workspace\\tools\\ming\\assets\\character_figures_v1_1_608\\wang_baobao_prime.png",
+      "bytes": 587282,
+      "sha256": "44f87c4e8ca156c851449dc5588bd73f9f04e88cccedd7271ce7c8f7c1e2e997",
+      "format": "PNG",
+      "mode": "RGB",
+      "width": 768,
+      "height": 1344,
+      "aspect_ratio": 0.571429,
+      "border_background": {
+        "median_rgb": [
+          157,
+          156,
+          150
+        ],
+        "near_white_fraction": 0.0
+      }
+    },
+    {
+      "path": "D:\\workspace\\tools\\ming\\assets\\character_figures_v1_1_608\\wang_hua_prime.png",
+      "bytes": 526850,
+      "sha256": "adcaf543d8eaf395a86130a5e51bb93f98679790aa6a3a48a39ddbc7fc6a2541",
+      "format": "PNG",
+      "mode": "RGB",
+      "width": 768,
+      "height": 1344,
+      "aspect_ratio": 0.571429,
+      "border_background": {
+        "median_rgb": [
+          157,
+          156,
+          150
+        ],
+        "near_white_fraction": 0.0
+      }
+    },
+    {
+      "path": "D:\\workspace\\tools\\ming\\assets\\character_figures_v1_1_608\\wang_qiong_prime.png",
+      "bytes": 747861,
+      "sha256": "7ff6ceb351f86e4f0544a4ed605fb91e5e59d0d7f307ba6c031c4ff9b08cdc4a",
+      "format": "PNG",
+      "mode": "RGB",
+      "width": 768,
+      "height": 1344,
+      "aspect_ratio": 0.571429,
+      "border_background": {
+        "median_rgb": [
+          157,
+          156,
+          150
+        ],
+        "near_white_fraction": 0.0
+      }
+    },
+    {
+      "path": "D:\\workspace\\tools\\ming\\assets\\character_figures_v1_1_608\\wang_shouren_general.png",
+      "bytes": 377898,
+      "sha256": "e316e3aa713ee5d4d9e31f13e049beecce40730c16d36193afc6f68e849043d6",
+      "format": "PNG",
+      "mode": "RGB",
+      "width": 768,
+      "height": 1344,
+      "aspect_ratio": 0.571429,
+      "border_background": {
+        "median_rgb": [
+          157,
+          156,
+          150
+        ],
+        "near_white_fraction": 0.0
+      }
+    },
+    {
+      "path": "D:\\workspace\\tools\\ming\\assets\\character_figures_v1_1_608\\wang_shouren_philosopher.png",
+      "bytes": 579577,
+      "sha256": "6d9b30ff4b0b3404c5edc7c3a6a344d33005471b02a005540562e8d8fd655457",
+      "format": "PNG",
+      "mode": "RGB",
+      "width": 768,
+      "height": 1344,
+      "aspect_ratio": 0.571429,
+      "border_background": {
+        "median_rgb": [
+          157,
+          156,
+          150
+        ],
+        "near_white_fraction": 0.0
+      }
+    },
+    {
+      "path": "D:\\workspace\\tools\\ming\\assets\\character_figures_v1_1_608\\wang_yue_prime.png",
+      "bytes": 359098,
+      "sha256": "a6929f2d51a37d96ae1797261a241846d9e30173f02edf3012ec75fed885cb47",
+      "format": "PNG",
+      "mode": "RGB",
+      "width": 768,
+      "height": 1344,
+      "aspect_ratio": 0.571429,
+      "border_background": {
+        "median_rgb": [
+          157,
+          156,
+          150
+        ],
+        "near_white_fraction": 0.0
+      }
+    },
+    {
+      "path": "D:\\workspace\\tools\\ming\\assets\\character_figures_v1_1_608\\wang_zhen_prime.png",
+      "bytes": 423906,
+      "sha256": "12080115468043d11b814249999cc5bdcb623aaad1c85a6e1fdb9c4d1ce5b504",
+      "format": "PNG",
+      "mode": "RGB",
+      "width": 768,
+      "height": 1344,
+      "aspect_ratio": 0.571429,
+      "border_background": {
+        "median_rgb": [
+          172,
+          168,
+          166
+        ],
+        "near_white_fraction": 0.0
+      }
+    },
+    {
+      "path": "D:\\workspace\\tools\\ming\\assets\\character_figures_v1_1_608\\wang_zhi_eunuch_prime.png",
+      "bytes": 457019,
+      "sha256": "a1aea0d0fcdaaa54766cd9b09b83c2783bbc66a9a1ffc92cd4dc098ad8fac435",
+      "format": "PNG",
+      "mode": "RGB",
+      "width": 768,
+      "height": 1344,
+      "aspect_ratio": 0.571429,
+      "border_background": {
+        "median_rgb": [
+          157,
+          156,
+          150
+        ],
+        "near_white_fraction": 0.0
+      }
+    },
+    {
+      "path": "D:\\workspace\\tools\\ming\\assets\\character_figures_v1_1_608\\xi_shu_prime.png",
+      "bytes": 441559,
+      "sha256": "dd7b8a840782aae49c80c41342d2cb3f51a2e6c35a19ad662737789bc332b3b3",
+      "format": "PNG",
+      "mode": "RGB",
+      "width": 768,
+      "height": 1344,
+      "aspect_ratio": 0.571429,
+      "border_background": {
+        "median_rgb": [
+          157,
+          156,
+          150
+        ],
+        "near_white_fraction": 0.0
+      }
+    },
+    {
+      "path": "D:\\workspace\\tools\\ming\\assets\\character_figures_v1_1_608\\xia_yan_prime.png",
+      "bytes": 691438,
+      "sha256": "3d5774dec859383b5f1d87b1dd40835686568c75bdee8ed69527435510fd7cca",
+      "format": "PNG",
+      "mode": "RGB",
+      "width": 768,
+      "height": 1344,
+      "aspect_ratio": 0.571429,
+      "border_background": {
+        "median_rgb": [
+          157,
+          156,
+          152
+        ],
+        "near_white_fraction": 0.0001
+      }
+    },
+    {
+      "path": "D:\\workspace\\tools\\ming\\assets\\character_figures_v1_1_608\\xia_yuanji_prime.png",
+      "bytes": 758105,
+      "sha256": "c963d6500235d268ede65b7bb0d77050ad7634915e5252417bb34590792b60f0",
+      "format": "PNG",
+      "mode": "RGB",
+      "width": 768,
+      "height": 1344,
+      "aspect_ratio": 0.571429,
+      "border_background": {
+        "median_rgb": [
+          155,
+          149,
+          146
+        ],
+        "near_white_fraction": 0.0
+      }
+    },
+    {
+      "path": "D:\\workspace\\tools\\ming\\assets\\character_figures_v1_1_608\\xie_jin_prime.png",
+      "bytes": 633733,
+      "sha256": "075088ba7d22a1e8ca0b32474fd3bf5f19e2617b3d61501d176350a5365bd44d",
+      "format": "PNG",
+      "mode": "RGB",
+      "width": 768,
+      "height": 1344,
+      "aspect_ratio": 0.571429,
+      "border_background": {
+        "median_rgb": [
+          150,
+          156,
+          159
+        ],
+        "near_white_fraction": 0.0
+      }
+    },
+    {
+      "path": "D:\\workspace\\tools\\ming\\assets\\character_figures_v1_1_608\\xie_qian_prime.png",
+      "bytes": 441839,
+      "sha256": "aa20f81593d51c1ef84b6da96abde0a98c4f9e00b9c11b1e20faa344bfc2ed08",
+      "format": "PNG",
+      "mode": "RGB",
+      "width": 768,
+      "height": 1344,
+      "aspect_ratio": 0.571429,
+      "border_background": {
+        "median_rgb": [
+          157,
+          156,
+          150
+        ],
+        "near_white_fraction": 0.0
+      }
+    },
+    {
+      "path": "D:\\workspace\\tools\\ming\\assets\\character_figures_v1_1_608\\xingxian_wang_prime.png",
+      "bytes": 463440,
+      "sha256": "4d8cd2ef291735ffe7b21264da0380cb20c463279efec8d527a94f845d527cd3",
+      "format": "PNG",
+      "mode": "RGB",
+      "width": 768,
+      "height": 1344,
+      "aspect_ratio": 0.571429,
+      "border_background": {
+        "median_rgb": [
+          157,
+          156,
+          150
+        ],
+        "near_white_fraction": 0.0
+      }
+    },
+    {
+      "path": "D:\\workspace\\tools\\ming\\assets\\character_figures_v1_1_608\\xu_da_prime.png",
+      "bytes": 569974,
+      "sha256": "7399bd676705116e373aaf545dd5ced158c9a6176efab49a7ef9b5b2c36b8fbe",
+      "format": "PNG",
+      "mode": "RGB",
+      "width": 768,
+      "height": 1344,
+      "aspect_ratio": 0.571429,
+      "border_background": {
+        "median_rgb": [
+          157,
+          156,
+          150
+        ],
+        "near_white_fraction": 0.0
+      }
+    },
+    {
+      "path": "D:\\workspace\\tools\\ming\\assets\\character_figures_v1_1_608\\xu_huizu_prime.png",
+      "bytes": 701849,
+      "sha256": "39f8c1a455cccddf7369b061ceb2b41b98e6fc6485813a520f73fb17e6e07be3",
+      "format": "PNG",
+      "mode": "RGB",
+      "width": 768,
+      "height": 1344,
+      "aspect_ratio": 0.571429,
+      "border_background": {
+        "median_rgb": [
+          157,
+          156,
+          150
+        ],
+        "near_white_fraction": 0.0
+      }
+    },
+    {
+      "path": "D:\\workspace\\tools\\ming\\assets\\character_figures_v1_1_608\\xu_jie_elder.png",
+      "bytes": 1133217,
+      "sha256": "32f201f9cfb093366f9f010bd15fe8db6a8052a2faa54bef4719e2cdca1eabb3",
+      "format": "PNG",
+      "mode": "RGBA",
+      "width": 736,
+      "height": 1312,
+      "aspect_ratio": 0.560976,
+      "border_background": {
+        "median_rgb": [
+          157,
+          157,
+          147
+        ],
+        "near_white_fraction": 0.0
+      }
+    },
+    {
+      "path": "D:\\workspace\\tools\\ming\\assets\\character_figures_v1_1_608\\xu_jie_prime.png",
+      "bytes": 539496,
+      "sha256": "aeea67b9a4579c478e6d75d86dceaf036683c04b0735c25a069c2b7acae5a0f4",
+      "format": "PNG",
+      "mode": "RGB",
+      "width": 736,
+      "height": 1312,
+      "aspect_ratio": 0.560976,
+      "border_background": {
+        "median_rgb": [
+          157,
+          156,
+          150
+        ],
+        "near_white_fraction": 0.0003
+      }
+    },
+    {
+      "path": "D:\\workspace\\tools\\ming\\assets\\character_figures_v1_1_608\\xu_shouhui_prime.png",
+      "bytes": 1044138,
+      "sha256": "9fbc650b0dc6357bc166900f411622b01e116aed3b4d588a42cda264190ecbb4",
+      "format": "PNG",
+      "mode": "RGB",
+      "width": 768,
+      "height": 1344,
+      "aspect_ratio": 0.571429,
+      "border_background": {
+        "median_rgb": [
+          157,
+          156,
+          150
+        ],
+        "near_white_fraction": 0.0
+      }
+    },
+    {
+      "path": "D:\\workspace\\tools\\ming\\assets\\character_figures_v1_1_608\\xu_tai_prime.png",
+      "bytes": 668697,
+      "sha256": "538966ed6d1893fb5dcff4d874aa4b04824e6b5fedc8310d7e4b6cdc4a5889c0",
+      "format": "PNG",
+      "mode": "RGB",
+      "width": 768,
+      "height": 1344,
+      "aspect_ratio": 0.571429,
+      "border_background": {
+        "median_rgb": [
+          157,
+          156,
+          150
+        ],
+        "near_white_fraction": 0.0
+      }
+    },
+    {
+      "path": "D:\\workspace\\tools\\ming\\assets\\character_figures_v1_1_608\\xu_youzhen_prime.png",
+      "bytes": 671357,
+      "sha256": "bad853e8cff1820e3688ce085837b09eba68e07901e807a2d733c09761c6b7a1",
+      "format": "PNG",
+      "mode": "RGB",
+      "width": 768,
+      "height": 1344,
+      "aspect_ratio": 0.571429,
+      "border_background": {
+        "median_rgb": [
+          211,
+          188,
+          158
+        ],
+        "near_white_fraction": 0.0
+      }
+    },
+    {
+      "path": "D:\\workspace\\tools\\ming\\assets\\character_figures_v1_1_608\\yan_shifan_prime.png",
+      "bytes": 816966,
+      "sha256": "466f5042d2af1241fe1b4b6d2b018915fee40748c16715649b4ea91f2baae965",
+      "format": "PNG",
+      "mode": "RGB",
+      "width": 736,
+      "height": 1312,
+      "aspect_ratio": 0.560976,
+      "border_background": {
+        "median_rgb": [
+          157,
+          156,
+          150
+        ],
+        "near_white_fraction": 0.0
+      }
+    },
+    {
+      "path": "D:\\workspace\\tools\\ming\\assets\\character_figures_v1_1_608\\yan_song_elder.png",
+      "bytes": 1090645,
+      "sha256": "4b3f765874ff4ff14766747fcff2afcaa68e9436afa2579c4bb08db3270b57b8",
+      "format": "PNG",
+      "mode": "RGBA",
+      "width": 736,
+      "height": 1312,
+      "aspect_ratio": 0.560976,
+      "border_background": {
+        "median_rgb": [
+          145,
+          145,
+          140
+        ],
+        "near_white_fraction": 0.0
+      }
+    },
+    {
+      "path": "D:\\workspace\\tools\\ming\\assets\\character_figures_v1_1_608\\yan_song_minister.png",
+      "bytes": 856909,
+      "sha256": "f0a5b8900536d562e0410ca520c90b7d0dab37fd1b442b8b6e92ff0856d96be4",
+      "format": "PNG",
+      "mode": "RGB",
+      "width": 768,
+      "height": 1344,
+      "aspect_ratio": 0.571429,
+      "border_background": {
+        "median_rgb": [
+          157,
+          156,
+          150
+        ],
+        "near_white_fraction": 0.0
+      }
+    },
+    {
+      "path": "D:\\workspace\\tools\\ming\\assets\\character_figures_v1_1_608\\yang_bo_prime.png",
+      "bytes": 1049748,
+      "sha256": "42f8f37ab92a07b2d1197d1622db65683a7a96b1269d66fdd1f29b216513e6fa",
+      "format": "PNG",
+      "mode": "RGBA",
+      "width": 736,
+      "height": 1312,
+      "aspect_ratio": 0.560976,
+      "border_background": {
+        "median_rgb": [
+          165,
+          162,
+          153
+        ],
+        "near_white_fraction": 0.0
+      }
+    },
+    {
+      "path": "D:\\workspace\\tools\\ming\\assets\\character_figures_v1_1_608\\yang_hong_prime.png",
+      "bytes": 893892,
+      "sha256": "6a75734e520c20911e2ec21ca799ea47d96f2afa78b8d5b3b91a7648636f82be",
+      "format": "PNG",
+      "mode": "RGB",
+      "width": 768,
+      "height": 1344,
+      "aspect_ratio": 0.571429,
+      "border_background": {
+        "median_rgb": [
+          157,
+          156,
+          150
+        ],
+        "near_white_fraction": 0.0001
+      }
+    },
+    {
+      "path": "D:\\workspace\\tools\\ming\\assets\\character_figures_v1_1_608\\yang_jisheng_prime.png",
+      "bytes": 719428,
+      "sha256": "adffa5b1562f8342402187c030e7769e7823278aa1e761507dea4ba2897b95c0",
+      "format": "PNG",
+      "mode": "RGB",
+      "width": 736,
+      "height": 1312,
+      "aspect_ratio": 0.560976,
+      "border_background": {
+        "median_rgb": [
+          157,
+          156,
+          150
+        ],
+        "near_white_fraction": 0.0
+      }
+    },
+    {
+      "path": "D:\\workspace\\tools\\ming\\assets\\character_figures_v1_1_608\\yang_pu_prime.png",
+      "bytes": 462479,
+      "sha256": "c5dbbc226b4050f74f3a682879790ef2af4a6325604432118a19c80fe6d01ceb",
+      "format": "PNG",
+      "mode": "RGB",
+      "width": 768,
+      "height": 1344,
+      "aspect_ratio": 0.571429,
+      "border_background": {
+        "median_rgb": [
+          157,
+          156,
+          150
+        ],
+        "near_white_fraction": 0.0
+      }
+    },
+    {
+      "path": "D:\\workspace\\tools\\ming\\assets\\character_figures_v1_1_608\\yang_rong_prime.png",
+      "bytes": 544682,
+      "sha256": "c4d5d2bbc3627bdaadb87ff9813728719c3ae060106d46e75240d2013bb70f37",
+      "format": "PNG",
+      "mode": "RGB",
+      "width": 768,
+      "height": 1344,
+      "aspect_ratio": 0.571429,
+      "border_background": {
+        "median_rgb": [
+          157,
+          156,
+          150
+        ],
+        "near_white_fraction": 0.0
+      }
+    },
+    {
+      "path": "D:\\workspace\\tools\\ming\\assets\\character_figures_v1_1_608\\yang_shen_prime.png",
+      "bytes": 391017,
+      "sha256": "3fc3aff4b41a74856aa1b75bcd3464845440ec54fb13ecf157ba72e5ac34673e",
+      "format": "PNG",
+      "mode": "RGB",
+      "width": 768,
+      "height": 1344,
+      "aspect_ratio": 0.571429,
+      "border_background": {
+        "median_rgb": [
+          157,
+          156,
+          150
+        ],
+        "near_white_fraction": 0.0
+      }
+    },
+    {
+      "path": "D:\\workspace\\tools\\ming\\assets\\character_figures_v1_1_608\\yang_shiqi_prime.png",
+      "bytes": 695307,
+      "sha256": "ea5c1095881d551a968afb9a3376170d5ee6f4a4c72ac35060c6fe356dab10d9",
+      "format": "PNG",
+      "mode": "RGB",
+      "width": 768,
+      "height": 1344,
+      "aspect_ratio": 0.571429,
+      "border_background": {
+        "median_rgb": [
+          157,
+          156,
+          150
+        ],
+        "near_white_fraction": 0.0
+      }
+    },
+    {
+      "path": "D:\\workspace\\tools\\ming\\assets\\character_figures_v1_1_608\\yang_tinghe_prime.png",
+      "bytes": 384104,
+      "sha256": "db72a000c1b041286d0bff7d343d43db75ab35a9565f0aaed20afb1c721c6413",
+      "format": "PNG",
+      "mode": "RGB",
+      "width": 768,
+      "height": 1344,
+      "aspect_ratio": 0.571429,
+      "border_background": {
+        "median_rgb": [
+          157,
+          156,
+          150
+        ],
+        "near_white_fraction": 0.0
+      }
+    },
+    {
+      "path": "D:\\workspace\\tools\\ming\\assets\\character_figures_v1_1_608\\yang_xian_prime.png",
+      "bytes": 377026,
+      "sha256": "c2a708aa3242a4a83278791ef8c479c72803ee64120c3c85c9b79045e9432a25",
+      "format": "PNG",
+      "mode": "RGB",
+      "width": 768,
+      "height": 1344,
+      "aspect_ratio": 0.571429,
+      "border_background": {
+        "median_rgb": [
+          157,
+          156,
+          150
+        ],
+        "near_white_fraction": 0.0
+      }
+    },
+    {
+      "path": "D:\\workspace\\tools\\ming\\assets\\character_figures_v1_1_608\\yang_yiqing_prime.png",
+      "bytes": 727524,
+      "sha256": "f1955f1118af743250e1d4f3255b89a4163427aa4c8fbfc9a413bf18443edcfe",
+      "format": "PNG",
+      "mode": "RGB",
+      "width": 768,
+      "height": 1344,
+      "aspect_ratio": 0.571429,
+      "border_background": {
+        "median_rgb": [
+          157,
+          156,
+          150
+        ],
+        "near_white_fraction": 0.0
+      }
+    },
+    {
+      "path": "D:\\workspace\\tools\\ming\\assets\\character_figures_v1_1_608\\yao_guangxiao_prime.png",
+      "bytes": 358338,
+      "sha256": "19e5892c0797507904a2cd8f7bc1d0fdc6d187fa2679650ec83fc9af7f508655",
+      "format": "PNG",
+      "mode": "RGB",
+      "width": 768,
+      "height": 1344,
+      "aspect_ratio": 0.571429,
+      "border_background": {
+        "median_rgb": [
+          157,
+          156,
+          150
+        ],
+        "near_white_fraction": 0.0
+      }
+    },
+    {
+      "path": "D:\\workspace\\tools\\ming\\assets\\character_figures_v1_1_608\\ye_xian_prime.png",
+      "bytes": 756918,
+      "sha256": "f1d87e4b291c8b99662c29eb6342a9cd20eebc616d7a3fc6913e6032481a88ab",
+      "format": "PNG",
+      "mode": "RGB",
+      "width": 768,
+      "height": 1344,
+      "aspect_ratio": 0.571429,
+      "border_background": {
+        "median_rgb": [
+          157,
+          156,
+          150
+        ],
+        "near_white_fraction": 0.0
+      }
+    },
+    {
+      "path": "D:\\workspace\\tools\\ming\\assets\\character_figures_v1_1_608\\yu_qian_prime.png",
+      "bytes": 912007,
+      "sha256": "ba77ae4e41a5395b76253b993417c42c4b37fed8f50976de741988b7fe4f69f6",
+      "format": "PNG",
+      "mode": "RGB",
+      "width": 768,
+      "height": 1344,
+      "aspect_ratio": 0.571429,
+      "border_background": {
+        "median_rgb": [
+          157,
+          156,
+          150
+        ],
+        "near_white_fraction": 0.0
+      }
+    },
+    {
+      "path": "D:\\workspace\\tools\\ming\\assets\\character_figures_v1_1_608\\yuan_bin_prime.png",
+      "bytes": 585978,
+      "sha256": "55883efab62ca294f94b7fb148508023b29d3487c9bdedd234e8bdae89476b9a",
+      "format": "PNG",
+      "mode": "RGB",
+      "width": 768,
+      "height": 1344,
+      "aspect_ratio": 0.571429,
+      "border_background": {
+        "median_rgb": [
+          157,
+          156,
+          150
+        ],
+        "near_white_fraction": 0.0
+      }
+    },
+    {
+      "path": "D:\\workspace\\tools\\ming\\assets\\character_figures_v1_1_608\\yuan_shundi_prime.png",
+      "bytes": 716364,
+      "sha256": "d0558de84c82b8c9b1bea2b4b33433184af4de75d2772d0ee4cc860547d6c095",
+      "format": "PNG",
+      "mode": "RGB",
+      "width": 768,
+      "height": 1344,
+      "aspect_ratio": 0.571429,
+      "border_background": {
+        "median_rgb": [
+          157,
+          156,
+          150
+        ],
+        "near_white_fraction": 0.0
+      }
+    },
+    {
+      "path": "D:\\workspace\\tools\\ming\\assets\\character_figures_v1_1_608\\zeng_xian_prime.png",
+      "bytes": 1153507,
+      "sha256": "8923190cb4af1b697afcbf3a6a2c69ff998d10f937f6aee9f980a4963262a9e4",
+      "format": "PNG",
+      "mode": "RGBA",
+      "width": 736,
+      "height": 1312,
+      "aspect_ratio": 0.560976,
+      "border_background": {
+        "median_rgb": [
+          161,
+          159,
+          153
+        ],
+        "near_white_fraction": 0.0
+      }
+    },
+    {
+      "path": "D:\\workspace\\tools\\ming\\assets\\character_figures_v1_1_608\\zhang_cai_prime.png",
+      "bytes": 790490,
+      "sha256": "f95e3685d8e2af11da79b0a5e28b55f232bfa5f7335f4fe7225ac55762461541",
+      "format": "PNG",
+      "mode": "RGB",
+      "width": 768,
+      "height": 1344,
+      "aspect_ratio": 0.571429,
+      "border_background": {
+        "median_rgb": [
+          157,
+          156,
+          150
+        ],
+        "near_white_fraction": 0.0005
+      }
+    },
+    {
+      "path": "D:\\workspace\\tools\\ming\\assets\\character_figures_v1_1_608\\zhang_cong_prime.png",
+      "bytes": 387572,
+      "sha256": "fcc1fe512519bfc5ed63a02581d1e6679e89cb8a5dd96a1e1309946f8a713197",
+      "format": "PNG",
+      "mode": "RGB",
+      "width": 768,
+      "height": 1344,
+      "aspect_ratio": 0.571429,
+      "border_background": {
+        "median_rgb": [
+          157,
+          156,
+          150
+        ],
+        "near_white_fraction": 0.0
+      }
+    },
+    {
+      "path": "D:\\workspace\\tools\\ming\\assets\\character_figures_v1_1_608\\zhang_dingbian_prime.png",
+      "bytes": 835051,
+      "sha256": "88eb6bccd5b257a743ca76d5fdd73bc5430f1d161d52492688a5ff4a50fc83d4",
+      "format": "PNG",
+      "mode": "RGB",
+      "width": 768,
+      "height": 1344,
+      "aspect_ratio": 0.571429,
+      "border_background": {
+        "median_rgb": [
+          157,
+          156,
+          150
+        ],
+        "near_white_fraction": 0.0001
+      }
+    },
+    {
+      "path": "D:\\workspace\\tools\\ming\\assets\\character_figures_v1_1_608\\zhang_fu_prime.png",
+      "bytes": 823527,
+      "sha256": "53e24deaa4a0adc2849765374718a781846f6ed96c607d352bd9802ce96b981a",
+      "format": "PNG",
+      "mode": "RGB",
+      "width": 768,
+      "height": 1344,
+      "aspect_ratio": 0.571429,
+      "border_background": {
+        "median_rgb": [
+          203,
+          190,
+          174
+        ],
+        "near_white_fraction": 0.0
+      }
+    },
+    {
+      "path": "D:\\workspace\\tools\\ming\\assets\\character_figures_v1_1_608\\zhang_huanghou_prime.png",
+      "bytes": 722074,
+      "sha256": "6039d33a50fe664d65a57e398dedf25e93135732cebf2be1318ef63afba8721e",
+      "format": "PNG",
+      "mode": "RGB",
+      "width": 768,
+      "height": 1344,
+      "aspect_ratio": 0.571429,
+      "border_background": {
+        "median_rgb": [
+          157,
+          156,
+          150
+        ],
+        "near_white_fraction": 0.0
+      }
+    },
+    {
+      "path": "D:\\workspace\\tools\\ming\\assets\\character_figures_v1_1_608\\zhang_jing_prime.png",
+      "bytes": 643693,
+      "sha256": "37adb36e51f99ce8aaba77bf6fcc56d7f10d117ede2db7e19ecd01e09433059c",
+      "format": "PNG",
+      "mode": "RGB",
+      "width": 736,
+      "height": 1312,
+      "aspect_ratio": 0.560976,
+      "border_background": {
+        "median_rgb": [
+          157,
+          156,
+          150
+        ],
+        "near_white_fraction": 0.0
+      }
+    },
+    {
+      "path": "D:\\workspace\\tools\\ming\\assets\\character_figures_v1_1_608\\zhang_min_prime.png",
+      "bytes": 370182,
+      "sha256": "f33fb6b906d3c283919e8f01f815da174625a8c2d287e47aa2b317efedf61401",
+      "format": "PNG",
+      "mode": "RGB",
+      "width": 768,
+      "height": 1344,
+      "aspect_ratio": 0.571429,
+      "border_background": {
+        "median_rgb": [
+          157,
+          156,
+          150
+        ],
+        "near_white_fraction": 0.0
+      }
+    },
+    {
+      "path": "D:\\workspace\\tools\\ming\\assets\\character_figures_v1_1_608\\zhang_shicheng_prime.png",
+      "bytes": 767511,
+      "sha256": "7ae046319a6b301deafb3a87eadb86eb333f2550b24d33d6eee1e9edd6d98454",
+      "format": "PNG",
+      "mode": "RGB",
+      "width": 768,
+      "height": 1344,
+      "aspect_ratio": 0.571429,
+      "border_background": {
+        "median_rgb": [
+          157,
+          156,
+          150
+        ],
+        "near_white_fraction": 0.0
+      }
+    },
+    {
+      "path": "D:\\workspace\\tools\\ming\\assets\\character_figures_v1_1_608\\zhang_yong_prime.png",
+      "bytes": 734193,
+      "sha256": "3d0e729a7919e47867ba853368e9e3d96d00c4bb3cdf1e25c36f01cc6bbf1c08",
+      "format": "PNG",
+      "mode": "RGB",
+      "width": 768,
+      "height": 1344,
+      "aspect_ratio": 0.571429,
+      "border_background": {
+        "median_rgb": [
+          157,
+          156,
+          150
+        ],
+        "near_white_fraction": 0.0
+      }
+    },
+    {
+      "path": "D:\\workspace\\tools\\ming\\assets\\character_figures_v1_1_608\\zhang_yu_prime.png",
+      "bytes": 959664,
+      "sha256": "9d868fe806b10357693a3747a89af48393d456e13abd6e2a67f5552d2eb9381f",
+      "format": "PNG",
+      "mode": "RGB",
+      "width": 768,
+      "height": 1344,
+      "aspect_ratio": 0.571429,
+      "border_background": {
+        "median_rgb": [
+          157,
+          156,
+          150
+        ],
+        "near_white_fraction": 0.0
+      }
+    },
+    {
+      "path": "D:\\workspace\\tools\\ming\\assets\\character_figures_v1_1_608\\zhang_zhong_prime.png",
+      "bytes": 818405,
+      "sha256": "605db2ac9f1f1eb3bf83b0bd67359e21713652052d5d426a133b04e130b717a1",
+      "format": "PNG",
+      "mode": "RGB",
+      "width": 768,
+      "height": 1344,
+      "aspect_ratio": 0.571429,
+      "border_background": {
+        "median_rgb": [
+          157,
+          156,
+          150
+        ],
+        "near_white_fraction": 0.0
+      }
+    },
+    {
+      "path": "D:\\workspace\\tools\\ming\\assets\\character_figures_v1_1_608\\zhao_wenhua_prime.png",
+      "bytes": 1085043,
+      "sha256": "5f2fa07e3896a47a3f15ed2723d0e841632ca201baa0467333defcd6f716229d",
+      "format": "PNG",
+      "mode": "RGBA",
+      "width": 736,
+      "height": 1312,
+      "aspect_ratio": 0.560976,
+      "border_background": {
+        "median_rgb": [
+          168,
+          166,
+          156
+        ],
+        "near_white_fraction": 0.0
+      }
+    },
+    {
+      "path": "D:\\workspace\\tools\\ming\\assets\\character_figures_v1_1_608\\zheng_he_prime.png",
+      "bytes": 583937,
+      "sha256": "1f96f410b088fd6ab56343ea03aef3dba79c602692b7dc6ad43898af0798aacc",
+      "format": "PNG",
+      "mode": "RGB",
+      "width": 768,
+      "height": 1344,
+      "aspect_ratio": 0.571429,
+      "border_background": {
+        "median_rgb": [
+          149,
+          150,
+          150
+        ],
+        "near_white_fraction": 0.0
+      }
+    },
+    {
+      "path": "D:\\workspace\\tools\\ming\\assets\\character_figures_v1_1_608\\zhu_biao_prime.png",
+      "bytes": 641953,
+      "sha256": "8e254fff02a3e45e60e88212db32a73d3ce559016924220f680edb29c90a3131",
+      "format": "PNG",
+      "mode": "RGB",
+      "width": 768,
+      "height": 1344,
+      "aspect_ratio": 0.571429,
+      "border_background": {
+        "median_rgb": [
+          157,
+          156,
+          150
+        ],
+        "near_white_fraction": 0.0001
+      }
+    },
+    {
+      "path": "D:\\workspace\\tools\\ming\\assets\\character_figures_v1_1_608\\zhu_chenhao_prime.png",
+      "bytes": 931998,
+      "sha256": "821ec91b975140e84fa925b82aad14103aa6b6b40b34322c891e365aa69dd294",
+      "format": "PNG",
+      "mode": "RGB",
+      "width": 768,
+      "height": 1344,
+      "aspect_ratio": 0.571429,
+      "border_background": {
+        "median_rgb": [
+          157,
+          156,
+          150
+        ],
+        "near_white_fraction": 0.0
+      }
+    },
+    {
+      "path": "D:\\workspace\\tools\\ming\\assets\\character_figures_v1_1_608\\zhu_di_elder.png",
+      "bytes": 912601,
+      "sha256": "e39929eff27752f1ef1f84d914990c835ee886c897dcdb64729a59d21becce21",
+      "format": "PNG",
+      "mode": "RGB",
+      "width": 768,
+      "height": 1344,
+      "aspect_ratio": 0.571429,
+      "border_background": {
+        "median_rgb": [
+          157,
+          156,
+          150
+        ],
+        "near_white_fraction": 0.0001
+      }
+    },
+    {
+      "path": "D:\\workspace\\tools\\ming\\assets\\character_figures_v1_1_608\\zhu_di_emperor.png",
+      "bytes": 566479,
+      "sha256": "ed4c79b0b0be170251fa8a72b6e635d72b54a7ce2312cb5c02c7c475eb4878e5",
+      "format": "PNG",
+      "mode": "RGB",
+      "width": 768,
+      "height": 1344,
+      "aspect_ratio": 0.571429,
+      "border_background": {
+        "median_rgb": [
+          157,
+          156,
+          150
+        ],
+        "near_white_fraction": 0.0
+      }
+    },
+    {
+      "path": "D:\\workspace\\tools\\ming\\assets\\character_figures_v1_1_608\\zhu_di_prince.png",
+      "bytes": 843929,
+      "sha256": "6dca84bf767059d8e13b094d625ae2ec543511f941c903b5eaa36a344aff76e7",
+      "format": "PNG",
+      "mode": "RGB",
+      "width": 768,
+      "height": 1344,
+      "aspect_ratio": 0.571429,
+      "border_background": {
+        "median_rgb": [
+          165,
+          155,
+          150
+        ],
+        "near_white_fraction": 0.0
+      }
+    },
+    {
+      "path": "D:\\workspace\\tools\\ming\\assets\\character_figures_v1_1_608\\zhu_gaochi_prime.png",
+      "bytes": 621710,
+      "sha256": "0c88952043e530e6cf56384614dadc86f06c7102bb2caa481faa1b9adf9b8af9",
+      "format": "PNG",
+      "mode": "RGB",
+      "width": 768,
+      "height": 1344,
+      "aspect_ratio": 0.571429,
+      "border_background": {
+        "median_rgb": [
+          157,
+          156,
+          150
+        ],
+        "near_white_fraction": 0.0011
+      }
+    },
+    {
+      "path": "D:\\workspace\\tools\\ming\\assets\\character_figures_v1_1_608\\zhu_gaoxu_prince.png",
+      "bytes": 833188,
+      "sha256": "cf75c8ba377021afe7dc04ef6af0dc9efc8a8fc51070a7fe96be472d93783100",
+      "format": "PNG",
+      "mode": "RGB",
+      "width": 768,
+      "height": 1344,
+      "aspect_ratio": 0.571429,
+      "border_background": {
+        "median_rgb": [
+          198,
+          195,
+          188
+        ],
+        "near_white_fraction": 0.0
+      }
+    },
+    {
+      "path": "D:\\workspace\\tools\\ming\\assets\\character_figures_v1_1_608\\zhu_gaoxu_rebel.png",
+      "bytes": 842203,
+      "sha256": "3203a92320fe4b1b1a2100ab16b6aa3204484988a5a20ec72d82e0fa6f291cc2",
+      "format": "PNG",
+      "mode": "RGB",
+      "width": 768,
+      "height": 1344,
+      "aspect_ratio": 0.571429,
+      "border_background": {
+        "median_rgb": [
+          157,
+          156,
+          150
+        ],
+        "near_white_fraction": 0.0
+      }
+    },
+    {
+      "path": "D:\\workspace\\tools\\ming\\assets\\character_figures_v1_1_608\\zhu_houcong_emperor.png",
+      "bytes": 513906,
+      "sha256": "f9fbc98f75984992f54116d048af87b3d38ea95ee36f1f2448d13a8a430537a1",
+      "format": "PNG",
+      "mode": "RGB",
+      "width": 768,
+      "height": 1344,
+      "aspect_ratio": 0.571429,
+      "border_background": {
+        "median_rgb": [
+          157,
+          156,
+          150
+        ],
+        "near_white_fraction": 0.0
+      }
+    },
+    {
+      "path": "D:\\workspace\\tools\\ming\\assets\\character_figures_v1_1_608\\zhu_houcong_young.png",
+      "bytes": 506797,
+      "sha256": "74094053c8b6ce33ccd25a9e3673d7a97da133d5f4b2d8538fa12c1af119a02d",
+      "format": "PNG",
+      "mode": "RGB",
+      "width": 768,
+      "height": 1344,
+      "aspect_ratio": 0.571429,
+      "border_background": {
+        "median_rgb": [
+          157,
+          156,
+          150
+        ],
+        "near_white_fraction": 0.0
+      }
+    },
+    {
+      "path": "D:\\workspace\\tools\\ming\\assets\\character_figures_v1_1_608\\zhu_houzhao_emperor.png",
+      "bytes": 781979,
+      "sha256": "db8eb4ccb5b25520931b3bb563d98fcfbac0c13029f42d4ba9d2e4849a5a3066",
+      "format": "PNG",
+      "mode": "RGB",
+      "width": 768,
+      "height": 1344,
+      "aspect_ratio": 0.571429,
+      "border_background": {
+        "median_rgb": [
+          157,
+          156,
+          150
+        ],
+        "near_white_fraction": 0.0
+      }
+    },
+    {
+      "path": "D:\\workspace\\tools\\ming\\assets\\character_figures_v1_1_608\\zhu_houzhao_general.png",
+      "bytes": 677528,
+      "sha256": "c7430c51ead9b4bc956c4b465a71bbc0a514ec7b61d3fb20b413d659d5fd7aa5",
+      "format": "PNG",
+      "mode": "RGB",
+      "width": 768,
+      "height": 1344,
+      "aspect_ratio": 0.571429,
+      "border_background": {
+        "median_rgb": [
+          157,
+          156,
+          150
+        ],
+        "near_white_fraction": 0.0
+      }
+    },
+    {
+      "path": "D:\\workspace\\tools\\ming\\assets\\character_figures_v1_1_608\\zhu_jianshen_elder.png",
+      "bytes": 367325,
+      "sha256": "e46f42f7ee0829439944996ae8b0b7968c4616b8972763730cca7a9f6c7d78ee",
+      "format": "PNG",
+      "mode": "RGB",
+      "width": 768,
+      "height": 1344,
+      "aspect_ratio": 0.571429,
+      "border_background": {
+        "median_rgb": [
+          157,
+          156,
+          150
+        ],
+        "near_white_fraction": 0.0
+      }
+    },
+    {
+      "path": "D:\\workspace\\tools\\ming\\assets\\character_figures_v1_1_608\\zhu_jianshen_emperor.png",
+      "bytes": 359369,
+      "sha256": "b88ce3cd5231ff40ae87ce8215b01649eb17f51a047e032abe7600db52f530ef",
+      "format": "PNG",
+      "mode": "RGB",
+      "width": 768,
+      "height": 1344,
+      "aspect_ratio": 0.571429,
+      "border_background": {
+        "median_rgb": [
+          157,
+          156,
+          150
+        ],
+        "near_white_fraction": 0.0
+      }
+    },
+    {
+      "path": "D:\\workspace\\tools\\ming\\assets\\character_figures_v1_1_608\\zhu_liangzu_prime.png",
+      "bytes": 957887,
+      "sha256": "b0ff47998db81aeab3b417433fccc25c2911e7aa2f4e1916b095540d08086566",
+      "format": "PNG",
+      "mode": "RGB",
+      "width": 768,
+      "height": 1344,
+      "aspect_ratio": 0.571429,
+      "border_background": {
+        "median_rgb": [
+          157,
+          156,
+          150
+        ],
+        "near_white_fraction": 0.0
+      }
+    },
+    {
+      "path": "D:\\workspace\\tools\\ming\\assets\\character_figures_v1_1_608\\zhu_neng_prime.png",
+      "bytes": 824204,
+      "sha256": "009fb2dbfff59ae34d124b9b84ee17616df2d0f400b658a6bbf07261816162c5",
+      "format": "PNG",
+      "mode": "RGB",
+      "width": 768,
+      "height": 1344,
+      "aspect_ratio": 0.571429,
+      "border_background": {
+        "median_rgb": [
+          157,
+          156,
+          150
+        ],
+        "near_white_fraction": 0.0004
+      }
+    },
+    {
+      "path": "D:\\workspace\\tools\\ming\\assets\\character_figures_v1_1_608\\zhu_qiyu_emperor.png",
+      "bytes": 587851,
+      "sha256": "5d4412d681ea7aef9f94ea5f027e31a21827378dcb11c6c4af6a25f891a0769d",
+      "format": "PNG",
+      "mode": "RGB",
+      "width": 768,
+      "height": 1344,
+      "aspect_ratio": 0.571429,
+      "border_background": {
+        "median_rgb": [
+          157,
+          156,
+          150
+        ],
+        "near_white_fraction": 0.0
+      }
+    },
+    {
+      "path": "D:\\workspace\\tools\\ming\\assets\\character_figures_v1_1_608\\zhu_qiyu_regent.png",
+      "bytes": 431093,
+      "sha256": "dcb5f738ac8961758a2275b36df82ceb864399e77b0748c202c010eff6caa53c",
+      "format": "PNG",
+      "mode": "RGB",
+      "width": 768,
+      "height": 1344,
+      "aspect_ratio": 0.571429,
+      "border_background": {
+        "median_rgb": [
+          157,
+          156,
+          150
+        ],
+        "near_white_fraction": 0.0
+      }
+    },
+    {
+      "path": "D:\\workspace\\tools\\ming\\assets\\character_figures_v1_1_608\\zhu_qizhen_captive.png",
+      "bytes": 690070,
+      "sha256": "a97d769ab7233a479796a1dea962af64290994fa225d51f82264ea4e769b6133",
+      "format": "PNG",
+      "mode": "RGB",
+      "width": 768,
+      "height": 1344,
+      "aspect_ratio": 0.571429,
+      "border_background": {
+        "median_rgb": [
+          157,
+          156,
+          150
+        ],
+        "near_white_fraction": 0.0
+      }
+    },
+    {
+      "path": "D:\\workspace\\tools\\ming\\assets\\character_figures_v1_1_608\\zhu_qizhen_restored.png",
+      "bytes": 617468,
+      "sha256": "153dbc2119c6a234298734d6784a174491eb650df5aa634dc2e97e4e9af9e942",
+      "format": "PNG",
+      "mode": "RGB",
+      "width": 768,
+      "height": 1344,
+      "aspect_ratio": 0.571429,
+      "border_background": {
+        "median_rgb": [
+          157,
+          156,
+          150
+        ],
+        "near_white_fraction": 0.0
+      }
+    },
+    {
+      "path": "D:\\workspace\\tools\\ming\\assets\\character_figures_v1_1_608\\zhu_qizhen_young_emperor.png",
+      "bytes": 725542,
+      "sha256": "b5466bb8294715e4373880e99f80ea159b8a3adb23f5e138079588e97e35ee6c",
+      "format": "PNG",
+      "mode": "RGB",
+      "width": 768,
+      "height": 1344,
+      "aspect_ratio": 0.571429,
+      "border_background": {
+        "median_rgb": [
+          157,
+          156,
+          150
+        ],
+        "near_white_fraction": 0.0
+      }
+    },
+    {
+      "path": "D:\\workspace\\tools\\ming\\assets\\character_figures_v1_1_608\\zhu_wenzheng_prime.png",
+      "bytes": 800948,
+      "sha256": "0b83c767b804c08d4e870cc64216eaae8e49861626dcb06f748033e74fc79415",
+      "format": "PNG",
+      "mode": "RGB",
+      "width": 768,
+      "height": 1344,
+      "aspect_ratio": 0.571429,
+      "border_background": {
+        "median_rgb": [
+          157,
+          156,
+          150
+        ],
+        "near_white_fraction": 0.0
+      }
+    },
+    {
+      "path": "D:\\workspace\\tools\\ming\\assets\\character_figures_v1_1_608\\zhu_youtang_prime.png",
+      "bytes": 719814,
+      "sha256": "5e9d8ee451ee2dc8b2b12699e912a5b913f02f9a8888b6a99072843d259b3db6",
+      "format": "PNG",
+      "mode": "RGB",
+      "width": 768,
+      "height": 1344,
+      "aspect_ratio": 0.571429,
+      "border_background": {
+        "median_rgb": [
+          157,
+          156,
+          150
+        ],
+        "near_white_fraction": 0.0
+      }
+    },
+    {
+      "path": "D:\\workspace\\tools\\ming\\assets\\character_figures_v1_1_608\\zhu_yuanzhang_elder.png",
+      "bytes": 1362606,
+      "sha256": "8f8601ab824049305011549446fa73b75db82775411f231a543d6f8af41740ab",
+      "format": "PNG",
+      "mode": "RGB",
+      "width": 768,
+      "height": 1344,
+      "aspect_ratio": 0.571429,
+      "border_background": {
+        "median_rgb": [
+          157,
+          156,
+          150
+        ],
+        "near_white_fraction": 0.0
+      }
+    },
+    {
+      "path": "D:\\workspace\\tools\\ming\\assets\\character_figures_v1_1_608\\zhu_yuanzhang_emperor.png",
+      "bytes": 1238798,
+      "sha256": "7acc5018719b2bfb67a2d517333509c1b281acadd7dc77c924300ab52fc642ea",
+      "format": "PNG",
+      "mode": "RGB",
+      "width": 768,
+      "height": 1344,
+      "aspect_ratio": 0.571429,
+      "border_background": {
+        "median_rgb": [
+          203,
+          188,
+          166
+        ],
+        "near_white_fraction": 0.0003
+      }
+    },
+    {
+      "path": "D:\\workspace\\tools\\ming\\assets\\character_figures_v1_1_608\\zhu_yuanzhang_monk.png",
+      "bytes": 1334766,
+      "sha256": "5e465607a67f271d7864e693dd008eecc98ead9f33d76e373d4d48fe348b92f2",
+      "format": "PNG",
+      "mode": "RGB",
+      "width": 768,
+      "height": 1344,
+      "aspect_ratio": 0.571429,
+      "border_background": {
+        "median_rgb": [
+          157,
+          156,
+          150
+        ],
+        "near_white_fraction": 0.0013
+      }
+    },
+    {
+      "path": "D:\\workspace\\tools\\ming\\assets\\character_figures_v1_1_608\\zhu_yuanzhang_rebel.png",
+      "bytes": 958211,
+      "sha256": "07d0a050e45fb6dea722797275ef7266639965f276edb09e35f58a5d1c323476",
+      "format": "PNG",
+      "mode": "RGB",
+      "width": 768,
+      "height": 1344,
+      "aspect_ratio": 0.571429,
+      "border_background": {
+        "median_rgb": [
+          157,
+          156,
+          150
+        ],
+        "near_white_fraction": 0.0
+      }
+    },
+    {
+      "path": "D:\\workspace\\tools\\ming\\assets\\character_figures_v1_1_608\\zhu_yunwen_prime.png",
+      "bytes": 493141,
+      "sha256": "f681eb956dca83e0471bb5a60d1cd6556e5b9761b0a7bd784ebca56c90f0a89e",
+      "format": "PNG",
+      "mode": "RGB",
+      "width": 768,
+      "height": 1344,
+      "aspect_ratio": 0.571429,
+      "border_background": {
+        "median_rgb": [
+          157,
+          156,
+          150
+        ],
+        "near_white_fraction": 0.0
+      }
+    },
+    {
+      "path": "D:\\workspace\\tools\\ming\\assets\\character_figures_v1_1_608\\zhu_zhanji_emperor.png",
+      "bytes": 1091160,
+      "sha256": "0ef80849b0598a6be2a282efa973012ba0ae12b651d228ee0bb948cf2580fc1c",
+      "format": "PNG",
+      "mode": "RGB",
+      "width": 768,
+      "height": 1344,
+      "aspect_ratio": 0.571429,
+      "border_background": {
+        "median_rgb": [
+          157,
+          156,
+          150
+        ],
+        "near_white_fraction": 0.0011
+      }
+    },
+    {
+      "path": "D:\\workspace\\tools\\ming\\assets\\character_figures_v1_1_608\\zhu_zhanji_prince.png",
+      "bytes": 703924,
+      "sha256": "4a979f5751c017e23624af2a91d3ed57de33e3540add1d7a261890f2a4fe6d4d",
+      "format": "PNG",
+      "mode": "RGB",
+      "width": 768,
+      "height": 1344,
+      "aspect_ratio": 0.571429,
+      "border_background": {
+        "median_rgb": [
+          157,
+          155,
+          146
+        ],
+        "near_white_fraction": 0.0
+      }
+    }
+  ]
+}

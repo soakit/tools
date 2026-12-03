@@ -10,6 +10,7 @@ ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_BIBLE = ROOT / "character_refs" / "_character_bible.json"
 DEFAULT_OUTPUT = ROOT / "ai_manifests" / "character_reference_heads.csv"
 DEFAULT_REPORT = ROOT / "character_refs" / "_character_manifest_report.json"
+DEFAULT_HEAD_DIR = ROOT / "assets" / "character_heads"
 MAX_PROMPT_CHARS = 500
 MAX_NEGATIVE_PROMPT_CHARS = 200
 DANGLING_WORDS = {
@@ -38,7 +39,8 @@ DANGLING_WORDS = {
 }
 PORTRAIT_NEGATIVE = (
     "chibi, kawaii, child proportions, modern anime, 3D render, photorealistic, "
-    "plastic skin, text, watermark, logo, extra people, duplicate faces, malformed hands"
+    "plastic skin, white background, pale background, text, watermark, logo, "
+    "extra people, duplicate faces, malformed hands"
 )
 REQUIRED_ROLE_FIELDS = {
     "display_name",
@@ -71,6 +73,11 @@ def validate_bible(data: dict[str, Any], root: Path = ROOT) -> None:
     if not isinstance(roles, dict) or not roles:
         errors.append("roles must be a non-empty object")
         roles = {}
+    batch = data.get("batch")
+    batch_start = batch.get("start_episode") if isinstance(batch, dict) else None
+    if not isinstance(batch_start, int):
+        errors.append("batch.start_episode must be an integer")
+        batch_start = 1
     seen_names: dict[str, str] = {}
     for role_id, role in roles.items():
         prefix = f"roles.{role_id}"
@@ -79,8 +86,10 @@ def validate_bible(data: dict[str, Any], root: Path = ROOT) -> None:
             errors.append(f"{prefix} missing fields: {', '.join(sorted(missing))}")
             continue
         first_episode = role["first_episode"]
-        if not isinstance(first_episode, int) or first_episode < 609:
-            errors.append(f"{prefix}.first_episode must be an integer >= 609")
+        if not isinstance(first_episode, int) or first_episode < batch_start:
+            errors.append(
+                f"{prefix}.first_episode must be an integer >= {batch_start}"
+            )
         display_name = role["display_name"]
         if display_name in seen_names:
             errors.append(
@@ -148,7 +157,7 @@ def compose_head_prompt(data: dict[str, Any], role_id: str, stage_id: str) -> st
             f"Age: {_sentence(_clip_words(stage['prompt'], stage_budget))}",
             f"Costume: {_sentence(_clip_words(role['costume'], costume_budget))}",
             "Style: ink-cel lines, flat gouache, aged paper, adult caricature.",
-            "Composition: centered bust, dark cinnabar ground, one person, no text.",
+            "Composition: centered bust, flat very dark cinnabar ground, one person, no text.",
         ]
         return " ".join(sections)
 
@@ -198,7 +207,12 @@ def write_manifest(rows: list[dict[str, str]], output: Path) -> None:
         writer.writerows(rows)
 
 
-def build_report(data: dict[str, Any], rows: list[dict[str, str]]) -> dict[str, Any]:
+def build_report(
+    data: dict[str, Any],
+    rows: list[dict[str, str]],
+    *,
+    heads_dir: Path = DEFAULT_HEAD_DIR,
+) -> dict[str, Any]:
     referenced = [
         role_id
         for role_id, role in data["roles"].items()
@@ -208,7 +222,7 @@ def build_report(data: dict[str, Any], rows: list[dict[str, str]]) -> dict[str, 
     rendered_head_files = [
         name
         for name in expected_head_files
-        if (ROOT / "assets" / "character_heads" / name).is_file()
+        if (heads_dir / name).is_file()
     ]
     missing_head_files = [
         name for name in expected_head_files if name not in rendered_head_files
@@ -233,7 +247,7 @@ def build_report(data: dict[str, Any], rows: list[dict[str, str]]) -> dict[str, 
             role_id
             for role_id, role in data["roles"].items()
             if any(
-                not (ROOT / "assets" / "character_heads" / f"{role_id}_{stage_id}.png").is_file()
+                not (heads_dir / f"{role_id}_{stage_id}.png").is_file()
                 for stage_id in role["stages"]
             )
         ],
@@ -247,12 +261,13 @@ def main() -> int:
     parser.add_argument("--bible", type=Path, default=DEFAULT_BIBLE)
     parser.add_argument("--output", type=Path, default=DEFAULT_OUTPUT)
     parser.add_argument("--report", type=Path, default=DEFAULT_REPORT)
+    parser.add_argument("--heads-dir", type=Path, default=DEFAULT_HEAD_DIR)
     parser.add_argument("--check", action="store_true", help="Validate without writing files")
     args = parser.parse_args()
 
     data = load_bible(args.bible)
     rows = build_rows(data)
-    report = build_report(data, rows)
+    report = build_report(data, rows, heads_dir=args.heads_dir)
     if not args.check:
         write_manifest(rows, args.output)
         args.report.parent.mkdir(parents=True, exist_ok=True)

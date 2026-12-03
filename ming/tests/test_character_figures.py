@@ -300,6 +300,53 @@ class CharacterFigureManifestTests(unittest.TestCase):
             )
             self.assertEqual(rows, expected)
 
+    def test_ready_report_accepts_custom_contact_ranges(self) -> None:
+        root = Path(__file__).resolve().parents[1]
+        captured: list[tuple[list[dict[str, str]], Path]] = []
+        original_build_report = figure_module.build_report
+
+        def ready_report(*args: object, **kwargs: object) -> dict[str, object]:
+            return {**original_build_report(*args, **kwargs), "ready": True}
+
+        def record_contact(
+            rows: list[dict[str, str]], output_dir: Path, output: Path, **kwargs: object
+        ) -> Path:
+            captured.append((rows, output))
+            return output
+
+        with tempfile.TemporaryDirectory() as directory:
+            output_dir = Path(directory)
+            custom_contact = output_dir / "custom-contact.jpg"
+            full_contact = output_dir / "full-contact.jpg"
+            with mock.patch.object(
+                figure_module, "build_report", side_effect=ready_report
+            ), mock.patch.object(
+                figure_module, "build_contact_sheet", side_effect=record_contact
+            ):
+                exit_code = figure_module.main(
+                    [
+                        "--bible",
+                        str(root / "character_refs" / "_character_bible.json"),
+                        "--output",
+                        str(output_dir / "figures.csv"),
+                        "--sample-output",
+                        str(output_dir / "figures_samples.csv"),
+                        "--report",
+                        str(output_dir / "figures_report.json"),
+                        "--output-dir",
+                        str(output_dir / "figures"),
+                        "--contact-sheet",
+                        str(full_contact),
+                        "--contact-range",
+                        f"609-620:{custom_contact}",
+                    ]
+                )
+
+        self.assertEqual(exit_code, 0)
+        self.assertEqual(
+            [path for _, path in captured], [full_contact, custom_contact]
+        )
+
     def test_figure_manifest_is_accepted_by_generation_pipeline(self) -> None:
         rows = figure_module.build_rows(self.bible)
         with tempfile.TemporaryDirectory() as directory:
@@ -325,6 +372,43 @@ class CharacterFigureManifestTests(unittest.TestCase):
                 "wang_cuiqiao_prime",
                 "qi_jiguang_prime",
             ],
+        )
+
+    def test_sample_rows_accept_a_custom_batch(self) -> None:
+        bible = figure_module.load_bible(
+            Path("character_refs/_character_bible_1_608.json")
+        )
+        rows = figure_module.build_rows(bible)
+
+        sample = figure_module.select_sample_rows(
+            rows,
+            [
+                "zhu_yuanzhang_emperor",
+                "zhu_di_prince",
+                "wang_shouren_general",
+            ],
+        )
+
+        self.assertEqual(
+            [row["name"] for row in sample],
+            [
+                "zhu_yuanzhang_emperor",
+                "zhu_di_prince",
+                "wang_shouren_general",
+            ],
+        )
+
+    def test_episode_selection_handles_stage_ids_with_underscores(self) -> None:
+        bible = figure_module.load_bible(
+            Path("character_refs/_character_bible_1_608.json")
+        )
+        rows = figure_module.build_rows(bible)
+
+        selected = figure_module.select_episode_rows(bible, rows, 191, 338)
+
+        self.assertIn(
+            "zhu_qizhen_young_emperor",
+            {row["name"] for row in selected},
         )
 
     def test_every_role_stage_has_a_vertical_full_body_figure(self) -> None:
