@@ -1,16 +1,19 @@
 from __future__ import annotations
 
+import contextlib
 import io
 import json
 import tempfile
 import urllib.error
 import unittest
+from contextlib import redirect_stderr, redirect_stdout
 from pathlib import Path
 from unittest import mock
 
 from PIL import Image
 
 from scripts import generate_videos as video_module
+from scripts.teleapi_credentials import CredentialError
 
 
 def jpeg_bytes(size: tuple[int, int] = (768, 432)) -> bytes:
@@ -19,7 +22,147 @@ def jpeg_bytes(size: tuple[int, int] = (768, 432)) -> bytes:
     return output.getvalue()
 
 
+def approved_scene(path: Path) -> dict[str, object]:
+    return {
+        "scene_id": path.stem,
+        "name": path.stem,
+        "path": str(path),
+        "sha256": video_module._sha256(path.read_bytes()),
+        "keyframe_sha256": video_module._sha256(path.read_bytes()),
+        "status": "approved",
+        "approval_source": "automatic",
+        "base_image": str(path),
+        "base_sha256": "a" * 64,
+        "plan": str(path),
+        "plan_sha256": "b" * 64,
+        "asset_hashes": {
+            "zeng_xian": {
+                "cache_key": "c" * 64,
+                "asset_sha256": "d" * 64,
+                "cutout_sha256": "d" * 64,
+                "matte_sha256": "e" * 64,
+                "raw_sha256": "f" * 64,
+            }
+        },
+        "composite_report": str(path),
+        "composite_report_sha256": "f" * 64,
+    }
+
+
+def approved_document(scenes: list[dict[str, object]]) -> dict[str, object]:
+    return {
+        "schema_version": 2,
+        "identity_manifest_sha256": "a" * 64,
+        "composite_manifest_sha256": "b" * 64,
+        "scenes": scenes,
+    }
+
+
+def write_video_manifest(root: Path, names: list[str]) -> Path:
+    reference = root / "reference.jpg"
+    reference.write_bytes(jpeg_bytes())
+    manifest = root / "video.csv"
+    rows = ["name,prompt,duration,size,ref_image"]
+    rows.extend(
+        f"{name},prompt,5,1920x1080,{reference}"
+        for name in names
+    )
+    manifest.write_text("\n".join(rows) + "\n", encoding="utf-8-sig")
+    return manifest
+
+
 class GenerateVideoTests(unittest.TestCase):
+    def test_resume_never_mixes_provider_state(self) -> None:
+        entry = {
+            "task": "shot",
+            "provider": "teleapi",
+            "job_id": "old-job",
+            "status": "queued",
+            "prompt_sha256": "a" * 64,
+            "reference_sha256": "b" * 64,
+            "duration": 5,
+            "size": "1920x1080",
+        }
+        with self.assertRaisesRegex(
+            video_module.VideoGenerationError,
+            "provider changed",
+        ):
+            video_module._validate_existing_task_identity(
+                video_module.VideoTask(
+                    "shot",
+                    "prompt",
+                    5,
+                    "1920x1080",
+                    Path("reference.png"),
+                    Path("out.mp4"),
+                ),
+                entry,
+                {
+                    "provider": "muse2api",
+                    "prompt_sha256": "a" * 64,
+                    "reference_sha256": "b" * 64,
+                    "approved_keyframe_sha256": "",
+                    "duration": 5,
+                    "size": "1920x1080",
+                },
+            )
+
+    def test_muse_provider_defaults_to_one_concurrent_job(self) -> None:
+        args = video_module._parse_args([])
+        self.assertEqual(args.provider, "muse2api")
+        self.assertEqual(args.max_concurrent, 1)
+
+    def test_muse2api_is_default_provider(self) -> None:
+        self.assertEqual(video_module.DEFAULT_VIDEO_PROVIDER, "muse2api")
+
+    def test_muse_submit_uses_first_frame_data_url(self) -> None:
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            reference = root / "scene.png"
+            Image.new("RGB", (1920, 1080), "gray").save(reference)
+            task = video_module.VideoTask(
+                "shot",
+                "prompt",
+                5,
+                "1920x1080",
+                reference,
+                root / "out.mp4",
+            )
+            with mock.patch.object(
+                video_module,
+                "_muse2api_request_json",
+                return_value={"id": "task-1", "status": "queued"},
+            ) as request:
+                job_id, metadata = video_module.submit_task(
+                    task,
+                    provider="muse2api",
+                )
+
+        payload = request.call_args.kwargs["payload"]
+        self.assertEqual(job_id, "task-1")
+        self.assertEqual(payload["model"], "muse-video")
+        self.assertEqual(payload["duration"], 5)
+        self.assertEqual(payload["size"], "16:9")
+        self.assertTrue(
+            payload["image_url"].startswith("data:" + "image/")
+        )
+        self.assertNotIn(payload["image_url"], json.dumps(metadata))
+
+    def test_muse_completed_job_extracts_media_url(self) -> None:
+        urls = video_module.output_urls(
+            {
+                "status": "completed",
+                "result": {
+                    "url": "http://127.0.0.1:18610/v1/media/video.mp4"
+                },
+            },
+            provider="muse2api",
+        )
+        self.assertEqual(
+            urls["video"],
+            "http://127.0.0.1:18610/v1/media/video.mp4",
+        )
+
     def test_prompt_at_model_limit_is_accepted(self) -> None:
         video_module.validate_video_request("x" * 500, 5, "1920x1080")
 
@@ -48,6 +191,19 @@ class GenerateVideoTests(unittest.TestCase):
         user_agent = video_module.browser_user_agent("157.0.8103.79")
         self.assertIn("Chrome/157.0.0.0", user_agent)
         self.assertNotIn("Chrome/158", user_agent)
+
+    def test_video_cookie_comes_from_dpapi_not_environment(self) -> None:
+        with mock.patch.dict(
+            video_module.os.environ,
+            {"TELEAPI_VIDEO_SESSION": "must-not-use"},
+            clear=True,
+        ), mock.patch.object(
+            video_module,
+            "load_video_session",
+            return_value="dpapi-cookie",
+        ) as load:
+            self.assertEqual(video_module.session_cookie(), "dpapi-cookie")
+        load.assert_called_once_with()
 
     def test_batch_polling_defaults_to_low_frequency(self) -> None:
         with tempfile.TemporaryDirectory() as directory:
@@ -90,19 +246,28 @@ class GenerateVideoTests(unittest.TestCase):
 
     def test_unauthorized_response_is_retryable(self) -> None:
         error = urllib.error.HTTPError(
-            "https://example.invalid", 401, "Unauthorized", {}, io.BytesIO(b'{"error":"login"}')
+            "https://example.invalid",
+            401,
+            "Unauthorized",
+            {},
+            io.BytesIO(b'{"error":"login"}'),
         )
-        with mock.patch.object(video_module, "_session_cookie", return_value="x"), mock.patch.object(
-            video_module.urllib.request, "urlopen", side_effect=error
-        ):
-            with self.assertRaises(video_module.VideoGenerationError) as raised:
-                video_module._request_json(
-                    "https://example.invalid",
-                    method="GET",
-                    payload=None,
-                    timeout=1,
-                )
-        self.assertTrue(raised.exception.retryable)
+        try:
+            with mock.patch.object(
+                video_module, "_session_cookie", return_value="x"
+            ), mock.patch.object(
+                video_module.urllib.request, "urlopen", side_effect=error
+            ):
+                with self.assertRaises(video_module.VideoGenerationError) as raised:
+                    video_module._request_json(
+                        "https://example.invalid",
+                        method="GET",
+                        payload=None,
+                        timeout=1,
+                    )
+            self.assertTrue(raised.exception.retryable)
+        finally:
+            error.close()
 
     def test_submit_response_extracts_job_id(self) -> None:
         job_id = video_module.job_id_from_response({"id": "abc123"})
@@ -341,7 +506,7 @@ class GenerateVideoTests(unittest.TestCase):
             submitted: list[str] = []
             concurrency_violations: list[str] = []
 
-            def fake_submit(task, state, state_path, timeout):
+            def fake_submit(task, state, state_path, timeout, **_kwargs):
                 active = sum(
                     bool(entry.get("job_id"))
                     and entry.get("status") not in video_module.TERMINAL_STATUSES
@@ -374,6 +539,977 @@ class GenerateVideoTests(unittest.TestCase):
             self.assertEqual(submitted, ["shot_01", "shot_02", "shot_03"])
             self.assertEqual(concurrency_violations, [])
             self.assertEqual([item["status"] for item in report], ["failed", "failed", "failed"])
+
+
+class VideoIdentityGateTests(unittest.TestCase):
+    def test_video_cookie_never_reads_env_file(self) -> None:
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            (root / ".env.video.local").write_text(
+                "TELEAPI_VIDEO_SESSION=must-not-load\n",
+                encoding="utf-8",
+            )
+            with contextlib.chdir(root), mock.patch.dict(
+                video_module.os.environ, {}, clear=True
+            ), mock.patch.object(
+                video_module,
+                "load_video_session",
+                side_effect=CredentialError(
+                    "credential metadata has no video_file"
+                ),
+            ):
+                with self.assertRaisesRegex(
+                    video_module.VideoGenerationError,
+                    "video_file",
+                ):
+                    video_module.session_cookie()
+
+    def test_new_video_submissions_are_at_least_15_seconds_apart(self) -> None:
+        with mock.patch.object(
+            video_module.time,
+            "monotonic",
+            side_effect=[101.0, 101.0],
+        ), mock.patch.object(video_module.time, "sleep") as sleep:
+            video_module._respect_submit_interval(90.0, 15.0)
+        sleep.assert_called_once_with(4.0)
+
+    def test_changed_reference_hash_does_not_reuse_existing_job(self) -> None:
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            old_ref = root / "old.jpg"
+            new_ref = root / "new.jpg"
+            old_ref.write_bytes(jpeg_bytes((768, 432)))
+            new_ref.write_bytes(jpeg_bytes((800, 450)))
+            task = video_module.VideoTask(
+                "609_s060",
+                "prompt",
+                5,
+                "1920x1080",
+                new_ref,
+                root / "out.mp4",
+                approved_keyframe_sha256="a" * 64,
+            )
+            state = {
+                "609_s060": {
+                    "job_id": "old-job",
+                    "status": "queued",
+                    "prompt_sha256": video_module._sha256(task.prompt.encode()),
+                    "reference_sha256": video_module._sha256(old_ref.read_bytes()),
+                    "approved_keyframe_sha256": "b" * 64,
+                    "duration": 5,
+                    "size": "1920x1080",
+                }
+            }
+            with mock.patch.object(video_module, "submit_task") as submit:
+                with self.assertRaisesRegex(
+                    video_module.VideoGenerationError,
+                    "reference changed",
+                ):
+                    video_module._submit_one(task, state, root / "state.json", 1)
+            submit.assert_not_called()
+
+    def test_unapproved_reference_fails_before_any_submit(self) -> None:
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            reference = root / "keyframe.png"
+            reference.write_bytes(jpeg_bytes())
+            manifest = root / "video_C_v2.csv"
+            manifest.write_text(
+                "name,prompt,duration,size,ref_image\n"
+                "609_s060,prompt,5,1920x1080,keyframe.png\n",
+                encoding="utf-8-sig",
+            )
+            approved = root / "approved_keyframes.json"
+            approved.write_text(
+                json.dumps(approved_document([])),
+                encoding="utf-8",
+            )
+            with mock.patch.object(
+                video_module,
+                "_submit_one",
+                side_effect=AssertionError("must not submit"),
+            ):
+                with self.assertRaisesRegex(
+                    video_module.VideoGenerationError,
+                    "not approved",
+                ):
+                    video_module.run_batch(
+                        manifest,
+                        root / "clips",
+                        approved_keyframes=approved,
+                    )
+
+    def test_one_unapproved_reference_prevents_all_submissions(self) -> None:
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            approved_reference = root / "approved.png"
+            unapproved_reference = root / "unapproved.png"
+            approved_reference.write_bytes(jpeg_bytes())
+            unapproved_reference.write_bytes(jpeg_bytes((800, 450)))
+            manifest = root / "video_C_v2.csv"
+            manifest.write_text(
+                "name,prompt,duration,size,ref_image\n"
+                "609_s059,prompt,5,1920x1080,approved.png\n"
+                "609_s060,prompt,5,1920x1080,unapproved.png\n",
+                encoding="utf-8-sig",
+            )
+            approved = root / "approved_keyframes.json"
+            approved.write_text(
+                json.dumps(
+                    approved_document([approved_scene(approved_reference)])
+                ),
+                encoding="utf-8",
+            )
+            with mock.patch.object(video_module, "_submit_one") as submit:
+                with self.assertRaisesRegex(
+                    video_module.VideoGenerationError,
+                    "zero submissions",
+                ):
+                    video_module.run_batch(
+                        manifest,
+                        root / "clips",
+                        approved_keyframes=approved,
+                    )
+            submit.assert_not_called()
+
+    def test_video_c_v2_rejects_schema_v1_approved_keyframes(self) -> None:
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            reference = root / "scene.png"
+            reference.write_bytes(jpeg_bytes())
+            manifest = root / "video_C_v2.csv"
+            manifest.write_text(
+                "name,prompt,duration,size,ref_image\n"
+                "609_s060,prompt,5,1920x1080,scene.png\n",
+                encoding="utf-8-sig",
+            )
+            approved = root / "approved_keyframes.json"
+            approved.write_text(
+                json.dumps(
+                    {
+                        "schema_version": 1,
+                        "scenes": [approved_scene(reference)],
+                    }
+                ),
+                encoding="utf-8",
+            )
+            with mock.patch.object(video_module, "_submit_one") as submit:
+                with self.assertRaisesRegex(
+                    video_module.VideoGenerationError,
+                    "schema_version 2",
+                ):
+                    video_module.run_batch(
+                        manifest,
+                        root / "clips",
+                        approved_keyframes=approved,
+                    )
+            submit.assert_not_called()
+
+    def test_video_gate_rejects_missing_composite_scene_evidence(self) -> None:
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            reference = root / "scene.png"
+            reference.write_bytes(jpeg_bytes())
+            manifest = root / "video_C_v2.csv"
+            manifest.write_text(
+                "name,prompt,duration,size,ref_image\n"
+                "609_s060,prompt,5,1920x1080,scene.png\n",
+                encoding="utf-8-sig",
+            )
+            scene = approved_scene(reference)
+            scene.pop("asset_hashes")
+            approved = root / "approved_keyframes.json"
+            approved.write_text(
+                json.dumps(approved_document([scene])),
+                encoding="utf-8",
+            )
+            with mock.patch.object(video_module, "_submit_one") as submit:
+                with self.assertRaisesRegex(
+                    video_module.VideoGenerationError,
+                    "asset_hashes",
+                ):
+                    video_module.run_batch(
+                        manifest,
+                        root / "clips",
+                        approved_keyframes=approved,
+                    )
+            submit.assert_not_called()
+
+    def test_video_gate_rejects_legacy_or_partial_asset_evidence(self) -> None:
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            reference = root / "scene.png"
+            reference.write_bytes(jpeg_bytes())
+            manifest = root / "video_C_v2.csv"
+            manifest.write_text(
+                "name,prompt,duration,size,ref_image\n"
+                "609_s060,prompt,5,1920x1080,scene.png\n",
+                encoding="utf-8-sig",
+            )
+            approved = root / "approved_keyframes.json"
+            complete = {
+                "cache_key": "c" * 64,
+                "asset_sha256": "d" * 64,
+                "cutout_sha256": "d" * 64,
+                "matte_sha256": "e" * 64,
+                "raw_sha256": "f" * 64,
+            }
+            cases = (
+                ("legacy string", "c" * 64, "must be an object"),
+                ("empty asset mapping", {}, "nonempty"),
+                (
+                    "missing cutout_sha256",
+                    {
+                        key: value
+                        for key, value in complete.items()
+                        if key != "cutout_sha256"
+                    },
+                    "cutout_sha256",
+                ),
+                (
+                    "missing raw_sha256",
+                    {
+                        key: value
+                        for key, value in complete.items()
+                        if key != "raw_sha256"
+                    },
+                    "raw_sha256",
+                ),
+                (
+                    "uppercase hash",
+                    {
+                        **complete,
+                        "matte_sha256": "E" * 64,
+                    },
+                    "lowercase",
+                ),
+                (
+                    "unexpected field",
+                    {
+                        **complete,
+                        "unexpected_sha256": "a" * 64,
+                    },
+                    "unexpected_sha256",
+                ),
+            )
+            with mock.patch.object(video_module, "_submit_one") as submit:
+                for label, evidence, message in cases:
+                    with self.subTest(label=label):
+                        scene = approved_scene(reference)
+                        scene["asset_hashes"] = {"zeng_xian": evidence}
+                        approved.write_text(
+                            json.dumps(approved_document([scene])),
+                            encoding="utf-8",
+                        )
+                        with self.assertRaisesRegex(
+                            video_module.VideoGenerationError,
+                            message,
+                        ):
+                            video_module.run_batch(
+                                manifest,
+                                root / "clips",
+                                approved_keyframes=approved,
+                            )
+            submit.assert_not_called()
+
+    def test_video_gate_accepts_complete_asset_evidence(self) -> None:
+        with tempfile.TemporaryDirectory() as directory:
+            reference = Path(directory) / "scene.png"
+            reference.write_bytes(jpeg_bytes())
+            approved_path = reference.parent / "approved_keyframes.json"
+            scene = approved_scene(reference)
+            approved_path.write_text(
+                json.dumps(approved_document([scene])),
+                encoding="utf-8",
+            )
+
+            approved = video_module._load_approved_keyframes(approved_path)
+
+            self.assertEqual(
+                approved["scenes"][0]["asset_hashes"],
+                scene["asset_hashes"],
+            )
+
+    def test_queued_job_is_queried_instead_of_resubmitted(self) -> None:
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            reference = root / "reference.jpg"
+            reference.write_bytes(jpeg_bytes())
+            task = video_module.VideoTask(
+                "609_s060",
+                "prompt",
+                5,
+                "1920x1080",
+                reference,
+                root / "out.mp4",
+                approved_keyframe_sha256="a" * 64,
+            )
+            state = {
+                task.name: {
+                    "task": task.name,
+                    "job_id": "existing-job",
+                    "status": "queued",
+                    **video_module.video_task_identity(task),
+                }
+            }
+            with mock.patch.object(video_module, "submit_task") as submit:
+                entry = video_module._submit_one(
+                    task,
+                    state,
+                    root / "state.json",
+                    1,
+                )
+            self.assertEqual(entry["job_id"], "existing-job")
+            submit.assert_not_called()
+
+    def test_failed_task_retries_without_resubmitting_done_tasks(self) -> None:
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            first_ref = root / "first.jpg"
+            second_ref = root / "second.jpg"
+            first_ref.write_bytes(jpeg_bytes())
+            second_ref.write_bytes(jpeg_bytes((800, 450)))
+            manifest = root / "video.csv"
+            manifest.write_text(
+                "name,prompt,duration,size,ref_image\n"
+                "609_s059,prompt,5,1920x1080,first.jpg\n"
+                "609_s060,prompt,5,1920x1080,second.jpg\n",
+                encoding="utf-8-sig",
+            )
+            output_dir = root / "clips"
+            tasks = video_module.load_tasks(manifest, output_dir)
+            state_file = output_dir / "_video_state.json"
+            video_module.write_state(
+                state_file,
+                {
+                    tasks[0].name: {
+                        "task": tasks[0].name,
+                        "job_id": "done-job",
+                        "status": "done",
+                        **video_module.video_task_identity(tasks[0]),
+                    },
+                    tasks[1].name: {
+                        "task": tasks[1].name,
+                        "job_id": "failed-job",
+                        "status": "failed",
+                        **video_module.video_task_identity(tasks[1]),
+                    },
+                },
+            )
+            with mock.patch.object(
+                video_module,
+                "submit_task",
+                return_value=("retry-job", {}),
+            ) as submit:
+                report = video_module.run_batch(
+                    manifest,
+                    output_dir,
+                    poll=False,
+                )
+            submit.assert_called_once()
+            self.assertEqual(submit.call_args.args[0].name, tasks[1].name)
+            self.assertEqual(report[0]["job_id"], "done-job")
+            self.assertEqual(report[1]["job_id"], "retry-job")
+
+    def test_v2_state_without_identity_is_not_reused(self) -> None:
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            reference = root / "reference.jpg"
+            reference.write_bytes(jpeg_bytes())
+            task = video_module.VideoTask(
+                "609_s060",
+                "prompt",
+                5,
+                "1920x1080",
+                reference,
+                root / "out.mp4",
+                approved_keyframe_sha256="a" * 64,
+            )
+            state = {
+                task.name: {
+                    "task": task.name,
+                    "job_id": "legacy-job",
+                    "status": "queued",
+                }
+            }
+            with mock.patch.object(video_module, "submit_task") as submit:
+                with self.assertRaisesRegex(
+                    video_module.VideoGenerationError,
+                    "task identity changed",
+                ):
+                    video_module._submit_one(
+                        task,
+                        state,
+                        root / "state.json",
+                        1,
+                    )
+            submit.assert_not_called()
+
+    def test_submit_intent_without_job_is_not_resubmitted(self) -> None:
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            reference = root / "reference.jpg"
+            reference.write_bytes(jpeg_bytes())
+            task = video_module.VideoTask(
+                "609_s060",
+                "prompt",
+                5,
+                "1920x1080",
+                reference,
+                root / "out.mp4",
+                approved_keyframe_sha256="a" * 64,
+            )
+            state = {
+                task.name: {
+                    "task": task.name,
+                    "status": "submitting",
+                    "submit_intent_at": "2026-11-29T20:00:00+00:00",
+                    **video_module.video_task_identity(task),
+                }
+            }
+            with mock.patch.object(video_module, "submit_task") as submit:
+                entry = video_module._submit_one(
+                    task,
+                    state,
+                    root / "state.json",
+                    1,
+                )
+            self.assertEqual(entry["status"], "submission_unknown")
+            submit.assert_not_called()
+            persisted = json.loads(
+                (root / "state.json").read_text(encoding="utf-8")
+            )
+            self.assertEqual(
+                persisted[task.name]["status"],
+                "submission_unknown",
+            )
+
+    def test_session_check_returns_no_identity_fields(self) -> None:
+        response_body = json.dumps(
+            {
+                "id": "user-id",
+                "email": "private@example.invalid",
+                "name": "Private User",
+            }
+        ).encode()
+
+        class Response:
+            status = 200
+
+            def __enter__(self):
+                return self
+
+            def __exit__(self, *args):
+                return False
+
+            def read(self):
+                return response_body
+
+        with mock.patch.dict(
+            video_module.os.environ,
+            {"TELEAPI_VIDEO_SESSION": "temporary-test-cookie"},
+            clear=True,
+        ), mock.patch.object(
+            video_module,
+            "browser_user_agent",
+            return_value="test-agent",
+        ), mock.patch.object(
+            video_module.urllib.request,
+            "urlopen",
+            return_value=Response(),
+        ):
+            result = video_module.verify_session(timeout=1)
+
+        self.assertTrue(result["logged_in"])
+        self.assertEqual(result["http_status"], 200)
+        self.assertEqual(
+            set(result),
+            {"logged_in", "http_status", "checked_at"},
+        )
+        self.assertNotIn("private@example.invalid", json.dumps(result))
+        self.assertNotIn("user-id", json.dumps(result))
+
+    def test_check_session_cli_does_not_require_manifest_or_output_dir(self) -> None:
+        with mock.patch.object(
+            video_module.sys,
+            "argv",
+            ["generate_videos.py", "--check-session"],
+        ), mock.patch.object(
+            video_module,
+            "verify_session",
+            return_value={
+                "logged_in": True,
+                "http_status": 200,
+                "checked_at": "2026-11-29T20:00:00+00:00",
+            },
+        ):
+            output = io.StringIO()
+            with redirect_stdout(output):
+                self.assertEqual(video_module.main(), 0)
+        self.assertTrue(json.loads(output.getvalue())["logged_in"])
+
+    def test_v2_cli_requires_approved_keyframes(self) -> None:
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            with mock.patch.object(
+                video_module.sys,
+                "argv",
+                [
+                    "generate_videos.py",
+                    "--manifest",
+                    str(root / "video_C_v2.csv"),
+                    "--output-dir",
+                    str(root / "clips"),
+                    "--dry-run",
+                ],
+            ):
+                error = io.StringIO()
+                with redirect_stderr(error):
+                    self.assertEqual(video_module.main(), 1)
+        self.assertIn("approved-keyframes", error.getvalue())
+
+    def test_v2_run_batch_requires_approved_keyframes_before_dry_run(self) -> None:
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            manifest = root / "video_C_v2.csv"
+            with self.assertRaisesRegex(
+                video_module.VideoGenerationError,
+                "approved keyframes",
+            ):
+                video_module.run_batch(
+                    manifest,
+                    root / "clips",
+                    dry_run=True,
+                )
+
+    def test_cli_treats_invalid_or_identity_rejected_job_as_failure(self) -> None:
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            manifest = root / "video.csv"
+            manifest.write_text(
+                "name,prompt,duration,size,ref_image\n",
+                encoding="utf-8-sig",
+            )
+            for status in ("invalid", "identity_rejected"):
+                with self.subTest(status=status):
+                    with mock.patch.object(
+                        video_module.sys,
+                        "argv",
+                        [
+                            "generate_videos.py",
+                            "--manifest",
+                            str(manifest),
+                            "--output-dir",
+                            str(root / "clips"),
+                        ],
+                    ), mock.patch.object(
+                        video_module,
+                        "run_batch",
+                        return_value=[{"status": status}],
+                    ):
+                        output = io.StringIO()
+                        with redirect_stdout(output):
+                            self.assertEqual(video_module.main(), 2)
+
+    def test_poll_failure_does_not_retain_sensitive_progress_note(self) -> None:
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            reference = root / "reference.jpg"
+            reference.write_bytes(jpeg_bytes())
+            manifest = root / "video.csv"
+            manifest.write_text(
+                "name,prompt,duration,size,ref_image\n"
+                "609_s060,prompt,5,1920x1080,reference.jpg\n",
+                encoding="utf-8-sig",
+            )
+            output_dir = root / "clips"
+            task = video_module.load_tasks(manifest, output_dir)[0]
+            state_file = output_dir / "_video_state.json"
+            video_module.write_state(
+                state_file,
+                {
+                    task.name: {
+                        "task": task.name,
+                        "job_id": "existing-job",
+                        "status": "queued",
+                        **video_module.video_task_identity(task),
+                    }
+                },
+            )
+            sensitive = (
+                'Cookie: video_session=secret-cookie ref_image: [image omitted] '
+                'ref_b64="BBBB" ' + "Q" * 512
+            )
+            with mock.patch.object(
+                video_module,
+                "get_job",
+                side_effect=[
+                    {
+                        "status": "generating",
+                        "progress": 25,
+                        "progress_note": sensitive,
+                    },
+                    video_module.VideoGenerationError(
+                        "poll stopped",
+                        retryable=False,
+                    ),
+                ],
+            ), mock.patch.object(video_module.time, "sleep"):
+                video_module.run_batch(
+                    manifest,
+                    output_dir,
+                    poll_interval=0,
+                )
+            persisted = state_file.read_text(encoding="utf-8")
+        self.assertNotIn("secret-cookie", persisted)
+        self.assertNotIn("[image omitted]", persisted)
+        self.assertNotIn("BBBB", persisted)
+        self.assertNotIn("Q" * 512, persisted)
+
+    def test_request_diagnostics_remove_auth_and_image_payloads(self) -> None:
+        sensitive = (
+            'Cookie: video_session=secret-cookie Authorization: Bearer token '
+            'ref_image: data:image/jpeg;base64,AAAA ref_b64="BBBB" '
+            + "Q" * 512
+        )
+        diagnostic = video_module._redact_diagnostic(sensitive)
+        self.assertNotIn("secret-cookie", diagnostic)
+        self.assertNotIn("Bearer token", diagnostic)
+        self.assertNotIn("data:image/jpeg;base64,AAAA", diagnostic)
+        self.assertNotIn("BBBB", diagnostic)
+        self.assertNotIn("Q" * 512, diagnostic)
+        plain_cookie = video_module._redact_diagnostic(
+            "video_session=plain-secret-cookie"
+        )
+        self.assertNotIn("plain-secret-cookie", plain_cookie)
+
+
+class VideoIdentityRetryTests(unittest.TestCase):
+    def test_video_swap_rejects_clip_and_retry_is_per_task(self) -> None:
+        retry_entry = {
+            "task": "609_s060",
+            "job_id": "old-job",
+            "status": "identity_checking",
+            "identity_retry_count": 0,
+        }
+        approved_entry = {
+            "task": "609_s001",
+            "job_id": "job-609_s001",
+            "status": "done",
+            "identity_retry_count": 0,
+        }
+        action = video_module.apply_identity_outcome(
+            retry_entry,
+            {"status": "rejected", "issues": ["role_swap"]},
+            max_identity_retries=2,
+        )
+        self.assertEqual(action, "retry")
+        self.assertEqual(retry_entry["status"], "identity_rejected")
+        self.assertEqual(retry_entry["identity_retry_count"], 1)
+        self.assertEqual(approved_entry["job_id"], "job-609_s001")
+        self.assertEqual(approved_entry["status"], "done")
+
+        action = video_module.apply_identity_outcome(
+            retry_entry,
+            {"status": "approved", "issues": []},
+            max_identity_retries=2,
+        )
+        self.assertEqual(action, "done")
+        self.assertEqual(retry_entry["status"], "done")
+
+    def test_accepted_identity_with_issue_is_retried(self) -> None:
+        entry = {
+            "task": "609_s060",
+            "job_id": "old-job",
+            "status": "identity_checking",
+            "identity_retry_count": 0,
+        }
+        action = video_module.apply_identity_outcome(
+            entry,
+            {
+                "status": "approved",
+                "issues": ["uncertain_match"],
+            },
+            max_identity_retries=2,
+        )
+        self.assertEqual(action, "retry")
+        self.assertEqual(entry["status"], "identity_rejected")
+        self.assertEqual(entry["identity_retry_count"], 1)
+
+    def test_default_identity_mapping_uses_approved_keyframe_path(self) -> None:
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            reference = root / "approved-scene.png"
+            reference.write_bytes(jpeg_bytes())
+            digest = video_module._sha256(reference.read_bytes())
+            task = video_module.VideoTask(
+                "609_s001",
+                "prompt",
+                5,
+                "1920x1080",
+                reference,
+                root / "clip.mp4",
+                approved_keyframe_sha256=digest,
+            )
+            mapping = video_module._approved_scene_ids_for_tasks(
+                [task],
+                {
+                    "scenes": [
+                        {
+                            "name": "01_朝堂对峙",
+                            "scene_id": "01",
+                            "path": str(reference),
+                            "sha256": digest,
+                        }
+                    ]
+                },
+            )
+        self.assertEqual(mapping, {"609_s001": "01"})
+
+    def test_batch_retries_only_identity_rejected_task(self) -> None:
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            inline_image_header = "data:" + "image/png;base64,"
+            manifest = write_video_manifest(
+                root,
+                ["609_s059", "609_s060"],
+            )
+            output_dir = root / "clips"
+            tasks = video_module.load_tasks(manifest, output_dir)
+            state_file = output_dir / "_video_state.json"
+            video_module.write_state(
+                state_file,
+                {
+                    tasks[0].name: {
+                        "task": tasks[0].name,
+                        "job_id": "done-job",
+                        "status": "done",
+                        **video_module.video_task_identity(tasks[0]),
+                    },
+                    tasks[1].name: {
+                        "task": tasks[1].name,
+                        "job_id": "old-job",
+                        "status": "queued",
+                        **video_module.video_task_identity(tasks[1]),
+                    },
+                },
+            )
+            outcomes = iter(
+                [
+                    {
+                        "status": "rejected",
+                        "issues": ["role_swap"],
+                        "frame_base64": "A" * 512,
+                    },
+                    {
+                        "status": "approved",
+                        "issues": [],
+                        "frame_data": inline_image_header + "B" * 300,
+                    },
+                ]
+            )
+            checking_statuses: list[str] = []
+
+            def evaluate(task, _clip):
+                persisted = json.loads(state_file.read_text(encoding="utf-8"))
+                checking_statuses.append(persisted[task.name]["status"])
+                return next(outcomes)
+
+            def fake_download(_url, output, **_kwargs):
+                output.parent.mkdir(parents=True, exist_ok=True)
+                output.write_bytes(b"video" * 1024)
+                return output
+
+            with (
+                mock.patch.object(
+                    video_module,
+                    "get_job",
+                    return_value={
+                        "status": "done",
+                        "video": "/video/vid/finished.mp4",
+                    },
+                ),
+                mock.patch.object(
+                    video_module,
+                    "_download",
+                    side_effect=fake_download,
+                ),
+                mock.patch.object(
+                    video_module,
+                    "submit_task",
+                    return_value=("retry-job", {}),
+                ) as submit,
+                mock.patch.object(video_module.time, "sleep"),
+            ):
+                report = video_module.run_batch(
+                    manifest,
+                    output_dir,
+                    identity_evaluator=evaluate,
+                    max_identity_retries=2,
+                    min_submit_interval=0,
+                    poll_interval=0,
+                )
+
+            persisted = json.loads(state_file.read_text(encoding="utf-8"))
+            self.assertEqual(
+                [item["status"] for item in report],
+                ["done", "done"],
+            )
+            self.assertEqual(checking_statuses, ["identity_checking"] * 2)
+            submit.assert_called_once()
+            self.assertEqual(submit.call_args.args[0].name, tasks[1].name)
+            self.assertEqual(persisted[tasks[1].name]["job_id"], "retry-job")
+            self.assertEqual(
+                [
+                    item["job_id"]
+                    for item in persisted[tasks[1].name]["job_history"]
+                ],
+                ["old-job"],
+            )
+            serialized = state_file.read_text(encoding="utf-8")
+            self.assertNotIn("A" * 512, serialized)
+            self.assertNotIn("data:image/png;base64", serialized)
+
+    def test_identity_retry_limit_blocks_task(self) -> None:
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            manifest = write_video_manifest(root, ["609_s060"])
+            output_dir = root / "clips"
+            task = video_module.load_tasks(manifest, output_dir)[0]
+            state_file = output_dir / "_video_state.json"
+            video_module.write_state(
+                state_file,
+                {
+                    task.name: {
+                        "task": task.name,
+                        "job_id": "old-job",
+                        "status": "queued",
+                        **video_module.video_task_identity(task),
+                    }
+                },
+            )
+
+            def fake_download(_url, output, **_kwargs):
+                output.parent.mkdir(parents=True, exist_ok=True)
+                output.write_bytes(b"video" * 1024)
+                return output
+
+            with (
+                mock.patch.object(
+                    video_module,
+                    "get_job",
+                    return_value={
+                        "status": "done",
+                        "video": "/video/vid/finished.mp4",
+                    },
+                ),
+                mock.patch.object(
+                    video_module,
+                    "_download",
+                    side_effect=fake_download,
+                ),
+                mock.patch.object(
+                    video_module,
+                    "submit_task",
+                    side_effect=[
+                        ("retry-one", {}),
+                        ("retry-two", {}),
+                    ],
+                ) as submit,
+                mock.patch.object(video_module.time, "sleep"),
+            ):
+                report = video_module.run_batch(
+                    manifest,
+                    output_dir,
+                    identity_evaluator=lambda _task, _clip: {
+                        "status": "rejected",
+                        "issues": ["role_swap"],
+                    },
+                    max_identity_retries=2,
+                    min_submit_interval=0,
+                    poll_interval=0,
+                )
+
+            persisted = json.loads(state_file.read_text(encoding="utf-8"))
+            self.assertEqual(report[0]["status"], "identity_blocked")
+            self.assertEqual(persisted[task.name]["identity_retry_count"], 3)
+            self.assertTrue(persisted[task.name]["identity_retry_exhausted"])
+            self.assertEqual(submit.call_count, 2)
+            self.assertEqual(
+                [
+                    item["job_id"]
+                    for item in persisted[task.name]["job_history"]
+                ],
+                ["old-job", "retry-one", "retry-two"],
+            )
+
+    def test_identity_evaluator_exception_blocks_without_resubmission(self) -> None:
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            manifest = write_video_manifest(root, ["609_s060"])
+            output_dir = root / "clips"
+            task = video_module.load_tasks(manifest, output_dir)[0]
+            state_file = output_dir / "_video_state.json"
+            video_module.write_state(
+                state_file,
+                {
+                    task.name: {
+                        "task": task.name,
+                        "job_id": "old-job",
+                        "status": "queued",
+                        **video_module.video_task_identity(task),
+                    }
+                },
+            )
+
+            def fake_download(_url, output, **_kwargs):
+                output.parent.mkdir(parents=True, exist_ok=True)
+                output.write_bytes(b"video" * 1024)
+                return output
+
+            sensitive = (
+                "identity evaluator failed Cookie: video_session=secret-cookie "
+                'ref_b64="' + "Q" * 512 + '" [image omitted]'
+            )
+            with (
+                mock.patch.object(
+                    video_module,
+                    "get_job",
+                    return_value={
+                        "status": "done",
+                        "video": "/video/vid/finished.mp4",
+                    },
+                ),
+                mock.patch.object(
+                    video_module,
+                    "_download",
+                    side_effect=fake_download,
+                ),
+                mock.patch.object(
+                    video_module,
+                    "submit_task",
+                ) as submit,
+                mock.patch.object(video_module.time, "sleep"),
+            ):
+                report = video_module.run_batch(
+                    manifest,
+                    output_dir,
+                    identity_evaluator=mock.Mock(
+                        side_effect=RuntimeError(sensitive)
+                    ),
+                    max_identity_retries=2,
+                    min_submit_interval=0,
+                    poll_interval=0,
+                )
+
+            persisted = json.loads(state_file.read_text(encoding="utf-8"))
+            self.assertEqual(report[0]["status"], "identity_blocked")
+            self.assertTrue(persisted[task.name]["identity_retry_exhausted"])
+            submit.assert_not_called()
+            serialized = state_file.read_text(encoding="utf-8")
+            self.assertNotIn("secret-cookie", serialized)
+            self.assertNotIn("Q" * 512, serialized)
+            self.assertNotIn("[image omitted]", serialized)
 
 
 if __name__ == "__main__":

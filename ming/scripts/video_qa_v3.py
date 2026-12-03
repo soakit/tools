@@ -1,0 +1,163 @@
+from __future__ import annotations
+
+import argparse
+import json
+import sys
+from pathlib import Path
+from typing import Any
+
+from PIL import Image, UnidentifiedImageError
+
+_IMPORT_ROOT = Path(__file__).resolve().parents[1]
+if str(_IMPORT_ROOT) not in sys.path:
+    sys.path.insert(0, str(_IMPORT_ROOT))
+
+try:
+    from scripts import identity_qa, keyframe_qa
+except ImportError:  # Direct CLI execution.
+    import identity_qa  # type: ignore[no-redef]
+    import keyframe_qa  # type: ignore[no-redef]
+
+
+FRAME_FRACTIONS = (0.01, 0.1, 0.25, 0.5, 0.75, 0.9, 0.99)
+MAX_KEYFRAME_HAMMING_DISTANCE = 28
+
+
+def _frame_similarity(frame: Path, keyframe: Path) -> dict[str, Any]:
+    try:
+        with Image.open(frame) as frame_source, Image.open(keyframe) as keyframe_source:
+            frame_source.load()
+            keyframe_source.load()
+            frame_hash = keyframe_qa._difference_hash(frame_source)
+            keyframe_hash = keyframe_qa._difference_hash(keyframe_source)
+    except (OSError, UnidentifiedImageError, ValueError) as error:
+        return {
+            "distance": None,
+            "status": "rejected",
+            "issues": [f"keyframe_comparison_failed:{error}"],
+        }
+    distance = keyframe_qa._hamming_distance(frame_hash, keyframe_hash)
+    issues = (
+        ["keyframe_composition_drift"]
+        if distance > MAX_KEYFRAME_HAMMING_DISTANCE
+        else []
+    )
+    return {
+        "distance": distance,
+        "threshold": MAX_KEYFRAME_HAMMING_DISTANCE,
+        "status": "rejected" if issues else "accepted",
+        "issues": issues,
+    }
+
+
+def evaluate_video_clip_v3(
+    path: Path,
+    *,
+    expected: Any,
+    approved_keyframe: Path,
+    identity_manifest: Path,
+    model_dir: Path,
+    thresholds: Any,
+) -> dict[str, Any]:
+    if not path.is_file():
+        raise identity_qa.IdentityQaError(f"video clip is missing: {path}")
+    approved_result = identity_qa.evaluate_scene_image(
+        approved_keyframe,
+        expected,
+        identity_manifest,
+        model_dir,
+        thresholds,
+        hidden_requires_review=False,
+    )
+    frame_dir = path.parent / "identity_frames_v3"
+    samples: list[dict[str, Any]] = []
+    issues: list[str] = []
+    status = "approved"
+    for fraction in FRAME_FRACTIONS:
+        frame = frame_dir / f"{path.stem}_{int(fraction * 1000):04d}.png"
+        identity_qa.extract_video_frame(path, fraction, frame)
+        identity = identity_qa.evaluate_frame_identity(
+            frame,
+            expected,
+            approved_keyframe,
+            identity_manifest,
+            model_dir,
+            thresholds,
+            approved_result=approved_result,
+        )
+        similarity = _frame_similarity(frame, approved_keyframe)
+        sample_issues = [
+            *[str(issue) for issue in identity.get("issues", [])],
+            *[str(issue) for issue in similarity.get("issues", [])],
+        ]
+        sample_status = str(identity.get("status") or "")
+        if similarity.get("status") == "rejected":
+            sample_status = "rejected"
+        if sample_status == "rejected":
+            status = "rejected"
+        elif sample_status in {"review_required", ""} and status != "rejected":
+            status = "review_required"
+        issues.extend(sample_issues)
+        samples.append(
+            {
+                "fraction": fraction,
+                "frame": str(frame),
+                "status": sample_status,
+                "issues": list(dict.fromkeys(sample_issues)),
+                "identity": identity,
+                "keyframe_similarity": similarity,
+            }
+        )
+    return {
+        "schema_version": 3,
+        "status": status,
+        "issues": list(dict.fromkeys(issues)),
+        "fractions": list(FRAME_FRACTIONS),
+        "approved_keyframe": str(approved_keyframe),
+        "samples": samples,
+    }
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description="Evaluate a v3 video clip.")
+    parser.add_argument("clip", type=Path)
+    parser.add_argument("--approved-keyframe", type=Path, required=True)
+    parser.add_argument("--identity-manifest", type=Path, required=True)
+    parser.add_argument("--scene-casts", type=Path, required=True)
+    parser.add_argument("--scene-id", required=True)
+    parser.add_argument("--models-dir", type=Path, default=Path("tmp/identity_models"))
+    parser.add_argument("--report", type=Path)
+    args = parser.parse_args()
+    try:
+        try:
+            from scripts.keyframe_qa import _scene_cast_from_dict, load_scene_casts
+        except ImportError:
+            from keyframe_qa import _scene_cast_from_dict, load_scene_casts
+
+        scenes = load_scene_casts(args.scene_casts)
+        thresholds = identity_qa.thresholds_from_report(
+            args.identity_manifest.parent / "identity_baseline_report.json"
+        )
+        report = evaluate_video_clip_v3(
+            args.clip,
+            expected=_scene_cast_from_dict(scenes[args.scene_id]),
+            approved_keyframe=args.approved_keyframe,
+            identity_manifest=args.identity_manifest,
+            model_dir=args.models_dir,
+            thresholds=thresholds,
+        )
+        if args.report:
+            args.report.parent.mkdir(parents=True, exist_ok=True)
+            args.report.write_text(
+                json.dumps(report, ensure_ascii=False, indent=2) + "\n",
+                encoding="utf-8",
+            )
+    except Exception as error:
+        print(f"error: {error}", file=sys.stderr)
+        return 1
+    print(json.dumps({"status": report["status"], "issues": report["issues"]}))
+    return 0 if report["status"] == "approved" else 2
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

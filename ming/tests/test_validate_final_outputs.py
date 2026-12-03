@@ -11,7 +11,7 @@ import imageio_ffmpeg
 from scripts import validate_final_outputs as module
 
 
-def make_output(path: Path) -> None:
+def make_output(path: Path, *, duration: float = 1.0, fps: int = 10) -> None:
     result = subprocess.run(
         [
             imageio_ffmpeg.get_ffmpeg_exe(),
@@ -22,11 +22,11 @@ def make_output(path: Path) -> None:
             "-f",
             "lavfi",
             "-i",
-            "color=c=blue:s=320x180:r=10:d=1",
+            f"color=c=blue:s=320x180:r={fps}:d={duration}",
             "-f",
             "lavfi",
             "-i",
-            "sine=frequency=440:duration=1",
+            f"sine=frequency=440:duration={duration}",
             "-shortest",
             "-c:v",
             "libx264",
@@ -86,6 +86,255 @@ class ValidateFinalOutputsTests(unittest.TestCase):
             self.assertEqual(result["video_codec"], "h264")
             self.assertEqual(result["audio_codec"], "aac")
             self.assertEqual(len(result["sha256"]), 64)
+
+    def test_frame_counter_fully_decodes_exact_frame_count(self) -> None:
+        with tempfile.TemporaryDirectory() as directory:
+            output = Path(directory) / "episode.mp4"
+            make_output(output, duration=1.0, fps=10)
+            self.assertEqual(module.count_video_frames(output), 10)
+
+
+class V2FinalValidationTests(unittest.TestCase):
+    def test_v2_final_contract_rejects_frame_or_shot_count_drift(self) -> None:
+        self.assertEqual(module.V2_EXPECTED_FRAMES, 13806)
+        self.assertAlmostEqual(module.V2_DURATION_SEC, 460.18)
+        with self.assertRaisesRegex(ValueError, "unexpected assembly frame count"):
+            module.validate_report_values(
+                {
+                    "expected_duration_sec": 460.18,
+                    "api_clips": 25,
+                    "local_clips": 50,
+                    "frames": 13805,
+                },
+                expected_api=25,
+                expected_local=50,
+                expected_frames=13806,
+            )
+
+    def test_v2_report_requires_exact_media_contract(self) -> None:
+        valid = {
+            "pipeline_version": 2,
+            "api_clips": 25,
+            "local_clips": 50,
+            "frames": 13806,
+            "expected_duration_sec": 460.18,
+            "fps": 30,
+            "width": 1920,
+            "height": 1080,
+            "video_codec": "h264",
+            "audio_codec": "aac",
+        }
+        result = module.validate_report_values(
+            valid,
+            expected_api=25,
+            expected_local=50,
+            expected_frames=13806,
+        )
+        self.assertTrue(result["ready"])
+        for field, invalid, message in (
+            ("fps", 29, "30 fps"),
+            ("width", 1280, "1920x1080"),
+            ("height", 720, "1920x1080"),
+            ("video_codec", "hevc", "H.264"),
+            ("audio_codec", "pcm_s16le", "AAC"),
+        ):
+            with self.subTest(field=field):
+                report = {**valid, field: invalid}
+                with self.assertRaisesRegex(ValueError, message):
+                    module.validate_report_values(
+                        report,
+                        expected_api=25,
+                        expected_local=50,
+                        expected_frames=13806,
+                    )
+
+    def test_c_only_validation_requires_exact_frame_count(self) -> None:
+        result = module.validate_report_values(
+            {
+                "api_clips": 25,
+                "local_clips": 50,
+                "frames": 13806,
+                "expected_duration_sec": 460.18,
+            },
+            expected_api=25,
+            expected_local=50,
+            expected_frames=13806,
+        )
+        self.assertTrue(result["ready"])
+        with self.assertRaisesRegex(ValueError, "frame count"):
+            module.validate_report_values(
+                {
+                    "api_clips": 25,
+                    "local_clips": 50,
+                    "frames": 13805,
+                    "expected_duration_sec": 460.18,
+                },
+                expected_api=25,
+                expected_local=50,
+                expected_frames=13806,
+            )
+
+    def test_assembly_counts_must_be_json_integers(self) -> None:
+        valid = {
+            "api_clips": 25,
+            "local_clips": 50,
+            "frames": 13806,
+            "expected_duration_sec": 460.18,
+        }
+        for field, invalid in (
+            ("api_clips", "25"),
+            ("local_clips", 50.0),
+            ("frames", True),
+        ):
+            with self.subTest(field=field):
+                report = {**valid, field: invalid}
+                with self.assertRaisesRegex(ValueError, "frame count"):
+                    module.validate_report_values(
+                        report,
+                        expected_api=25,
+                        expected_local=50,
+                        expected_frames=13806,
+                    )
+
+    def test_final_validation_checks_decoded_frames(self) -> None:
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            output = root / "episode_C.mp4"
+            report_path = root / "assembly.json"
+            make_output(output, duration=1.0, fps=10)
+            report_path.write_text(
+                json.dumps(
+                    {
+                        "status": "complete",
+                        "expected_duration_sec": 1.0,
+                        "frames": 10,
+                        "fps": 10,
+                        "api_clips": 1,
+                        "local_clips": 0,
+                    }
+                ),
+                encoding="utf-8",
+            )
+            result = module.validate_final(
+                output,
+                report_path,
+                expected_width=320,
+                expected_height=180,
+                expected_fps=10,
+                expected_duration_sec=1.0,
+                duration_tolerance=0.15,
+                expected_api_clips=1,
+                expected_local_clips=0,
+                expected_frames=10,
+            )
+            self.assertEqual(result["frames"], 10)
+
+            with self.assertRaisesRegex(ValueError, "frame count"):
+                module.validate_final(
+                    output,
+                    report_path,
+                    expected_width=320,
+                    expected_height=180,
+                    expected_fps=10,
+                    expected_duration_sec=1.0,
+                    duration_tolerance=0.15,
+                    expected_api_clips=1,
+                    expected_local_clips=0,
+                    expected_frames=11,
+                )
+
+    def test_c_output_name_can_be_independent_of_v1_prefix(self) -> None:
+        output = module._output_path(
+            Path("final"),
+            "C",
+            "第609集_夏言的死穴",
+            {"C": "第609集_夏言的死穴_C_v2.mp4"},
+        )
+        self.assertEqual(
+            output,
+            Path("final") / "第609集_夏言的死穴_C_v2.mp4",
+        )
+
+    def test_v1_hash_report_must_match_all_expected_hashes(self) -> None:
+        with tempfile.TemporaryDirectory() as directory:
+            report = Path(directory) / "v1_hash_check.json"
+            report.write_text(
+                json.dumps(
+                    {
+                        "ready": True,
+                        "versions": {
+                            "A": {"sha256": "a" * 64},
+                            "B": {"sha256": "b" * 64},
+                            "C": {"sha256": "c" * 64},
+                        },
+                    }
+                ),
+                encoding="utf-8",
+            )
+            self.assertTrue(
+                module._verify_v1_hashes(
+                    report,
+                    {"A": "a" * 64, "B": "b" * 64, "C": "c" * 64},
+                )
+            )
+            self.assertFalse(
+                module._verify_v1_hashes(
+                    report,
+                    {"A": "a" * 64, "B": "0" * 64, "C": "c" * 64},
+                )
+            )
+
+    def test_c_only_output_set_does_not_require_v1_versions(self) -> None:
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            output_dir = root / "final"
+            output_dir.mkdir()
+            assembly_root = root / "assembly"
+            (assembly_root / "C").mkdir(parents=True)
+            output = output_dir / "episode_C_v2.mp4"
+            make_output(output, duration=1.0, fps=10)
+            (assembly_root / "C" / "_assembly_report.json").write_text(
+                json.dumps(
+                    {
+                        "status": "complete",
+                        "expected_duration_sec": 1.0,
+                        "frames": 10,
+                        "fps": 10,
+                        "api_clips": 1,
+                        "local_clips": 0,
+                    }
+                ),
+                encoding="utf-8",
+            )
+            hash_report = root / "v1_hash_check.json"
+            hash_report.write_text(
+                json.dumps(
+                    {
+                        "ready": True,
+                        "versions": {
+                            version: {"sha256": sha256}
+                            for version, sha256 in module.V1_HASHES.items()
+                        },
+                    }
+                ),
+                encoding="utf-8",
+            )
+            result = module.validate_outputs(
+                output_dir=output_dir,
+                assembly_root=assembly_root,
+                versions={"C": (1, 0)},
+                expected_duration_sec=1.0,
+                output_names={"C": "episode_C_v2.mp4"},
+                expected_frames=10,
+                v1_hash_report=hash_report,
+                width=320,
+                height=180,
+                fps=10,
+                duration_tolerance=0.15,
+            )
+            self.assertTrue(result["ready"])
+            self.assertEqual(set(result["versions"]), {"C"})
+            self.assertTrue(result["v1_hashes_unchanged"])
 
 
 if __name__ == "__main__":

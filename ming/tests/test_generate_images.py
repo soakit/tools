@@ -1,8 +1,13 @@
 from __future__ import annotations
 
+import base64
+from contextlib import redirect_stderr
 import http.client
 import io
 import json
+import random
+import subprocess
+import sys
 import tempfile
 import unittest
 from pathlib import Path
@@ -34,6 +39,17 @@ def png_bytes(size: tuple[int, int] = (384, 216)) -> bytes:
 
 
 class GenerateImageTests(unittest.TestCase):
+    def test_direct_script_cli_imports_local_package(self) -> None:
+        result = subprocess.run(
+            [sys.executable, "scripts/generate_images.py", "--help"],
+            cwd=Path(__file__).resolve().parents[1],
+            capture_output=True,
+            text=True,
+            timeout=30,
+            check=False,
+        )
+        self.assertEqual(result.returncode, 0, result.stderr)
+
     def test_prompt_at_model_limit_is_accepted(self) -> None:
         image_module.validate_image_request("x" * 500, "n" * 200)
 
@@ -46,6 +62,77 @@ class GenerateImageTests(unittest.TestCase):
     def test_negative_prompt_over_model_limit_is_rejected(self) -> None:
         with self.assertRaisesRegex(ValueError, "200-character"):
             image_module.validate_image_request("prompt", "n" * 201)
+
+    def test_api_key_never_reads_env_or_env_file(self) -> None:
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            (root / ".env.local").write_text(
+                "TELEAPI_DRAW_API_KEY=must-not-load\n",
+                encoding="utf-8",
+            )
+            with mock.patch.dict(image_module.os.environ, {}, clear=True), \
+                    mock.patch.object(image_module, "load_draw_api_key", return_value="dpapi-key"):
+                self.assertEqual(image_module._api_key(), "dpapi-key")
+
+    def test_image_request_uses_fixed_user_agent(self) -> None:
+        response = MemoryResponse(
+            json.dumps({"data": [{"url": "https://example.test/result.png"}]}).encode()
+        )
+        with mock.patch.object(image_module, "_api_key", return_value="test-key"), \
+                mock.patch.object(
+                    image_module.urllib.request,
+                    "urlopen",
+                    return_value=response,
+                ) as urlopen:
+            image_module._request_result("prompt", "1920*1080", timeout=1)
+        request = urlopen.call_args.args[0]
+        self.assertEqual(
+            request.get_header("User-agent"),
+            image_module.IMAGE_USER_AGENT,
+        )
+
+    def test_request_pacer_waits_until_fifteen_seconds_after_previous_response(self) -> None:
+        now = [100.0]
+        pacer = image_module.RequestPacer(
+            min_interval=15.0,
+            clock=lambda: now[0],
+            sleep=mock.Mock(),
+        )
+        pacer.before_request()
+        pacer.after_response()
+        now[0] = 101.0
+        pacer.before_request()
+        pacer.sleep.assert_called_once_with(14.0)
+
+    def test_retry_after_is_honored_and_character_budget_is_three_attempts(self) -> None:
+        errors = [
+            GenerationError("rate limited", retryable=True, retry_after=90.0),
+            GenerationError("temporary", retryable=True),
+            GenerationError("still temporary", retryable=True),
+        ]
+        with mock.patch.object(
+            image_module,
+            "_request_result",
+            side_effect=errors,
+        ) as request, mock.patch.object(image_module.time, "sleep") as sleep:
+            with self.assertRaises(GenerationError):
+                generate_image("prompt", "1920*1080", retries=2, backoff_base=30)
+        self.assertEqual(request.call_count, 3)
+        self.assertEqual(
+            [call.args[0] for call in sleep.call_args_list],
+            [90.0, 60.0],
+        )
+
+    def test_rgba_reference_is_composited_on_neutral_background(self) -> None:
+        with tempfile.TemporaryDirectory() as directory:
+            source = Path(directory) / "head.png"
+            image = Image.new("RGBA", (160, 90), (0, 0, 0, 0))
+            image.paste((255, 0, 0, 255), (40, 20, 120, 70))
+            image.save(source)
+            _, metadata = image_module.prepare_reference_base64(source)
+        self.assertEqual(metadata["alpha_composite_rgb"], [31, 34, 38])
+        self.assertEqual(metadata["opaque_pixel_count"], 50 * 80)
+        self.assertEqual(metadata["transparent_pixel_count"], 160 * 90 - 50 * 80)
 
     def test_manifest_rejects_prompt_over_model_limit(self) -> None:
         with tempfile.TemporaryDirectory() as directory:
@@ -124,6 +211,27 @@ class GenerateImageTests(unittest.TestCase):
             save_generation(result, output)
             self.assertEqual(validate_image_file(output), (320, 320))
 
+    def test_save_generation_center_crops_explicit_pixel_size(self) -> None:
+        result = {
+            "data": [
+                {
+                    "b64_json": base64.b64encode(png_bytes((400, 200))).decode(
+                        "ascii"
+                    )
+                }
+            ]
+        }
+        with tempfile.TemporaryDirectory() as directory:
+            output = Path(directory) / "scene.png"
+
+            save_generation(result, output, requested_size="1920*1080")
+
+            self.assertEqual(validate_image_file(output), (1920, 1080))
+            normalization = result["_generation"]["normalization"]
+            self.assertEqual(normalization["source_size"], [400, 200])
+            self.assertEqual(normalization["target_size"], [1920, 1080])
+            self.assertEqual(normalization["crop_box"], [22, 0, 378, 200])
+
     def test_manifest_dry_run_does_not_require_api_key(self) -> None:
         with tempfile.TemporaryDirectory() as directory:
             manifest = Path(directory) / "manifest.csv"
@@ -156,6 +264,46 @@ class GenerateImageTests(unittest.TestCase):
                 )
             self.assertEqual(report[0]["status"], "skipped")
             self.assertEqual(validate_image_file(output_dir / "head.png"), (384, 216))
+
+    def test_existing_wrong_size_is_regenerated_for_explicit_pixel_request(
+        self,
+    ) -> None:
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            manifest = root / "manifest.csv"
+            manifest.write_text(
+                "name,prompt,size\nscene,test prompt,1920*1080\n",
+                encoding="utf-8-sig",
+            )
+            output_dir = root / "generated"
+            output_dir.mkdir()
+            output = output_dir / "scene.png"
+            output.write_bytes(png_bytes((384, 216)))
+            generated = {
+                "data": [
+                    {
+                        "b64_json": base64.b64encode(
+                            png_bytes((400, 200))
+                        ).decode("ascii")
+                    }
+                ]
+            }
+
+            with mock.patch.object(
+                image_module,
+                "generate_image",
+                return_value=generated,
+            ) as generate:
+                report = image_module.run_batch(
+                    manifest,
+                    output_dir,
+                    dry_run=False,
+                    min_interval=0,
+                )
+
+            generate.assert_called_once()
+            self.assertEqual(report[0]["status"], "success")
+            self.assertEqual(validate_image_file(output), (1920, 1080))
 
     def test_validate_only_reports_missing_images(self) -> None:
         with tempfile.TemporaryDirectory() as directory:
@@ -192,6 +340,320 @@ class GenerateImageTests(unittest.TestCase):
             self.assertEqual(entry["width"], 384)
             self.assertEqual(len(entry["sha256"]), 64)
             json.dumps(entry)
+
+    def test_manifest_resolves_reference_relative_to_manifest(self) -> None:
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            references = root / "references"
+            references.mkdir()
+            (references / "head.png").write_bytes(png_bytes())
+            manifest = root / "keyframes.csv"
+            manifest.write_text(
+                "name,prompt,size,ref_image\n"
+                "scene_18,prompt,1920*1080,references/head.png\n",
+                encoding="utf-8-sig",
+            )
+            task = image_module.load_tasks(manifest, root / "generated")[0]
+            self.assertEqual(task.ref_image, references / "head.png")
+
+    def test_request_payload_uses_bare_base64_without_data_url(self) -> None:
+        sample_b64 = base64.b64encode(b"reference-test").decode("ascii")
+        response = MemoryResponse(
+            json.dumps(
+                {"data": [{"b64_json": base64.b64encode(png_bytes()).decode("ascii")}]}
+            ).encode()
+        )
+        with mock.patch.object(
+            image_module, "_api_key", return_value="test-key"
+        ), mock.patch.object(
+            image_module.urllib.request, "urlopen", return_value=response
+        ) as urlopen:
+            image_module._request_result(
+                "prompt",
+                "1920*1080",
+                1,
+                negative_prompt="",
+                ref_b64=sample_b64,
+            )
+        payload = json.loads(urlopen.call_args.args[0].data.decode("utf-8"))
+        self.assertEqual(payload["ref_b64"], sample_b64)
+        self.assertNotIn("data:", payload["ref_b64"])
+        self.assertNotIn(",", sample_b64)
+
+    def test_reference_hash_or_prompt_change_disables_reuse(self) -> None:
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            reference = root / "reference.png"
+            reference.write_bytes(png_bytes())
+            output = root / "scene.png"
+            output.write_bytes(png_bytes((1920, 1080)))
+            task = image_module.GenerationTask(
+                "scene",
+                "prompt",
+                "1920*1080",
+                output,
+                negative_prompt="negative",
+                ref_image=reference,
+            )
+            logged = {
+                "status": "success",
+                **image_module.image_task_identity(task),
+                "width": 1920,
+                "height": 1080,
+            }
+            self.assertTrue(image_module._can_reuse_image(task, logged))
+            reference.write_bytes(png_bytes((320, 320)))
+            self.assertFalse(image_module._can_reuse_image(task, logged))
+            task = image_module.GenerationTask(
+                "scene",
+                "changed prompt",
+                "1920*1080",
+                output,
+                negative_prompt="negative",
+                ref_image=reference,
+            )
+            self.assertFalse(image_module._can_reuse_image(task, logged))
+
+    def test_state_log_never_contains_reference_base64_or_data_url(self) -> None:
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            output = root / "image.png"
+            output.write_bytes(png_bytes())
+            reference = root / "reference.png"
+            reference.write_bytes(png_bytes())
+            task = image_module.GenerationTask(
+                "scene",
+                "prompt",
+                "1920*1080",
+                output,
+                ref_image=reference,
+            )
+            entry = image_module._success_entry(task, 384, 216, 1)
+            serialized = json.dumps(entry)
+            self.assertNotIn("ref_b64", serialized)
+            self.assertNotIn("data:image", serialized)
+            self.assertEqual(len(entry["reference_sha256"]), 64)
+
+    def test_generation_error_redacts_reference_payload(self) -> None:
+        payload = base64.b64encode(b"reference-test" * 64).decode("ascii")
+        message = f'HTTP 400 {{"ref_b64":"{payload}"}}'
+        redacted = image_module._redact_generation_diagnostic(message)
+        self.assertNotIn(payload, redacted)
+        self.assertIn("[REDACTED]", redacted)
+
+    def test_reference_is_compressed_without_embedding_payload_in_metadata(self) -> None:
+        with tempfile.TemporaryDirectory() as directory:
+            reference = Path(directory) / "large.png"
+            reference.write_bytes(png_bytes((2200, 1000)))
+            encoded, metadata = image_module.prepare_reference_base64(reference)
+        self.assertLessEqual(max(metadata["width"], metadata["height"]), 1536)
+        self.assertLessEqual(metadata["width"] / metadata["height"], 2.3)
+        self.assertEqual(metadata["original_width"], 2200)
+        self.assertEqual(len(metadata["compressed_sha256"]), 64)
+        self.assertNotIn(b"reference", base64.b64decode(encoded))
+
+    def test_reference_compression_continues_past_max_edge_when_optional_cap_exceeded(self) -> None:
+        with tempfile.TemporaryDirectory() as directory:
+            source = Path(directory) / "noisy.png"
+            pixels = random.Random(609).randbytes(1536 * 1536)
+            Image.frombytes("L", (1536, 1536), pixels).save(source, format="PNG")
+            probe = io.BytesIO()
+            with Image.open(source) as image:
+                image.save(probe, format="JPEG", quality=60, optimize=True)
+            optional_cap = 1024
+            encoded, metadata = image_module.prepare_reference_base64(
+                source,
+                max_b64_chars=optional_cap,
+            )
+        self.assertLessEqual(len(encoded), optional_cap)
+        self.assertLess(max(metadata["width"], metadata["height"]), 1536)
+        self.assertLessEqual(metadata["quality"], 60)
+
+    def test_direct_cli_error_is_redacted(self) -> None:
+        diagnostic = "A" * 300
+        stderr = io.StringIO()
+        argv = [
+            "generate_images.py",
+            "--prompt",
+            "prompt",
+            "--output",
+            "unused.png",
+        ]
+        with redirect_stderr(stderr), mock.patch.object(
+            image_module,
+            "_direct_generation_result",
+            side_effect=RuntimeError(f'provider rejected ref_b64="{diagnostic}"'),
+        ), mock.patch.object(image_module.sys, "argv", argv):
+            exit_code = image_module.main()
+        self.assertEqual(exit_code, 1)
+        output = stderr.getvalue()
+        self.assertNotIn(diagnostic, output)
+        self.assertIn("[REDACTED]", output)
+
+    def test_state_identity_gates_reuse_and_replacement(self) -> None:
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            reference = root / "reference.png"
+            reference.write_bytes(png_bytes())
+            manifest = root / "manifest.csv"
+            manifest.write_text(
+                "name,prompt,size,ref_image\nhead,prompt,16*9,reference.png\n",
+                encoding="utf-8-sig",
+            )
+            output_dir = root / "generated"
+            output_dir.mkdir()
+            output = output_dir / "head.png"
+            output.write_bytes(png_bytes())
+            state_file = root / "state.jsonl"
+            task = image_module.GenerationTask(
+                "head", "prompt", "16*9", output, ref_image=reference
+            )
+            image_module._write_log(
+                state_file,
+                {
+                    "status": "success",
+                    "name": "head",
+                    "output": str(output),
+                    **image_module.image_task_identity(task),
+                    "sha256": image_module._file_sha256(output),
+                    "width": 384,
+                    "height": 216,
+                },
+            )
+            with mock.patch.object(
+                image_module, "generate_image", side_effect=AssertionError("must not request")
+            ):
+                report = image_module.run_batch(
+                    manifest,
+                    output_dir,
+                    dry_run=False,
+                    min_interval=0,
+                    state_file=state_file,
+                )
+            self.assertEqual(report[0]["status"], "skipped")
+            skipped = json.loads(state_file.read_text(encoding="utf-8").splitlines()[-1])
+            self.assertEqual(skipped["status"], "skipped")
+            self.assertEqual(
+                skipped["prompt_sha256"],
+                image_module.image_task_identity(task)["prompt_sha256"],
+            )
+
+            changed_manifest = root / "changed.csv"
+            changed_manifest.write_text(
+                "name,prompt,size,ref_image\nhead,changed,16*9,reference.png\n",
+                encoding="utf-8-sig",
+            )
+            generated = {"data": [{"b64_json": base64.b64encode(png_bytes()).decode("ascii")}]}
+            with mock.patch.object(
+                image_module, "generate_image", return_value=generated
+            ):
+                report = image_module.run_batch(
+                    changed_manifest,
+                    output_dir,
+                    dry_run=False,
+                    min_interval=0,
+                    state_file=state_file,
+                )
+            self.assertEqual(report[0]["status"], "replaced")
+            replaced = json.loads(state_file.read_text(encoding="utf-8").splitlines()[-1])
+            self.assertEqual(replaced["status"], "replaced")
+
+    def test_direct_generation_uses_compressed_reference_and_records_identity(self) -> None:
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            reference = root / "reference.png"
+            reference.write_bytes(png_bytes((1800, 900)))
+            output = root / "generated" / "direct.png"
+            state_file = root / "state.jsonl"
+            argv = [
+                "generate_images.py",
+                "--prompt",
+                "prompt",
+                "--ref-image",
+                str(reference),
+                "--output",
+                str(output),
+                "--state-file",
+                str(state_file),
+            ]
+            def direct_response() -> MemoryResponse:
+                return MemoryResponse(
+                    json.dumps(
+                        {"data": [{"b64_json": base64.b64encode(png_bytes()).decode("ascii")}]}
+                    ).encode()
+                )
+
+            with mock.patch.object(image_module, "_api_key", return_value="test-key"), \
+                    mock.patch.object(
+                        image_module.urllib.request,
+                        "urlopen",
+                        side_effect=lambda *_args, **_kwargs: direct_response(),
+                    ) as urlopen, \
+                    mock.patch.object(image_module.sys, "argv", argv):
+                exit_code = image_module.main()
+            self.assertEqual(exit_code, 0)
+            payload = json.loads(urlopen.call_args.args[0].data.decode("utf-8"))
+            self.assertIn("ref_b64", payload)
+            self.assertNotIn("data:", payload["ref_b64"])
+            self.assertEqual(urlopen.call_count, 1)
+            entry = json.loads(state_file.read_text(encoding="utf-8").splitlines()[-1])
+            self.assertEqual(entry["status"], "success")
+            self.assertEqual(len(entry["reference_sha256"]), 64)
+
+            with mock.patch.object(image_module, "_api_key", return_value="test-key"), \
+                    mock.patch.object(
+                        image_module.urllib.request,
+                        "urlopen",
+                        return_value=direct_response(),
+                    ) as reuse_urlopen, \
+                    mock.patch.object(image_module.sys, "argv", argv):
+                image_module.main()
+            self.assertEqual(reuse_urlopen.call_count, 0)
+            self.assertEqual(
+                json.loads(state_file.read_text(encoding="utf-8").splitlines()[-1])["status"],
+                "skipped",
+            )
+
+            reference.write_bytes(png_bytes((1400, 700)))
+            with mock.patch.object(image_module, "_api_key", return_value="test-key"), \
+                    mock.patch.object(
+                        image_module.urllib.request,
+                        "urlopen",
+                        return_value=direct_response(),
+                    ) as changed_urlopen, \
+                    mock.patch.object(image_module.sys, "argv", argv):
+                image_module.main()
+            self.assertEqual(changed_urlopen.call_count, 1)
+            self.assertEqual(
+                json.loads(state_file.read_text(encoding="utf-8").splitlines()[-1])["status"],
+                "replaced",
+            )
+
+    def test_direct_valid_output_without_state_is_migrated_as_skipped(self) -> None:
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            output = root / "legacy.png"
+            output.write_bytes(png_bytes())
+            state_file = root / "state.jsonl"
+            argv = [
+                "generate_images.py",
+                "--prompt",
+                "prompt",
+                "--output",
+                str(output),
+                "--state-file",
+                str(state_file),
+            ]
+            with mock.patch.object(
+                image_module,
+                "_direct_generation_result",
+                side_effect=AssertionError("must not request"),
+            ), mock.patch.object(image_module.sys, "argv", argv):
+                exit_code = image_module.main()
+            self.assertEqual(exit_code, 0)
+            entry = json.loads(state_file.read_text(encoding="utf-8"))
+            self.assertEqual(entry["status"], "skipped")
+            self.assertEqual(entry["prompt_sha256"], image_module._sha256_bytes(b"prompt"))
 
 
 if __name__ == "__main__":

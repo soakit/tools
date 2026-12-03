@@ -10,14 +10,64 @@ import re
 import subprocess
 import sys
 import tempfile
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from datetime import datetime, timezone
 from pathlib import Path
-from typing import Any
+from typing import Any, Mapping
 
 import imageio_ffmpeg
 
 LOCAL_MOTIONS = {"push", "pull", "left", "right", "up", "down", "still"}
+V2_PIPELINE_VERSION = 2
+V3_PIPELINE_VERSION = 3
+V2_KEYFRAME_COUNT = 60
+V2_SHOT_COUNT = 75
+V2_FRAME_COUNT = 13806
+V2_DURATION_SEC = 460.18
+V2_C_SHOTS = frozenset(
+    {
+        "609_s001",
+        "609_s003",
+        "609_s010",
+        "609_s012",
+        "609_s014",
+        "609_s015",
+        "609_s021",
+        "609_s023",
+        "609_s024",
+        "609_s028",
+        "609_s030",
+        "609_s034",
+        "609_s039",
+        "609_s040",
+        "609_s043",
+        "609_s045",
+        "609_s049",
+        "609_s053",
+        "609_s055",
+        "609_s057",
+        "609_s058",
+        "609_s060",
+        "609_s063",
+        "609_s072",
+        "609_s075",
+    }
+)
+V2_EXPECTED_COUNTS = {"C": (25, 50)}
+PILOT_EXPECTED_ROLES = {
+    "18": frozenset({"zeng_xian"}),
+    "45": frozenset({"yan_shifan", "lu_bing"}),
+    "58": frozenset({"yan_song", "yan_shifan", "lu_bing", "chou_luan"}),
+}
+SHA256_PATTERN = re.compile(r"[0-9a-fA-F]{64}")
+LOWERCASE_SHA256_PATTERN = re.compile(r"[0-9a-f]{64}")
+APPROVED_ASSET_EVIDENCE_FIELDS = (
+    "cache_key",
+    "asset_sha256",
+    "cutout_sha256",
+    "matte_sha256",
+    "raw_sha256",
+)
 
 
 @dataclass(frozen=True)
@@ -28,6 +78,53 @@ class Shot:
     duration_sec: float
     asset: str
     local_motion: str
+
+
+class _ApprovedKeyframeIndex(dict[str, dict[str, Any]]):
+    def __init__(self) -> None:
+        super().__init__()
+        self._by_path: dict[str, dict[str, Any]] = {}
+        self.identity_manifest_sha256 = ""
+        self.composite_manifest_sha256 = ""
+        self.generation_manifest_sha256 = ""
+        self.qa_implementation_sha256 = ""
+
+    @staticmethod
+    def _path_key(value: str | os.PathLike[str]) -> str:
+        return os.path.normcase(
+            str(Path(value).expanduser().resolve(strict=False))
+        )
+
+    def add(self, scene: dict[str, Any]) -> None:
+        name = str(scene["name"])
+        path_key = self._path_key(str(scene["path"]))
+        dict.__setitem__(self, name, scene)
+        self._by_path[path_key] = scene
+
+    def __getitem__(self, key: str) -> dict[str, Any]:
+        if dict.__contains__(self, key):
+            return dict.__getitem__(self, key)
+        return self._by_path[self._path_key(key)]
+
+    def get(
+        self,
+        key: str,
+        default: dict[str, Any] | None = None,
+    ) -> dict[str, Any] | None:
+        try:
+            return self[key]
+        except (KeyError, OSError, TypeError, ValueError):
+            return default
+
+    def __contains__(self, key: object) -> bool:
+        if dict.__contains__(self, key):
+            return True
+        if not isinstance(key, (str, os.PathLike)):
+            return False
+        try:
+            return self._path_key(key) in self._by_path
+        except (OSError, TypeError, ValueError):
+            return False
 
 
 def _utc_now() -> str:
@@ -56,6 +153,337 @@ def _atomic_json(path: Path, value: Any) -> None:
         temporary = Path(temporary_name)
         if temporary.exists():
             temporary.unlink()
+
+
+def _validate_approved_asset_hashes(
+    value: Any,
+    *,
+    scene_id: str,
+) -> None:
+    if not isinstance(value, Mapping):
+        raise ValueError(
+            f"approved keyframe {scene_id} has no asset_hashes mapping"
+        )
+    if not value:
+        raise ValueError(
+            f"approved keyframe {scene_id} asset_hashes mapping must be nonempty"
+        )
+    for raw_role_id, raw_evidence in value.items():
+        role_id = str(raw_role_id).strip()
+        if not role_id:
+            raise ValueError(
+                f"approved keyframe {scene_id} has an empty asset role"
+            )
+        if not isinstance(raw_evidence, Mapping):
+            raise ValueError(
+                f"approved keyframe {scene_id} asset evidence for {role_id} "
+                "must be an object"
+            )
+        if not raw_evidence:
+            raise ValueError(
+                f"approved keyframe {scene_id} asset evidence for {role_id} "
+                "must be nonempty"
+            )
+        fields = set(raw_evidence)
+        expected_fields = set(APPROVED_ASSET_EVIDENCE_FIELDS)
+        missing = sorted(expected_fields - fields)
+        extra = sorted(str(field) for field in fields - expected_fields)
+        if missing or extra:
+            details = []
+            if missing:
+                details.append(f"missing={missing}")
+            if extra:
+                details.append(f"extra={extra}")
+            raise ValueError(
+                f"approved keyframe {scene_id} asset evidence fields for "
+                f"{role_id} are invalid: {', '.join(details)}"
+            )
+        for field in APPROVED_ASSET_EVIDENCE_FIELDS:
+            field_value = raw_evidence.get(field)
+            if (
+                not isinstance(field_value, str)
+                or LOWERCASE_SHA256_PATTERN.fullmatch(field_value) is None
+            ):
+                raise ValueError(
+                    f"approved keyframe {scene_id} asset {field} for {role_id} "
+                    "must be a lowercase 64-hex string"
+                )
+
+
+def _validate_approved_scene_evidence(
+    scene: Mapping[str, Any],
+    index: int,
+) -> None:
+    scene_id = str(scene.get("scene_id") or "").strip()
+    label = scene_id or f"scene {index}"
+    if not scene_id:
+        raise ValueError(f"approved keyframe scene {index} has no scene_id")
+    if scene.get("status") != "approved":
+        raise ValueError(f"approved keyframe {label} is not approved")
+    for field in ("base_image", "plan", "composite_report"):
+        value = scene.get(field)
+        if not isinstance(value, str) or not value.strip():
+            raise ValueError(f"approved keyframe {label} has no {field}")
+    for field in (
+        "base_sha256",
+        "plan_sha256",
+        "composite_report_sha256",
+    ):
+        value = scene.get(field)
+        if not isinstance(value, str) or SHA256_PATTERN.fullmatch(value) is None:
+            raise ValueError(
+                f"approved keyframe {label} has an invalid {field}"
+            )
+    if "asset_hashes" not in scene:
+        raise ValueError(f"approved keyframe {label} has no asset_hashes")
+    _validate_approved_asset_hashes(
+        scene.get("asset_hashes"),
+        scene_id=label,
+    )
+    keyframe_sha256 = scene.get("keyframe_sha256")
+    if keyframe_sha256 is not None and (
+        not isinstance(keyframe_sha256, str)
+        or SHA256_PATTERN.fullmatch(keyframe_sha256) is None
+        or keyframe_sha256.lower()
+        != str(scene.get("sha256") or "").lower()
+    ):
+        raise ValueError(
+            f"approved keyframe {label} has inconsistent keyframe_sha256"
+        )
+
+
+def _validate_approved_scene_v3(
+    scene: Mapping[str, Any],
+    index: int,
+) -> None:
+    scene_id = str(scene.get("scene_id") or "").strip()
+    label = scene_id or f"scene {index}"
+    if not scene_id:
+        raise ValueError(f"approved keyframe scene {index} has no scene_id")
+    if scene.get("status") != "approved":
+        raise ValueError(f"approved keyframe {label} is not approved")
+    for field in ("name", "path"):
+        value = scene.get(field)
+        if not isinstance(value, str) or not value.strip():
+            raise ValueError(f"approved keyframe {label} has no {field}")
+    for field in ("sha256", "reference_sha256", "prompt_sha256"):
+        value = scene.get(field)
+        if not isinstance(value, str) or SHA256_PATTERN.fullmatch(value) is None:
+            raise ValueError(
+                f"approved keyframe {label} has an invalid {field}"
+            )
+
+
+def load_approved_keyframes(path: Path) -> dict[str, dict[str, Any]]:
+    try:
+        document = json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError) as error:
+        raise ValueError(f"invalid approved keyframes {path}: {error}") from error
+    if not isinstance(document, dict):
+        raise ValueError(f"approved keyframes must be an object: {path}")
+    schema_version = document.get("schema_version")
+    if schema_version not in {2, 3}:
+        raise ValueError("approved keyframes require schema_version 2 or 3")
+    identity_hash = document.get("identity_manifest_sha256")
+    if (
+        not isinstance(identity_hash, str)
+        or SHA256_PATTERN.fullmatch(identity_hash) is None
+    ):
+        raise ValueError("approved keyframes has an invalid identity manifest SHA-256")
+    if schema_version == 2:
+        composite_hash = document.get("composite_manifest_sha256")
+        if (
+            not isinstance(composite_hash, str)
+            or SHA256_PATTERN.fullmatch(composite_hash) is None
+        ):
+            raise ValueError(
+                "approved keyframes has an invalid composite manifest SHA-256"
+            )
+        generation_hash = ""
+        qa_implementation_hash = ""
+    else:
+        generation_hash = document.get("generation_manifest_sha256")
+        if (
+            not isinstance(generation_hash, str)
+            or SHA256_PATTERN.fullmatch(generation_hash) is None
+        ):
+            raise ValueError(
+                "approved keyframes has an invalid generation manifest SHA-256"
+            )
+        qa_hash = document.get("qa_implementation_sha256")
+        if (
+            not isinstance(qa_hash, str)
+            or SHA256_PATTERN.fullmatch(qa_hash) is None
+        ):
+            raise ValueError(
+                "approved keyframes has an invalid QA implementation SHA-256"
+            )
+        composite_hash = ""
+        qa_implementation_hash = qa_hash.lower()
+    scenes = document.get("scenes")
+    if not isinstance(scenes, list) or len(scenes) != V2_KEYFRAME_COUNT:
+        raise ValueError(
+            f"approved keyframes must contain exactly {V2_KEYFRAME_COUNT} scenes"
+        )
+
+    approved = _ApprovedKeyframeIndex()
+    scene_ids: set[str] = set()
+    names: set[str] = set()
+    paths: set[str] = set()
+    keyframe_hashes: set[str] = set()
+    for index, raw_scene in enumerate(scenes, 1):
+        if not isinstance(raw_scene, dict):
+            raise ValueError(f"approved keyframe scene {index} is not an object")
+        if schema_version == 2:
+            _validate_approved_scene_evidence(raw_scene, index)
+        else:
+            _validate_approved_scene_v3(raw_scene, index)
+        scene_id = str(raw_scene.get("scene_id") or "").strip()
+        name = str(raw_scene.get("name") or "").strip()
+        raw_path = str(raw_scene.get("path") or "").strip()
+        approved_hash = str(raw_scene.get("sha256") or "").strip().lower()
+        if not scene_id or not name or not raw_path:
+            raise ValueError(f"approved keyframe scene {index} is missing required fields")
+        if not re.fullmatch(r"[0-9a-f]{64}", approved_hash):
+            raise ValueError(f"approved keyframe {name} has an invalid SHA-256")
+
+        scene_path = Path(raw_path).expanduser()
+        if not scene_path.is_absolute() and not scene_path.is_file():
+            relative_to_manifest = path.parent / scene_path
+            if relative_to_manifest.is_file():
+                scene_path = relative_to_manifest
+        scene_path = scene_path.resolve(strict=False)
+        if not scene_path.is_file():
+            raise ValueError(f"approved keyframe file is missing: {scene_path}")
+        if _sha256(scene_path).lower() != approved_hash:
+            raise ValueError(f"approved keyframe SHA-256 mismatch: {name}")
+        if approved_hash in keyframe_hashes:
+            raise ValueError(
+                f"duplicate approved keyframe SHA-256: {approved_hash}"
+            )
+
+        path_key = _ApprovedKeyframeIndex._path_key(scene_path)
+        if scene_id in scene_ids:
+            raise ValueError(f"duplicate approved keyframe scene id: {scene_id}")
+        if name in names:
+            raise ValueError(f"duplicate approved keyframe name: {name}")
+        if path_key in paths:
+            raise ValueError(f"duplicate approved keyframe path: {scene_path}")
+        scene_ids.add(scene_id)
+        names.add(name)
+        paths.add(path_key)
+        keyframe_hashes.add(approved_hash)
+        approved.add(
+            {
+                **raw_scene,
+                "scene_id": scene_id,
+                "name": name,
+                "path": str(scene_path),
+                "sha256": approved_hash,
+                "status": "approved",
+            }
+        )
+    approved.identity_manifest_sha256 = identity_hash.lower()
+    approved.composite_manifest_sha256 = composite_hash.lower()
+    approved.generation_manifest_sha256 = generation_hash.lower()
+    approved.qa_implementation_sha256 = qa_implementation_hash
+    return approved
+
+
+def validate_video_identity_state(
+    path: Path,
+    expected_names: set[str],
+    *,
+    pilot_roles_by_task: Mapping[str, frozenset[str]] | None = None,
+) -> dict[str, Any]:
+    try:
+        state = json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError) as error:
+        raise ValueError(f"invalid video identity state {path}: {error}") from error
+    if not isinstance(state, dict):
+        raise ValueError(f"invalid video identity state structure: {path}")
+    expected = set(expected_names)
+    present = set(state)
+    if present != expected:
+        missing = sorted(expected - present)
+        extra = sorted(present - expected)
+        raise ValueError(
+            "video identity state task set mismatch: "
+            f"missing={missing}, extra={extra}"
+        )
+
+    for name in sorted(expected):
+        entry = state.get(name)
+        if not isinstance(entry, dict):
+            raise ValueError(f"video identity state for {name} is not an object")
+        if entry.get("task") != name:
+            raise ValueError(f"video identity state task set has a mismatched task: {name}")
+        if entry.get("status") != "done":
+            raise ValueError(
+                f"video identity state for {name} is not done: {entry.get('status')}"
+            )
+        identity = entry.get("identity_qa")
+        if (
+            not isinstance(identity, dict)
+            or identity.get("status") != "approved"
+            or identity.get("issues")
+        ):
+            raise ValueError(f"video identity state for {name} is not identity-approved")
+        if pilot_roles_by_task is not None and name in pilot_roles_by_task:
+            expected_roles = pilot_roles_by_task[name]
+            samples = identity.get("samples")
+            if not isinstance(samples, list) or not samples:
+                raise ValueError(
+                    f"Pilot scene roles have no video samples for task {name}"
+                )
+            for sample_index, sample in enumerate(samples, 1):
+                result = sample.get("result") if isinstance(sample, dict) else None
+                if not isinstance(result, dict):
+                    raise ValueError(
+                        f"Pilot scene roles sample {sample_index} is invalid for "
+                        f"video task {name}"
+                    )
+                if result.get("status") != "approved" or result.get("issues"):
+                    raise ValueError(
+                        f"Pilot scene roles sample {sample_index} is not approved "
+                        f"for video task {name}"
+                    )
+                expected_roles_payload = result.get("expected_roles")
+                if not isinstance(expected_roles_payload, list):
+                    raise ValueError(
+                        f"Pilot scene roles sample {sample_index} is missing "
+                        f"for video task {name}"
+                    )
+                declared_roles = {
+                    str(role.get("role_id") or "")
+                    for role in expected_roles_payload
+                    if isinstance(role, dict)
+                }
+                if (
+                    len(expected_roles_payload) != len(declared_roles)
+                    or declared_roles != set(expected_roles)
+                ):
+                    raise ValueError(
+                        f"Pilot scene roles changed for video task {name}"
+                    )
+                for field in ("sampled_roles", "approved_roles"):
+                    role_ids = result.get(field)
+                    if (
+                        not isinstance(role_ids, list)
+                        or any(not isinstance(role_id, str) for role_id in role_ids)
+                        or len(set(role_ids)) != len(role_ids)
+                        or set(role_ids) != set(expected_roles)
+                    ):
+                        raise ValueError(
+                            f"Pilot scene roles sample {sample_index} has stale "
+                            f"{field} for video task {name}"
+                        )
+
+    return {
+        "status": "approved",
+        "count": len(expected),
+        "tasks": sorted(expected),
+    }
 
 
 def read_state(path: Path) -> dict[str, Any]:
@@ -125,16 +553,36 @@ def load_shots(path: Path) -> list[Shot]:
 
 
 def load_selected_api_shots(path: Path) -> set[str]:
+    return set(load_api_task_references(path))
+
+
+def load_api_task_references(path: Path) -> dict[str, Path]:
     with path.open(encoding="utf-8-sig", newline="") as handle:
         reader = csv.DictReader(handle)
-        if "name" not in (reader.fieldnames or []):
-            raise ValueError(f"video manifest {path} has no name column")
-        names = [(row.get("name") or "").strip() for row in reader]
-    if not names or any(not name for name in names):
+        missing = {"name", "ref_image"} - set(reader.fieldnames or [])
+        if missing:
+            raise ValueError(
+                f"video manifest {path} missing columns: "
+                + ", ".join(sorted(missing))
+            )
+        rows = list(reader)
+    if not rows:
+        raise ValueError(f"video manifest {path} has empty or missing names")
+    names = [(row.get("name") or "").strip() for row in rows]
+    if any(not name for name in names):
         raise ValueError(f"video manifest {path} has empty or missing names")
     if len(set(names)) != len(names):
         raise ValueError(f"video manifest {path} contains duplicate shot names")
-    return set(names)
+    references: dict[str, Path] = {}
+    for row, name in zip(rows, names, strict=True):
+        raw_reference = (row.get("ref_image") or "").strip()
+        if not raw_reference:
+            raise ValueError(f"video manifest {path} has an empty reference for {name}")
+        reference = Path(raw_reference).expanduser()
+        if not reference.is_absolute():
+            reference = path.parent / reference
+        references[name] = reference.resolve(strict=False)
+    return references
 
 
 def resolve_api_dir(root: Path, version: str = "A", override: str | None = None) -> Path:
@@ -147,6 +595,45 @@ def _asset_path(keyframe_dir: Path, asset: str) -> Path:
     if value.parts and value.parts[0] == keyframe_dir.name:
         return keyframe_dir.parent / value
     return keyframe_dir / value
+
+
+def validate_v2_api_references(
+    shots: list[Shot],
+    task_references: Mapping[str, Path],
+    approved: Mapping[str, dict[str, Any]],
+    keyframe_dir: Path,
+) -> dict[str, dict[str, Any]]:
+    shots_by_id: dict[str, Shot] = {}
+    for shot in shots:
+        if shot.shot_id in shots_by_id:
+            raise ValueError(f"duplicate shot id: {shot.shot_id}")
+        shots_by_id[shot.shot_id] = shot
+
+    selected = set(task_references)
+    unknown = selected - set(shots_by_id)
+    if unknown:
+        raise ValueError(f"video manifest contains unknown API shots: {sorted(unknown)}")
+
+    approved_by_task: dict[str, dict[str, Any]] = {}
+    for task_name, raw_reference in task_references.items():
+        shot = shots_by_id[task_name]
+        expected_reference = _asset_path(keyframe_dir, shot.asset).resolve(
+            strict=False
+        )
+        task_reference = raw_reference.resolve(strict=False)
+        if os.path.normcase(str(task_reference)) != os.path.normcase(
+            str(expected_reference)
+        ):
+            raise ValueError(
+                f"video task {task_name} does not use its approved keyframe"
+            )
+        scene = approved.get(str(task_reference))
+        if scene is None:
+            raise ValueError(
+                f"video task {task_name} does not use an approved keyframe"
+            )
+        approved_by_task[task_name] = scene
+    return approved_by_task
 
 
 def build_render_plan(
@@ -394,10 +881,121 @@ def _preflight(
     }
 
 
+def validate_v2_audio_duration(path: Path) -> float:
+    if not path.is_file():
+        raise ValueError(f"v2 assembly narration WAV is missing: {path}")
+    media = probe_media(path)
+    raw_duration = media.get("format", {}).get("duration")
+    try:
+        duration = float(raw_duration)
+    except (TypeError, ValueError) as error:
+        raise ValueError(
+            f"v2 assembly could not read narration duration: {path}"
+        ) from error
+    if abs(duration - V2_DURATION_SEC) > 0.05:
+        raise ValueError(
+            "v2 assembly requires the existing 460.18s WAV, "
+            f"found {duration:.3f}s"
+        )
+    return duration
+
+
+def _input_evidence(paths: dict[str, Path]) -> dict[str, dict[str, str]]:
+    evidence: dict[str, dict[str, str]] = {}
+    for name, path in paths.items():
+        resolved = path.expanduser().resolve(strict=False)
+        if not resolved.is_file():
+            raise FileNotFoundError(f"missing assembly input evidence: {resolved}")
+        evidence[name] = {
+            "path": str(resolved),
+            "sha256": _sha256(resolved),
+        }
+    return evidence
+
+
+def validate_assembly_evidence(root: Path, version: str) -> dict[str, Any]:
+    normalized_version = version.upper()
+    expected_counts = V2_EXPECTED_COUNTS.get(normalized_version)
+    if expected_counts is None:
+        raise ValueError(f"assembly evidence has no v2 contract for version {version}")
+    report_path = root / "assembly" / normalized_version / "_assembly_report.json"
+    try:
+        report = json.loads(report_path.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError) as error:
+        raise ValueError(f"assembly evidence report is invalid: {error}") from error
+    if not isinstance(report, dict):
+        raise ValueError(f"assembly evidence report is not an object: {report_path}")
+
+    def require(condition: bool, message: str) -> None:
+        if not condition:
+            raise ValueError(f"assembly evidence mismatch: {message}")
+
+    pipeline_version = report.get("pipeline_version")
+    require(
+        pipeline_version in {V2_PIPELINE_VERSION, V3_PIPELINE_VERSION},
+        "pipeline version",
+    )
+    require(report.get("status") == "complete", "status")
+    require(report.get("frames") == V2_FRAME_COUNT, "frame count")
+    expected_api, expected_local = expected_counts
+    require(report.get("api_clips") == expected_api, "API clip count")
+    require(report.get("local_clips") == expected_local, "local clip count")
+    expected_duration = report.get("expected_duration_sec")
+    require(
+        isinstance(expected_duration, (int, float))
+        and abs(float(expected_duration) - V2_DURATION_SEC) <= 0.001,
+        "expected duration",
+    )
+
+    output = Path(str(report.get("output") or "")).expanduser().resolve(strict=False)
+    require(output.is_file(), "output file is missing")
+    require(
+        report.get("sha256") == _sha256(output),
+        "output SHA-256",
+    )
+
+    inputs = report.get("input_evidence")
+    required_inputs = {
+        "shots_csv",
+        "video_manifest",
+        "approved_keyframes",
+        "identity_state",
+        (
+            "generation_manifest"
+            if pipeline_version == V3_PIPELINE_VERSION
+            else "composite_manifest"
+        ),
+    }
+    require(
+        isinstance(inputs, dict) and set(inputs) == required_inputs,
+        "input evidence set",
+    )
+    for name in sorted(required_inputs):
+        item = inputs.get(name)
+        require(
+            isinstance(item, dict)
+            and isinstance(item.get("path"), str)
+            and isinstance(item.get("sha256"), str),
+            f"input evidence for {name}",
+        )
+        input_path = Path(item["path"]).expanduser().resolve(strict=False)
+        require(input_path.is_file(), f"input evidence file is missing: {name}")
+        require(
+            item["sha256"] == _sha256(input_path),
+            f"input evidence SHA-256: {name}",
+        )
+
+    return {
+        **report,
+        "ready": True,
+        "report": str(report_path),
+    }
+
+
 def assemble_version(
     *,
     shots_csv: Path,
-    video_manifest: Path,
+    video_manifest: Path | None = None,
     api_dir: Path,
     keyframe_dir: Path,
     audio_path: Path,
@@ -409,13 +1007,193 @@ def assemble_version(
     fps: int = 30,
     preset: str = "medium",
     crf: int = 20,
+    approved_keyframes: Path | None = None,
+    identity_state: Path | None = None,
 ) -> dict[str, Any]:
+    requested_gated = (
+        approved_keyframes is not None
+        or identity_state is not None
+        or video_manifest is None
+        or video_manifest.name.casefold() in {"video_c_v2.csv", "video_c_v3.csv"}
+        or keyframe_dir.parent.name.casefold() in {"609_quality_v2", "609_quality_v3"}
+    )
+    if requested_gated and (
+        approved_keyframes is None or identity_state is None
+    ):
+        gate_label = (
+            "v3"
+            if keyframe_dir.parent.name.casefold() == "609_quality_v3"
+            or (
+                video_manifest is not None
+                and video_manifest.name.casefold() == "video_c_v3.csv"
+            )
+            else "v2"
+        )
+        raise ValueError(
+            f"{gate_label} assembly requires both approved_keyframes and identity_state"
+        )
+    gated = approved_keyframes is not None and identity_state is not None
+    is_v3 = (
+        keyframe_dir.parent.name.casefold() == "609_quality_v3"
+        or (
+            video_manifest is not None
+            and video_manifest.name.casefold() == "video_c_v3.csv"
+        )
+        or (
+            approved_keyframes is not None
+            and approved_keyframes.name.casefold() == "approved_keyframes_v3.json"
+        )
+    )
+    if video_manifest is None:
+        video_manifest = shots_csv.parent / (
+            "video_C_v3.csv" if is_v3 else "video_C_v2.csv"
+        )
+    if gated:
+        expected_approved_path = (
+            keyframe_dir.parent
+            / "keyframes"
+            / "qa"
+            / (
+                "approved_keyframes_v3.json"
+                if is_v3
+                else "approved_keyframes.json"
+            )
+        ).resolve(strict=False)
+        if (
+            approved_keyframes.resolve(strict=False)
+            != expected_approved_path
+        ):
+            raise ValueError(
+                "assembly approved keyframe gate path is invalid"
+            )
+        if not is_v3:
+            try:
+                from scripts import build_609_quality_v2 as production_builder
+            except ImportError:  # Direct CLI execution.
+                import build_609_quality_v2 as production_builder  # type: ignore[no-redef]
+            production_builder.require_all_keyframes_approved(keyframe_dir.parent)
     shots = load_shots(shots_csv)
-    selected_api = load_selected_api_shots(video_manifest)
+    task_references = load_api_task_references(video_manifest)
+    selected_api = set(task_references)
+    input_evidence: dict[str, dict[str, str]] | None = None
+    assembly_pipeline_version = V3_PIPELINE_VERSION if is_v3 else V2_PIPELINE_VERSION
+    if gated:
+        approved = load_approved_keyframes(approved_keyframes)
+        approved_by_task = validate_v2_api_references(
+            shots,
+            task_references,
+            approved,
+            keyframe_dir,
+        )
+        if is_v3:
+            generation_manifest = (
+                keyframe_dir.parent
+                / "keyframes"
+                / "qa"
+                / "generation_manifest.json"
+            )
+            if not generation_manifest.is_file():
+                raise ValueError(
+                    f"v3 assembly requires generation manifest: {generation_manifest}"
+                )
+            if _sha256(generation_manifest) != approved.generation_manifest_sha256:
+                raise ValueError(
+                    "generation manifest changed after keyframe approval"
+                )
+            qa_source = Path(__file__).with_name("keyframe_qa_v3.py")
+            if (
+                not qa_source.is_file()
+                or _sha256(qa_source) != approved.qa_implementation_sha256
+            ):
+                raise ValueError(
+                    "keyframe QA implementation changed after approval"
+                )
+            evidence_paths = {
+                "shots_csv": shots_csv,
+                "video_manifest": video_manifest,
+                "approved_keyframes": approved_keyframes,
+                "identity_state": identity_state,
+                "generation_manifest": generation_manifest,
+            }
+        else:
+            composite_manifest = (
+                keyframe_dir.parent / "scene_composites" / "manifest.json"
+            )
+            if not composite_manifest.is_file():
+                raise ValueError(
+                    f"v2 assembly requires composite manifest: {composite_manifest}"
+                )
+            if (
+                _sha256(composite_manifest)
+                != approved.composite_manifest_sha256
+            ):
+                raise ValueError(
+                    "composite manifest changed after keyframe approval"
+                )
+            evidence_paths = {
+                "shots_csv": shots_csv,
+                "video_manifest": video_manifest,
+                "approved_keyframes": approved_keyframes,
+                "identity_state": identity_state,
+                "composite_manifest": composite_manifest,
+            }
+        if selected_api != V2_C_SHOTS:
+            missing = sorted(V2_C_SHOTS - selected_api)
+            extra = sorted(selected_api - V2_C_SHOTS)
+            raise ValueError(
+                "v2 API shot task set mismatch: "
+                f"missing={missing}, extra={extra}"
+            )
+        pilot_roles_by_task = {}
+        for task_name, scene in approved_by_task.items():
+            scene_id = str(scene.get("scene_id") or "")
+            if scene_id in PILOT_EXPECTED_ROLES:
+                pilot_roles_by_task[task_name] = PILOT_EXPECTED_ROLES[scene_id]
+        identity = validate_video_identity_state(
+            identity_state,
+            set(V2_C_SHOTS),
+            pilot_roles_by_task=pilot_roles_by_task,
+        )
+        rewritten_shots: list[Shot] = []
+        for shot in shots:
+            if shot.shot_id in selected_api:
+                rewritten_shots.append(shot)
+                continue
+            source = _asset_path(keyframe_dir, shot.asset).resolve(strict=False)
+            scene = approved.get(str(source))
+            if scene is None:
+                raise ValueError(
+                    f"local shot {shot.shot_id} does not use an approved keyframe"
+                )
+            rewritten_shots.append(replace(shot, asset=str(scene["path"])))
+        shots = rewritten_shots
+        input_evidence = _input_evidence(evidence_paths)
+
     plan = build_render_plan(
         shots, selected_api, api_dir, keyframe_dir, fps=fps
     )
     preflight = _preflight(plan, audio_path, subtitle_path, fps)
+    if gated:
+        validate_v2_audio_duration(audio_path)
+        if len(plan) != V2_SHOT_COUNT:
+            raise ValueError(
+                f"v2 assembly requires exactly {V2_SHOT_COUNT} shots, found {len(plan)}"
+            )
+        if preflight["api"] != 25 or preflight["local"] != 50:
+            raise ValueError(
+                "v2 assembly requires 25 API and 50 local shots, found "
+                f"{preflight['api']} and {preflight['local']}"
+            )
+        if preflight["frames"] != V2_FRAME_COUNT:
+            raise ValueError(
+                f"v2 assembly requires {V2_FRAME_COUNT} frames, "
+                f"found {preflight['frames']}"
+            )
+        if abs(shots[-1].end_sec - V2_DURATION_SEC) > 0.001:
+            raise ValueError(
+                f"v2 assembly requires {V2_DURATION_SEC:.2f}s, "
+                f"found {shots[-1].end_sec:.2f}s"
+            )
     clips_dir = work_dir / "clips"
     clips_dir.mkdir(parents=True, exist_ok=True)
     state_path = work_dir / "_assembly_state.json"
@@ -587,6 +1365,14 @@ def assemble_version(
         "video_codec": video_stream.get("codec_name"),
         "audio_codec": audio_streams[0].get("codec_name"),
     }
+    if gated:
+        report.update(
+            {
+                "pipeline_version": assembly_pipeline_version,
+                "input_evidence": input_evidence,
+                "identity_state": identity,
+            }
+        )
     state["status"] = "complete"
     state["final"] = report
     state["updated_at"] = _utc_now()
@@ -613,15 +1399,54 @@ def main() -> int:
     parser.add_argument("--subtitle", type=Path, required=True)
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--work-dir", type=Path, required=True)
+    parser.add_argument("--video-manifest", type=Path)
+    parser.add_argument("--approved-keyframes", type=Path)
+    parser.add_argument("--identity-state", type=Path)
     parser.add_argument("--fps", type=int, default=30)
     parser.add_argument("--preset", default="medium")
     parser.add_argument("--crf", type=int, default=20)
     args = parser.parse_args()
     try:
+        gated_requested = (
+            args.approved_keyframes is not None or args.identity_state is not None
+        )
+        is_v3 = (
+            args.root.name.casefold() == "609_quality_v3"
+            or (
+                args.video_manifest is not None
+                and args.video_manifest.name.casefold() == "video_c_v3.csv"
+            )
+            or (
+                args.approved_keyframes is not None
+                and args.approved_keyframes.name.casefold()
+                == "approved_keyframes_v3.json"
+            )
+        )
+        api_source_version = args.api_source_version
+        if gated_requested:
+            if args.version != "C":
+                raise ValueError("gated assembly supports C only")
+            if api_source_version not in (None, "C"):
+                raise ValueError("gated assembly must use the C API clip pool")
+            api_source_version = "C"
+        video_manifest = args.video_manifest or (
+            args.root
+            / (
+                "video_C_v3.csv"
+                if is_v3
+                else "video_C_v2.csv"
+                if gated_requested
+                else f"video_{args.version}.csv"
+            )
+        )
         report = assemble_version(
             shots_csv=args.root / "shots.csv",
-            video_manifest=args.root / f"video_{args.version}.csv",
-            api_dir=resolve_api_dir(args.root, args.version, args.api_source_version),
+            video_manifest=video_manifest,
+            api_dir=resolve_api_dir(
+                args.root,
+                args.version,
+                api_source_version,
+            ),
             keyframe_dir=args.root / "keyframes",
             audio_path=args.audio,
             subtitle_path=args.subtitle,
@@ -630,6 +1455,8 @@ def main() -> int:
             fps=args.fps,
             preset=args.preset,
             crf=args.crf,
+            approved_keyframes=args.approved_keyframes,
+            identity_state=args.identity_state,
         )
     except (OSError, ValueError, RuntimeError, json.JSONDecodeError) as error:
         print(f"error: {error}", file=sys.stderr)
