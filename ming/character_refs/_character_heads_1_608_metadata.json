@@ -1083,8 +1083,8 @@
     },
     {
       "path": "D:\\workspace\\tools\\ming\\assets\\character_heads_1_608\\wang_baobao_prime.png",
-      "bytes": 460699,
-      "sha256": "1212219a9a63f2e0d55b048d213d8cac4565541903adec0463266916704b2ac3",
+      "bytes": 917549,
+      "sha256": "f6d8f3193c6e8963f1312eb385d61831e7eea1eff9314e10a3c3c278c2e15bb6",
       "format": "PNG",
       "mode": "RGB",
       "width": 1344,
@@ -1092,9 +1092,9 @@
       "aspect_ratio": 1.75,
       "border_background": {
         "median_rgb": [
-          0,
-          0,
-          0
+          221,
+          197,
+          165
         ],
         "near_white_fraction": 0.0
       }
@@ -2253,8 +2253,8 @@
     },
     {
       "path": "D:\\workspace\\tools\\ming\\assets\\character_heads_1_608\\zhu_jianshen_elder.png",
-      "bytes": 976824,
-      "sha256": "77b42808cdf4d569e320785a4e87c59bc53a352ef60aeb81e19f5fa643b24285",
+      "bytes": 261371,
+      "sha256": "0db870b2a3bc168e0c05dcf108c332ae3f2f770b64f93a5bda9f4edd83129805",
       "format": "PNG",
       "mode": "RGB",
       "width": 1344,
@@ -2262,11 +2262,11 @@
       "aspect_ratio": 1.75,
       "border_background": {
         "median_rgb": [
-          209,
-          175,
-          137
+          43,
+          39,
+          39
         ],
-        "near_white_fraction": 0.0
+        "near_white_fraction": 0.0001
       }
     },
     {

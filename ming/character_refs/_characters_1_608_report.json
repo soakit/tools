@@ -13,11 +13,15 @@
   "remediation": {
     "abnormal_heads_reworked": 41,
     "abnormal_figures_reworked": 124,
-    "head_candidates_generated": 90,
-    "figure_candidates_generated": 235,
+    "head_candidates_generated": 105,
+    "figure_candidates_generated": 250,
     "joint_head_candidates": 30,
     "joint_pair_replacements": 11,
-    "composition_reframes": 52
+    "composition_reframes": 52,
+    "round4_severe_roles": 5,
+    "round4_head_candidates": 15,
+    "round4_figure_candidates": 15,
+    "round4_pair_replacements": 2
   },
   "heads": {
     "expected": 143,

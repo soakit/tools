@@ -1083,8 +1083,8 @@
     },
     {
       "path": "D:\\workspace\\tools\\ming\\assets\\character_figures_v1_1_608\\wang_baobao_prime.png",
-      "bytes": 963798,
-      "sha256": "7f090a0f16124d3dfe46741d2d7b71c4c357946c63d9db3045415bf2a9aad33c",
+      "bytes": 745149,
+      "sha256": "7bacd1fb459dac1d7e2a872413a3a72b572150c21e14d0286afe7eee6b44473e",
       "format": "PNG",
       "mode": "RGB",
       "width": 768,
@@ -2253,8 +2253,8 @@
     },
     {
       "path": "D:\\workspace\\tools\\ming\\assets\\character_figures_v1_1_608\\zhu_jianshen_elder.png",
-      "bytes": 525557,
-      "sha256": "0173b37d7029266a2fee402ec9b2e8d7ae2bd1d33d200156fcdbb041bf33b7ce",
+      "bytes": 585870,
+      "sha256": "e19296f73c346f758ebb562cfc89b72d16b329f7d98b6f5f728e393c53ed11cc",
       "format": "PNG",
       "mode": "RGB",
       "width": 768,
