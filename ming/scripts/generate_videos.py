@@ -683,6 +683,35 @@ def _load_approved_keyframes(path: Path) -> dict[str, Any]:
             f"approved keyframes file contains a non-object scene: {path}",
             retryable=False,
         )
+    if schema_version == 3:
+        if len(scenes) != 60:
+            raise VideoGenerationError(
+                f"approved keyframes file must contain exactly 60 scenes, found {len(scenes)}",
+                retryable=False,
+            )
+        scene_ids = [str(scene.get("scene_id") or "").strip() for scene in scenes]
+        names = [str(scene.get("name") or "").strip() for scene in scenes]
+        paths = [
+            os.path.normcase(
+                str(Path(str(scene.get("path") or "")).expanduser().resolve(strict=False))
+            )
+            for scene in scenes
+        ]
+        hashes = [str(scene.get("sha256") or "").lower() for scene in scenes]
+        for label, values in (
+            ("scene-id", scene_ids),
+            ("name", names),
+            ("path", paths),
+            ("keyframe SHA-256", hashes),
+        ):
+            duplicates = sorted(
+                value for value in set(values) if values.count(value) > 1
+            )
+            if duplicates:
+                raise VideoGenerationError(
+                    f"approved keyframes contain duplicate {label}: {duplicates[:3]}",
+                    retryable=False,
+                )
     for index, scene in enumerate(scenes, 1):
         if schema_version == 2:
             _validate_approved_scene_evidence(scene, index)

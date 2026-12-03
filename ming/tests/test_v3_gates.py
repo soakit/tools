@@ -65,9 +65,34 @@ class V3GateTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
             approved = root / "approved.json"
-            write_schema3(approved, root, count=1)
+            write_schema3(approved, root)
             document = self.generate_videos._load_approved_keyframes(approved)
             self.assertEqual(document["schema_version"], 3)
+
+    def test_video_loader_rejects_schema3_without_sixty_scenes(self) -> None:
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            approved = root / "approved.json"
+            write_schema3(approved, root, count=59)
+            with self.assertRaisesRegex(
+                self.generate_videos.VideoGenerationError,
+                "exactly 60",
+            ):
+                self.generate_videos._load_approved_keyframes(approved)
+
+    def test_video_loader_rejects_duplicate_schema3_scene_ids(self) -> None:
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            approved = root / "approved.json"
+            write_schema3(approved, root)
+            document = json.loads(approved.read_text(encoding="utf-8"))
+            document["scenes"][1]["scene_id"] = document["scenes"][0]["scene_id"]
+            approved.write_text(json.dumps(document), encoding="utf-8")
+            with self.assertRaisesRegex(
+                self.generate_videos.VideoGenerationError,
+                "duplicate",
+            ):
+                self.generate_videos._load_approved_keyframes(approved)
 
     def test_video_c_v3_requires_approved_keyframes(self) -> None:
         with self.assertRaisesRegex(
