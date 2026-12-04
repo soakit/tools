@@ -1015,6 +1015,17 @@ def lock_face_to_head(
         head.close()
 
 
+def face_lock_is_safe(
+    *,
+    strict_identity: Mapping[str, Any],
+    metrics: Mapping[str, Any],
+) -> bool:
+    return bool(
+        strict_identity.get("accepted")
+        and metrics.get("accepted")
+    )
+
+
 def _candidate_result(
     row: Mapping[str, str],
     candidate_path: Path,
@@ -1062,11 +1073,34 @@ def _candidate_result(
             float(lock_report.get("improvement") or 0.0) > 0.005
             and isinstance(lock_report.get("best"), Mapping)
         ):
-            final_normalized = Path(str(lock_report["output"]))
-            identity = {
-                **lock_report["best"],
-                "face_lock": True,
-            }
+            locked_path = Path(str(lock_report["output"]))
+            try:
+                strict_identity = evaluate_figure_identity(
+                    locked_path,
+                    target=row["base_name"],
+                    head_embeddings=head_embeddings,
+                    model_dir=model_dir,
+                )
+            except FigureProductionError as error:
+                strict_identity = {
+                    "accepted": False,
+                    "issues": [str(error)],
+                }
+            if face_lock_is_safe(
+                strict_identity=strict_identity,
+                metrics=metrics,
+            ):
+                final_normalized = locked_path
+                identity = {
+                    **strict_identity,
+                    "face_lock": True,
+                }
+            else:
+                lock_report = {
+                    **lock_report,
+                    "status": "rejected_competing_faces",
+                    "strict_recheck": strict_identity,
+                }
     issues = [*metrics["issues"], *identity.get("issues", [])]
     return {
         "base_name": row["base_name"],
@@ -1458,10 +1492,12 @@ def relock_failed_identity(
                     target=base_name,
                     head_embeddings=head_embeddings,
                     model_dir=model_dir,
-                    allow_competing=True,
                 )
                 metrics = figure_metrics(temporary)
-                if after.get("accepted") and metrics.get("accepted"):
+                if face_lock_is_safe(
+                    strict_identity=after,
+                    metrics=metrics,
+                ):
                     _copy_atomic(temporary, figure)
                     results.append(
                         {

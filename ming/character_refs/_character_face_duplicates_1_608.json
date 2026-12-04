@@ -1,0 +1,2914 @@
+{
+  "schema_version": 1,
+  "method": {
+    "detector": "YuNet score>=0.30",
+    "recognizer": "SFace cosine",
+    "cross_role_review_threshold": 0.7,
+    "high_threshold": 0.82,
+    "critical_threshold": 0.9,
+    "same_role_pairs_are_expected_and_reported_separately": true
+  },
+  "summary": {
+    "figures_checked": 143,
+    "figures_with_face": 143,
+    "no_face_count": 0,
+    "multiple_detection_count": 10,
+    "cross_role_pairs_ge_070": 0,
+    "cross_role_pairs_ge_082": 0,
+    "cross_role_pairs_ge_090": 0,
+    "same_role_pairs_ge_070": 0,
+    "cross_role_similarity_max": 0.65234,
+    "risk_review_manual": 0
+  },
+  "cross_role_pairs": [],
+  "top_cross_role_pairs": [
+    {
+      "first": "zhu_yuanzhang_rebel",
+      "second": "zhu_gaoxu_prince",
+      "first_role": "zhu_yuanzhang",
+      "second_role": "zhu_gaoxu",
+      "similarity": 0.65234
+    },
+    {
+      "first": "chen_zuyi_prime",
+      "second": "xu_tai_prime",
+      "first_role": "chen_zuyi",
+      "second_role": "xu_tai",
+      "similarity": 0.636075
+    },
+    {
+      "first": "chen_zuyi_prime",
+      "second": "xu_huizu_prime",
+      "first_role": "chen_zuyi",
+      "second_role": "xu_huizu",
+      "similarity": 0.620167
+    },
+    {
+      "first": "wang_baobao_prime",
+      "second": "fang_xiaoru_prime",
+      "first_role": "wang_baobao",
+      "second_role": "fang_xiaoru",
+      "similarity": 0.620164
+    },
+    {
+      "first": "fu_youde_prime",
+      "second": "qiu_fu_prime",
+      "first_role": "fu_youde",
+      "second_role": "qiu_fu",
+      "similarity": 0.616708
+    },
+    {
+      "first": "chang_yuchun_prime",
+      "second": "zhu_wenzheng_prime",
+      "first_role": "chang_yuchun",
+      "second_role": "zhu_wenzheng",
+      "similarity": 0.613975
+    },
+    {
+      "first": "zhu_di_emperor",
+      "second": "zhu_jianshen_elder",
+      "first_role": "zhu_di",
+      "second_role": "zhu_jianshen",
+      "similarity": 0.611568
+    },
+    {
+      "first": "zhu_jianshen_elder",
+      "second": "liu_yangzheng_prime",
+      "first_role": "zhu_jianshen",
+      "second_role": "liu_yangzheng",
+      "similarity": 0.609278
+    },
+    {
+      "first": "zhu_wenzheng_prime",
+      "second": "han_yong_prime",
+      "first_role": "zhu_wenzheng",
+      "second_role": "han_yong",
+      "similarity": 0.60916
+    },
+    {
+      "first": "zhang_yong_prime",
+      "second": "yang_yiqing_prime",
+      "first_role": "zhang_yong",
+      "second_role": "yang_yiqing",
+      "similarity": 0.60699
+    },
+    {
+      "first": "zhu_liangzu_prime",
+      "second": "chen_zuyi_prime",
+      "first_role": "zhu_liangzu",
+      "second_role": "chen_zuyi",
+      "similarity": 0.606624
+    },
+    {
+      "first": "zhu_di_elder",
+      "second": "xie_jin_prime",
+      "first_role": "zhu_di",
+      "second_role": "xie_jin",
+      "similarity": 0.605538
+    },
+    {
+      "first": "fu_youde_prime",
+      "second": "zhang_yong_prime",
+      "first_role": "fu_youde",
+      "second_role": "zhang_yong",
+      "similarity": 0.603944
+    },
+    {
+      "first": "zhu_wenzheng_prime",
+      "second": "lan_yu_prime",
+      "first_role": "zhu_wenzheng",
+      "second_role": "lan_yu",
+      "similarity": 0.597265
+    },
+    {
+      "first": "guo_zixing_prime",
+      "second": "chang_yuchun_prime",
+      "first_role": "guo_zixing",
+      "second_role": "chang_yuchun",
+      "similarity": 0.597088
+    },
+    {
+      "first": "liang_fang_prime",
+      "second": "liu_yangzheng_prime",
+      "first_role": "liang_fang",
+      "second_role": "liu_yangzheng",
+      "similarity": 0.595635
+    },
+    {
+      "first": "zhu_gaochi_prime",
+      "second": "liang_fang_prime",
+      "first_role": "zhu_gaochi",
+      "second_role": "liang_fang",
+      "similarity": 0.593154
+    },
+    {
+      "first": "zhang_fu_prime",
+      "second": "gui_e_prime",
+      "first_role": "zhang_fu",
+      "second_role": "gui_e",
+      "similarity": 0.589225
+    },
+    {
+      "first": "liu_yangzheng_prime",
+      "second": "li_shizhen_prime",
+      "first_role": "liu_yangzheng",
+      "second_role": "li_shizhen",
+      "similarity": 0.58891
+    },
+    {
+      "first": "liu_yangzheng_prime",
+      "second": "yan_song_elder",
+      "first_role": "liu_yangzheng",
+      "second_role": "yan_song",
+      "similarity": 0.588492
+    },
+    {
+      "first": "zhu_yuanzhang_elder",
+      "second": "fu_youde_prime",
+      "first_role": "zhu_yuanzhang",
+      "second_role": "fu_youde",
+      "similarity": 0.588069
+    },
+    {
+      "first": "yang_hong_prime",
+      "second": "yan_song_elder",
+      "first_role": "yang_hong",
+      "second_role": "yan_song",
+      "similarity": 0.586887
+    },
+    {
+      "first": "guo_zixing_prime",
+      "second": "zhang_yong_prime",
+      "first_role": "guo_zixing",
+      "second_role": "zhang_yong",
+      "similarity": 0.585732
+    },
+    {
+      "first": "zhu_jianshen_elder",
+      "second": "sun_sui_prime",
+      "first_role": "zhu_jianshen",
+      "second_role": "sun_sui",
+      "similarity": 0.585404
+    },
+    {
+      "first": "gui_e_prime",
+      "second": "yang_shen_prime",
+      "first_role": "gui_e",
+      "second_role": "yang_shen",
+      "similarity": 0.583809
+    },
+    {
+      "first": "han_yong_prime",
+      "second": "hu_zongxian_prime",
+      "first_role": "han_yong",
+      "second_role": "hu_zongxian",
+      "similarity": 0.583022
+    },
+    {
+      "first": "zhu_yuanzhang_emperor",
+      "second": "zhu_gaoxu_prince",
+      "first_role": "zhu_yuanzhang",
+      "second_role": "zhu_gaoxu",
+      "similarity": 0.581808
+    },
+    {
+      "first": "zhu_yuanzhang_rebel",
+      "second": "chang_yuchun_prime",
+      "first_role": "zhu_yuanzhang",
+      "second_role": "chang_yuchun",
+      "similarity": 0.581735
+    },
+    {
+      "first": "zhu_yuanzhang_rebel",
+      "second": "zhu_wenzheng_prime",
+      "first_role": "zhu_yuanzhang",
+      "second_role": "zhu_wenzheng",
+      "similarity": 0.580746
+    },
+    {
+      "first": "wang_baobao_prime",
+      "second": "zhang_zhong_prime",
+      "first_role": "wang_baobao",
+      "second_role": "zhang_zhong",
+      "similarity": 0.578774
+    }
+  ],
+  "same_role_pairs": [
+    {
+      "first": "zhu_yuanzhang_emperor",
+      "second": "zhu_yuanzhang_elder",
+      "first_role": "zhu_yuanzhang",
+      "second_role": "zhu_yuanzhang",
+      "similarity": 0.539991
+    },
+    {
+      "first": "zhu_zhanji_prince",
+      "second": "zhu_zhanji_emperor",
+      "first_role": "zhu_zhanji",
+      "second_role": "zhu_zhanji",
+      "similarity": 0.523013
+    },
+    {
+      "first": "zhu_yuanzhang_rebel",
+      "second": "zhu_yuanzhang_emperor",
+      "first_role": "zhu_yuanzhang",
+      "second_role": "zhu_yuanzhang",
+      "similarity": 0.483718
+    },
+    {
+      "first": "zhu_gaoxu_prince",
+      "second": "zhu_gaoxu_rebel",
+      "first_role": "zhu_gaoxu",
+      "second_role": "zhu_gaoxu",
+      "similarity": 0.477348
+    },
+    {
+      "first": "yan_song_minister",
+      "second": "yan_song_elder",
+      "first_role": "yan_song",
+      "second_role": "yan_song",
+      "similarity": 0.443617
+    },
+    {
+      "first": "zhu_yuanzhang_rebel",
+      "second": "zhu_yuanzhang_elder",
+      "first_role": "zhu_yuanzhang",
+      "second_role": "zhu_yuanzhang",
+      "similarity": 0.440824
+    },
+    {
+      "first": "xu_jie_prime",
+      "second": "xu_jie_elder",
+      "first_role": "xu_jie",
+      "second_role": "xu_jie",
+      "similarity": 0.408625
+    },
+    {
+      "first": "zhu_qizhen_young_emperor",
+      "second": "zhu_qizhen_captive",
+      "first_role": "zhu_qizhen",
+      "second_role": "zhu_qizhen",
+      "similarity": 0.395158
+    },
+    {
+      "first": "zhu_di_prince",
+      "second": "zhu_di_elder",
+      "first_role": "zhu_di",
+      "second_role": "zhu_di",
+      "similarity": 0.380852
+    },
+    {
+      "first": "zhu_houcong_young",
+      "second": "zhu_houcong_emperor",
+      "first_role": "zhu_houcong",
+      "second_role": "zhu_houcong",
+      "similarity": 0.371145
+    },
+    {
+      "first": "zhu_qiyu_regent",
+      "second": "zhu_qiyu_emperor",
+      "first_role": "zhu_qiyu",
+      "second_role": "zhu_qiyu",
+      "similarity": 0.364248
+    },
+    {
+      "first": "wang_shouren_philosopher",
+      "second": "wang_shouren_general",
+      "first_role": "wang_shouren",
+      "second_role": "wang_shouren",
+      "similarity": 0.362195
+    },
+    {
+      "first": "zhu_jianshen_emperor",
+      "second": "zhu_jianshen_elder",
+      "first_role": "zhu_jianshen",
+      "second_role": "zhu_jianshen",
+      "similarity": 0.356652
+    },
+    {
+      "first": "zhu_houzhao_emperor",
+      "second": "zhu_houzhao_general",
+      "first_role": "zhu_houzhao",
+      "second_role": "zhu_houzhao",
+      "similarity": 0.348333
+    },
+    {
+      "first": "zhu_qizhen_captive",
+      "second": "zhu_qizhen_restored",
+      "first_role": "zhu_qizhen",
+      "second_role": "zhu_qizhen",
+      "similarity": 0.343077
+    },
+    {
+      "first": "zhu_di_emperor",
+      "second": "zhu_di_elder",
+      "first_role": "zhu_di",
+      "second_role": "zhu_di",
+      "similarity": 0.323091
+    },
+    {
+      "first": "zhu_di_prince",
+      "second": "zhu_di_emperor",
+      "first_role": "zhu_di",
+      "second_role": "zhu_di",
+      "similarity": 0.2966
+    },
+    {
+      "first": "zhu_yuanzhang_monk",
+      "second": "zhu_yuanzhang_rebel",
+      "first_role": "zhu_yuanzhang",
+      "second_role": "zhu_yuanzhang",
+      "similarity": 0.266247
+    },
+    {
+      "first": "zhu_yuanzhang_monk",
+      "second": "zhu_yuanzhang_elder",
+      "first_role": "zhu_yuanzhang",
+      "second_role": "zhu_yuanzhang",
+      "similarity": 0.255961
+    },
+    {
+      "first": "zhu_qizhen_young_emperor",
+      "second": "zhu_qizhen_restored",
+      "first_role": "zhu_qizhen",
+      "second_role": "zhu_qizhen",
+      "similarity": 0.20509
+    },
+    {
+      "first": "zhu_yuanzhang_monk",
+      "second": "zhu_yuanzhang_emperor",
+      "first_role": "zhu_yuanzhang",
+      "second_role": "zhu_yuanzhang",
+      "similarity": 0.065479
+    }
+  ],
+  "multiple_detection_images": [
+    {
+      "name": "zhu_yuanzhang_monk",
+      "role_id": "zhu_yuanzhang",
+      "detections": [
+        {
+          "bbox": [
+            273.219,
+            212.059,
+            628.876,
+            635.784
+          ],
+          "detector_score": 0.586871,
+          "identity_similarity": 0.585979
+        },
+        {
+          "bbox": [
+            379.772,
+            293.857,
+            584.39,
+            506.745
+          ],
+          "detector_score": 0.354734,
+          "identity_similarity": 0.449452
+        }
+      ]
+    },
+    {
+      "name": "zhu_yuanzhang_rebel",
+      "role_id": "zhu_yuanzhang",
+      "detections": [
+        {
+          "bbox": [
+            307.964,
+            323.163,
+            586.36,
+            728.907
+          ],
+          "detector_score": 0.883617,
+          "identity_similarity": 0.918441
+        },
+        {
+          "bbox": [
+            333.17,
+            562.281,
+            575.308,
+            794.546
+          ],
+          "detector_score": 0.418814,
+          "identity_similarity": 0.284488
+        }
+      ]
+    },
+    {
+      "name": "zhu_yuanzhang_elder",
+      "role_id": "zhu_yuanzhang",
+      "detections": [
+        {
+          "bbox": [
+            141.891,
+            319.515,
+            505.126,
+            782.514
+          ],
+          "detector_score": 0.896721,
+          "identity_similarity": 0.871383
+        },
+        {
+          "bbox": [
+            167.709,
+            420.298,
+            335.031,
+            627.505
+          ],
+          "detector_score": 0.346761,
+          "identity_similarity": 0.129294
+        }
+      ]
+    },
+    {
+      "name": "liu_ji_prime",
+      "role_id": "liu_ji",
+      "detections": [
+        {
+          "bbox": [
+            239.331,
+            447.904,
+            498.219,
+            833.99
+          ],
+          "detector_score": 0.671507,
+          "identity_similarity": 0.805079
+        },
+        {
+          "bbox": [
+            337.707,
+            460.232,
+            485.574,
+            655.871
+          ],
+          "detector_score": 0.567523,
+          "identity_similarity": 0.169388
+        }
+      ]
+    },
+    {
+      "name": "feng_sheng_prime",
+      "role_id": "feng_sheng",
+      "detections": [
+        {
+          "bbox": [
+            344.052,
+            156.563,
+            425.056,
+            254.388
+          ],
+          "detector_score": 0.864938,
+          "identity_similarity": 0.920376
+        },
+        {
+          "bbox": [
+            498.326,
+            410.774,
+            576.308,
+            500.358
+          ],
+          "detector_score": 0.313118,
+          "identity_similarity": -0.084896
+        }
+      ]
+    },
+    {
+      "name": "xu_shouhui_prime",
+      "role_id": "xu_shouhui",
+      "detections": [
+        {
+          "bbox": [
+            255.895,
+            128.217,
+            505.107,
+            434.603
+          ],
+          "detector_score": 0.895981,
+          "identity_similarity": 0.880617
+        },
+        {
+          "bbox": [
+            459.691,
+            100.308,
+            536.015,
+            235.352
+          ],
+          "detector_score": 0.306614,
+          "identity_similarity": -0.12594
+        }
+      ]
+    },
+    {
+      "name": "zhang_shicheng_prime",
+      "role_id": "zhang_shicheng",
+      "detections": [
+        {
+          "bbox": [
+            226.531,
+            198.889,
+            432.683,
+            447.882
+          ],
+          "detector_score": 0.896248,
+          "identity_similarity": 0.923121
+        },
+        {
+          "bbox": [
+            246.212,
+            544.0,
+            450.385,
+            711.752
+          ],
+          "detector_score": 0.389696,
+          "identity_similarity": 0.026084
+        }
+      ]
+    },
+    {
+      "name": "zhu_di_emperor",
+      "role_id": "zhu_di",
+      "detections": [
+        {
+          "bbox": [
+            317.518,
+            159.389,
+            426.006,
+            316.38
+          ],
+          "detector_score": 0.785057,
+          "identity_similarity": 0.780235
+        },
+        {
+          "bbox": [
+            350.179,
+            71.762,
+            383.993,
+            112.502
+          ],
+          "detector_score": 0.428103,
+          "identity_similarity": 0.319514
+        }
+      ]
+    },
+    {
+      "name": "zhu_qizhen_young_emperor",
+      "role_id": "zhu_qizhen",
+      "detections": [
+        {
+          "bbox": [
+            191.677,
+            328.283,
+            418.043,
+            657.183
+          ],
+          "detector_score": 0.888777,
+          "identity_similarity": 0.894528
+        },
+        {
+          "bbox": [
+            196.878,
+            544.0,
+            364.344,
+            654.75
+          ],
+          "detector_score": 0.668741,
+          "identity_similarity": -0.078534
+        }
+      ]
+    },
+    {
+      "name": "zhang_cai_prime",
+      "role_id": "zhang_cai",
+      "detections": [
+        {
+          "bbox": [
+            302.356,
+            315.533,
+            577.267,
+            702.87
+          ],
+          "detector_score": 0.892287,
+          "identity_similarity": 0.88844
+        },
+        {
+          "bbox": [
+            325.754,
+            544.0,
+            541.98,
+            717.843
+          ],
+          "detector_score": 0.320538,
+          "identity_similarity": 0.071783
+        }
+      ]
+    }
+  ],
+  "risk_review": [
+    {
+      "name": "zhu_yuanzhang_monk",
+      "role_id": "zhu_yuanzhang",
+      "primary": [
+        273.219,
+        212.059,
+        628.876,
+        635.784
+      ],
+      "category": "nested_same_face",
+      "extra_detections": [
+        {
+          "bbox": [
+            379.772,
+            293.857,
+            584.39,
+            506.745
+          ],
+          "detector_score": 0.354734,
+          "identity_similarity": 0.449452,
+          "overlap_fraction": 1.0,
+          "inside_primary": true,
+          "category": "nested_same_face"
+        }
+      ]
+    },
+    {
+      "name": "zhu_yuanzhang_rebel",
+      "role_id": "zhu_yuanzhang",
+      "primary": [
+        307.964,
+        323.163,
+        586.36,
+        728.907
+      ],
+      "category": "nested_same_face",
+      "extra_detections": [
+        {
+          "bbox": [
+            333.17,
+            562.281,
+            575.308,
+            794.546
+          ],
+          "detector_score": 0.418814,
+          "identity_similarity": 0.284488,
+          "overlap_fraction": 0.717396,
+          "inside_primary": false,
+          "category": "nested_same_face"
+        }
+      ]
+    },
+    {
+      "name": "zhu_yuanzhang_elder",
+      "role_id": "zhu_yuanzhang",
+      "primary": [
+        141.891,
+        319.515,
+        505.126,
+        782.514
+      ],
+      "category": "nested_same_face",
+      "extra_detections": [
+        {
+          "bbox": [
+            167.709,
+            420.298,
+            335.031,
+            627.505
+          ],
+          "detector_score": 0.346761,
+          "identity_similarity": 0.129294,
+          "overlap_fraction": 1.0,
+          "inside_primary": true,
+          "category": "nested_same_face"
+        }
+      ]
+    },
+    {
+      "name": "liu_ji_prime",
+      "role_id": "liu_ji",
+      "primary": [
+        239.331,
+        447.904,
+        498.219,
+        833.99
+      ],
+      "category": "nested_same_face",
+      "extra_detections": [
+        {
+          "bbox": [
+            337.707,
+            460.232,
+            485.574,
+            655.871
+          ],
+          "detector_score": 0.567523,
+          "identity_similarity": 0.169388,
+          "overlap_fraction": 1.0,
+          "inside_primary": true,
+          "category": "nested_same_face"
+        }
+      ]
+    },
+    {
+      "name": "feng_sheng_prime",
+      "role_id": "feng_sheng",
+      "primary": [
+        344.052,
+        156.563,
+        425.056,
+        254.388
+      ],
+      "category": "low_identity_texture",
+      "extra_detections": [
+        {
+          "bbox": [
+            498.326,
+            410.774,
+            576.308,
+            500.358
+          ],
+          "detector_score": 0.313118,
+          "identity_similarity": -0.084896,
+          "overlap_fraction": 0.0,
+          "inside_primary": false,
+          "category": "low_identity_texture"
+        }
+      ]
+    },
+    {
+      "name": "xu_shouhui_prime",
+      "role_id": "xu_shouhui",
+      "primary": [
+        255.895,
+        128.217,
+        505.107,
+        434.603
+      ],
+      "category": "low_identity_texture",
+      "extra_detections": [
+        {
+          "bbox": [
+            459.691,
+            100.308,
+            536.015,
+            235.352
+          ],
+          "detector_score": 0.306614,
+          "identity_similarity": -0.12594,
+          "overlap_fraction": 0.472067,
+          "inside_primary": false,
+          "category": "low_identity_texture"
+        }
+      ]
+    },
+    {
+      "name": "zhang_shicheng_prime",
+      "role_id": "zhang_shicheng",
+      "primary": [
+        226.531,
+        198.889,
+        432.683,
+        447.882
+      ],
+      "category": "low_identity_texture",
+      "extra_detections": [
+        {
+          "bbox": [
+            246.212,
+            544.0,
+            450.385,
+            711.752
+          ],
+          "detector_score": 0.389696,
+          "identity_similarity": 0.026084,
+          "overlap_fraction": 0.0,
+          "inside_primary": false,
+          "category": "low_identity_texture"
+        }
+      ]
+    },
+    {
+      "name": "zhu_di_emperor",
+      "role_id": "zhu_di",
+      "primary": [
+        317.518,
+        159.389,
+        426.006,
+        316.38
+      ],
+      "category": "low_identity_texture",
+      "extra_detections": [
+        {
+          "bbox": [
+            350.179,
+            71.762,
+            383.993,
+            112.502
+          ],
+          "detector_score": 0.428103,
+          "identity_similarity": 0.319514,
+          "overlap_fraction": 0.0,
+          "inside_primary": false,
+          "category": "low_identity_texture"
+        }
+      ]
+    },
+    {
+      "name": "zhu_qizhen_young_emperor",
+      "role_id": "zhu_qizhen",
+      "primary": [
+        191.677,
+        328.283,
+        418.043,
+        657.183
+      ],
+      "category": "nested_same_face",
+      "extra_detections": [
+        {
+          "bbox": [
+            196.878,
+            544.0,
+            364.344,
+            654.75
+          ],
+          "detector_score": 0.668741,
+          "identity_similarity": -0.078534,
+          "overlap_fraction": 1.0,
+          "inside_primary": true,
+          "category": "nested_same_face"
+        }
+      ]
+    },
+    {
+      "name": "zhang_cai_prime",
+      "role_id": "zhang_cai",
+      "primary": [
+        302.356,
+        315.533,
+        577.267,
+        702.87
+      ],
+      "category": "nested_same_face",
+      "extra_detections": [
+        {
+          "bbox": [
+            325.754,
+            544.0,
+            541.98,
+            717.843
+          ],
+          "detector_score": 0.320538,
+          "identity_similarity": 0.071783,
+          "overlap_fraction": 0.913871,
+          "inside_primary": false,
+          "category": "nested_same_face"
+        }
+      ]
+    }
+  ],
+  "no_face": [],
+  "records": [
+    {
+      "name": "zhu_yuanzhang_monk",
+      "role_id": "zhu_yuanzhang",
+      "sha256": "fed197410a37639209b5a4a97e75edce07f0a0c9fd712155fdb905b10683c0e6",
+      "detection_count": 2,
+      "chosen_bbox": [
+        273.219,
+        212.059,
+        628.876,
+        635.784
+      ],
+      "chosen_detector_score": 0.586871,
+      "chosen_identity_similarity": 0.585979
+    },
+    {
+      "name": "zhu_yuanzhang_rebel",
+      "role_id": "zhu_yuanzhang",
+      "sha256": "bd1d5b7b09e98465549e3775c70363d4b28ac535a6623775816d94ffe73ee753",
+      "detection_count": 2,
+      "chosen_bbox": [
+        307.964,
+        323.163,
+        586.36,
+        728.907
+      ],
+      "chosen_detector_score": 0.883617,
+      "chosen_identity_similarity": 0.918441
+    },
+    {
+      "name": "zhu_yuanzhang_emperor",
+      "role_id": "zhu_yuanzhang",
+      "sha256": "022de52b9a8097895171ac962637de6b609bdf3b1bf397393eed4f9c5f01a629",
+      "detection_count": 1,
+      "chosen_bbox": [
+        265.209,
+        336.451,
+        456.148,
+        584.407
+      ],
+      "chosen_detector_score": 0.875947,
+      "chosen_identity_similarity": 0.788691
+    },
+    {
+      "name": "zhu_yuanzhang_elder",
+      "role_id": "zhu_yuanzhang",
+      "sha256": "caca71bb844fe4ff445f77fdcf26fea92ee6d5aea61c439bd7615a173ef4c478",
+      "detection_count": 2,
+      "chosen_bbox": [
+        141.891,
+        319.515,
+        505.126,
+        782.514
+      ],
+      "chosen_detector_score": 0.896721,
+      "chosen_identity_similarity": 0.871383
+    },
+    {
+      "name": "ma_huanghou_prime",
+      "role_id": "ma_huanghou",
+      "sha256": "72db61f0a7a1dca97d9e69410e62888db06ded8fe443d93f72bcbee20aa8c6d9",
+      "detection_count": 1,
+      "chosen_bbox": [
+        307.209,
+        277.103,
+        445.212,
+        456.88
+      ],
+      "chosen_detector_score": 0.924109,
+      "chosen_identity_similarity": 0.977133
+    },
+    {
+      "name": "guo_zixing_prime",
+      "role_id": "guo_zixing",
+      "sha256": "254a8f30d6db350f49b169dc896d6a5776ac6b927f9c1f5f8648f28984233acf",
+      "detection_count": 1,
+      "chosen_bbox": [
+        304.292,
+        194.046,
+        423.918,
+        347.844
+      ],
+      "chosen_detector_score": 0.910224,
+      "chosen_identity_similarity": 0.877789
+    },
+    {
+      "name": "xu_da_prime",
+      "role_id": "xu_da",
+      "sha256": "2ddb68a5e23e7e58ec698931eff0c3ce863989907115a87486640f97566ea304",
+      "detection_count": 1,
+      "chosen_bbox": [
+        341.957,
+        159.692,
+        432.81,
+        281.94
+      ],
+      "chosen_detector_score": 0.901924,
+      "chosen_identity_similarity": 0.916977
+    },
+    {
+      "name": "chang_yuchun_prime",
+      "role_id": "chang_yuchun",
+      "sha256": "d3ada518f36581be8cdbf3238c234f1eb6ac83a23b92bb52825b6d275c096f56",
+      "detection_count": 1,
+      "chosen_bbox": [
+        325.732,
+        193.786,
+        427.908,
+        318.421
+      ],
+      "chosen_detector_score": 0.888309,
+      "chosen_identity_similarity": 0.914219
+    },
+    {
+      "name": "li_shanzhang_prime",
+      "role_id": "li_shanzhang",
+      "sha256": "6a382201c8611845bc56bff89a5eb4dafe6eb5c239c8388724b343a3a9b97843",
+      "detection_count": 1,
+      "chosen_bbox": [
+        293.811,
+        369.89,
+        464.656,
+        580.893
+      ],
+      "chosen_detector_score": 0.878445,
+      "chosen_identity_similarity": 0.92001
+    },
+    {
+      "name": "liu_ji_prime",
+      "role_id": "liu_ji",
+      "sha256": "c3fa95fd46d119708f3dcd5f7cc026a91291c28092db1c8c6dd3eb2c80c64c5f",
+      "detection_count": 2,
+      "chosen_bbox": [
+        239.331,
+        447.904,
+        498.219,
+        833.99
+      ],
+      "chosen_detector_score": 0.671507,
+      "chosen_identity_similarity": 0.805079
+    },
+    {
+      "name": "hu_weiyong_prime",
+      "role_id": "hu_weiyong",
+      "sha256": "0b3945f4409f79037d1b3059ff71e7f0ef1802197e81ea97f01c0555e6863d2f",
+      "detection_count": 1,
+      "chosen_bbox": [
+        229.441,
+        163.909,
+        428.312,
+        448.894
+      ],
+      "chosen_detector_score": 0.90419,
+      "chosen_identity_similarity": 0.90122
+    },
+    {
+      "name": "yang_xian_prime",
+      "role_id": "yang_xian",
+      "sha256": "b85ca486de451895c49793f8d80df3a3b42477dacebb35f0deaaa6f34f231829",
+      "detection_count": 1,
+      "chosen_bbox": [
+        271.332,
+        231.369,
+        438.537,
+        511.481
+      ],
+      "chosen_detector_score": 0.788178,
+      "chosen_identity_similarity": 0.654739
+    },
+    {
+      "name": "zhu_biao_prime",
+      "role_id": "zhu_biao",
+      "sha256": "925788c0da04632ba1481d343fdb324c9284de17920a37a5991271176b236b37",
+      "detection_count": 1,
+      "chosen_bbox": [
+        307.777,
+        241.33,
+        452.933,
+        439.722
+      ],
+      "chosen_detector_score": 0.823667,
+      "chosen_identity_similarity": 0.607265
+    },
+    {
+      "name": "zhu_wenzheng_prime",
+      "role_id": "zhu_wenzheng",
+      "sha256": "ce90643c3f9d3110f1316530dee3465d966aa0ea892548dbcf8a07433ad1b88d",
+      "detection_count": 1,
+      "chosen_bbox": [
+        309.054,
+        135.103,
+        417.24,
+        267.578
+      ],
+      "chosen_detector_score": 0.920093,
+      "chosen_identity_similarity": 0.825317
+    },
+    {
+      "name": "zhu_liangzu_prime",
+      "role_id": "zhu_liangzu",
+      "sha256": "c45dac2c8c4fd9cd09eaf071c5e092a0a0f3f3107813bba246fa1c0cf7d08469",
+      "detection_count": 1,
+      "chosen_bbox": [
+        247.44,
+        316.057,
+        419.489,
+        522.958
+      ],
+      "chosen_detector_score": 0.896025,
+      "chosen_identity_similarity": 0.838704
+    },
+    {
+      "name": "lan_yu_prime",
+      "role_id": "lan_yu",
+      "sha256": "f2f06a75e5f713334aa4896e32e5f3284ee3a5d37026a9f5a21550c0dfcf2960",
+      "detection_count": 1,
+      "chosen_bbox": [
+        268.838,
+        230.311,
+        462.718,
+        489.416
+      ],
+      "chosen_detector_score": 0.837924,
+      "chosen_identity_similarity": 0.941409
+    },
+    {
+      "name": "fu_youde_prime",
+      "role_id": "fu_youde",
+      "sha256": "8f4c08937767c9607b09e4b5c75f238e9abe4aafdd59f06168bdf828aac2fc65",
+      "detection_count": 1,
+      "chosen_bbox": [
+        172.527,
+        400.476,
+        582.956,
+        938.217
+      ],
+      "chosen_detector_score": 0.903261,
+      "chosen_identity_similarity": 0.914023
+    },
+    {
+      "name": "feng_sheng_prime",
+      "role_id": "feng_sheng",
+      "sha256": "9123f7d8ff0a384fe03404d2e469db256739b932198ec67dab04ed1eded09777",
+      "detection_count": 2,
+      "chosen_bbox": [
+        344.052,
+        156.563,
+        425.056,
+        254.388
+      ],
+      "chosen_detector_score": 0.864938,
+      "chosen_identity_similarity": 0.920376
+    },
+    {
+      "name": "xu_shouhui_prime",
+      "role_id": "xu_shouhui",
+      "sha256": "2788336b2c560e1397fccf83ac8eb5af3c06940598f85ceca2e2fdf54d72db48",
+      "detection_count": 2,
+      "chosen_bbox": [
+        255.895,
+        128.217,
+        505.107,
+        434.603
+      ],
+      "chosen_detector_score": 0.895981,
+      "chosen_identity_similarity": 0.880617
+    },
+    {
+      "name": "chen_youliang_prime",
+      "role_id": "chen_youliang",
+      "sha256": "a3803906e4c7a4af6938c3639503696be88aa672828b10989505e7fa0e1743b2",
+      "detection_count": 1,
+      "chosen_bbox": [
+        296.017,
+        172.681,
+        419.277,
+        336.633
+      ],
+      "chosen_detector_score": 0.848303,
+      "chosen_identity_similarity": 0.768448
+    },
+    {
+      "name": "zhang_shicheng_prime",
+      "role_id": "zhang_shicheng",
+      "sha256": "e8169b188092c24402b19ce4c9b717a0bb1551d0e73f181752a0b3e8557c743e",
+      "detection_count": 2,
+      "chosen_bbox": [
+        226.531,
+        198.889,
+        432.683,
+        447.882
+      ],
+      "chosen_detector_score": 0.896248,
+      "chosen_identity_similarity": 0.923121
+    },
+    {
+      "name": "wang_baobao_prime",
+      "role_id": "wang_baobao",
+      "sha256": "8eef673642a8f985624cb8ac44d5bc0d8b6895a5dee97d5bf50732de4605b9a9",
+      "detection_count": 1,
+      "chosen_bbox": [
+        327.035,
+        197.7,
+        419.092,
+        318.805
+      ],
+      "chosen_detector_score": 0.883763,
+      "chosen_identity_similarity": 0.912694
+    },
+    {
+      "name": "zhang_dingbian_prime",
+      "role_id": "zhang_dingbian",
+      "sha256": "e3e4c4d2621e0614e930e1febdf6b125de5571b41bc6b50895b1459bca59b64d",
+      "detection_count": 1,
+      "chosen_bbox": [
+        264.475,
+        208.097,
+        433.923,
+        411.842
+      ],
+      "chosen_detector_score": 0.870069,
+      "chosen_identity_similarity": 0.953641
+    },
+    {
+      "name": "han_lin_er_prime",
+      "role_id": "han_lin_er",
+      "sha256": "22fb7f3444a12e46b7eac0a33e64d46b89c14ef737769ca307d65726ae76d8f9",
+      "detection_count": 1,
+      "chosen_bbox": [
+        262.599,
+        331.146,
+        422.347,
+        551.532
+      ],
+      "chosen_detector_score": 0.905758,
+      "chosen_identity_similarity": 0.937779
+    },
+    {
+      "name": "kang_maocai_prime",
+      "role_id": "kang_maocai",
+      "sha256": "62cc101602945c971c505d4ec22b68456f6e2cc09df61824f5d02b996c86ce1e",
+      "detection_count": 1,
+      "chosen_bbox": [
+        246.777,
+        221.652,
+        502.008,
+        552.335
+      ],
+      "chosen_detector_score": 0.907765,
+      "chosen_identity_similarity": 0.914375
+    },
+    {
+      "name": "yuan_shundi_prime",
+      "role_id": "yuan_shundi",
+      "sha256": "518d1fb4f9215353684bb72784fd7401439fd58120094fe689497d2aee8424c8",
+      "detection_count": 1,
+      "chosen_bbox": [
+        296.787,
+        296.336,
+        431.429,
+        464.487
+      ],
+      "chosen_detector_score": 0.896261,
+      "chosen_identity_similarity": 0.966545
+    },
+    {
+      "name": "zhu_yunwen_prime",
+      "role_id": "zhu_yunwen",
+      "sha256": "36f1b04946589db18d867d29275b4e59757b6a2caf935dd9e3704a1e29a292c0",
+      "detection_count": 1,
+      "chosen_bbox": [
+        270.251,
+        379.328,
+        466.413,
+        622.844
+      ],
+      "chosen_detector_score": 0.912325,
+      "chosen_identity_similarity": 0.851506
+    },
+    {
+      "name": "fang_xiaoru_prime",
+      "role_id": "fang_xiaoru",
+      "sha256": "0edb33060a36f025c4a011b15b4500dc2ce2b5c08c86ed4cebbc78d4c5aafcca",
+      "detection_count": 1,
+      "chosen_bbox": [
+        251.193,
+        285.967,
+        398.732,
+        468.515
+      ],
+      "chosen_detector_score": 0.881752,
+      "chosen_identity_similarity": 0.918092
+    },
+    {
+      "name": "huang_zicheng_prime",
+      "role_id": "huang_zicheng",
+      "sha256": "151ed3295acfcf132546f8178542b9eba98105a6d97a89555d8bc667f6e550d8",
+      "detection_count": 1,
+      "chosen_bbox": [
+        172.299,
+        325.545,
+        447.879,
+        677.464
+      ],
+      "chosen_detector_score": 0.918402,
+      "chosen_identity_similarity": 0.944658
+    },
+    {
+      "name": "qi_tai_prime",
+      "role_id": "qi_tai",
+      "sha256": "0ed365e394b7635d29c97d351ac7dcb4b3033f1be577c486f2e3c639ed329cce",
+      "detection_count": 1,
+      "chosen_bbox": [
+        268.799,
+        173.376,
+        457.903,
+        434.91
+      ],
+      "chosen_detector_score": 0.909107,
+      "chosen_identity_similarity": 0.905995
+    },
+    {
+      "name": "tie_xuan_prime",
+      "role_id": "tie_xuan",
+      "sha256": "25e7c8037d0ddce18658facab22667b8e076c61ee2250d95b9060c888118fed3",
+      "detection_count": 1,
+      "chosen_bbox": [
+        283.609,
+        143.574,
+        408.389,
+        296.035
+      ],
+      "chosen_detector_score": 0.894003,
+      "chosen_identity_similarity": 0.921205
+    },
+    {
+      "name": "sheng_yong_prime",
+      "role_id": "sheng_yong",
+      "sha256": "f55365fdb7992c9704fd0811c71835a4581be2bdda7bfe3f360cb402386470a4",
+      "detection_count": 1,
+      "chosen_bbox": [
+        180.526,
+        251.296,
+        571.269,
+        792.486
+      ],
+      "chosen_detector_score": 0.857086,
+      "chosen_identity_similarity": 0.861453
+    },
+    {
+      "name": "zhu_di_prince",
+      "role_id": "zhu_di",
+      "sha256": "1f016d6ad3a6bcf22c4360b315c1561910a4cb944480ffbfa8445d2a736d8855",
+      "detection_count": 1,
+      "chosen_bbox": [
+        230.224,
+        282.983,
+        465.258,
+        590.846
+      ],
+      "chosen_detector_score": 0.889522,
+      "chosen_identity_similarity": 0.796466
+    },
+    {
+      "name": "zhu_di_emperor",
+      "role_id": "zhu_di",
+      "sha256": "7cff3210f0bc4c7581c2e069f917e884c33b24308a9aa65b530874ad10341289",
+      "detection_count": 2,
+      "chosen_bbox": [
+        317.518,
+        159.389,
+        426.006,
+        316.38
+      ],
+      "chosen_detector_score": 0.785057,
+      "chosen_identity_similarity": 0.780235
+    },
+    {
+      "name": "zhu_di_elder",
+      "role_id": "zhu_di",
+      "sha256": "44d46baabed8e143cf8ecd8b3c6cd8f53bc313cd23ee5d8055d350bc086ae170",
+      "detection_count": 1,
+      "chosen_bbox": [
+        330.573,
+        228.339,
+        479.031,
+        407.632
+      ],
+      "chosen_detector_score": 0.895978,
+      "chosen_identity_similarity": 0.870226
+    },
+    {
+      "name": "zhu_gaochi_prime",
+      "role_id": "zhu_gaochi",
+      "sha256": "1a57688fb3765ab98f760bcae5029bc3f89649ac886b9e9093db575259b33cf0",
+      "detection_count": 1,
+      "chosen_bbox": [
+        238.792,
+        325.15,
+        428.367,
+        558.066
+      ],
+      "chosen_detector_score": 0.860622,
+      "chosen_identity_similarity": 0.87563
+    },
+    {
+      "name": "zhu_gaoxu_prince",
+      "role_id": "zhu_gaoxu",
+      "sha256": "24447d889469beb291edfd254d2481e5e45ece59b2d8d2b8c549955f49aa8845",
+      "detection_count": 1,
+      "chosen_bbox": [
+        243.76,
+        178.363,
+        416.273,
+        402.395
+      ],
+      "chosen_detector_score": 0.750157,
+      "chosen_identity_similarity": 0.782428
+    },
+    {
+      "name": "zhu_gaoxu_rebel",
+      "role_id": "zhu_gaoxu",
+      "sha256": "d4829d4c776ae77c0f9921526e952999e038fd33a7b2f4e5d57ab71a494c7f0d",
+      "detection_count": 1,
+      "chosen_bbox": [
+        272.767,
+        276.57,
+        441.016,
+        464.455
+      ],
+      "chosen_detector_score": 0.464365,
+      "chosen_identity_similarity": 0.915181
+    },
+    {
+      "name": "xie_jin_prime",
+      "role_id": "xie_jin",
+      "sha256": "805b37174dff57a2911ce21495fbd51b4ea9abf1abfb52bc5df1ff613328661f",
+      "detection_count": 1,
+      "chosen_bbox": [
+        191.653,
+        262.03,
+        495.689,
+        711.193
+      ],
+      "chosen_detector_score": 0.901451,
+      "chosen_identity_similarity": 0.910854
+    },
+    {
+      "name": "yao_guangxiao_prime",
+      "role_id": "yao_guangxiao",
+      "sha256": "922cd9c8c2d5441259b93610fd112251a0c72380a0491e290c86923b2ac2b9d4",
+      "detection_count": 1,
+      "chosen_bbox": [
+        311.502,
+        137.419,
+        417.743,
+        271.483
+      ],
+      "chosen_detector_score": 0.786454,
+      "chosen_identity_similarity": 0.615566
+    },
+    {
+      "name": "zhang_yu_prime",
+      "role_id": "zhang_yu",
+      "sha256": "3e78ad5a9ce0f1aacc51fa9507832a7e7a84dc2d15efdf70adeb7c7e9aef2720",
+      "detection_count": 1,
+      "chosen_bbox": [
+        274.512,
+        191.889,
+        509.852,
+        510.008
+      ],
+      "chosen_detector_score": 0.893811,
+      "chosen_identity_similarity": 0.923129
+    },
+    {
+      "name": "zhu_neng_prime",
+      "role_id": "zhu_neng",
+      "sha256": "8a2b86b29e998939a7bdf0988947b6115d5ad4d44acd5cc65109ab3d4805bbb9",
+      "detection_count": 1,
+      "chosen_bbox": [
+        340.241,
+        198.421,
+        423.809,
+        303.709
+      ],
+      "chosen_detector_score": 0.90481,
+      "chosen_identity_similarity": 0.975878
+    },
+    {
+      "name": "qiu_fu_prime",
+      "role_id": "qiu_fu",
+      "sha256": "42fb10879021eabfe4f3d9cbac8ab0ea5390abb6039fba89c28c0b7aef916d71",
+      "detection_count": 1,
+      "chosen_bbox": [
+        318.27,
+        200.746,
+        428.293,
+        336.626
+      ],
+      "chosen_detector_score": 0.913922,
+      "chosen_identity_similarity": 0.9159
+    },
+    {
+      "name": "ji_gang_prime",
+      "role_id": "ji_gang",
+      "sha256": "ad6ff17ba2c6cd7455e276275ab228d08fb7e4c611282cabc38a5d4f3e6ed03f",
+      "detection_count": 1,
+      "chosen_bbox": [
+        204.055,
+        362.151,
+        518.804,
+        786.22
+      ],
+      "chosen_detector_score": 0.907615,
+      "chosen_identity_similarity": 0.925294
+    },
+    {
+      "name": "zheng_he_prime",
+      "role_id": "zheng_he",
+      "sha256": "6b10e5d510c2dfde7c946e57d32274d3b003067b006d30413eebab9aedc68f03",
+      "detection_count": 1,
+      "chosen_bbox": [
+        253.47,
+        180.407,
+        437.995,
+        440.665
+      ],
+      "chosen_detector_score": 0.866068,
+      "chosen_identity_similarity": 0.964324
+    },
+    {
+      "name": "xia_yuanji_prime",
+      "role_id": "xia_yuanji",
+      "sha256": "a84cbd4a8cfeb60387acf02a27c4ce9c65b7d5e07e6881408a04546b19d33c9b",
+      "detection_count": 1,
+      "chosen_bbox": [
+        264.044,
+        162.14,
+        438.224,
+        400.332
+      ],
+      "chosen_detector_score": 0.891561,
+      "chosen_identity_similarity": 0.673677
+    },
+    {
+      "name": "chen_zuyi_prime",
+      "role_id": "chen_zuyi",
+      "sha256": "d923c9e144fd674859852034c7546cb818d084e7b1d1c863553f5935cf56ff3e",
+      "detection_count": 1,
+      "chosen_bbox": [
+        258.987,
+        365.286,
+        441.586,
+        570.185
+      ],
+      "chosen_detector_score": 0.868048,
+      "chosen_identity_similarity": 0.816933
+    },
+    {
+      "name": "zhu_zhanji_prince",
+      "role_id": "zhu_zhanji",
+      "sha256": "d63443f5477c60c735a2f8a615712c542b49bf3fa5da1e2e1f91bb4c6c5cd0d7",
+      "detection_count": 1,
+      "chosen_bbox": [
+        224.513,
+        322.84,
+        512.194,
+        699.004
+      ],
+      "chosen_detector_score": 0.899872,
+      "chosen_identity_similarity": 0.92451
+    },
+    {
+      "name": "zhu_zhanji_emperor",
+      "role_id": "zhu_zhanji",
+      "sha256": "02f8f110588055e72d33d81d68455558725f4a51e00076d7ac5f430eadfa2517",
+      "detection_count": 1,
+      "chosen_bbox": [
+        307.056,
+        251.293,
+        572.298,
+        598.486
+      ],
+      "chosen_detector_score": 0.911646,
+      "chosen_identity_similarity": 0.928591
+    },
+    {
+      "name": "yang_shiqi_prime",
+      "role_id": "yang_shiqi",
+      "sha256": "4dbef55e792f9265f82bf10e1334fce73e2ecc6873e081751abe04ebf0e83c52",
+      "detection_count": 1,
+      "chosen_bbox": [
+        203.283,
+        220.318,
+        569.073,
+        756.427
+      ],
+      "chosen_detector_score": 0.921513,
+      "chosen_identity_similarity": 0.952187
+    },
+    {
+      "name": "yang_rong_prime",
+      "role_id": "yang_rong",
+      "sha256": "cc0f4c9429147e009935fe071c5ecda39b7e38f8bb18c822d300745fd085b2e9",
+      "detection_count": 1,
+      "chosen_bbox": [
+        285.789,
+        128.899,
+        434.62,
+        327.806
+      ],
+      "chosen_detector_score": 0.878669,
+      "chosen_identity_similarity": 0.668954
+    },
+    {
+      "name": "yang_pu_prime",
+      "role_id": "yang_pu",
+      "sha256": "9aa548f5b4dd3f3124e9d3d27c5414c0486de7bea26d4f9a4b636593a9013b1b",
+      "detection_count": 1,
+      "chosen_bbox": [
+        231.665,
+        123.538,
+        488.394,
+        506.106
+      ],
+      "chosen_detector_score": 0.911198,
+      "chosen_identity_similarity": 0.927148
+    },
+    {
+      "name": "hu_guang_prime",
+      "role_id": "hu_guang",
+      "sha256": "c8a67f78a44e3265cfc8f15b3f64fc97db6d1a2e996f5d3eb050ad6f21423404",
+      "detection_count": 1,
+      "chosen_bbox": [
+        296.249,
+        330.51,
+        399.711,
+        465.808
+      ],
+      "chosen_detector_score": 0.867196,
+      "chosen_identity_similarity": 0.653269
+    },
+    {
+      "name": "li_jinglong_prime",
+      "role_id": "li_jinglong",
+      "sha256": "aefaef2a548919579a3e4104087a37c253b41b776de8acba7a12009f07355f20",
+      "detection_count": 1,
+      "chosen_bbox": [
+        230.547,
+        198.699,
+        371.77,
+        384.433
+      ],
+      "chosen_detector_score": 0.911709,
+      "chosen_identity_similarity": 0.930111
+    },
+    {
+      "name": "xu_huizu_prime",
+      "role_id": "xu_huizu",
+      "sha256": "5d220ae1e55cc1bad6af29e6d160a4bf38e282eee8bc32a0f00cbc10315b2dd5",
+      "detection_count": 1,
+      "chosen_bbox": [
+        302.035,
+        173.545,
+        425.804,
+        321.114
+      ],
+      "chosen_detector_score": 0.897027,
+      "chosen_identity_similarity": 0.870932
+    },
+    {
+      "name": "zhang_fu_prime",
+      "role_id": "zhang_fu",
+      "sha256": "fb7daa4f177d35fae84c81a04b1881e989110170728cd12a6e0850ada55ede9e",
+      "detection_count": 1,
+      "chosen_bbox": [
+        348.225,
+        210.779,
+        452.657,
+        340.086
+      ],
+      "chosen_detector_score": 0.8958,
+      "chosen_identity_similarity": 0.87312
+    },
+    {
+      "name": "sun_taihou_prime",
+      "role_id": "sun_taihou",
+      "sha256": "c7912f525b679d89c945e169d558d42bb2d834cce49c848076fb27c4ffee3bd3",
+      "detection_count": 1,
+      "chosen_bbox": [
+        312.237,
+        236.91,
+        406.667,
+        356.394
+      ],
+      "chosen_detector_score": 0.891658,
+      "chosen_identity_similarity": 0.526111
+    },
+    {
+      "name": "zhu_qizhen_young_emperor",
+      "role_id": "zhu_qizhen",
+      "sha256": "6a33406389bac4c4cdabd993fe639bee3e9d05f18a4b4d2694a04104de37a6f1",
+      "detection_count": 2,
+      "chosen_bbox": [
+        191.677,
+        328.283,
+        418.043,
+        657.183
+      ],
+      "chosen_detector_score": 0.888777,
+      "chosen_identity_similarity": 0.894528
+    },
+    {
+      "name": "zhu_qizhen_captive",
+      "role_id": "zhu_qizhen",
+      "sha256": "f050aefee1d9f65015665ec9001d8661c7e997ac34c39202c84aa4bbc193ac8d",
+      "detection_count": 1,
+      "chosen_bbox": [
+        313.494,
+        161.568,
+        421.738,
+        309.78
+      ],
+      "chosen_detector_score": 0.867524,
+      "chosen_identity_similarity": 0.882272
+    },
+    {
+      "name": "zhu_qizhen_restored",
+      "role_id": "zhu_qizhen",
+      "sha256": "996251554d401385970a32871b555f9b0920bd86ef019a9fe4811979ccbe41b3",
+      "detection_count": 1,
+      "chosen_bbox": [
+        333.544,
+        152.001,
+        448.181,
+        293.266
+      ],
+      "chosen_detector_score": 0.789187,
+      "chosen_identity_similarity": 0.75193
+    },
+    {
+      "name": "zhu_qiyu_regent",
+      "role_id": "zhu_qiyu",
+      "sha256": "f2380c39718d64cac1e1691702768fe8a9e558d7f028e1b147f29cc76edcdab6",
+      "detection_count": 1,
+      "chosen_bbox": [
+        312.85,
+        151.14,
+        414.138,
+        294.26
+      ],
+      "chosen_detector_score": 0.88907,
+      "chosen_identity_similarity": 0.791405
+    },
+    {
+      "name": "zhu_qiyu_emperor",
+      "role_id": "zhu_qiyu",
+      "sha256": "79f023eebedbcbb36d48d472eb75213f15e8975513d0437504a1e178bbc03585",
+      "detection_count": 1,
+      "chosen_bbox": [
+        272.786,
+        227.594,
+        437.708,
+        446.67
+      ],
+      "chosen_detector_score": 0.909392,
+      "chosen_identity_similarity": 0.883452
+    },
+    {
+      "name": "wang_zhen_prime",
+      "role_id": "wang_zhen",
+      "sha256": "f05c7f7195c37f0d8d164643f15e3161a79ef315d56fef9a9dd010a0e31a6c01",
+      "detection_count": 1,
+      "chosen_bbox": [
+        290.198,
+        213.717,
+        438.789,
+        408.341
+      ],
+      "chosen_detector_score": 0.907855,
+      "chosen_identity_similarity": 0.917294
+    },
+    {
+      "name": "yu_qian_prime",
+      "role_id": "yu_qian",
+      "sha256": "1890825bc5badf127e13daa65197ff5309b34b95657193d8fcae0390b4ff163e",
+      "detection_count": 1,
+      "chosen_bbox": [
+        253.822,
+        306.705,
+        462.354,
+        599.173
+      ],
+      "chosen_detector_score": 0.892267,
+      "chosen_identity_similarity": 0.870386
+    },
+    {
+      "name": "yang_hong_prime",
+      "role_id": "yang_hong",
+      "sha256": "f4ae87fb62c2123122e672cfc9db816b85185c40f72d8b741529fa141a28b1cd",
+      "detection_count": 1,
+      "chosen_bbox": [
+        263.871,
+        138.289,
+        447.187,
+        345.671
+      ],
+      "chosen_detector_score": 0.88092,
+      "chosen_identity_similarity": 0.942645
+    },
+    {
+      "name": "shi_heng_prime",
+      "role_id": "shi_heng",
+      "sha256": "a6b0fcb0d849e1a0cfdd58959d9b1be79167f9f162971259faf597d7a4c1be7f",
+      "detection_count": 1,
+      "chosen_bbox": [
+        298.014,
+        156.51,
+        447.496,
+        362.956
+      ],
+      "chosen_detector_score": 0.894212,
+      "chosen_identity_similarity": 0.900091
+    },
+    {
+      "name": "xu_youzhen_prime",
+      "role_id": "xu_youzhen",
+      "sha256": "075853ec91503ad03b3b8cf1a70273a85e37bfcdfeaeba4a09236542bd1f07a1",
+      "detection_count": 1,
+      "chosen_bbox": [
+        187.646,
+        314.219,
+        520.936,
+        764.884
+      ],
+      "chosen_detector_score": 0.917707,
+      "chosen_identity_similarity": 0.912438
+    },
+    {
+      "name": "cao_jixiang_prime",
+      "role_id": "cao_jixiang",
+      "sha256": "4976894d4c155c64508fa62b681f2c9d8f5cc031bf22f5d3a6e002d675c6f6aa",
+      "detection_count": 1,
+      "chosen_bbox": [
+        278.439,
+        185.814,
+        470.253,
+        427.834
+      ],
+      "chosen_detector_score": 0.873683,
+      "chosen_identity_similarity": 0.596098
+    },
+    {
+      "name": "wang_zhi_eunuch_prime",
+      "role_id": "wang_zhi_eunuch",
+      "sha256": "e437a00753049f33bccb17139f54d5d342b842c4bae0be3e708571004315539d",
+      "detection_count": 1,
+      "chosen_bbox": [
+        303.18,
+        223.982,
+        427.828,
+        389.374
+      ],
+      "chosen_detector_score": 0.911103,
+      "chosen_identity_similarity": 0.955932
+    },
+    {
+      "name": "shang_ming_prime",
+      "role_id": "shang_ming",
+      "sha256": "9f9b7503f6a52fbf4191b92c358be2909dbf9fa700e6cc46b951ccdb5bb91d22",
+      "detection_count": 1,
+      "chosen_bbox": [
+        230.656,
+        369.672,
+        609.277,
+        804.208
+      ],
+      "chosen_detector_score": 0.853541,
+      "chosen_identity_similarity": 0.636999
+    },
+    {
+      "name": "wan_guifei_prime",
+      "role_id": "wan_guifei",
+      "sha256": "6a00b69ebcf9fff51d090da0b8eb8975c7e14618b4f33a76eed55257a6ee01a5",
+      "detection_count": 1,
+      "chosen_bbox": [
+        322.431,
+        197.156,
+        406.966,
+        303.387
+      ],
+      "chosen_detector_score": 0.901878,
+      "chosen_identity_similarity": 0.894232
+    },
+    {
+      "name": "zhu_jianshen_emperor",
+      "role_id": "zhu_jianshen",
+      "sha256": "9825b92e48668b4630735a8e8975e45db46eea43705df4cf5374aa43eb045aac",
+      "detection_count": 1,
+      "chosen_bbox": [
+        302.837,
+        302.868,
+        433.607,
+        476.341
+      ],
+      "chosen_detector_score": 0.902587,
+      "chosen_identity_similarity": 0.84546
+    },
+    {
+      "name": "zhu_jianshen_elder",
+      "role_id": "zhu_jianshen",
+      "sha256": "51504018143bf1f30e610d22c06d7b8d131c41d599e8583e22aa484bc54ee8f4",
+      "detection_count": 1,
+      "chosen_bbox": [
+        246.334,
+        282.968,
+        549.214,
+        700.694
+      ],
+      "chosen_detector_score": 0.886043,
+      "chosen_identity_similarity": 0.768496
+    },
+    {
+      "name": "ji_fei_prime",
+      "role_id": "ji_fei",
+      "sha256": "d693ba19eb42a947bba49f88a5ba478f4fe770359fb71a4e304410e520fc15e6",
+      "detection_count": 1,
+      "chosen_bbox": [
+        277.744,
+        316.381,
+        433.028,
+        542.7
+      ],
+      "chosen_detector_score": 0.908077,
+      "chosen_identity_similarity": 0.957972
+    },
+    {
+      "name": "huai_en_prime",
+      "role_id": "huai_en",
+      "sha256": "11f62a37f4a2114d4eb5f002d41bce5983dbdf561c0ae06eb19046f7b7e8f9fb",
+      "detection_count": 1,
+      "chosen_bbox": [
+        252.235,
+        242.447,
+        382.342,
+        404.087
+      ],
+      "chosen_detector_score": 0.855873,
+      "chosen_identity_similarity": 0.723576
+    },
+    {
+      "name": "qian_huanghou_prime",
+      "role_id": "qian_huanghou",
+      "sha256": "bbd2910510ffff62413b9aa781407d1b3fc36cdb79877157bf03d271bc73debc",
+      "detection_count": 1,
+      "chosen_bbox": [
+        296.174,
+        299.506,
+        440.32,
+        490.405
+      ],
+      "chosen_detector_score": 0.918282,
+      "chosen_identity_similarity": 0.834485
+    },
+    {
+      "name": "yuan_bin_prime",
+      "role_id": "yuan_bin",
+      "sha256": "d468feeadfe61fce2167237497e7313b7336e947c6cddacb0d956edb91a4ddaf",
+      "detection_count": 1,
+      "chosen_bbox": [
+        256.263,
+        258.636,
+        464.19,
+        529.107
+      ],
+      "chosen_detector_score": 0.908998,
+      "chosen_identity_similarity": 0.916163
+    },
+    {
+      "name": "ye_xian_prime",
+      "role_id": "ye_xian",
+      "sha256": "2abb3bb2701b723c126cd01474ca3fbf8a6a26327ef0a1240d4046eb0628ff5a",
+      "detection_count": 1,
+      "chosen_bbox": [
+        299.031,
+        230.748,
+        442.381,
+        418.88
+      ],
+      "chosen_detector_score": 0.919724,
+      "chosen_identity_similarity": 0.935463
+    },
+    {
+      "name": "ma_shun_prime",
+      "role_id": "ma_shun",
+      "sha256": "18a960fe9ae5ab647368c5a57741c288b7caf56a81ebeaca86af404f32f1ee6a",
+      "detection_count": 1,
+      "chosen_bbox": [
+        207.561,
+        172.196,
+        501.052,
+        570.748
+      ],
+      "chosen_detector_score": 0.91048,
+      "chosen_identity_similarity": 0.936848
+    },
+    {
+      "name": "zhang_min_prime",
+      "role_id": "zhang_min",
+      "sha256": "cd4092bc33f2f5c78dbf26389650979325c0afce7c59c2f53700fc21c2569564",
+      "detection_count": 1,
+      "chosen_bbox": [
+        247.494,
+        269.172,
+        405.474,
+        493.346
+      ],
+      "chosen_detector_score": 0.807315,
+      "chosen_identity_similarity": 0.714044
+    },
+    {
+      "name": "li_xian_prime",
+      "role_id": "li_xian",
+      "sha256": "5f5fb275df677e42d567ba246116f6e55379a462e698003a348eeb8f8142f903",
+      "detection_count": 1,
+      "chosen_bbox": [
+        283.511,
+        268.358,
+        522.0,
+        567.649
+      ],
+      "chosen_detector_score": 0.910074,
+      "chosen_identity_similarity": 0.896274
+    },
+    {
+      "name": "shang_lu_prime",
+      "role_id": "shang_lu",
+      "sha256": "eb4c5e90279df5f08eecc8847fc96951756f3873477e63ee9e17ff19766a2a36",
+      "detection_count": 1,
+      "chosen_bbox": [
+        287.156,
+        340.896,
+        409.608,
+        513.337
+      ],
+      "chosen_detector_score": 0.840347,
+      "chosen_identity_similarity": 0.524217
+    },
+    {
+      "name": "han_yong_prime",
+      "role_id": "han_yong",
+      "sha256": "d51ab89fe7ca8faffb61e7713e9abd9eb539718633c7abc89c68ed4ad03ac015",
+      "detection_count": 1,
+      "chosen_bbox": [
+        305.496,
+        138.735,
+        412.33,
+        277.79
+      ],
+      "chosen_detector_score": 0.894837,
+      "chosen_identity_similarity": 0.898822
+    },
+    {
+      "name": "wang_yue_prime",
+      "role_id": "wang_yue",
+      "sha256": "f47b9aa7ddf4be683530cfe057fcc87425c55bf24a38807f915ffd1eb429ccc0",
+      "detection_count": 1,
+      "chosen_bbox": [
+        263.984,
+        235.267,
+        474.655,
+        513.401
+      ],
+      "chosen_detector_score": 0.904638,
+      "chosen_identity_similarity": 0.823384
+    },
+    {
+      "name": "liu_qiu_prime",
+      "role_id": "liu_qiu",
+      "sha256": "f876d5f808a9d23a7e6eb0a66946d8db0cc37a58bbb177c8f6f09e4edfb03da6",
+      "detection_count": 1,
+      "chosen_bbox": [
+        282.326,
+        200.964,
+        560.769,
+        536.797
+      ],
+      "chosen_detector_score": 0.860253,
+      "chosen_identity_similarity": 0.646711
+    },
+    {
+      "name": "liang_fang_prime",
+      "role_id": "liang_fang",
+      "sha256": "ad5d5c7471015c467214e6ba40d6f49e363702b17521b0cd15ff03d0c77ca2e2",
+      "detection_count": 1,
+      "chosen_bbox": [
+        184.954,
+        430.255,
+        564.436,
+        883.96
+      ],
+      "chosen_detector_score": 0.899649,
+      "chosen_identity_similarity": 0.951358
+    },
+    {
+      "name": "zhu_youtang_prime",
+      "role_id": "zhu_youtang",
+      "sha256": "24c09d8254ce272eb2e2d987ead6e5de01211a768db2c4cefb8a3263c504ac35",
+      "detection_count": 1,
+      "chosen_bbox": [
+        270.198,
+        226.989,
+        428.951,
+        422.938
+      ],
+      "chosen_detector_score": 0.923668,
+      "chosen_identity_similarity": 0.962213
+    },
+    {
+      "name": "zhang_huanghou_prime",
+      "role_id": "zhang_huanghou",
+      "sha256": "3aef1cf67a71e21174da7247cec2c36dfcec65040dbe3e35566387efcb20787c",
+      "detection_count": 1,
+      "chosen_bbox": [
+        299.057,
+        200.113,
+        408.694,
+        343.636
+      ],
+      "chosen_detector_score": 0.913177,
+      "chosen_identity_similarity": 0.924174
+    },
+    {
+      "name": "liu_jin_prime",
+      "role_id": "liu_jin",
+      "sha256": "7dfae6af7c22258900a24999e50a943a4e915daadab57d373963f54b8a3c8d4d",
+      "detection_count": 1,
+      "chosen_bbox": [
+        268.549,
+        264.884,
+        399.231,
+        433.358
+      ],
+      "chosen_detector_score": 0.892906,
+      "chosen_identity_similarity": 0.933717
+    },
+    {
+      "name": "liu_jian_minister_prime",
+      "role_id": "liu_jian_minister",
+      "sha256": "793c4b3d8eaa1bf866cf721c4c8581f18c3ec1c7864c87dad99bbe51ecad5c70",
+      "detection_count": 1,
+      "chosen_bbox": [
+        310.953,
+        206.758,
+        473.504,
+        406.737
+      ],
+      "chosen_detector_score": 0.384327,
+      "chosen_identity_similarity": 0.722508
+    },
+    {
+      "name": "zhang_yong_prime",
+      "role_id": "zhang_yong",
+      "sha256": "7ad3388b6f06ebf20f50feecbb4591a7156d22c4352fad62eb1ad1246bcecb58",
+      "detection_count": 1,
+      "chosen_bbox": [
+        214.476,
+        290.993,
+        484.626,
+        643.84
+      ],
+      "chosen_detector_score": 0.911794,
+      "chosen_identity_similarity": 0.873821
+    },
+    {
+      "name": "yang_tinghe_prime",
+      "role_id": "yang_tinghe",
+      "sha256": "78fe469f8689bd1989f36351c8bb5c47207ba5679c7f5a0fdf4e1d1be4718718",
+      "detection_count": 1,
+      "chosen_bbox": [
+        221.123,
+        259.766,
+        477.227,
+        563.727
+      ],
+      "chosen_detector_score": 0.908693,
+      "chosen_identity_similarity": 0.880756
+    },
+    {
+      "name": "li_dongyang_prime",
+      "role_id": "li_dongyang",
+      "sha256": "a9038ee85307966e13efcb86da468004d3cc8772bade54ebf7b74ef4614a7675",
+      "detection_count": 1,
+      "chosen_bbox": [
+        255.711,
+        253.242,
+        487.38,
+        576.104
+      ],
+      "chosen_detector_score": 0.931447,
+      "chosen_identity_similarity": 0.934207
+    },
+    {
+      "name": "jiao_fang_prime",
+      "role_id": "jiao_fang",
+      "sha256": "7d6cad6c08325655856208c57b3a5e0ab5df6a2674cdaaab7d550a8cae75edb1",
+      "detection_count": 1,
+      "chosen_bbox": [
+        204.818,
+        397.804,
+        447.658,
+        713.64
+      ],
+      "chosen_detector_score": 0.389965,
+      "chosen_identity_similarity": 0.765288
+    },
+    {
+      "name": "zhang_cai_prime",
+      "role_id": "zhang_cai",
+      "sha256": "62f1b501a2b9278ad567f36b0f822c555dbec71c6483a1cd68af3be052116ffa",
+      "detection_count": 2,
+      "chosen_bbox": [
+        302.356,
+        315.533,
+        577.267,
+        702.87
+      ],
+      "chosen_detector_score": 0.892287,
+      "chosen_identity_similarity": 0.88844
+    },
+    {
+      "name": "zhu_houzhao_emperor",
+      "role_id": "zhu_houzhao",
+      "sha256": "aee1bf6591e45cce51d818c17bdcdfa5ea1fdcff51c4b43ddc5a696e669e1dfa",
+      "detection_count": 1,
+      "chosen_bbox": [
+        192.809,
+        389.573,
+        539.988,
+        870.123
+      ],
+      "chosen_detector_score": 0.927497,
+      "chosen_identity_similarity": 0.91578
+    },
+    {
+      "name": "zhu_houzhao_general",
+      "role_id": "zhu_houzhao",
+      "sha256": "c74f92b4e38cefa6f8592f856dd5d7bfa2f61677040d708493ac7072a2aafab9",
+      "detection_count": 1,
+      "chosen_bbox": [
+        209.529,
+        281.35,
+        491.173,
+        645.656
+      ],
+      "chosen_detector_score": 0.907053,
+      "chosen_identity_similarity": 0.79142
+    },
+    {
+      "name": "jiang_bin_prime",
+      "role_id": "jiang_bin",
+      "sha256": "025589f151fd094ee0f3896584d13f84011ee461ce5285782db11ef65af4d15a",
+      "detection_count": 1,
+      "chosen_bbox": [
+        230.235,
+        276.497,
+        437.754,
+        562.375
+      ],
+      "chosen_detector_score": 0.871543,
+      "chosen_identity_similarity": 0.733867
+    },
+    {
+      "name": "qian_ning_prime",
+      "role_id": "qian_ning",
+      "sha256": "62ab227c61cbd339f746c5570f704f5cd399dda1c079afd508de6d24537ca3c0",
+      "detection_count": 1,
+      "chosen_bbox": [
+        299.558,
+        221.271,
+        439.954,
+        406.568
+      ],
+      "chosen_detector_score": 0.914598,
+      "chosen_identity_similarity": 0.783659
+    },
+    {
+      "name": "zhang_zhong_prime",
+      "role_id": "zhang_zhong",
+      "sha256": "917bf8aab3522ae94ce1240a8a41212f334ed7b39b283f91bc83009747566ac6",
+      "detection_count": 1,
+      "chosen_bbox": [
+        261.703,
+        302.128,
+        469.818,
+        558.712
+      ],
+      "chosen_detector_score": 0.902488,
+      "chosen_identity_similarity": 0.935361
+    },
+    {
+      "name": "gu_dayong_prime",
+      "role_id": "gu_dayong",
+      "sha256": "753ca0a7cbba8176eb4d5f3e031fe1718033ebfa07bf727bf7231bccec111b1a",
+      "detection_count": 1,
+      "chosen_bbox": [
+        275.186,
+        146.349,
+        478.615,
+        419.501
+      ],
+      "chosen_detector_score": 0.909718,
+      "chosen_identity_similarity": 0.936395
+    },
+    {
+      "name": "wang_qiong_prime",
+      "role_id": "wang_qiong",
+      "sha256": "536332f3c89df42ba4027686f8eb1c5ca1ecf6ce6013de180ddda2467aaeb029",
+      "detection_count": 1,
+      "chosen_bbox": [
+        228.688,
+        238.247,
+        482.133,
+        547.815
+      ],
+      "chosen_detector_score": 0.886858,
+      "chosen_identity_similarity": 0.813367
+    },
+    {
+      "name": "yang_yiqing_prime",
+      "role_id": "yang_yiqing",
+      "sha256": "1ee802d3f8c1b50877e085ea4bb051f3b389f152ee86647820fcf6bac77f0264",
+      "detection_count": 1,
+      "chosen_bbox": [
+        277.282,
+        204.349,
+        463.302,
+        443.821
+      ],
+      "chosen_detector_score": 0.905443,
+      "chosen_identity_similarity": 0.858068
+    },
+    {
+      "name": "wang_shouren_philosopher",
+      "role_id": "wang_shouren",
+      "sha256": "8ebe65b3bcd1a99f6e648de776f9ef5d1f41e329e5443c29f5197edee2f89452",
+      "detection_count": 1,
+      "chosen_bbox": [
+        201.522,
+        163.991,
+        545.396,
+        636.063
+      ],
+      "chosen_detector_score": 0.929372,
+      "chosen_identity_similarity": 0.929778
+    },
+    {
+      "name": "wang_shouren_general",
+      "role_id": "wang_shouren",
+      "sha256": "2f66e22dd1031f9d9f91378d0046f8c772cf35da315f9925991ea871b94e3d98",
+      "detection_count": 1,
+      "chosen_bbox": [
+        321.829,
+        179.399,
+        454.556,
+        358.917
+      ],
+      "chosen_detector_score": 0.902889,
+      "chosen_identity_similarity": 0.924568
+    },
+    {
+      "name": "tang_yin_prime",
+      "role_id": "tang_yin",
+      "sha256": "3e79b1307643c1713766a6eb2c1388d02dd04bfb6363881b5d1fc03942768cc7",
+      "detection_count": 1,
+      "chosen_bbox": [
+        300.468,
+        162.245,
+        408.558,
+        306.274
+      ],
+      "chosen_detector_score": 0.901165,
+      "chosen_identity_similarity": 0.896483
+    },
+    {
+      "name": "zhu_chenhao_prime",
+      "role_id": "zhu_chenhao",
+      "sha256": "88215b48d1d92c3b5fdb0eb53094d8c10eac9543eecb37f1ff33e19d1eb7414a",
+      "detection_count": 1,
+      "chosen_bbox": [
+        281.633,
+        220.646,
+        437.33,
+        417.902
+      ],
+      "chosen_detector_score": 0.909102,
+      "chosen_identity_similarity": 0.940188
+    },
+    {
+      "name": "li_shishi_prime",
+      "role_id": "li_shishi",
+      "sha256": "6d4da2a71e2b93e8ba0847be4b7a4736454d33e414d335aae646a994d77316e4",
+      "detection_count": 1,
+      "chosen_bbox": [
+        282.225,
+        293.856,
+        471.074,
+        538.088
+      ],
+      "chosen_detector_score": 0.893103,
+      "chosen_identity_similarity": 0.699377
+    },
+    {
+      "name": "liu_yangzheng_prime",
+      "role_id": "liu_yangzheng",
+      "sha256": "a9ea2c22df1aeffa500444330ef36862d6d3b26ebb5bfb857309b2a072c64b37",
+      "detection_count": 1,
+      "chosen_bbox": [
+        225.07,
+        318.443,
+        501.521,
+        711.759
+      ],
+      "chosen_detector_score": 0.857193,
+      "chosen_identity_similarity": 0.861768
+    },
+    {
+      "name": "sun_sui_prime",
+      "role_id": "sun_sui",
+      "sha256": "c58cce42174059245043742633911cc4cd3d9c16105d90cb20c3f6bc8b98f984",
+      "detection_count": 1,
+      "chosen_bbox": [
+        269.414,
+        197.859,
+        421.038,
+        384.736
+      ],
+      "chosen_detector_score": 0.857889,
+      "chosen_identity_similarity": 0.911091
+    },
+    {
+      "name": "xu_tai_prime",
+      "role_id": "xu_tai",
+      "sha256": "49163d798e6de88555482064eacb62521d1705ee0acf2794219c54039aec5eda",
+      "detection_count": 1,
+      "chosen_bbox": [
+        320.262,
+        221.663,
+        477.691,
+        415.571
+      ],
+      "chosen_detector_score": 0.856566,
+      "chosen_identity_similarity": 0.916919
+    },
+    {
+      "name": "liu_daxia_prime",
+      "role_id": "liu_daxia",
+      "sha256": "9c1c4649ae45d8d0a67ccf0d5b3d6a4cf82f9dd72ac277a88146eb8ab5caa828",
+      "detection_count": 1,
+      "chosen_bbox": [
+        292.191,
+        215.59,
+        436.61,
+        392.442
+      ],
+      "chosen_detector_score": 0.888425,
+      "chosen_identity_similarity": 0.862294
+    },
+    {
+      "name": "xie_qian_prime",
+      "role_id": "xie_qian",
+      "sha256": "551ea962ad6ac232385207239b6b74803ba67f614338019d4ce2e1500680e873",
+      "detection_count": 1,
+      "chosen_bbox": [
+        207.398,
+        274.269,
+        564.011,
+        704.373
+      ],
+      "chosen_detector_score": 0.9185,
+      "chosen_identity_similarity": 0.900267
+    },
+    {
+      "name": "li_menyang_prime",
+      "role_id": "li_menyang",
+      "sha256": "bd76069a506b6d5f4d1164645ed32063209cf7fed2b04846ff191fbcb6bf709e",
+      "detection_count": 1,
+      "chosen_bbox": [
+        230.847,
+        321.551,
+        445.095,
+        595.876
+      ],
+      "chosen_detector_score": 0.880073,
+      "chosen_identity_similarity": 0.941217
+    },
+    {
+      "name": "wang_hua_prime",
+      "role_id": "wang_hua",
+      "sha256": "fcba80af293311e59b6dd6ee5a8165c0ef83a7ad66dd7699f6cc0dee01713ecb",
+      "detection_count": 1,
+      "chosen_bbox": [
+        238.354,
+        208.19,
+        452.349,
+        527.894
+      ],
+      "chosen_detector_score": 0.887736,
+      "chosen_identity_similarity": 0.900698
+    },
+    {
+      "name": "wang_ao_prime",
+      "role_id": "wang_ao",
+      "sha256": "a424c0fef420cdb9d4740f9699009a92aed4c057b057b0165cac3a88560846aa",
+      "detection_count": 1,
+      "chosen_bbox": [
+        288.156,
+        201.358,
+        472.545,
+        429.105
+      ],
+      "chosen_detector_score": 0.881965,
+      "chosen_identity_similarity": 0.8941
+    },
+    {
+      "name": "xingxian_wang_prime",
+      "role_id": "xingxian_wang",
+      "sha256": "21849381c72189a9f888160e23a44034d0ea14abd9ddbb8552029d59bd68643d",
+      "detection_count": 1,
+      "chosen_bbox": [
+        225.098,
+        378.875,
+        611.79,
+        861.923
+      ],
+      "chosen_detector_score": 0.869825,
+      "chosen_identity_similarity": 0.833393
+    },
+    {
+      "name": "jiang_taihou_prime",
+      "role_id": "jiang_taihou",
+      "sha256": "e1b5506decec973b2fa6447a7e232d794fd9f01c0ab5f02fff22f66113344bb0",
+      "detection_count": 1,
+      "chosen_bbox": [
+        202.698,
+        253.423,
+        543.052,
+        626.644
+      ],
+      "chosen_detector_score": 0.882341,
+      "chosen_identity_similarity": 0.921742
+    },
+    {
+      "name": "zhu_houcong_young",
+      "role_id": "zhu_houcong",
+      "sha256": "0ded6893183b54c4ad9240a181b7dcb5a99993b9cc03b346a993eb36bc992dc6",
+      "detection_count": 1,
+      "chosen_bbox": [
+        242.885,
+        321.473,
+        456.735,
+        604.311
+      ],
+      "chosen_detector_score": 0.920792,
+      "chosen_identity_similarity": 0.897571
+    },
+    {
+      "name": "zhu_houcong_emperor",
+      "role_id": "zhu_houcong",
+      "sha256": "b58af65fe9130c4750ee7c0233f9cf3bce920d38f8e2a07f4307c3073d7f83bc",
+      "detection_count": 1,
+      "chosen_bbox": [
+        266.657,
+        137.209,
+        430.746,
+        350.76
+      ],
+      "chosen_detector_score": 0.89783,
+      "chosen_identity_similarity": 0.951075
+    },
+    {
+      "name": "zhang_cong_prime",
+      "role_id": "zhang_cong",
+      "sha256": "a71f47c331f065332a084b5f8a159cbb9830eef5c0f70e4d232977041daa0076",
+      "detection_count": 1,
+      "chosen_bbox": [
+        293.476,
+        303.411,
+        456.109,
+        533.294
+      ],
+      "chosen_detector_score": 0.903406,
+      "chosen_identity_similarity": 0.756671
+    },
+    {
+      "name": "gui_e_prime",
+      "role_id": "gui_e",
+      "sha256": "49216eb6ff5a48a4dc2dc82289d4c3d71d2f5bcd6f26d83d08dcc9b152e0f470",
+      "detection_count": 1,
+      "chosen_bbox": [
+        236.684,
+        158.385,
+        427.272,
+        423.872
+      ],
+      "chosen_detector_score": 0.905479,
+      "chosen_identity_similarity": 0.924083
+    },
+    {
+      "name": "xia_yan_prime",
+      "role_id": "xia_yan",
+      "sha256": "6a7178e06d06de5ad4653ce5ac4421c1c58f2f96de506ad0387c38db0e9af325",
+      "detection_count": 1,
+      "chosen_bbox": [
+        221.866,
+        293.359,
+        515.448,
+        676.463
+      ],
+      "chosen_detector_score": 0.908015,
+      "chosen_identity_similarity": 0.899777
+    },
+    {
+      "name": "yan_song_minister",
+      "role_id": "yan_song",
+      "sha256": "9b480c7a156def37e1a45a371c2dd24833376a5439d5f2c52c1170438c98c6ad",
+      "detection_count": 1,
+      "chosen_bbox": [
+        234.876,
+        287.917,
+        469.093,
+        599.639
+      ],
+      "chosen_detector_score": 0.892024,
+      "chosen_identity_similarity": 0.82471
+    },
+    {
+      "name": "yan_song_elder",
+      "role_id": "yan_song",
+      "sha256": "eb254f727af371b580dadd7e383e1ce29e6e5a925ad092619c7f212e84e43f8f",
+      "detection_count": 1,
+      "chosen_bbox": [
+        273.724,
+        109.163,
+        406.258,
+        292.641
+      ],
+      "chosen_detector_score": 0.778152,
+      "chosen_identity_similarity": 0.829543
+    },
+    {
+      "name": "yan_shifan_prime",
+      "role_id": "yan_shifan",
+      "sha256": "85f2dae550656396231ccc7e0fb875f11ff442aafb2e424cb8d83f286d36f84e",
+      "detection_count": 1,
+      "chosen_bbox": [
+        259.9,
+        119.869,
+        400.806,
+        312.106
+      ],
+      "chosen_detector_score": 0.870809,
+      "chosen_identity_similarity": 0.797193
+    },
+    {
+      "name": "lu_bing_prime",
+      "role_id": "lu_bing",
+      "sha256": "da2520ed03cf9fa22b922ec38ea24bc038384a6c8169dd2bfd7a9d2ad8831472",
+      "detection_count": 1,
+      "chosen_bbox": [
+        345.294,
+        76.96,
+        466.179,
+        241.681
+      ],
+      "chosen_detector_score": 0.883337,
+      "chosen_identity_similarity": 0.75862
+    },
+    {
+      "name": "guo_xun_prime",
+      "role_id": "guo_xun",
+      "sha256": "7823349df046b86da9350c92559b2a9b6b72944500cbfff58aae44b2d77400d5",
+      "detection_count": 1,
+      "chosen_bbox": [
+        196.723,
+        122.317,
+        538.058,
+        534.5
+      ],
+      "chosen_detector_score": 0.894597,
+      "chosen_identity_similarity": 0.71318
+    },
+    {
+      "name": "yang_shen_prime",
+      "role_id": "yang_shen",
+      "sha256": "9a9fcd604d2bba1686de6344d742473b86970d3cb40193764db7d03d81bef62a",
+      "detection_count": 1,
+      "chosen_bbox": [
+        251.103,
+        227.865,
+        539.428,
+        612.019
+      ],
+      "chosen_detector_score": 0.9218,
+      "chosen_identity_similarity": 0.89333
+    },
+    {
+      "name": "xu_jie_prime",
+      "role_id": "xu_jie",
+      "sha256": "533abdb2674f035ca2a6ce2920c2f9fc0af5dde7e9212e2411ffc67108a826d6",
+      "detection_count": 1,
+      "chosen_bbox": [
+        245.698,
+        117.919,
+        370.397,
+        286.44
+      ],
+      "chosen_detector_score": 0.898319,
+      "chosen_identity_similarity": 0.89639
+    },
+    {
+      "name": "xu_jie_elder",
+      "role_id": "xu_jie",
+      "sha256": "abb4abac5ddb18e8137900226238aeb6809184a8b37d2de0841d66ce9370104f",
+      "detection_count": 1,
+      "chosen_bbox": [
+        363.603,
+        117.272,
+        478.796,
+        275.113
+      ],
+      "chosen_detector_score": 0.864256,
+      "chosen_identity_similarity": 0.879362
+    },
+    {
+      "name": "huo_tao_prime",
+      "role_id": "huo_tao",
+      "sha256": "fa28d15fdfc03adcf4878120c2d4350a3b6cf99be0a41fc19eb9c370fca5e1bd",
+      "detection_count": 1,
+      "chosen_bbox": [
+        266.752,
+        341.997,
+        466.443,
+        593.524
+      ],
+      "chosen_detector_score": 0.87885,
+      "chosen_identity_similarity": 0.87173
+    },
+    {
+      "name": "xi_shu_prime",
+      "role_id": "xi_shu",
+      "sha256": "b20f17894dd135b8c2bfea69c81a611007368b4c026d00a29d59192200eeea17",
+      "detection_count": 1,
+      "chosen_bbox": [
+        294.526,
+        276.219,
+        513.978,
+        546.491
+      ],
+      "chosen_detector_score": 0.884704,
+      "chosen_identity_similarity": 0.744646
+    },
+    {
+      "name": "zhang_jing_prime",
+      "role_id": "zhang_jing",
+      "sha256": "3a023c659f6a83e401e82862459819d5926073db9b361385ca7658c81c239a20",
+      "detection_count": 1,
+      "chosen_bbox": [
+        345.748,
+        131.078,
+        462.941,
+        277.238
+      ],
+      "chosen_detector_score": 0.891281,
+      "chosen_identity_similarity": 0.92613
+    },
+    {
+      "name": "li_tianchong_prime",
+      "role_id": "li_tianchong",
+      "sha256": "ce0486a654906c2a61c6c159a79807ddf003ba49599df7e27e6c637032e1d308",
+      "detection_count": 1,
+      "chosen_bbox": [
+        329.32,
+        130.624,
+        456.795,
+        292.909
+      ],
+      "chosen_detector_score": 0.873291,
+      "chosen_identity_similarity": 0.793284
+    },
+    {
+      "name": "zhao_wenhua_prime",
+      "role_id": "zhao_wenhua",
+      "sha256": "e123c1f8dc49f9f3130d6c220743f73240748ed732081155acebe3b3594a181a",
+      "detection_count": 1,
+      "chosen_bbox": [
+        291.914,
+        150.059,
+        419.519,
+        331.91
+      ],
+      "chosen_detector_score": 0.869667,
+      "chosen_identity_similarity": 0.823489
+    },
+    {
+      "name": "hu_zongxian_prime",
+      "role_id": "hu_zongxian",
+      "sha256": "e541a1283eb58b85f54c23269ba569dfb6e45846b830746c730fa6206da12dc0",
+      "detection_count": 1,
+      "chosen_bbox": [
+        343.629,
+        151.077,
+        482.288,
+        332.926
+      ],
+      "chosen_detector_score": 0.921849,
+      "chosen_identity_similarity": 0.965426
+    },
+    {
+      "name": "yang_jisheng_prime",
+      "role_id": "yang_jisheng",
+      "sha256": "5789b34dd62ab985e6fbe955750732ae93c18082df1eae2c77e056be05808537",
+      "detection_count": 1,
+      "chosen_bbox": [
+        303.273,
+        134.484,
+        463.679,
+        339.46
+      ],
+      "chosen_detector_score": 0.911941,
+      "chosen_identity_similarity": 0.703415
+    },
+    {
+      "name": "shen_lian_prime",
+      "role_id": "shen_lian",
+      "sha256": "de5ffc0559d6a287ecf789559d7ebd9ca021df38b12f160c82cbedd657d125bc",
+      "detection_count": 1,
+      "chosen_bbox": [
+        298.43,
+        121.554,
+        423.435,
+        296.525
+      ],
+      "chosen_detector_score": 0.91736,
+      "chosen_identity_similarity": 0.947021
+    },
+    {
+      "name": "chou_luan_prime",
+      "role_id": "chou_luan",
+      "sha256": "7afea2d20d22aa5df83a01270668f996172b6b3c5e66bee076aaf1426c6f853a",
+      "detection_count": 1,
+      "chosen_bbox": [
+        295.186,
+        126.336,
+        463.427,
+        355.25
+      ],
+      "chosen_detector_score": 0.65889,
+      "chosen_identity_similarity": 0.616283
+    },
+    {
+      "name": "zeng_xian_prime",
+      "role_id": "zeng_xian",
+      "sha256": "f5b1b64c63eaffc6910e9ba0fa5de61a90cbfa426781f0c83cf546ba2a2e06b8",
+      "detection_count": 1,
+      "chosen_bbox": [
+        324.208,
+        108.58,
+        449.974,
+        284.032
+      ],
+      "chosen_detector_score": 0.895014,
+      "chosen_identity_similarity": 0.806767
+    },
+    {
+      "name": "yang_bo_prime",
+      "role_id": "yang_bo",
+      "sha256": "952e7b8c7526db35cf6243221cddcac6773a1a6f02dc366bd81ccc4e77bb76da",
+      "detection_count": 1,
+      "chosen_bbox": [
+        272.152,
+        137.831,
+        425.675,
+        343.441
+      ],
+      "chosen_detector_score": 0.688417,
+      "chosen_identity_similarity": 0.79436
+    },
+    {
+      "name": "li_shizhen_prime",
+      "role_id": "li_shizhen",
+      "sha256": "864d02060bc57a5953cad502fa7ce669867ae1b79872d34b374b66a5670fcf5f",
+      "detection_count": 1,
+      "chosen_bbox": [
+        314.253,
+        229.249,
+        419.598,
+        368.411
+      ],
+      "chosen_detector_score": 0.832021,
+      "chosen_identity_similarity": 0.848935
+    }
+  ]
+}

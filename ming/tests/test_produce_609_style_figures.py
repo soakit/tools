@@ -326,6 +326,26 @@ class FaceLockTests(unittest.TestCase):
             target.close()
             source.close()
 
+    def test_face_lock_requires_strict_identity_and_structure_recheck(self) -> None:
+        self.assertTrue(
+            module.face_lock_is_safe(
+                strict_identity={"accepted": True},
+                metrics={"accepted": True},
+            )
+        )
+        self.assertFalse(
+            module.face_lock_is_safe(
+                strict_identity={"accepted": False},
+                metrics={"accepted": True},
+            )
+        )
+        self.assertFalse(
+            module.face_lock_is_safe(
+                strict_identity={"accepted": True},
+                metrics={"accepted": False},
+            )
+        )
+
 
 class CandidateSelectionTests(unittest.TestCase):
     def test_selection_uses_identity_then_quality_and_rejects_below_floor(self) -> None:

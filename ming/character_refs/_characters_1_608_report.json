@@ -24,7 +24,9 @@
     "round4_pair_replacements": 2,
     "style_contract_rebuild_rounds": 3,
     "style_contract_candidates_generated": 168,
-    "final_face_relocks": 15
+    "final_face_relocks": 15,
+    "high_risk_face_repairs": 7,
+    "high_risk_face_candidates": 21
   },
   "heads": {
     "expected": 143,
@@ -54,15 +56,22 @@
     "heads_detected": 143,
     "figures_detected": 143,
     "pairs": 143,
-    "similarity_min": 0.4617,
+    "similarity_min": 0.5242,
     "p10": 0.7054,
     "median": 0.8933,
-    "p90": 0.9446,
+    "p90": 0.9424,
     "max": 0.9771,
     "below_sface_threshold": 0,
     "face_review_count": 0,
     "composition_review_count": 0,
     "image_qa_problems": 0
+  },
+  "face_duplicate_audit": {
+    "method": "SFace cosine across distinct roles",
+    "cross_role_similarity_max": 0.65234,
+    "cross_role_pairs_ge_070": 0,
+    "multiple_detection_images": 10,
+    "nested_or_low_identity_false_positives": 10
   },
   "figure_contract": {
     "width": 736,
