@@ -21,8 +21,10 @@ try:
     from scripts import build_609_quality_v2 as v2
     from scripts.build_609_quality import (
         PRIORITY_C,
+        PROMPT_TAIL,
         SCENES,
         STYLE_NEGATIVE,
+        STYLE_POSITIVE,
         build_shot_plan,
         requested_api_duration,
     )
@@ -30,8 +32,10 @@ except ImportError:  # Direct CLI execution.
     import build_609_quality_v2 as v2  # type: ignore[no-redef]
     from build_609_quality import (  # type: ignore[no-redef]
         PRIORITY_C,
+        PROMPT_TAIL,
         SCENES,
         STYLE_NEGATIVE,
+        STYLE_POSITIVE,
         build_shot_plan,
         requested_api_duration,
     )
@@ -91,6 +95,28 @@ IDENTITY_BINDING = (
     "必须将其自然重绘进当前场景；不复制参考板布局，"
     "禁止复制参考图背景、分栏、排列和边框。"
 )
+PILOT_PROMPT_OVERRIDES = {
+    "18": (
+        "画面只有曾铣一人，明代边关统帅正面胸像，"
+        "脸占画面高度约35%，双眼、鼻子和嘴完整可见，"
+        "背后冬日鸟群与雪原，不得是纯风景、侧脸或空镜。"
+    ),
+    "45": (
+        "严世蕃与陆炳两名成年明代官员并肩半身构图，"
+        "两人都面向镜头，双眼和完整五官清楚，脸各占画面高度约20%，"
+        "夜色锦衣卫值房门前，黑色官帽和圆领官袍，不要侧脸或远景。"
+    ),
+    "58": (
+        "严嵩、严世蕃、陆炳和仇鸾围同一张案桌的半身群像，"
+        "四人都面向镜头，脸和双眼清楚，暗室与朱砂线构图，"
+        "不得横向排成一排、分栏、拼图或人物设定图。"
+    ),
+}
+PILOT_NEGATIVE_APPENDIX = {
+    "18": "纯风景,空镜,无人,海面,海岸,现代船只,side profile,profile,back view,landscape only",
+    "45": "侧脸剪影,低头,远景,full body,side profile,profile,back view,头盔,重甲,奇幻战士",
+    "58": "横向排成一排,人物队列,远景,full body,side profile,profile,分栏,拼图,人物设定图,角色卡,漫画分格",
+}
 
 
 class ProductionV3Error(RuntimeError):
@@ -184,13 +210,33 @@ def _identity_binding(role_ids: Sequence[str]) -> str:
 
 
 def _keyframe_prompt(scene: Any, role_ids: Sequence[str]) -> str:
-    prompt = scene.image_prompt.rstrip("。") + _identity_binding(role_ids) + "。"
+    override = PILOT_PROMPT_OVERRIDES.get(scene.scene_id)
+    if override:
+        prompt = (
+            "硬约束："
+            + override
+            + "front-facing or three-quarter toward camera, both eyes visible, "
+            + "no side profile, no character lineup. "
+            + STYLE_POSITIVE
+            + PROMPT_TAIL
+            + _identity_binding(role_ids)
+            + "。"
+        )
+    else:
+        prompt = scene.image_prompt.rstrip("。") + _identity_binding(role_ids) + "。"
     if len(prompt) > 500:
         raise ValueError(
             f"v3 keyframe prompt for scene {scene.scene_id} exceeds 500 characters: "
             f"{len(prompt)}"
         )
     return prompt
+
+
+def _negative_prompt(scene_id: str) -> str:
+    appendix = PILOT_NEGATIVE_APPENDIX.get(scene_id, "")
+    if not appendix:
+        return STYLE_NEGATIVE
+    return STYLE_NEGATIVE + "," + appendix
 
 
 def _scene_requirement(scene: Any) -> dict[str, Any]:
@@ -234,7 +280,7 @@ def write_production(
             "scene_id": scene.scene_id,
             "prompt": prompt,
             "size": "1920*1080",
-            "negative_prompt": STYLE_NEGATIVE,
+            "negative_prompt": _negative_prompt(scene.scene_id),
             "ref_image": _reference_image(role_ids),
             "ref_sha256": "",
             "ref_roles_json": json.dumps(role_ids, ensure_ascii=False),
@@ -248,7 +294,7 @@ def write_production(
                 "scene_id": scene.scene_id,
                 "title": scene.title,
                 "prompt": prompt,
-                "negative_prompt": STYLE_NEGATIVE,
+                "negative_prompt": _negative_prompt(scene.scene_id),
                 "cast": _cast_value(cast),
                 "reference_roles": list(role_ids),
                 "reference_image": row["ref_image"],
@@ -395,10 +441,6 @@ def _paste_head(
         source.load()
         image = source.convert("RGBA")
         try:
-            image.thumbnail(
-                (max(1, box[2] - box[0]), max(1, box[3] - box[1])),
-                Image.Resampling.LANCZOS,
-            )
             if "A" in image.getbands():
                 background = Image.new("RGBA", image.size, (*REFERENCE_BACKGROUND, 255))
                 background.alpha_composite(image)
@@ -407,9 +449,33 @@ def _paste_head(
             else:
                 rendered = image.convert("RGB")
             try:
-                left = box[0] + (box[2] - box[0] - rendered.width) // 2
-                top = box[1] + (box[3] - box[1] - rendered.height) // 2
-                board.paste(rendered, (left, top))
+                side = max(1, int(min(rendered.size) * 0.75))
+                crop_left = (rendered.width - side) // 2
+                crop_top = max(0, int((rendered.height - side) * 0.15))
+                if crop_top + side > rendered.height:
+                    crop_top = rendered.height - side
+                face = rendered.crop(
+                    (
+                        crop_left,
+                        crop_top,
+                        crop_left + side,
+                        crop_top + side,
+                    )
+                )
+                try:
+                    target_side = max(
+                        1,
+                        min(box[2] - box[0], box[3] - box[1]),
+                    )
+                    face = face.resize(
+                        (target_side, target_side),
+                        Image.Resampling.LANCZOS,
+                    )
+                    left = box[0] + (box[2] - box[0] - face.width) // 2
+                    top = box[1] + (box[3] - box[1] - face.height) // 2
+                    board.paste(face, (left, top))
+                finally:
+                    face.close()
             finally:
                 rendered.close()
         finally:
@@ -419,9 +485,6 @@ def _paste_head(
 def _write_reference_board(output: Path, role_ids: Sequence[str], heads: dict[str, Path]) -> None:
     if not role_ids:
         raise ValueError("reference board requires at least one role")
-    if len(role_ids) == 1:
-        _copy_atomic(heads[role_ids[0]], output)
-        return
     if len(role_ids) > MAX_REFERENCE_ROLES:
         raise ValueError(f"reference board exceeds {MAX_REFERENCE_ROLES} roles")
 

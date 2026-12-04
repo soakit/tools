@@ -1,4 +1,5 @@
 import csv
+import hashlib
 import json
 import tempfile
 import unittest
@@ -140,6 +141,25 @@ class Build609QualityV3Tests(unittest.TestCase):
             self.assertEqual(scene["reference_image"], "")
             self.assertEqual(scene["reference_sha256"], "")
 
+    def test_single_role_reference_uses_face_focused_rgb_board(self) -> None:
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            identity_manifest = write_identity_fixture(root)
+            self.module.write_production(root, QA_PATH, SRT_PATH, 460.18)
+            report = self.module.build_reference_boards(root, identity_manifest)
+            scene = next(
+                item for item in report["scenes"] if item["scene_id"] == "18"
+            )
+            source = root / "identity" / "canonical_heads" / "zeng_xian.png"
+            reference = root / scene["reference_image"]
+            self.assertNotEqual(
+                hashlib.sha256(reference.read_bytes()).hexdigest(),
+                hashlib.sha256(source.read_bytes()).hexdigest(),
+            )
+            with Image.open(reference) as image:
+                self.assertEqual(image.size, (1920, 1080))
+                self.assertEqual(image.mode, "RGB")
+
     def test_scene_contracts_bind_prompt_and_reference_metadata(self) -> None:
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
@@ -165,6 +185,22 @@ class Build609QualityV3Tests(unittest.TestCase):
                     if item["scene_id"] == "45"
                 ),
             )
+
+    def test_pilot_prompts_lock_observed_failure_modes(self) -> None:
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            self.module.write_production(root, QA_PATH, SRT_PATH, 460.18)
+            _, rows = read_csv(root / "pilot_keyframes.csv")
+            by_scene = {row["scene_id"]: row for row in rows}
+
+            self.assertIn("不得是纯风景", by_scene["18"]["prompt"])
+            self.assertIn("两人都面向镜头", by_scene["45"]["prompt"])
+            self.assertIn("分栏", by_scene["58"]["prompt"])
+            self.assertIn("脸占画面高度约35%", by_scene["18"]["prompt"])
+            self.assertIn("脸各占画面高度约20%", by_scene["45"]["prompt"])
+            self.assertIn("不得横向排成一排", by_scene["58"]["prompt"])
+            self.assertIn("side profile", by_scene["18"]["negative_prompt"])
+            self.assertIn("人物设定图", by_scene["58"]["negative_prompt"])
 
     def test_identity_install_copies_current_manifest_and_heads(self) -> None:
         with tempfile.TemporaryDirectory() as directory:
