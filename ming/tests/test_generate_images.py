@@ -11,6 +11,7 @@ import subprocess
 import sys
 import tempfile
 import unittest
+import urllib.error
 from pathlib import Path
 from unittest import mock
 
@@ -54,6 +55,173 @@ class GenerateImageTests(unittest.TestCase):
     def test_prompt_at_model_limit_is_accepted(self) -> None:
         image_module.validate_image_request("x" * 500, "n" * 200)
 
+    def test_image_identity_rejects_a_missing_reference_instead_of_omitting_it(
+        self,
+    ) -> None:
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            task = image_module.GenerationTask(
+                name="missing-reference",
+                prompt="Ming portrait prompt",
+                size="1920*1080",
+                output=root / "output.png",
+                ref_images=(root / "missing.png",),
+            )
+
+            with self.assertRaisesRegex(
+                GenerationError,
+                "missing reference image",
+            ):
+                image_module.image_task_identity(task)
+
+    def test_lyzm_provider_uses_gpt_image_2_6_generation_contract(self) -> None:
+        response = MemoryResponse(
+            json.dumps(
+                {
+                    "data": [
+                        {
+                            "b64_json": base64.b64encode(png_bytes()).decode("ascii")
+                        }
+                    ]
+                }
+            ).encode("utf-8")
+        )
+        with mock.patch.object(
+            image_module,
+            "_api_key",
+            return_value="lyzm-test-key",
+        ) as api_key, mock.patch.object(
+            image_module.urllib.request,
+            "urlopen",
+            return_value=response,
+        ) as urlopen:
+            image_module._request_result(
+                "Ming portrait prompt",
+                "9*16",
+                30.0,
+                negative_prompt="no text",
+                provider="lyzm-image",
+            )
+
+        api_key.assert_called_once_with("lyzm-image")
+        request = urlopen.call_args.args[0]
+        payload = json.loads(request.data.decode("utf-8"))
+        self.assertEqual(
+            request.full_url,
+            "https://llm.lyzm.xyz/v1/images/generations",
+        )
+        self.assertEqual(payload["model"], "gpt-image-2.6")
+        self.assertEqual(payload["size"], "1024x1536")
+        self.assertEqual(payload["response_format"], "b64_json")
+        self.assertIn("no text", payload["prompt"])
+        self.assertNotIn("negative_prompt", payload)
+
+    def test_lyzm_provider_loads_its_own_api_key(self) -> None:
+        with mock.patch.object(
+            image_module,
+            "load_lyzm_image_key",
+            return_value="lyzm-dpapi-key",
+        ) as load:
+            self.assertEqual(
+                image_module._api_key("lyzm-image"),
+                "lyzm-dpapi-key",
+            )
+        load.assert_called_once_with()
+
+    def test_lyzm_reference_request_uses_images_array(self) -> None:
+        response = MemoryResponse(
+            json.dumps(
+                {
+                    "data": [
+                        {
+                            "b64_json": base64.b64encode(png_bytes()).decode("ascii")
+                        }
+                    ]
+                }
+            ).encode("utf-8")
+        )
+        references = [
+            "[image omitted]",
+        ]
+        with mock.patch.object(
+            image_module,
+            "_api_key",
+            return_value="lyzm-test-key",
+        ), mock.patch.object(
+            image_module.urllib.request,
+            "urlopen",
+            return_value=response,
+        ) as urlopen:
+            image_module._request_result(
+                "Ming full-body prompt",
+                "9*16",
+                30.0,
+                provider="lyzm-image",
+                ref_data_urls=references,
+            )
+
+        request = urlopen.call_args.args[0]
+        payload = json.loads(request.data.decode("utf-8"))
+        self.assertEqual(payload["images"], references)
+        self.assertNotIn("ref_b64", payload)
+        self.assertNotIn("image", payload)
+
+    def test_lyzm_reference_body_over_guard_is_rejected_before_network(self) -> None:
+        with mock.patch.object(
+            image_module,
+            "_api_key",
+            return_value="lyzm-test-key",
+        ), mock.patch.object(
+            image_module.urllib.request,
+            "urlopen",
+        ) as urlopen:
+            with self.assertRaisesRegex(
+                GenerationError,
+                "LYZM image request body exceeds",
+            ):
+                image_module._request_result(
+                    "Ming full-body prompt",
+                    "9*16",
+                    30.0,
+                    provider="lyzm-image",
+                    ref_data_urls=["x" * 1_000_001],
+                )
+
+        urlopen.assert_not_called()
+
+    def test_lyzm_generate_image_prepares_reference_as_data_urls(self) -> None:
+        references = ["[image omitted]"]
+        with tempfile.TemporaryDirectory() as directory:
+            reference = Path(directory) / "head.png"
+            reference.write_bytes(png_bytes())
+            with mock.patch.object(
+                image_module,
+                "prepare_muse_reference_data_urls",
+                return_value=(references, [{"index": 0}]),
+            ) as prepare, mock.patch.object(
+                image_module,
+                "_request_result",
+                return_value={
+                    "data": [{"b64_json": base64.b64encode(png_bytes()).decode("ascii")}]
+                },
+            ) as request:
+                image_module.generate_image(
+                    "Ming full-body prompt",
+                    "9*16",
+                    retries=0,
+                    ref_image=reference,
+                    provider="lyzm-image",
+                    pacer=image_module.RequestPacer(min_interval=0),
+                )
+
+        prepare.assert_called_once_with((reference,))
+        request.assert_called_once()
+        self.assertEqual(
+            request.call_args.kwargs["ref_data_urls"],
+            references,
+        )
+        self.assertEqual(request.call_args.kwargs["ref_b64"], "")
+
     def test_request_uses_standard_single_image_url_response_fields(self) -> None:
         response = MemoryResponse(
             json.dumps(
@@ -83,6 +251,14 @@ class GenerateImageTests(unittest.TestCase):
     def test_negative_prompt_over_model_limit_is_rejected(self) -> None:
         with self.assertRaisesRegex(ValueError, "200-character"):
             image_module.validate_image_request("prompt", "n" * 201)
+
+    def test_new_api_muse_accepts_its_long_prompt_limits(self) -> None:
+        image_module.validate_image_request(
+            "p" * 1000,
+            "n" * 800,
+            "16*9",
+            provider="new-api-muse",
+        )
 
     def test_api_key_never_reads_env_or_env_file(self) -> None:
         with tempfile.TemporaryDirectory() as directory:
@@ -253,6 +429,54 @@ class GenerateImageTests(unittest.TestCase):
             self.assertEqual(normalization["target_size"], [1920, 1080])
             self.assertEqual(normalization["crop_box"], [22, 0, 378, 200])
 
+    def test_overwrite_backs_up_existing_bytes_before_replacement(self) -> None:
+        original = png_bytes((320, 320))
+        result = {
+            "data": [
+                {
+                    "b64_json": base64.b64encode(
+                        png_bytes((1920, 1080))
+                    ).decode("ascii")
+                }
+            ]
+        }
+        with tempfile.TemporaryDirectory() as directory:
+            output = Path(directory) / "scene.png"
+            output.write_bytes(original)
+
+            save_generation(result, output, requested_size="1920*1080")
+
+            backup = Path(result["_generation"]["backup"])
+            self.assertEqual(backup.read_bytes(), original)
+            self.assertNotEqual(output.read_bytes(), original)
+            self.assertEqual(validate_image_file(output), (1920, 1080))
+            backups = list((output.parent / "_generation_backups").rglob("*.png"))
+            self.assertEqual(backups, [backup])
+
+    def test_backup_failure_prevents_existing_image_overwrite(self) -> None:
+        original = png_bytes((320, 320))
+        result = {
+            "data": [
+                {
+                    "b64_json": base64.b64encode(
+                        png_bytes((1920, 1080))
+                    ).decode("ascii")
+                }
+            ]
+        }
+        with tempfile.TemporaryDirectory() as directory:
+            output = Path(directory) / "scene.png"
+            output.write_bytes(original)
+            with mock.patch.object(
+                image_module,
+                "_backup_existing_output",
+                side_effect=OSError("backup unavailable"),
+            ):
+                with self.assertRaisesRegex(OSError, "backup unavailable"):
+                    save_generation(result, output, requested_size="1920*1080")
+
+            self.assertEqual(output.read_bytes(), original)
+
     def test_manifest_dry_run_does_not_require_api_key(self) -> None:
         with tempfile.TemporaryDirectory() as directory:
             manifest = Path(directory) / "manifest.csv"
@@ -377,6 +601,31 @@ class GenerateImageTests(unittest.TestCase):
             task = image_module.load_tasks(manifest, root / "generated")[0]
             self.assertEqual(task.ref_image, references / "head.png")
 
+    def test_manifest_resolves_ordered_muse_references_and_provider(self) -> None:
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            references = root / "references"
+            references.mkdir()
+            first = references / "zeng_xian.png"
+            second = references / "yan_shifan.png"
+            first.write_bytes(png_bytes())
+            second.write_bytes(png_bytes((320, 320)))
+            manifest = root / "keyframes.csv"
+            manifest.write_text(
+                "name,prompt,size,ref_image,ref_images_json,provider\n"
+                'scene,"prompt",1920*1080,"references/board.png",'
+                '"[""references/zeng_xian.png"",""references/yan_shifan.png""]",'
+                "muse2api\n",
+                encoding="utf-8-sig",
+            )
+            task = image_module.load_tasks(manifest, root / "generated")[0]
+
+            self.assertEqual(task.provider, "muse2api")
+            self.assertEqual(
+                task.reference_paths(),
+                (first, second),
+            )
+
     def test_request_payload_uses_bare_base64_without_data_url(self) -> None:
         sample_b64 = base64.b64encode(b"reference-test").decode("ascii")
         response = MemoryResponse(
@@ -400,6 +649,530 @@ class GenerateImageTests(unittest.TestCase):
         self.assertEqual(payload["ref_b64"], sample_b64)
         self.assertNotIn("data:", payload["ref_b64"])
         self.assertNotIn(",", sample_b64)
+
+    def test_muse_multi_reference_request_uses_images_array_without_ref_b64(self) -> None:
+        response = MemoryResponse(
+            json.dumps(
+                {"data": [{"url": "https://example.invalid/image.png"}]}
+            ).encode("utf-8")
+        )
+        references = [
+            "data:image/jpeg;base64,Zmlyc3Q=",
+            "data:image/jpeg;base64,c2Vjb25k",
+        ]
+        with mock.patch.object(
+            image_module, "_api_key", return_value="muse-test-key"
+        ), mock.patch.object(
+            image_module.urllib.request,
+            "urlopen",
+            return_value=response,
+        ) as urlopen:
+            image_module._request_result(
+                "prompt",
+                "1920*1080",
+                30.0,
+                negative_prompt="no text",
+                provider="muse2api",
+                base_url="http://127.0.0.1:18610",
+                ref_data_urls=references,
+            )
+
+        request = urlopen.call_args.args[0]
+        payload = json.loads(request.data.decode("utf-8"))
+        self.assertEqual(
+            request.full_url,
+            "http://127.0.0.1:18610/v1/images/generations",
+        )
+        self.assertEqual(request.get_header("Authorization"), "Bearer muse-test-key")
+        self.assertEqual(payload["model"], "muse-image")
+        self.assertEqual(payload["size"], "16:9")
+        self.assertEqual(payload["images"], references)
+        self.assertNotIn("ref_b64", payload)
+        self.assertNotIn("reference_image", payload)
+
+    def test_new_api_muse_uses_its_own_provider_and_base_url(self) -> None:
+        response = MemoryResponse(
+            json.dumps(
+                {
+                    "data": [
+                        {
+                            "url": "https://cdn.example.invalid/image.webp",
+                        }
+                    ]
+                }
+            ).encode("utf-8")
+        )
+        references = [
+            "[image omitted]",
+            "[image omitted]",
+        ]
+        with mock.patch.object(
+            image_module,
+            "_api_key",
+            return_value="new-api-key",
+        ) as api_key, mock.patch.object(
+            image_module.urllib.request,
+            "urlopen",
+            return_value=response,
+        ) as urlopen:
+            result = image_module._request_result(
+                "prompt",
+                "1920*1080",
+                30.0,
+                provider="new-api-muse",
+                ref_data_urls=references,
+            )
+
+        api_key.assert_called_once_with("new-api-muse")
+        request = urlopen.call_args.args[0]
+        payload = json.loads(request.data.decode("utf-8"))
+        self.assertEqual(
+            request.full_url,
+            "https://api.freeshengtu.com/v1/images/generations",
+        )
+        self.assertEqual(request.get_header("User-agent"), image_module.IMAGE_USER_AGENT)
+        self.assertEqual(payload["model"], "muse-image")
+        self.assertEqual(payload["size"], "1792x1024")
+        self.assertEqual(payload["images"], references)
+        self.assertNotIn("timeout", payload)
+        self.assertEqual(
+            result["data"][0]["url"],
+            "https://cdn.example.invalid/image.webp",
+        )
+
+    def test_new_api_gpt_image_uses_selected_model_and_references(self) -> None:
+        response = MemoryResponse(
+            json.dumps(
+                {
+                    "data": [
+                        {
+                            "url": "https://cdn.example.invalid/flare.webp",
+                        }
+                    ]
+                }
+            ).encode("utf-8")
+        )
+        references = [
+            "[image omitted]",
+            "[image omitted]",
+        ]
+        with mock.patch.object(
+            image_module,
+            "_api_key",
+            return_value="new-api-key",
+        ) as api_key, mock.patch.object(
+            image_module.urllib.request,
+            "urlopen",
+            return_value=response,
+        ) as urlopen:
+            result = image_module._request_result(
+                "prompt",
+                "1792*1024",
+                30.0,
+                negative_prompt="no copied identity",
+                provider="new-api-image",
+                model="gpt-image-2.6-flare",
+                ref_data_urls=references,
+            )
+
+        api_key.assert_called_once_with("new-api-image")
+        request = urlopen.call_args.args[0]
+        payload = json.loads(request.data.decode("utf-8"))
+        self.assertEqual(
+            request.full_url,
+            "https://api.freeshengtu.com/v1/images/generations",
+        )
+        self.assertEqual(payload["model"], "gpt-image-2.6-flare")
+        self.assertEqual(payload["size"], "1792x1024")
+        self.assertEqual(payload["response_format"], "b64_json")
+        self.assertEqual(payload["images"], references)
+        self.assertIn("no copied identity", payload["prompt"])
+        self.assertNotIn("timeout", payload)
+        self.assertEqual(
+            result["data"][0]["url"],
+            "https://cdn.example.invalid/flare.webp",
+        )
+
+    def test_new_api_gpt_image_maps_exact_609_figure_size(self) -> None:
+        response = MemoryResponse(
+            json.dumps(
+                {
+                    "data": [
+                        {
+                            "b64_json": base64.b64encode(png_bytes()).decode(
+                                "ascii"
+                            )
+                        }
+                    ]
+                }
+            ).encode("utf-8")
+        )
+        with mock.patch.object(
+            image_module,
+            "_api_key",
+            return_value="new-api-key",
+        ), mock.patch.object(
+            image_module.urllib.request,
+            "urlopen",
+            return_value=response,
+        ) as urlopen:
+            image_module._request_result(
+                "prompt",
+                "736*1312",
+                30.0,
+                provider="new-api-image",
+                model="gpt-image-2.6-flare",
+            )
+
+        payload = json.loads(urlopen.call_args.args[0].data.decode("utf-8"))
+        self.assertEqual(payload["size"], "1024x1792")
+        self.assertEqual(
+            image_module.EXPLICIT_PIXEL_SIZES["736*1312"],
+            (736, 1312),
+        )
+
+    def test_new_api_gpt_image_rejects_an_unknown_model_before_request(self) -> None:
+        with mock.patch.object(
+            image_module.urllib.request,
+            "urlopen",
+        ) as urlopen:
+            with self.assertRaises(ValueError):
+                image_module._request_result(
+                    "prompt",
+                    "1792*1024",
+                    30.0,
+                    provider="new-api-image",
+                    model="gpt-image-does-not-exist",
+                )
+
+        urlopen.assert_not_called()
+
+    def test_manifest_model_column_is_kept_on_generation_task(self) -> None:
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            manifest = root / "heads.csv"
+            manifest.write_text(
+                "name,prompt,size,provider,model\n"
+                "head,prompt,1792*1024,new-api-image,gpt-image-2.6-sunburst\n",
+                encoding="utf-8-sig",
+            )
+
+            tasks = image_module.load_tasks(manifest, root / "generated")
+
+        self.assertEqual(len(tasks), 1)
+        self.assertEqual(tasks[0].provider, "new-api-image")
+        self.assertEqual(tasks[0].model, "gpt-image-2.6-sunburst")
+
+    def test_new_api_delivery_failure_400_is_retryable(self) -> None:
+        error = urllib.error.HTTPError(
+            image_module.NEW_API_MUSE_BASE_URL,
+            400,
+            "Bad Request",
+            {},
+            io.BytesIO(
+                json.dumps(
+                    {
+                        "error": {
+                            "code": "image_generation_failed",
+                            "message": "Image generation or delivery failed",
+                            "type": "invalid_request_error",
+                        }
+                    }
+                ).encode("utf-8")
+            ),
+        )
+        with mock.patch.object(
+            image_module.urllib.request,
+            "urlopen",
+            side_effect=error,
+        ):
+            with self.assertRaises(GenerationError) as raised:
+                image_module._request_result(
+                    "prompt",
+                    "1920*1080",
+                    1,
+                    provider="new-api-muse",
+                )
+
+        self.assertTrue(raised.exception.retryable)
+        self.assertEqual(
+            raised.exception.code,
+            "image_generation_failed",
+        )
+
+    def test_muse_reference_budget_prevents_413_sized_data_url_payload(self) -> None:
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            first = root / "first.png"
+            second = root / "second.png"
+            first.write_bytes(png_bytes((900, 900)))
+            second.write_bytes(png_bytes((900, 900)))
+
+            data_urls, metadata = image_module.prepare_muse_reference_data_urls(
+                (first, second),
+                max_total_data_url_chars=120_000,
+            )
+
+            self.assertEqual(len(data_urls), 2)
+            self.assertLessEqual(sum(len(value) for value in data_urls), 120_000)
+            self.assertTrue(all(value.startswith("data:image/jpeg;base64,") for value in data_urls))
+            self.assertEqual([item["index"] for item in metadata], [0, 1])
+            self.assertNotIn("Zmlyc3Q=", json.dumps(metadata))
+
+    def test_http_413_is_nonretryable_and_reports_the_transport_limit(self) -> None:
+        error = urllib.error.HTTPError(
+            image_module.API_URL,
+            413,
+            "Payload Too Large",
+            {},
+            io.BytesIO(b'{"error":"request body too large"}'),
+        )
+        with mock.patch.object(
+            image_module.urllib.request,
+            "urlopen",
+            side_effect=error,
+        ):
+            with self.assertRaises(GenerationError) as raised:
+                image_module._request_result(
+                    "prompt",
+                    "1920*1080",
+                    1,
+                    provider="muse2api",
+                )
+
+        self.assertFalse(raised.exception.retryable)
+        self.assertEqual(raised.exception.status_code, 413)
+        self.assertIn("client_max_body_size", str(raised.exception))
+
+    def test_manifest_batch_stops_after_first_413_instead_of_replaying_it(self) -> None:
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            manifest = root / "keyframes.csv"
+            manifest.write_text(
+                "name,prompt,size,provider\n"
+                "first,prompt,1920*1080,muse2api\n"
+                "second,prompt,1920*1080,muse2api\n",
+                encoding="utf-8-sig",
+            )
+            with mock.patch.object(
+                image_module,
+                "generate_image",
+                side_effect=GenerationError(
+                    "HTTP 413: request body rejected",
+                    retryable=False,
+                    status_code=413,
+                ),
+            ) as generate:
+                report = image_module.run_batch(
+                    manifest,
+                    root / "generated",
+                    dry_run=False,
+                    min_interval=0,
+                    state_file=root / "state.jsonl",
+                )
+
+            self.assertEqual(generate.call_count, 1)
+            self.assertEqual(report[0]["status"], "failed")
+            self.assertEqual(len(report), 1)
+
+    def test_provider_override_is_persisted_in_success_identity(self) -> None:
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            manifest = root / "keyframes.csv"
+            manifest.write_text(
+                "name,prompt,size,provider\n"
+                "scene,prompt,1920*1080,muse2api\n",
+                encoding="utf-8-sig",
+            )
+            generated = {
+                "data": [
+                    {
+                        "b64_json": base64.b64encode(
+                            png_bytes((1920, 1080))
+                        ).decode("ascii")
+                    }
+                ]
+            }
+            state_file = root / "state.jsonl"
+            with mock.patch.object(
+                image_module,
+                "generate_image",
+                return_value=generated,
+            ) as generate:
+                report = image_module.run_batch(
+                    manifest,
+                    root / "generated",
+                    dry_run=False,
+                    min_interval=0,
+                    provider="new-api-muse",
+                    state_file=state_file,
+                )
+
+            self.assertEqual(report[0]["status"], "success")
+            self.assertEqual(
+                generate.call_args.kwargs["provider"],
+                "new-api-muse",
+            )
+            entry = json.loads(state_file.read_text(encoding="utf-8"))
+            self.assertEqual(entry["provider"], "new-api-muse")
+            self.assertEqual(entry["model"], "muse-image")
+
+    def test_quota_exhausted_502_is_nonretryable_and_classified(self) -> None:
+        error = urllib.error.HTTPError(
+            image_module.MUSE2API_BASE_URL,
+            502,
+            "Bad Gateway",
+            {},
+            io.BytesIO(
+                json.dumps(
+                    {
+                        "error": {
+                            "message": "Muse：已达用量上限。你的每周总使用量将重置。",
+                            "code": 502,
+                        }
+                    },
+                    ensure_ascii=False,
+                ).encode("utf-8")
+            ),
+        )
+        with mock.patch.object(
+            image_module.urllib.request,
+            "urlopen",
+            side_effect=error,
+        ):
+            with self.assertRaises(GenerationError) as raised:
+                image_module._request_result(
+                    "prompt",
+                    "1920*1080",
+                    1,
+                    provider="muse2api",
+                )
+
+        self.assertFalse(raised.exception.retryable)
+        self.assertEqual(raised.exception.code, "quota_exhausted")
+
+    def test_new_api_subscription_quota_403_is_nonretryable_and_classified(
+        self,
+    ) -> None:
+        error = urllib.error.HTTPError(
+            image_module.NEW_API_MUSE_BASE_URL,
+            403,
+            "Forbidden",
+            {},
+            io.BytesIO(
+                json.dumps(
+                    {
+                        "error": {
+                            "code": "insufficient_user_quota",
+                            "message": (
+                                "subscription quota insufficient, "
+                                "need=500000"
+                            ),
+                            "type": "invalid_request_error",
+                        }
+                    }
+                ).encode("utf-8")
+            ),
+        )
+        with mock.patch.object(
+            image_module.urllib.request,
+            "urlopen",
+            side_effect=error,
+        ):
+            with self.assertRaises(GenerationError) as raised:
+                image_module._request_result(
+                    "prompt",
+                    "1920*1080",
+                    1,
+                    provider="new-api-muse",
+                )
+
+        self.assertFalse(raised.exception.retryable)
+        self.assertEqual(raised.exception.status_code, 403)
+        self.assertEqual(raised.exception.code, "quota_exhausted")
+
+    def test_manifest_batch_stops_after_quota_exhaustion(self) -> None:
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            manifest = root / "keyframes.csv"
+            manifest.write_text(
+                "name,prompt,size,provider\n"
+                "first,prompt,1920*1080,muse2api\n"
+                "second,prompt,1920*1080,muse2api\n",
+                encoding="utf-8-sig",
+            )
+            with mock.patch.object(
+                image_module,
+                "generate_image",
+                side_effect=GenerationError(
+                    "Muse quota exhausted",
+                    retryable=False,
+                    code="quota_exhausted",
+                ),
+            ) as generate:
+                report = image_module.run_batch(
+                    manifest,
+                    root / "generated",
+                    dry_run=False,
+                    min_interval=0,
+                    state_file=root / "state.jsonl",
+                )
+
+            self.assertEqual(generate.call_count, 1)
+            self.assertEqual(report[0]["status"], "failed")
+            self.assertEqual(report[0]["error_code"], "quota_exhausted")
+
+    def test_muse_batch_downloads_relative_media_url_from_base_url(self) -> None:
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            manifest = root / "keyframes.csv"
+            manifest.write_text(
+                "name,prompt,size,provider\n"
+                "scene,prompt,1920*1080,muse2api\n",
+                encoding="utf-8-sig",
+            )
+            api_response = MemoryResponse(
+                json.dumps(
+                    {
+                        "data": [
+                            {
+                                "url": "/v1/media/result.webp",
+                                "kind": "image",
+                            }
+                        ]
+                    }
+                ).encode("utf-8")
+            )
+            image_response = MemoryResponse(png_bytes((1920, 1080)))
+            with mock.patch.object(
+                image_module,
+                "_api_key",
+                return_value="muse-test-key",
+            ), mock.patch.object(
+                image_module.urllib.request,
+                "urlopen",
+                side_effect=[api_response, image_response],
+            ) as urlopen:
+                report = image_module.run_batch(
+                    manifest,
+                    root / "generated",
+                    dry_run=False,
+                    retries=0,
+                    min_interval=0,
+                    provider="muse2api",
+                    base_url="http://127.0.0.1:18610",
+                    state_file=root / "state.jsonl",
+                )
+
+            self.assertEqual(report[0]["status"], "success")
+            self.assertEqual(
+                urlopen.call_args_list[1].args[0],
+                "http://127.0.0.1:18610/v1/media/result.webp",
+            )
+            self.assertEqual(
+                validate_image_file(root / "generated" / "scene.png"),
+                (1920, 1080),
+            )
 
     def test_reference_hash_or_prompt_change_disables_reuse(self) -> None:
         with tempfile.TemporaryDirectory() as directory:

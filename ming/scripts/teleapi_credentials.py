@@ -84,3 +84,21 @@ def load_muse2api_key(
     if environment_value:
         return environment_value
     return load_dpapi_secret(bundle_dir, "muse2api_key")
+
+
+def load_new_api_muse_key(
+    bundle_dir: Path = DEFAULT_CREDENTIAL_BUNDLE,
+) -> str:
+    environment_value = os.environ.get("NEW_API_MUSE_KEY", "").strip()
+    if environment_value:
+        return environment_value
+    return load_dpapi_secret(bundle_dir, "new_api_muse_key")
+
+
+def load_lyzm_image_key(
+    bundle_dir: Path = DEFAULT_CREDENTIAL_BUNDLE,
+) -> str:
+    environment_value = os.environ.get("LYZM_IMAGE_KEY", "").strip()
+    if environment_value:
+        return environment_value
+    return load_dpapi_secret(bundle_dir, "lyzm_image_key")

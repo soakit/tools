@@ -38,6 +38,68 @@ class TeleapiCredentialTests(unittest.TestCase):
             )
         load.assert_called_once_with(Path("bundle"), "muse2api_key")
 
+    def test_new_api_muse_key_prefers_its_own_environment_variable(self) -> None:
+        with mock.patch.dict(
+            credentials.os.environ,
+            {
+                "MUSE2API_KEY": "legacy-key",
+                "NEW_API_MUSE_KEY": "new-channel-key",
+            },
+            clear=True,
+        ), mock.patch.object(credentials, "load_dpapi_secret") as load:
+            self.assertEqual(
+                credentials.load_new_api_muse_key(Path("unused")),
+                "new-channel-key",
+            )
+        load.assert_not_called()
+
+    def test_new_api_muse_key_uses_its_own_dpapi_entry(self) -> None:
+        with mock.patch.dict(
+            credentials.os.environ,
+            {},
+            clear=True,
+        ), mock.patch.object(
+            credentials,
+            "load_dpapi_secret",
+            return_value="new-channel-dpapi-key",
+        ) as load:
+            self.assertEqual(
+                credentials.load_new_api_muse_key(Path("bundle")),
+                "new-channel-dpapi-key",
+            )
+        load.assert_called_once_with(Path("bundle"), "new_api_muse_key")
+
+    def test_lyzm_image_key_prefers_its_own_environment_variable(self) -> None:
+        with mock.patch.dict(
+            credentials.os.environ,
+            {
+                "NEW_API_MUSE_KEY": "muse-channel-key",
+                "LYZM_IMAGE_KEY": "lyzm-channel-key",
+            },
+            clear=True,
+        ), mock.patch.object(credentials, "load_dpapi_secret") as load:
+            self.assertEqual(
+                credentials.load_lyzm_image_key(Path("unused")),
+                "lyzm-channel-key",
+            )
+        load.assert_not_called()
+
+    def test_lyzm_image_key_uses_its_own_dpapi_entry(self) -> None:
+        with mock.patch.dict(
+            credentials.os.environ,
+            {},
+            clear=True,
+        ), mock.patch.object(
+            credentials,
+            "load_dpapi_secret",
+            return_value="lyzm-dpapi-key",
+        ) as load:
+            self.assertEqual(
+                credentials.load_lyzm_image_key(Path("bundle")),
+                "lyzm-dpapi-key",
+            )
+        load.assert_called_once_with(Path("bundle"), "lyzm_image_key")
+
     def test_dpapi_file_is_decoded_as_utf16le_and_rejects_path_escape(self) -> None:
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
