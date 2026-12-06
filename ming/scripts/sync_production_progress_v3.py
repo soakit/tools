@@ -64,10 +64,16 @@ def _read_generation_state(path: Path) -> dict[str, Any]:
         for entry in latest.values()
         if entry.get("status") in {"failed", "invalid"}
     ]
+    blocking_errors = [
+        str(entry.get("error") or "generation failed")
+        for entry in failed
+        if entry.get("error_code") == "quota_exhausted"
+    ]
     return {
         "latest": latest,
         "generated": len(success),
         "failed": len(failed),
+        "blocking_errors": blocking_errors,
         "errors": [
             str(entry.get("error") or "generation failed")
             for entry in failed
@@ -94,7 +100,12 @@ def sync_progress(
     final = _read_json(root / "final" / "_final_validation.json")
 
     blocked_reason = ""
-    if generation["failed"] and generation["generated"] == 0:
+    if generation["blocking_errors"]:
+        blocked_reason = "; ".join(
+            dict.fromkeys(generation["blocking_errors"])
+        )
+        phase = "blocked_api"
+    elif generation["failed"] and generation["generated"] == 0:
         blocked_reason = "; ".join(dict.fromkeys(generation["errors"]))
         phase = "blocked_api"
     elif pilot and not all(

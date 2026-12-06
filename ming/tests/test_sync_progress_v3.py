@@ -79,6 +79,46 @@ class SyncProgressV3Tests(unittest.TestCase):
             self.assertEqual(report["keyframes"]["generated"], 1)
             self.assertEqual(report["keyframes"]["failed"], 0)
 
+    def test_quota_exhaustion_blocks_partial_generation(self) -> None:
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            (root / "_plan_report.json").write_text(
+                json.dumps(
+                    {
+                        "pipeline_version": 3,
+                        "keyframes": 60,
+                        "pilot": 3,
+                        "video_C": 25,
+                        "shots": 75,
+                    }
+                ),
+                encoding="utf-8",
+            )
+            state = root / "keyframes" / "_generation_state.jsonl"
+            state.parent.mkdir(parents=True)
+            state.write_text(
+                json.dumps({"status": "success", "name": "42_scene"})
+                + "\n"
+                + json.dumps(
+                    {
+                        "status": "failed",
+                        "name": "43_scene",
+                        "error": "Muse quota exhausted",
+                        "retryable": False,
+                        "error_code": "quota_exhausted",
+                    }
+                )
+                + "\n",
+                encoding="utf-8",
+            )
+
+            report = self.module.sync_progress(root)
+
+            self.assertEqual(report["phase"], "blocked_api")
+            self.assertEqual(report["keyframes"]["generated"], 1)
+            self.assertEqual(report["keyframes"]["failed"], 1)
+            self.assertIn("Muse quota exhausted", report["blocked_reason"])
+
 
 if __name__ == "__main__":
     unittest.main()
