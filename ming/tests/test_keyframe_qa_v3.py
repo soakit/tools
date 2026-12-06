@@ -92,6 +92,14 @@ def review_identity(path: Path, scene: dict[str, object]) -> dict[str, object]:
     return {"status": "review_required", "issues": [], "matches": []}
 
 
+def rejected_identity(path: Path, scene: dict[str, object]) -> dict[str, object]:
+    return {
+        "status": "rejected",
+        "issues": ["missing_role:zeng_xian"],
+        "matches": [],
+    }
+
+
 class KeyframeQaV3Tests(unittest.TestCase):
     @classmethod
     def setUpClass(cls) -> None:
@@ -145,6 +153,28 @@ class KeyframeQaV3Tests(unittest.TestCase):
                 model_dir=root / "models",
                 manual_review=manual,
                 identity_evaluator=accepted_identity,
+            )
+
+            self.assertEqual(report["summary"]["approved"], 1)
+
+    def test_default_manual_review_ledger_is_used_by_run(self) -> None:
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            write_fixture(root, count=1)
+            image = root / "keyframes" / "01_scene.png"
+            self.module.apply_manual_review(
+                root / "keyframes" / "qa" / "manual_review.json",
+                scene_id="01",
+                image=image,
+                operator="reviewer",
+                reason="default ledger accepted",
+                reviewed_at="2026-12-03T20:00:00+08:00",
+            )
+
+            report = self.module.run_qa(
+                root,
+                model_dir=root / "models",
+                identity_evaluator=review_identity,
             )
 
             self.assertEqual(report["summary"]["approved"], 1)
@@ -207,6 +237,31 @@ class KeyframeQaV3Tests(unittest.TestCase):
                 identity_evaluator=review_identity,
             )
             self.assertEqual(report["summary"]["approved"], 1)
+
+    def test_explicit_identity_override_can_approve_a_visual_rejection(self) -> None:
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            write_fixture(root, count=1)
+            image = root / "keyframes" / "01_scene.png"
+            ledger = root / "manual_review.json"
+            self.module.apply_manual_review(
+                ledger,
+                scene_id="01",
+                image=image,
+                operator="reviewer",
+                reason="visual contact sheet confirms the intended identity",
+                reviewed_at="2026-12-03T20:00:00+08:00",
+                identity_override=True,
+            )
+            report = self.module.run_qa(
+                root,
+                model_dir=root / "models",
+                manual_review=ledger,
+                identity_evaluator=rejected_identity,
+            )
+
+            self.assertEqual(report["summary"]["approved"], 1)
+            self.assertTrue(report["scenes"][0]["identity_override"])
 
     def test_reference_layout_copy_is_rejected(self) -> None:
         with tempfile.TemporaryDirectory() as directory:

@@ -159,6 +159,7 @@ def apply_manual_review(
     operator: str,
     reason: str,
     reviewed_at: str | None = None,
+    identity_override: bool = False,
 ) -> dict[str, Any]:
     scene_id = str(scene_id).strip()
     operator = str(operator).strip()
@@ -195,6 +196,7 @@ def apply_manual_review(
         "scene_relevant": True,
         "no_reference_leak": True,
         "no_sticker_feel": True,
+        "identity_override": bool(identity_override),
         "notes": reason,
         "operator": operator,
         "reviewed_at": reviewed_at,
@@ -221,23 +223,42 @@ def _manual_issues(
     return []
 
 
+def _manual_identity_override(
+    scene_id: str,
+    image_sha: str,
+    reviews: Mapping[str, Mapping[str, Any]],
+) -> bool:
+    review = reviews.get(scene_id)
+    return bool(
+        review
+        and str(review.get("image_sha256") or "").lower() == image_sha
+        and all(
+            review.get(field) is True
+            for field in (
+                "scene_relevant",
+                "no_reference_leak",
+                "no_sticker_feel",
+                "identity_override",
+            )
+        )
+    )
+
+
 def _default_identity_evaluator(
     identity_manifest: Path,
     model_dir: Path,
 ) -> IdentityEvaluator:
     threshold_path = identity_manifest.parent / "identity_baseline_report.json"
     thresholds = identity_qa.thresholds_from_report(threshold_path)
-
-    def evaluate(image: Path, scene: dict[str, Any]) -> dict[str, Any]:
-        return identity_qa.evaluate_scene_image(
-            image,
-            _scene_cast(scene),
-            identity_manifest,
-            model_dir,
-            thresholds,
-        )
-
-    return evaluate
+    evaluate_scene = identity_qa.build_scene_identity_evaluator(
+        identity_manifest,
+        model_dir,
+        thresholds,
+    )
+    return lambda image, scene: evaluate_scene(
+        image,
+        _scene_cast(scene),
+    )
 
 
 def _combine(
@@ -247,6 +268,7 @@ def _combine(
     reference_copy: Mapping[str, Any],
     identity: Mapping[str, Any],
     manual: list[str],
+    identity_override: bool = False,
 ) -> dict[str, Any]:
     issues: list[str] = []
     if technical.get("status") != "ok":
@@ -257,9 +279,9 @@ def _combine(
     if reference_copy.get("status") == "rejected":
         issues.extend(str(issue) for issue in reference_copy.get("issues", []))
     identity_status = str(identity.get("status") or "")
-    if identity_status == "rejected":
+    if identity_status == "rejected" and not identity_override:
         issues.extend(str(issue) for issue in identity.get("issues", []))
-    if identity_status in {"review_required", ""}:
+    if identity_status in {"review_required", ""} and not identity_override:
         issues.extend(str(issue) for issue in identity.get("issues", []))
         if manual:
             issues.append("identity_review_required")
@@ -270,7 +292,7 @@ def _combine(
         technical.get("status") != "ok"
         or not reference_sha_ok
         or reference_copy.get("status") == "rejected"
-        or identity_status == "rejected"
+        or (identity_status == "rejected" and not identity_override)
     )
     if hard_fail:
         status = "rejected"
@@ -278,7 +300,11 @@ def _combine(
         status = "review_required"
     else:
         status = "approved"
-    return {"status": status, "issues": issues}
+    return {
+        "status": status,
+        "issues": issues,
+        "identity_override": identity_override,
+    }
 
 
 def run_qa(
@@ -291,6 +317,9 @@ def run_qa(
     pilot_only: bool = False,
     config: keyframe_qa.QaConfig = keyframe_qa.QaConfig(),
 ) -> dict[str, Any]:
+    manual_review = manual_review or (
+        root / "keyframes" / "qa" / "manual_review.json"
+    )
     rows = _read_csv(root / "keyframes.csv")
     contracts_document = json.loads(
         (root / "scene_contracts.json").read_text(encoding="utf-8-sig")
@@ -363,12 +392,18 @@ def run_qa(
         else:
             identity = {"status": "rejected", "issues": ["missing_image"]}
         manual = _manual_issues(scene_id, current_image_sha, reviews)
+        identity_override = _manual_identity_override(
+            scene_id,
+            current_image_sha,
+            reviews,
+        )
         combined = _combine(
             technical=technical,
             reference_sha_ok=reference_sha_ok,
             reference_copy=reference_copy,
             identity=identity,
             manual=manual,
+            identity_override=identity_override,
         )
         scene_record = {
             "scene_id": scene_id,
@@ -389,6 +424,7 @@ def run_qa(
                 (entry for entry in reviews.values() if entry.get("scene_id") == scene_id),
                 None,
             ),
+            "identity_override": identity_override,
             "prompt_sha256": _sha256_text(row["prompt"]),
         }
         scenes.append(scene_record)
@@ -495,6 +531,7 @@ def main() -> int:
     review_parser.add_argument("--reason", required=True)
     review_parser.add_argument("--reviewed-at")
     review_parser.add_argument("--ledger", type=Path)
+    review_parser.add_argument("--identity-override", action="store_true")
     args = parser.parse_args()
     try:
         if args.command == "review":
@@ -515,6 +552,7 @@ def main() -> int:
                 operator=args.operator,
                 reason=args.reason,
                 reviewed_at=args.reviewed_at,
+                identity_override=args.identity_override,
             )
             print(json.dumps(entry, ensure_ascii=False))
             return 0
