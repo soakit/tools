@@ -22,9 +22,14 @@ import winreg
 
 from PIL import Image, ImageOps, UnidentifiedImageError
 
+REPOSITORY_ROOT = Path(__file__).resolve().parents[1]
+if str(REPOSITORY_ROOT) not in sys.path:
+    sys.path.insert(0, str(REPOSITORY_ROOT))
+
 from scripts.teleapi_credentials import (
     CredentialError,
     load_muse2api_key,
+    load_new_api_muse_key,
     load_video_session,
 )
 
@@ -93,6 +98,7 @@ class _Muse2ApiKeyCache:
 
 _session_cookie_cache = _SessionCookieCache()
 _muse2api_key_cache = _Muse2ApiKeyCache()
+_new_api_muse_key_cache = _Muse2ApiKeyCache()
 
 
 @dataclass(frozen=True)
@@ -238,6 +244,20 @@ def _muse2api_api_key() -> str:
     return value
 
 
+def _new_api_muse_api_key() -> str:
+    try:
+        value = load_new_api_muse_key()
+    except CredentialError as error:
+        raise VideoGenerationError(str(error), retryable=False) from error
+    _new_api_muse_key_cache.value = value
+    if "\r" in value or "\n" in value:
+        raise VideoGenerationError(
+            "new-api-muse API key contains invalid newlines",
+            retryable=False,
+        )
+    return value
+
+
 def _sha256(data: bytes) -> str:
     return hashlib.sha256(data).hexdigest()
 
@@ -249,6 +269,7 @@ def _redact_diagnostic(value: Any) -> str:
         configured,
         configured.partition("=")[2],
         _muse2api_key_cache.value,
+        _new_api_muse_key_cache.value,
     }
     for secret in sorted(secrets, key=len, reverse=True):
         if secret:
@@ -463,10 +484,12 @@ def _muse2api_request_json(
     method: str = "GET",
     payload: dict[str, Any] | None = None,
     timeout: float = 120.0,
+    api_key: str | None = None,
+    label: str = "muse2api",
 ) -> dict[str, Any]:
     headers = {
         "Accept": "application/json",
-        "Authorization": f"Bearer {_muse2api_api_key()}",
+        "Authorization": f"Bearer {api_key or _muse2api_api_key()}",
         "User-Agent": "Mozilla/5.0 compatible video producer",
     }
     body = None
@@ -487,7 +510,7 @@ def _muse2api_request_json(
             body_text = error.read(600).decode("utf-8", errors="replace").strip()
         except Exception:
             body_text = ""
-        detail = f"muse2api HTTP {error.code}"
+        detail = f"{label} HTTP {error.code}"
         if body_text:
             detail += f": {re.sub(r'\s+', ' ', body_text)}"
         raise VideoGenerationError(
@@ -504,7 +527,7 @@ def _muse2api_request_json(
         ) from error
     except (urllib.error.URLError, TimeoutError, OSError) as error:
         raise VideoGenerationError(
-            _redact_diagnostic(f"muse2api request failed: {error}"),
+            _redact_diagnostic(f"{label} request failed: {error}"),
             retryable=True,
         ) from error
 
@@ -542,13 +565,19 @@ def verify_session(
 ) -> dict[str, Any]:
     if provider == "teleapi":
         return _verify_teleapi_session(timeout=timeout)
-    if provider != "muse2api":
+    if provider not in {"muse2api", "new-api-muse"}:
         raise ValueError(f"unknown video provider: {provider}")
     checked_at = datetime.now(timezone.utc).isoformat()
     response = _muse2api_request_json(
         "/v1/models",
         base_url=base_url,
         timeout=timeout,
+        api_key=(
+            _new_api_muse_api_key()
+            if provider == "new-api-muse"
+            else _muse2api_api_key()
+        ),
+        label=provider,
     )
     models = response.get("data")
     model_ids = {
@@ -557,7 +586,7 @@ def verify_session(
         if isinstance(item, dict)
     } if isinstance(models, list) else set()
     return {
-        "provider": "muse2api",
+        "provider": provider,
         "logged_in": "muse-video" in model_ids,
         "http_status": 200,
         "checked_at": checked_at,
@@ -611,25 +640,35 @@ def submit_task(
 ) -> tuple[str, dict[str, Any]]:
     if provider == "teleapi":
         return _submit_teleapi_task(task, timeout=timeout)
-    if provider != "muse2api":
+    if provider not in {"muse2api", "new-api-muse"}:
         raise ValueError(f"unknown video provider: {provider}")
     validate_video_request(task.prompt, task.duration, task.size)
     if task.duration not in MUSE2API_ALLOWED_DURATIONS:
         raise ValueError("muse2api duration must be 5 or 10 seconds")
     data_url, metadata = prepare_reference_data_url(task.ref_image)
+    payload = {
+        "model": MUSE2API_MODEL,
+        "prompt": task.prompt,
+        "duration": task.duration,
+        "size": task.size if provider == "new-api-muse" else "16:9",
+    }
+    if provider == "new-api-muse":
+        payload["image"] = data_url
+    else:
+        payload["image_url"] = data_url
+        payload["timeout"] = 900
     response = _muse2api_request_json(
         "/v1/videos",
         base_url=base_url,
         method="POST",
-        payload={
-            "model": MUSE2API_MODEL,
-            "prompt": task.prompt,
-            "duration": task.duration,
-            "size": "16:9",
-            "image_url": data_url,
-            "timeout": 900,
-        },
+        payload=payload,
         timeout=timeout,
+        api_key=(
+            _new_api_muse_api_key()
+            if provider == "new-api-muse"
+            else _muse2api_api_key()
+        ),
+        label=provider,
     )
     return job_id_from_response(response), metadata
 
@@ -745,6 +784,8 @@ def _validate_approved_scene_v3(
             )
     for field in ("sha256", "reference_sha256", "prompt_sha256"):
         value = scene.get(field)
+        if field == "reference_sha256" and value == "":
+            continue
         if (
             not isinstance(value, str)
             or SHA256_PATTERN.fullmatch(value.lower()) is None
@@ -1004,7 +1045,8 @@ def _require_approved_keyframes(
     approved_keyframes: Path | None,
 ) -> None:
     if (
-        manifest.name.lower() in {"video_c_v2.csv", "video_c_v3.csv"}
+        manifest.name.lower()
+        in {"video_c_v2.csv", "video_c_v3.csv", "video_c_v4.csv"}
         and approved_keyframes is None
     ):
         raise VideoGenerationError(
@@ -1058,6 +1100,8 @@ def _muse2api_get_job(
     *,
     base_url: str = MUSE2API_BASE_URL,
     timeout: float = 60.0,
+    api_key: str | None = None,
+    label: str = "muse2api",
 ) -> dict[str, Any]:
     if not re.fullmatch(r"[A-Za-z0-9_-]+", job_id):
         raise VideoGenerationError("invalid video job id", retryable=False)
@@ -1065,6 +1109,8 @@ def _muse2api_get_job(
         f"/v1/videos/{job_id}",
         base_url=base_url,
         timeout=timeout,
+        api_key=api_key,
+        label=label,
     )
     status = str(job.get("status") or "queued").lower()
     normalized = {
@@ -1088,11 +1134,17 @@ def get_job(
 ) -> dict[str, Any]:
     if provider == "teleapi":
         return _get_teleapi_job(job_id, timeout=timeout)
-    if provider == "muse2api":
+    if provider in {"muse2api", "new-api-muse"}:
         return _muse2api_get_job(
             job_id,
             base_url=base_url,
             timeout=timeout,
+            api_key=(
+                _new_api_muse_api_key()
+                if provider == "new-api-muse"
+                else _muse2api_api_key()
+            ),
+            label=provider,
         )
     raise ValueError(f"unknown video provider: {provider}")
 
@@ -1133,11 +1185,25 @@ def output_urls(
     job: dict[str, Any],
     *,
     provider: str = "teleapi",
+    base_url: str = MUSE2API_BASE_URL,
 ) -> dict[str, str]:
     if provider == "teleapi":
         return _teleapi_output_urls(job)
     if provider == "muse2api":
         return _muse2api_output_urls(job)
+    if provider == "new-api-muse":
+        if str(job.get("status") or "").lower() not in {
+            "completed",
+            "done",
+            "succeeded",
+        }:
+            return {}
+        job_id = str(job.get("id") or "").strip()
+        if not re.fullmatch(r"[A-Za-z0-9_-]+", job_id):
+            return {}
+        return {
+            "video": f"{base_url.rstrip('/')}/v1/videos/{job_id}/content"
+        }
     raise ValueError(f"unknown video provider: {provider}")
 
 
@@ -1171,16 +1237,22 @@ def read_state(path: Path) -> dict[str, Any]:
     return result
 
 
-def _download(url: str, output: Path, *, timeout: float = 600.0) -> Path:
+def _download(
+    url: str,
+    output: Path,
+    *,
+    timeout: float = 600.0,
+    headers: Mapping[str, str] | None = None,
+) -> Path:
     output.parent.mkdir(parents=True, exist_ok=True)
     temporary = output.with_name(f".{output.name}.{os.getpid()}.part")
-    request = urllib.request.Request(
-        url,
-        headers={
+    request_headers = {
             "Accept": "*/*",
             "User-Agent": "Mozilla/5.0 compatible video producer",
-        },
-    )
+    }
+    if headers:
+        request_headers.update(headers)
+    request = urllib.request.Request(url, headers=request_headers)
     try:
         with urllib.request.urlopen(request, timeout=timeout) as response:
             with temporary.open("wb") as handle:
@@ -1449,6 +1521,7 @@ def preflight_manifest(
 def _safe_job_record(job: dict[str, Any]) -> dict[str, Any]:
     result: dict[str, Any] = {}
     for key in (
+        "id",
         "status",
         "progress",
         "progress_note",
@@ -1596,7 +1669,18 @@ def _run_identity_evaluation(
     identity_evaluator: Callable[[VideoTask, Path], dict[str, Any]],
     *,
     max_identity_retries: int,
+    skip_identity_qa: bool = False,
 ) -> str:
+    if skip_identity_qa:
+        entry["status"] = "done"
+        entry["identity_qa"] = {
+            "status": "manual_review_required",
+            "issues": [],
+        }
+        entry["identity_qa_deferred_at"] = datetime.now(timezone.utc).isoformat()
+        write_state(state_path, state)
+        print(f"[identity] {task.name} deferred for visual review")
+        return "done"
     entry["status"] = "identity_checking"
     entry.pop("error", None)
     entry.pop("identity_error", None)
@@ -1733,6 +1817,12 @@ def _build_default_identity_evaluator(
             )
 
     approved = _load_approved_keyframes(approved_keyframes)
+    use_v3_evaluator = approved.get("schema_version") == 3
+    if use_v3_evaluator:
+        try:
+            from scripts import video_qa_v3
+        except ImportError:  # Direct CLI execution.
+            import video_qa_v3  # type: ignore[no-redef]
     expected_identity_hash = approved.get("identity_manifest_sha256")
     actual_identity_hash = _sha256(identity_manifest.read_bytes())
     if (
@@ -1773,6 +1863,7 @@ def _build_default_identity_evaluator(
                 identity_manifest=identity_manifest,
                 model_dir=model_dir,
                 thresholds=thresholds,
+                fractions=(0.1, 0.5, 0.9),
             )
         return identity_qa.evaluate_video_clip(
             clip,
@@ -1807,14 +1898,15 @@ def run_batch(
     scene_casts_path: Path | None = None,
     identity_manifest: Path | None = None,
     identity_model_dir: Path | None = None,
+    skip_identity_qa: bool = False,
 ) -> list[dict[str, Any]]:
     _require_approved_keyframes(manifest, approved_keyframes)
-    if provider not in {"muse2api", "teleapi"}:
+    if provider not in {"muse2api", "new-api-muse", "teleapi"}:
         raise ValueError(f"unknown video provider: {provider}")
     if max_concurrent < 1:
         raise ValueError("max_concurrent must be at least 1")
-    if provider == "muse2api" and max_concurrent != 1:
-        raise ValueError("muse2api supports exactly one active video task")
+    if provider in {"muse2api", "new-api-muse"} and max_concurrent != 1:
+        raise ValueError(f"{provider} supports exactly one active video task")
     if min_submit_interval < 0:
         raise ValueError("min_submit_interval must not be negative")
     if max_identity_retries < 0:
@@ -2023,13 +2115,29 @@ def run_batch(
             entry["job"] = safe_job
             entry["polled_at"] = datetime.now(timezone.utc).isoformat()
             if status == "done":
-                urls = output_urls(safe_job, provider=provider)
+                urls = output_urls(
+                    safe_job,
+                    provider=provider,
+                    base_url=base_url,
+                )
                 if "video" not in urls:
                     entry["status"] = "failed"
                     entry["error"] = "done job contains no video URL"
                 else:
                     try:
-                        _download(urls["video"], task.output)
+                        _download(
+                            urls["video"],
+                            task.output,
+                            headers=(
+                                {
+                                    "Authorization": (
+                                        "Bearer " + _new_api_muse_api_key()
+                                    )
+                                }
+                                if provider == "new-api-muse"
+                                else None
+                            ),
+                        )
                     except VideoGenerationError as error:
                         entry["status"] = "download_pending"
                         entry["download_error"] = _redact_diagnostic(error)
@@ -2070,6 +2178,7 @@ def run_batch(
                                 state_path,
                                 identity_evaluator,
                                 max_identity_retries=max_identity_retries,
+                                skip_identity_qa=skip_identity_qa,
                             )
                             if action == "retry":
                                 identity_retry_requested = True
@@ -2094,7 +2203,7 @@ def _parse_args(argv: list[str] | None = None) -> argparse.Namespace:
     parser = argparse.ArgumentParser(description="Submit and poll video jobs.")
     parser.add_argument(
         "--provider",
-        choices=("muse2api", "teleapi"),
+        choices=("muse2api", "new-api-muse", "teleapi"),
         default=DEFAULT_VIDEO_PROVIDER,
     )
     parser.add_argument("--base-url", default=MUSE2API_BASE_URL)
@@ -2106,6 +2215,7 @@ def _parse_args(argv: list[str] | None = None) -> argparse.Namespace:
     parser.add_argument("--dry-run", action="store_true")
     parser.add_argument("--preflight", action="store_true")
     parser.add_argument("--submit-only", action="store_true")
+    parser.add_argument("--skip-identity-qa", action="store_true")
     parser.add_argument("--max-concurrent", type=int, default=1)
     parser.add_argument("--poll-interval", type=float, default=60.0)
     parser.add_argument(
@@ -2134,7 +2244,8 @@ def main() -> int:
         if args.output_dir is None:
             raise ValueError("--output-dir is required unless --check-session is used")
         if (
-            args.manifest.name.lower() in {"video_c_v2.csv", "video_c_v3.csv"}
+            args.manifest.name.lower()
+            in {"video_c_v2.csv", "video_c_v3.csv", "video_c_v4.csv"}
             and args.approved_keyframes is None
         ):
             raise ValueError(
@@ -2162,6 +2273,7 @@ def main() -> int:
             min_submit_interval=args.min_submit_interval,
             job_timeout=args.job_timeout,
             request_timeout=args.request_timeout,
+            skip_identity_qa=args.skip_identity_qa,
         )
         if args.dry_run:
             for item in report:
