@@ -1,5 +1,7 @@
+import io
 import tempfile
 import unittest
+from contextlib import redirect_stdout
 from pathlib import Path
 from unittest import mock
 
@@ -157,6 +159,48 @@ class VideoQaV3Tests(unittest.TestCase):
                 )
             self.assertEqual(report["status"], "rejected")
             self.assertIn("keyframe_composition_drift", report["issues"])
+
+    def test_cli_passes_loaded_thresholds_to_evaluation(self) -> None:
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            thresholds = object()
+            argv = [
+                "video_qa_v3.py",
+                str(root / "clip.mp4"),
+                "--approved-keyframe",
+                str(root / "keyframe.png"),
+                "--identity-manifest",
+                str(root / "identity.json"),
+                "--scene-casts",
+                str(root / "scene_casts.json"),
+                "--scene-id",
+                "01",
+            ]
+            with (
+                mock.patch.object(self.module.sys, "argv", argv),
+                mock.patch.object(
+                    self.module.identity_qa,
+                    "thresholds_from_report",
+                    return_value=thresholds,
+                ),
+                mock.patch(
+                    "scripts.keyframe_qa.load_scene_casts",
+                    return_value={"01": {"scene_id": "01"}},
+                ),
+                mock.patch(
+                    "scripts.keyframe_qa._scene_cast_from_dict",
+                    return_value=object(),
+                ),
+                mock.patch.object(
+                    self.module,
+                    "evaluate_video_clip_v3",
+                    return_value={"status": "approved", "issues": []},
+                ) as evaluate,
+                redirect_stdout(io.StringIO()),
+            ):
+                self.assertEqual(self.module.main(), 0)
+
+        self.assertIs(evaluate.call_args.kwargs["thresholds"], thresholds)
 
 
 if __name__ == "__main__":

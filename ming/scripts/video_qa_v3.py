@@ -3,8 +3,9 @@ from __future__ import annotations
 import argparse
 import json
 import sys
+from dataclasses import replace
 from pathlib import Path
-from typing import Any
+from typing import Any, Sequence
 
 from PIL import Image, UnidentifiedImageError
 
@@ -58,22 +59,45 @@ def evaluate_video_clip_v3(
     identity_manifest: Path,
     model_dir: Path,
     thresholds: Any,
+    fractions: Sequence[float] = FRAME_FRACTIONS,
 ) -> dict[str, Any]:
     if not path.is_file():
         raise identity_qa.IdentityQaError(f"video clip is missing: {path}")
-    approved_result = identity_qa.evaluate_scene_image(
-        approved_keyframe,
-        expected,
-        identity_manifest,
-        model_dir,
-        thresholds,
-        hidden_requires_review=False,
+    video_thresholds = (
+        replace(
+            thresholds,
+            review_detector_score=min(
+                float(thresholds.review_detector_score),
+                0.60,
+            ),
+        )
+        if hasattr(thresholds, "review_detector_score")
+        else thresholds
     )
+    if identity_manifest.is_file():
+        scene_evaluator = identity_qa.build_scene_identity_evaluator(
+            identity_manifest,
+            model_dir,
+            video_thresholds,
+            hidden_requires_review=False,
+            tiling="auto",
+        )
+    else:
+        scene_evaluator = lambda image, cast: identity_qa.evaluate_scene_image(
+            image,
+            cast,
+            identity_manifest,
+            model_dir,
+            video_thresholds,
+            hidden_requires_review=False,
+            tiling=False,
+        )
+    approved_result = scene_evaluator(approved_keyframe, expected)
     frame_dir = path.parent / "identity_frames_v3"
     samples: list[dict[str, Any]] = []
     issues: list[str] = []
     status = "approved"
-    for fraction in FRAME_FRACTIONS:
+    for fraction in fractions:
         frame = frame_dir / f"{path.stem}_{int(fraction * 1000):04d}.png"
         identity_qa.extract_video_frame(path, fraction, frame)
         identity = identity_qa.evaluate_frame_identity(
@@ -84,6 +108,8 @@ def evaluate_video_clip_v3(
             model_dir,
             thresholds,
             approved_result=approved_result,
+            tiling=False,
+            scene_evaluator=scene_evaluator,
         )
         similarity = _frame_similarity(frame, approved_keyframe)
         sample_issues = [
@@ -112,7 +138,7 @@ def evaluate_video_clip_v3(
         "schema_version": 3,
         "status": status,
         "issues": list(dict.fromkeys(issues)),
-        "fractions": list(FRAME_FRACTIONS),
+        "fractions": list(fractions),
         "approved_keyframe": str(approved_keyframe),
         "samples": samples,
     }
