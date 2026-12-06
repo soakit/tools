@@ -2,7 +2,9 @@
 
 ## 目标
 
-建立独立的 `productions/609_quality_v3` 生产目录，用 `xiadeng-image-1` 直接生成 60 张完整关键帧。v3 不把 v1 底图或人物 cutout 合成为最终关键帧，只在生成前的参考板阶段使用已批准的 canonical head。
+建立独立的 `productions/609_quality_v3` 生产目录，用 Muse2API `muse-image`
+多参考模式直接生成 60 张完整关键帧。v3 不把 v1 底图或人物 cutout 合成为
+最终关键帧，只使用已批准的 canonical head 作为逐角色参考图。
 
 图生视频继续使用 Muse2API。只有当前哈希已批准的关键帧可以提交视频任务；视频下载后必须先通过人物身份、人物集合、构图和场景连续性检查，再进入组装。
 
@@ -14,8 +16,11 @@
 - C 版 API 视频：25 个镜头。
 - 本地运镜镜头：50 个。
 - 最终媒体：1920x1080、30fps、13806 帧、H.264/AAC。
-- 生图模型：`xiadeng-image-1`。
-- 生图地址：`https://ai01.teleapi.top/draw-api/v1/images/generations`。
+- 生图模型：Muse2API `muse-image`。
+- 生图地址：`http://127.0.0.1:18610/v1/images/generations`。
+- New API 备用通道：provider `new-api-muse`，地址
+  `https://api.freeshengtu.com`，使用独立 `NEW_API_MUSE_KEY`；16:9 请求
+  `1792x1024` 后归一化为 `1920x1080`。
 - 图生视频服务：Muse2API。
 - 图片 Key 只从未跟踪的本地配置或当前进程读取，不进入代码、日志、报告、命令输出或 Git。
 
@@ -24,8 +29,8 @@
 - v1 和 v2 运行产物只读，不修改、不覆盖。
 - v3 最终关键帧不得以 v1 关键帧作为 `ref_image`。
 - v3 最终关键帧不得由人物 cutout 本地贴图生成。
-- 多人场景只把当前场景需要的角色放入参考板，按 `screen_order` 排列。
-- 参考板只提供人物身份，不得把参考板分栏、深灰背景或排列布局复制到最终画面。
+- 多人场景只把当前场景需要的角色放入参考图列表，按 `screen_order` 排列。
+- 逐角色参考图只提供人物身份，不得把参考图背景、分栏、拼贴或排列布局复制到最终画面。
 - `review_required` 与 `rejected` 关键帧不得提交视频。
 - 每个失败候选、请求哈希、参考图哈希、提示词哈希和 QA 报告必须保留。
 - 任何模型、提示词、参考图或 QA 实现变化都会使旧批准失效。
@@ -35,8 +40,8 @@
 ```text
 v2 canonical identity + scene catalog
   -> v3 scene contracts
-  -> one identity board per non-empty scene
-  -> xiadeng-image-1 with ref_b64
+  -> ordered per-character refs plus one QA-only identity board per scene
+  -> muse-image with ordered images[] references
   -> technical + reference + identity + semantic QA
   -> approved_keyframes_v3.json
   -> Muse2API image-to-video
@@ -68,9 +73,12 @@ v2 canonical identity + scene catalog
 
 - 单角色参考图直接复制对应 canonical head，保持字节稳定。
 - 多角色参考板为 1920x1080 PNG，使用中性深灰背景，无文字、编号、边框和水印。
-- 角色按 `screen_order` 从左到右排列，每人占独立区域。
-- 参考板只用于身份条件，不作为最终图片拼接素材。
-- 提示词必须逐项声明 `[图1] = 角色`，并明确禁止复制参考板布局。
+- 参考板只保留给 QA 做布局泄漏检查，不发送给生图模型。
+- 每个角色另存为 `references/roles/<role_id>.png`，按 `screen_order` 放入
+  Muse2API `images` 数组；第 N 张对应提示词中的 `[图N]`。
+- 参考头像只用于身份条件，不作为最终图片拼接素材。
+- 提示词必须逐项声明 `[图1] = 角色`，并明确禁止复制任何参考图的背景、分栏、
+  拼贴、排列和边框。
 
 ## 关键帧生成
 
@@ -80,8 +88,9 @@ v2 canonical identity + scene catalog
 - prompt SHA-256。
 - negative prompt SHA-256。
 - 参考图 SHA-256。
+- 有序多参考图 SHA-256 列表。
 - 请求尺寸 `1920*1080`。
-- 生图实现版本。
+- provider、模型和生图实现版本。
 
 请求失败使用有限网络重试。QA 失败必须创建新的逻辑尝试，不能静默复用同一失败图。单个场景最多 3 个逻辑候选。
 
@@ -98,6 +107,9 @@ v2 canonical identity + scene catalog
 ### 人物 QA
 
 - 使用冻结 YuNet/SFace。
+- 高置信匹配自动通过；检测分 0.80 以上、余弦 0.60 以上且角色 margin
+  至少 0.03 的边界候选进入 `review_required`，由人工复核决定。
+- 错误角色、margin 不足和真实缺脸仍是硬拒绝，不能靠人工复核绕过。
 - 必需角色全部出现。
 - 不出现错人、重复主角脸、未声明的额外主角脸。
 - 每个角色满足绝对相似度和角色 margin。
@@ -136,8 +148,13 @@ v2 canonical identity + scene catalog
 
 ## 失败恢复
 
+- 覆盖任何已有候选前必须先做字节级备份；备份 SHA-256 校验失败时禁止覆盖。
+- QA 拒绝场景的批量替换必须经过人工确认，不得仅凭自动门禁直接覆盖正式图。
 - 网络错误：指数退避，不创建新的逻辑候选。
-- 身份缺失：先修参考板或角色绑定。
+- 413：立即停止整批，不重放；参考图 data URL 总量必须低于 800k 字符。
+- Muse 额度耗尽：立即停止整批，记录 `quota_exhausted`；额度恢复或新增账号后
+  从同一状态文件续跑，不得重复提交同一额度错误。
+- 身份缺失：先修逐角色参考头像或角色绑定。
 - 场景错误：修 prompt、动作、镜头或道具约束。
 - 参考板泄露：修参考板布局或提示词后重新生成。
 - 贴图感：更换生图策略或参考图组织方式。
