@@ -16,7 +16,7 @@ from dataclasses import dataclass
 from dataclasses import asdict
 from datetime import datetime, timezone
 from pathlib import Path
-from typing import Any, Mapping, Sequence, TYPE_CHECKING
+from typing import Any, Callable, Mapping, Sequence, TYPE_CHECKING
 
 import numpy as np
 from PIL import Image
@@ -64,6 +64,11 @@ IDENTITY_THRESHOLD_FLOOR = {
     "min_margin": 0.05,
     "detector_score": 0.85,
 }
+IDENTITY_REVIEW_FLOOR = {
+    "min_cosine": 0.60,
+    "min_margin": 0.03,
+    "detector_score": 0.80,
+}
 EXTRA_PEOPLE_LIMITS = {
     "none": 0,
     "few": 4,
@@ -109,6 +114,12 @@ SFACE_INPUT_SIZE = (112, 112)
 REPOSITORY_ROOT = Path(__file__).resolve().parents[1]
 
 
+def pinned_source_path() -> Path:
+    return (REPOSITORY_ROOT / ZHANG_CONG_PINNED_SOURCE["path"]).resolve(
+        strict=False
+    )
+
+
 @dataclass(frozen=True)
 class FaceDetection:
     bbox: tuple[float, float, float, float]
@@ -130,6 +141,9 @@ class IdentityThresholds:
     min_face_pixels: int = 48
     detector_score: float = 0.85
     role_min_margins: Mapping[str, float] | None = None
+    review_min_cosine: float = 0.60
+    review_min_margin: float = 0.03
+    review_detector_score: float = 0.80
 
     def __post_init__(self) -> None:
         floors = {
@@ -142,6 +156,16 @@ class IdentityThresholds:
             if value < floor:
                 raise IdentityQaError(
                     f"{field}={value} is below required fixed floor {floor}"
+                )
+        review_floors = {
+            "review_min_cosine": (self.review_min_cosine, 0.40),
+            "review_min_margin": (self.review_min_margin, 0.0),
+            "review_detector_score": (self.review_detector_score, 0.60),
+        }
+        for field, (value, floor) in review_floors.items():
+            if not math.isfinite(float(value)) or value < floor or value > 1.0:
+                raise IdentityQaError(
+                    f"{field}={value} is outside allowed range {floor}..1.0"
                 )
         if self.role_min_margins is not None:
             if set(self.role_min_margins) != set(CANONICAL_HEAD_SPECS):
@@ -189,6 +213,13 @@ def thresholds_from_report(report_path: Path) -> IdentityThresholds:
     values: dict[str, Any] = {}
     if "min_cosine" in thresholds:
         values["min_cosine"] = thresholds["min_cosine"]
+    for field in (
+        "review_min_cosine",
+        "review_min_margin",
+        "review_detector_score",
+    ):
+        if field in thresholds:
+            values[field] = thresholds[field]
     role_margins = thresholds.get("min_margins")
     if isinstance(role_margins, dict):
         values["role_min_margins"] = role_margins
@@ -557,14 +588,19 @@ def _manifest_file_entry(
         raise IdentityQaError(f"identity manifest has no {field} for {role_id}")
     path = Path(value)
     if path.is_absolute():
-        raise IdentityQaError(f"identity manifest path is outside identity directory: {path}")
-    resolved = (identity_dir / path).resolve(strict=False)
-    try:
-        resolved.relative_to(identity_dir)
-    except ValueError:
-        raise IdentityQaError(
-            f"identity manifest path is outside identity directory: {value}"
-        )
+        if entry.get("external_source_approved") is not True:
+            raise IdentityQaError(
+                f"identity manifest path is outside identity directory: {path}"
+            )
+        resolved = path.resolve(strict=False)
+    else:
+        resolved = (identity_dir / path).resolve(strict=False)
+        try:
+            resolved.relative_to(identity_dir)
+        except ValueError:
+            raise IdentityQaError(
+                f"identity manifest path is outside identity directory: {value}"
+            )
     if not resolved.is_file():
         raise IdentityQaError(f"identity artifact is missing for {role_id}: {resolved}")
     digest = entry.get(f"{field}_sha256")
@@ -616,7 +652,7 @@ def match_expected_roles(
     valid_faces = [
         face
         for face in faces
-        if face.quality >= thresholds.detector_score
+        if face.quality >= thresholds.review_detector_score
         and (face.detection.bbox[2] - face.detection.bbox[0])
         * (face.detection.bbox[3] - face.detection.bbox[1])
         >= thresholds.min_face_pixels**2
@@ -675,9 +711,14 @@ def match_expected_roles(
         }
     if len(valid_faces) > EXTRA_PEOPLE_LIMITS.get(expected.allowed_extra_people, 0) + len(role_members):
         return {"status": "rejected", "issues": ["too_many_faces"], "matches": []}
-    cost = np.full((len(valid_faces), len(role_members)), math.inf, dtype=np.float64)
-    similarity = np.full_like(cost, -math.inf)
-    identity_margins = np.full_like(cost, -math.inf)
+    auto_cost = np.full(
+        (len(valid_faces), len(role_members)),
+        math.inf,
+        dtype=np.float64,
+    )
+    review_cost = np.full_like(auto_cost, math.inf)
+    similarity = np.full_like(auto_cost, -math.inf)
+    identity_margins = np.full_like(auto_cost, -math.inf)
     for face_index, face in enumerate(valid_faces):
         for role_index, member in enumerate(role_members):
             score = cosine_similarity(face.embedding, canonical[member.role_id])
@@ -689,44 +730,124 @@ def match_expected_roles(
             similarity[face_index, role_index] = score
             identity_margins[face_index, role_index] = margin
             if (
-                score >= thresholds.min_cosine
+                face.quality >= thresholds.detector_score
+                and score >= thresholds.min_cosine
                 and margin >= thresholds.margin_for_role(member.role_id)
             ):
-                cost[face_index, role_index] = -score
-    assignment = _optimal_assignment(similarity, np.isfinite(cost))
-    matches: list[dict[str, Any]] = []
-    issues: list[str] = []
-    for face_index, role_index in enumerate(assignment):
-        if face_index >= len(valid_faces) or role_index >= len(role_members) or not np.isfinite(cost[face_index, role_index]):
+                auto_cost[face_index, role_index] = -score
+            if (
+                score >= thresholds.review_min_cosine
+                and margin >= thresholds.review_min_margin
+            ):
+                review_cost[face_index, role_index] = -score
+
+    auto_assignment = _optimal_assignment(
+        similarity,
+        np.isfinite(auto_cost),
+    )
+    review_assignment = _optimal_assignment(
+        similarity,
+        np.isfinite(review_cost),
+    )
+    near_assignment = _optimal_assignment(
+        similarity,
+        np.ones_like(similarity, dtype=bool),
+    )
+    near_matches: list[dict[str, Any]] = []
+    near_missing: list[str] = []
+    for role_index, face_index in enumerate(near_assignment):
+        member = role_members[role_index]
+        if face_index < 0 or face_index >= len(valid_faces):
+            near_missing.append(member.role_id)
             continue
-        matches.append(
+        near_matches.append(
             {
-                "role_id": role_members[role_index].role_id,
-                "prominence": role_members[role_index].prominence,
+                "role_id": member.role_id,
+                "prominence": member.prominence,
                 "face_index": face_index,
                 "similarity": float(similarity[face_index, role_index]),
                 "margin": float(identity_margins[face_index, role_index]),
+                "detector_score": float(valid_faces[face_index].quality),
             }
         )
-    matched_roles = {item["role_id"] for item in matches}
-    for member in role_members:
-        if member.role_id not in matched_roles:
-            issues.append(f"missing_role:{member.role_id}")
+    auto_roles = {
+        role_members[role_index].role_id
+        for role_index, face_index in enumerate(auto_assignment)
+        if 0 <= face_index < len(valid_faces)
+    }
+    review_missing = [
+        member.role_id
+        for role_index, member in enumerate(role_members)
+        if not (0 <= review_assignment[role_index] < len(valid_faces))
+    ]
+    review_missing_leads = [
+        member.role_id
+        for role_index, member in enumerate(role_members)
+        if member.prominence == "lead"
+        and not (0 <= review_assignment[role_index] < len(valid_faces))
+    ]
+    if expected.identity_visibility == "required" and review_missing:
+        return {
+            "status": "rejected",
+            "issues": [f"missing_role:{role_id}" for role_id in review_missing],
+            "matches": [],
+            "near_matches": near_matches,
+            "near_missing": near_missing,
+        }
+    if expected.identity_visibility == "partial" and review_missing_leads:
+        return {
+            "status": "rejected",
+            "issues": [f"missing_role:{role_id}" for role_id in review_missing_leads],
+            "matches": [],
+            "near_matches": near_matches,
+            "near_missing": near_missing,
+        }
+
+    matches: list[dict[str, Any]] = []
+    for role_index, face_index in enumerate(review_assignment):
+        if face_index < 0 or face_index >= len(valid_faces):
+            continue
+        member = role_members[role_index]
+        match = {
+            "role_id": member.role_id,
+            "prominence": member.prominence,
+            "face_index": face_index,
+            "similarity": float(similarity[face_index, role_index]),
+            "margin": float(identity_margins[face_index, role_index]),
+            "detector_score": float(valid_faces[face_index].quality),
+        }
+        if member.role_id not in auto_roles:
+            match["review_required"] = True
+        matches.append(match)
+
+    issues: list[str] = []
     if expected.identity_visibility == "required":
+        status = "accepted" if all(
+            match["role_id"] in auto_roles for match in matches
+        ) else "review_required"
+    elif expected.identity_visibility == "partial":
+        issues.extend(f"missing_role:{role_id}" for role_id in review_missing)
         if issues:
-            status = "rejected"
+            status = "review_required"
+        elif all(match["role_id"] in auto_roles for match in matches):
+            status = "accepted"
+        else:
+            status = "review_required"
+    else:
+        issues.extend(f"missing_role:{role_id}" for role_id in review_missing)
+        if issues or any(
+            match["role_id"] not in auto_roles for match in matches
+        ):
+            status = "review_required"
         else:
             status = "accepted"
-    elif expected.identity_visibility == "partial":
-        missing_leads = [
-            member.role_id
-            for member in role_members
-            if member.prominence == "lead" and member.role_id not in matched_roles
-        ]
-        status = "rejected" if missing_leads else ("accepted" if not issues else "review_required")
-    else:
-        status = "review_required" if issues else "accepted"
-    return {"status": status, "issues": issues, "matches": matches}
+    return {
+        "status": status,
+        "issues": issues,
+        "matches": matches,
+        "near_matches": near_matches,
+        "near_missing": near_missing,
+    }
 
 
 def _detect_and_align(
@@ -902,6 +1023,7 @@ def detect_faces(
     *,
     score_threshold: float,
     min_face_pixels: int,
+    tiling: bool | str = True,
 ) -> list[FaceDetection]:
     full_region = (0, 0, image.width, image.height)
     primary = _detect_faces_in_region(
@@ -911,6 +1033,8 @@ def detect_faces(
         score_threshold=score_threshold,
         min_face_pixels=min_face_pixels,
     )
+    if tiling is False or (tiling == "auto" and primary):
+        return primary
     tiled: list[FaceDetection] = []
     for top in _tile_starts(
         image.height,
@@ -1582,50 +1706,41 @@ def _require_zhang_approved(
         raise IdentityQaError("Zhang Cong canonical head is not approved")
 
 
-def evaluate_scene_image(
+def _evaluate_scene_image_preloaded(
     image: Path,
     expected: "SceneCast",
-    identity_manifest: Path,
-    model_dir: Path,
+    canonical: dict[str, np.ndarray],
+    detection_session: Any,
+    embedding_session: Any,
     thresholds: IdentityThresholds,
     *,
     hidden_requires_review: bool = True,
+    tiling: bool = True,
 ) -> dict[str, Any]:
     if (
         expected.identity_visibility == "hidden"
         and hidden_requires_review
     ):
         return {"status": "review_required", "issues": [], "matches": []}
-    entries_by_role = _read_identity_entries(identity_manifest)
-    _require_zhang_approved(entries_by_role)
-    entries, canonical = _read_identity_manifest(
-        identity_manifest,
-        model_dir=model_dir,
-        require_zhang_approval=False,
-    )
-    ensure_model(
-        model_dir / YUNET["name"],
-        url=str(YUNET["url"]),
-        expected_bytes=int(YUNET["bytes"]),
-        expected_sha256=str(YUNET["sha256"]),
-    )
     source = Image.open(image)
     try:
-        detection_session = _onnx_session(model_dir / YUNET["name"])
         source.load()
         detections = detect_faces(
             source,
             detection_session,
-            score_threshold=thresholds.detector_score,
+            score_threshold=min(
+                thresholds.detector_score,
+                thresholds.review_detector_score,
+            ),
             min_face_pixels=thresholds.min_face_pixels,
+            tiling=tiling,
         )
-        embedding_session = _onnx_session(model_dir / SFACE["name"])
         faces: list[FaceSample] = []
         for detection in detections:
             width = detection.bbox[2] - detection.bbox[0]
             height = detection.bbox[3] - detection.bbox[1]
             if (
-                detection.score < thresholds.detector_score
+                detection.score < thresholds.review_detector_score
                 or width * height < thresholds.min_face_pixels**2
             ):
                 continue
@@ -1659,6 +1774,230 @@ def evaluate_scene_image(
         )
     finally:
         source.close()
+
+
+def build_scene_identity_evaluator(
+    identity_manifest: Path,
+    model_dir: Path,
+    thresholds: IdentityThresholds,
+    *,
+    hidden_requires_review: bool = True,
+    tiling: bool = True,
+) -> Callable[[Path, "SceneCast"], dict[str, Any]]:
+    entries_by_role = _read_identity_entries(identity_manifest)
+    _require_zhang_approved(entries_by_role)
+    _, canonical = _read_identity_manifest(
+        identity_manifest,
+        model_dir=model_dir,
+        require_zhang_approval=False,
+    )
+    ensure_model(
+        model_dir / YUNET["name"],
+        url=str(YUNET["url"]),
+        expected_bytes=int(YUNET["bytes"]),
+        expected_sha256=str(YUNET["sha256"]),
+    )
+    detection_session = _onnx_session(model_dir / YUNET["name"])
+    embedding_session = _onnx_session(model_dir / SFACE["name"])
+
+    def evaluate(image: Path, expected: "SceneCast") -> dict[str, Any]:
+        return _evaluate_scene_image_preloaded(
+            image,
+            expected,
+            canonical,
+            detection_session,
+            embedding_session,
+            thresholds,
+            hidden_requires_review=hidden_requires_review,
+            tiling=tiling,
+        )
+
+    return evaluate
+
+
+def extract_identity_embedding(
+    image: Path,
+    model_dir: Path,
+    thresholds: IdentityThresholds,
+    *,
+    detector: Any | None = None,
+    recognizer: Any | None = None,
+) -> dict[str, Any]:
+    ensure_model(
+        model_dir / YUNET["name"],
+        url=str(YUNET["url"]),
+        expected_bytes=int(YUNET["bytes"]),
+        expected_sha256=str(YUNET["sha256"]),
+    )
+    ensure_model(
+        model_dir / SFACE["name"],
+        url=str(SFACE["url"]),
+        expected_bytes=int(SFACE["bytes"]),
+        expected_sha256=str(SFACE["sha256"]),
+    )
+    detector = detector or _onnx_session(model_dir / YUNET["name"])
+    recognizer = recognizer or _onnx_session(model_dir / SFACE["name"])
+    source = Image.open(image)
+    try:
+        source.load()
+        detections = detect_faces(
+            source,
+            detector,
+            score_threshold=thresholds.detector_score,
+            min_face_pixels=thresholds.min_face_pixels,
+        )
+        if not detections:
+            raise IdentityQaError(f"YuNet found no qualifying face in {image}")
+        primary = max(detections, key=_detection_bbox_area)
+        aligned = align_face(source, primary.landmarks)
+        try:
+            embedding = _sface_embedding(aligned, recognizer)
+        finally:
+            aligned.close()
+        return {
+            "embedding": embedding,
+            "face_count": len(detections),
+            "detection": {
+                "score": float(primary.score),
+                "bbox": list(primary.bbox),
+            },
+        }
+    finally:
+        source.close()
+
+
+def audit_identity_distinctness(
+    heads: Mapping[str, Path],
+    model_dir: Path,
+    thresholds: IdentityThresholds,
+    *,
+    max_pair_similarity: float = 0.55,
+) -> dict[str, Any]:
+    if len(heads) < 2:
+        raise ValueError("identity distinctness requires at least two heads")
+    if not math.isfinite(max_pair_similarity):
+        raise ValueError("max_pair_similarity must be finite")
+    ensure_model(
+        model_dir / YUNET["name"],
+        url=str(YUNET["url"]),
+        expected_bytes=int(YUNET["bytes"]),
+        expected_sha256=str(YUNET["sha256"]),
+    )
+    ensure_model(
+        model_dir / SFACE["name"],
+        url=str(SFACE["url"]),
+        expected_bytes=int(SFACE["bytes"]),
+        expected_sha256=str(SFACE["sha256"]),
+    )
+    detector = _onnx_session(model_dir / YUNET["name"])
+    recognizer = _onnx_session(model_dir / SFACE["name"])
+    extracted: dict[str, dict[str, Any]] = {}
+    issues: list[dict[str, Any]] = []
+    for role_id, path in sorted(heads.items()):
+        try:
+            item = extract_identity_embedding(
+                path,
+                model_dir,
+                thresholds,
+                detector=detector,
+                recognizer=recognizer,
+            )
+        except IdentityQaError as error:
+            issues.append({"roles": [role_id], "issue": str(error)})
+            continue
+        extracted[role_id] = {
+            **item,
+            "path": str(path),
+            "sha256": _file_sha256(path),
+        }
+        if int(item.get("face_count") or 0) != 1:
+            issues.append(
+                {
+                    "roles": [role_id],
+                    "issue": f"face_count:{item.get('face_count')}",
+                }
+            )
+
+    pairs: list[dict[str, Any]] = []
+    roles = sorted(extracted)
+    for index, first in enumerate(roles):
+        for second in roles[index + 1 :]:
+            pairs.append(
+                {
+                    "roles": [first, second],
+                    "similarity": cosine_similarity(
+                        extracted[first]["embedding"],
+                        extracted[second]["embedding"],
+                    ),
+                }
+            )
+    pairs.sort(key=lambda item: float(item["similarity"]), reverse=True)
+    violations = [
+        pair
+        for pair in pairs
+        if float(pair["similarity"]) > max_pair_similarity
+    ]
+    max_pair = pairs[0] if pairs else None
+    return {
+        "schema_version": 1,
+        "status": (
+            "accepted"
+            if len(extracted) == len(heads) and not issues and not violations
+            else "rejected"
+        ),
+        "max_pair_similarity": max_pair_similarity,
+        "max_pair": max_pair,
+        "violations": violations,
+        "issues": issues,
+        "heads": {
+            role_id: {
+                key: value
+                for key, value in item.items()
+                if key != "embedding"
+            }
+            for role_id, item in extracted.items()
+        },
+        "matrix": {
+            first: {
+                second: (
+                    1.0
+                    if first == second
+                    else next(
+                        float(pair["similarity"])
+                        for pair in pairs
+                        if pair["roles"] == sorted([first, second])
+                    )
+                )
+                for second in roles
+            }
+            for first in roles
+        },
+    }
+
+
+def evaluate_scene_image(
+    image: Path,
+    expected: "SceneCast",
+    identity_manifest: Path,
+    model_dir: Path,
+    thresholds: IdentityThresholds,
+    *,
+    hidden_requires_review: bool = True,
+    tiling: bool = True,
+) -> dict[str, Any]:
+    if (
+        expected.identity_visibility == "hidden"
+        and hidden_requires_review
+    ):
+        return {"status": "review_required", "issues": [], "matches": []}
+    evaluator = build_scene_identity_evaluator(
+        identity_manifest,
+        model_dir,
+        thresholds,
+        hidden_requires_review=hidden_requires_review,
+        tiling=tiling,
+    )
+    return evaluator(image, expected)
 
 
 def evaluate_character_asset(
@@ -1958,14 +2297,21 @@ def evaluate_frame_identity(
     thresholds: IdentityThresholds,
     *,
     approved_result: dict[str, Any] | None = None,
+    tiling: bool = True,
+    scene_evaluator: Callable[[Path, "SceneCast"], dict[str, Any]] | None = None,
 ) -> dict[str, Any]:
-    sampled = evaluate_scene_image(
-        image,
-        expected,
-        identity_manifest,
-        model_dir,
-        thresholds,
-        hidden_requires_review=False,
+    sampled = (
+        scene_evaluator(image, expected)
+        if scene_evaluator is not None
+        else evaluate_scene_image(
+            image,
+            expected,
+            identity_manifest,
+            model_dir,
+            thresholds,
+            hidden_requires_review=False,
+            tiling=tiling,
+        )
     )
     approved = (
         approved_result

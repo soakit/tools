@@ -24,6 +24,11 @@ except ImportError:  # Direct CLI execution puts scripts/ first on sys.path.
     import character_assets  # type: ignore[no-redef]
 
 try:
+    from scripts.portrait_assets import resolve_asset
+except ImportError:  # Direct CLI execution puts scripts/ first on sys.path.
+    from portrait_assets import resolve_asset  # type: ignore[no-redef]
+
+try:
     from scripts.build_609_quality import (
         PRIORITY_C,
         SCENES,
@@ -53,6 +58,7 @@ REFERENCE_SIZE = (1920, 1080)
 REFERENCE_BACKGROUND = (31, 34, 38)
 REFERENCE_MAX_ROLES = 4
 REPOSITORY_ROOT = _IMPORT_ROOT
+GLOBAL_HEAD_MANIFEST = resolve_asset("ai_manifests/character_reference_heads.csv")
 V1_KEYFRAME_ROOT = Path("productions/609_quality_v1/keyframes")
 ZHANG_CONG_GENERATED_HEAD = (
     REPOSITORY_ROOT / "assets" / "character_heads" / "zhang_cong_elder.png"
@@ -280,7 +286,10 @@ def _write_reference_pending_manifest(output_dir: Path) -> dict[str, Any]:
         }
         if len(reference_key_value.split("__")) == 1:
             stage = character_assets.ASSET_STAGE_IDS[reference_key_value]
-            source = Path("assets/character_heads") / f"{reference_key_value}_{stage}.png"
+            source = resolve_asset(
+                Path("assets") / "character_heads" / f"{reference_key_value}_{stage}.png",
+                root=REPOSITORY_ROOT,
+            )
             if source.is_file():
                 with Image.open(source) as image:
                     width, height = image.size
@@ -342,6 +351,7 @@ def _resolve_v1_keyframe(relative_path: Path) -> Path:
         return relative_path
     candidates = (
         REPOSITORY_ROOT / relative_path,
+        resolve_asset(relative_path, root=REPOSITORY_ROOT),
         Path.cwd() / relative_path,
     )
     for candidate in candidates:
@@ -449,13 +459,10 @@ def write_zhang_cong_head_manifest(global_manifest: Path, output: Path) -> Path:
         raise ValueError(
             f"expected exactly one zhang_cong_elder row in {global_manifest}, found {len(rows)}"
         )
-    reference = Path(rows[0]["ref_image"])
-    if not reference.is_absolute():
-        candidate = REPOSITORY_ROOT / reference
-        if candidate.is_file():
-            reference = candidate
-        else:
-            reference = global_manifest.parent / reference
+    declared_reference = Path(rows[0]["ref_image"])
+    reference = resolve_asset(declared_reference, root=REPOSITORY_ROOT)
+    if not reference.is_file() and not declared_reference.is_absolute():
+        reference = global_manifest.parent / declared_reference
     rows[0]["ref_image"] = os.path.relpath(
         reference.resolve(strict=False),
         output.parent.absolute(),
@@ -497,7 +504,7 @@ def run_identity_command(root: Path, model_dir: Path) -> dict[str, Any]:
     identity_module = _resolve_identity_module()
 
     baseline = identity_module.build_identity_baseline(
-        REPOSITORY_ROOT / "ai_manifests" / "character_reference_heads.csv",
+        GLOBAL_HEAD_MANIFEST,
         model_dir,
         root / "identity",
         zhang_cong_head=ZHANG_CONG_GENERATED_HEAD,
@@ -631,7 +638,7 @@ def write_production(
     ]
     _atomic_json(root / "scene_casts.json", {"scenes": scene_cast_rows})
     write_zhang_cong_head_manifest(
-        Path("ai_manifests/character_reference_heads.csv"),
+        GLOBAL_HEAD_MANIFEST,
         root / "identity" / "zhang_cong_head.csv",
     )
 
@@ -734,8 +741,14 @@ def _evidence_path(root: Path, value: Any, label: str) -> Path:
         return declared.resolve(strict=False)
     root_candidate = (root / declared).resolve(strict=False)
     repository_candidate = (REPOSITORY_ROOT / declared).resolve(strict=False)
+    library_candidate = resolve_asset(declared, root=root)
     cwd_candidate = (Path.cwd() / declared).resolve(strict=False)
-    for candidate in (root_candidate, repository_candidate, cwd_candidate):
+    for candidate in (
+        root_candidate,
+        repository_candidate,
+        library_candidate,
+        cwd_candidate,
+    ):
         if candidate.exists():
             return candidate
     return root_candidate

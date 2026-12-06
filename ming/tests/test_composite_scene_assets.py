@@ -3,6 +3,7 @@ from __future__ import annotations
 import copy
 import errno
 import hashlib
+import importlib.util
 import json
 import math
 import shutil
@@ -25,7 +26,23 @@ from scripts import character_assets
 from scripts import composite_scene_assets as module
 from scripts import identity_qa
 from scripts.build_609_quality_v2 import C, S, CAST_BY_SCENE
-from tests.test_character_assets import write_valid_manifest
+from scripts.portrait_assets import portrait_library_root
+
+
+_CHARACTER_TEST_HELPER = (
+    portrait_library_root() / "tests" / "test_character_assets.py"
+)
+_CHARACTER_TEST_SPEC = importlib.util.spec_from_file_location(
+    "portrait_test_character_assets",
+    _CHARACTER_TEST_HELPER,
+)
+if _CHARACTER_TEST_SPEC is None or _CHARACTER_TEST_SPEC.loader is None:
+    raise ImportError(
+        f"cannot load character test helper: {_CHARACTER_TEST_HELPER}"
+    )
+_CHARACTER_TEST_MODULE = importlib.util.module_from_spec(_CHARACTER_TEST_SPEC)
+_CHARACTER_TEST_SPEC.loader.exec_module(_CHARACTER_TEST_MODULE)
+write_valid_manifest = _CHARACTER_TEST_MODULE.write_valid_manifest
 
 
 def detection(

@@ -13,9 +13,20 @@ from typing import Any, Iterable
 
 from PIL import Image, ImageDraw, ImageFont, ImageOps
 
+try:
+    from scripts.portrait_assets import (
+        portrait_library_root,
+        resolve_asset,
+    )
+except ImportError:  # Direct CLI execution.
+    from portrait_assets import (  # type: ignore[no-redef]
+        portrait_library_root,
+        resolve_asset,
+    )
+
 ROOT = Path(__file__).resolve().parents[1]
-BIBLE_PATH = ROOT / "character_refs" / "_character_bible.json"
-HEAD_DIR = ROOT / "assets" / "character_heads"
+BIBLE_PATH = resolve_asset("character_refs/_character_bible.json")
+HEAD_DIR = resolve_asset("assets/character_heads")
 ASSET_DIR = ROOT / "assets"
 MIN_GROUP_SECONDS = 14.0
 MAX_GROUP_SECONDS = 30.0
@@ -519,14 +530,27 @@ def _draw_scene(draw: ImageDraw.ImageDraw, scene: str, offset: int) -> None:
 
 
 def _head_path(role_id: str) -> Path:
-    return HEAD_DIR / f"{role_id}_prime.png"
+    return resolve_asset(
+        Path("assets") / "character_heads" / f"{role_id}_prime.png",
+        root=ROOT,
+    )
 
 
 def _head_for_role(role_id: str) -> Path:
     direct = _head_path(role_id)
     if direct.is_file():
         return direct
-    candidates = sorted(HEAD_DIR.glob(f"{role_id}_*.png"))
+    head_roots = (
+        HEAD_DIR,
+        portrait_library_root() / "assets" / "character_heads",
+    )
+    candidates = sorted(
+        {
+            path
+            for head_root in head_roots
+            for path in head_root.glob(f"{role_id}_*.png")
+        }
+    )
     if not candidates:
         raise FileNotFoundError(f"no character head found for {role_id}")
     return candidates[0]
@@ -869,7 +893,12 @@ def main() -> int:
     if args.render_boards:
         result["rendered_boards"] = len(render_all_boards(selected))
     if args.contact_sheet:
-        output = ROOT / "character_refs" / "_621_630_character_heads_contact.jpg"
+        output = (
+            portrait_library_root()
+            / "generated"
+            / "storyboard_contacts"
+            / "_621_630_character_heads_contact.jpg"
+        )
         result["character_contact_sheet"] = str(make_character_contact_sheet(output))
     if args.board_contact_sheet:
         output = ROOT / "reference_381" / f"_{args.start_episode:03d}_{args.end_episode:03d}_storyboard_contact.jpg"

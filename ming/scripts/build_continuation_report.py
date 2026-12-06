@@ -19,6 +19,7 @@ if str(_PROJECT_ROOT) not in sys.path:
 
 from scripts import batch_render_qa
 from scripts import build_continued_storyboards
+from scripts import portrait_assets
 
 ROOT = _PROJECT_ROOT
 EPISODES = tuple(range(621, 631))
@@ -27,9 +28,22 @@ STORYBOARD_CONTACT_SHEET = (
     ROOT / "reference_381" / "_621_630_storyboard_contact.jpg"
 )
 CHARACTER_CONTACT_SHEET = (
-    ROOT / "character_refs" / "_621_630_character_heads_contact.jpg"
+    portrait_assets.portrait_library_root()
+    / "generated"
+    / "storyboard_contacts"
+    / "_621_630_character_heads_contact.jpg"
+)
+CHARACTER_REPORT = portrait_assets.resolve_asset(
+    "character_refs/_character_manifest_report.json"
 )
 FINAL_QA_SHEET = ROOT / "reference_381" / "_621_630_final_qa_sheet.jpg"
+
+
+def display_path(path: Path) -> str:
+    try:
+        return path.relative_to(ROOT).as_posix()
+    except ValueError:
+        return str(path)
 
 
 def sha256_file(path: Path) -> str:
@@ -214,9 +228,7 @@ def build_report() -> dict[str, Any]:
         else None
     )
     summary = summarize_episodes(episode_reports)
-    character_report = read_json(
-        ROOT / "character_refs" / "_character_manifest_report.json"
-    )
+    character_report = read_json(CHARACTER_REPORT)
     board_report = board_asset_report()
     scene_counts = Counter()
     for episode in episode_reports:
@@ -293,7 +305,7 @@ def build_report() -> dict[str, Any]:
             "last_first_episode": character_report["last_first_episode"],
             "manifest": "ai_manifests/character_reference_heads.csv",
             "report": "character_refs/_character_manifest_report.json",
-            "contact_sheet": CHARACTER_CONTACT_SHEET.relative_to(ROOT).as_posix(),
+            "contact_sheet": display_path(CHARACTER_CONTACT_SHEET),
             "contact_sheet_exists": CHARACTER_CONTACT_SHEET.is_file(),
         },
         "storyboards": {

@@ -21,6 +21,27 @@
 
 B 站可搜索「大明王朝」查看完整系列，各季分集上线。
 
+## 人物资产依赖边界
+
+人物身份、参考图、正式头像与全身图、风格资产、人物代码、测试和人物规范统一由
+`D:\workspace\ming-dynasty-portrait` 管理。
+
+本仓库只负责基于这些人物资产做动作派生、分镜编排、镜头组织、渲染和成片制作。
+必须只读引用人物库中已批准的正式资产，不得在本仓库复制一套可编辑的人物圣经、身份
+卡、风格板或正式人物图，也不得把候选图直接用于正式编排。
+
+引用必须是带明确审批记录且 SHA-256 匹配的定稿。定稿不存在、状态不明确或哈希不一致
+时必须停止当前角色或镜头的生产；禁止回退到本仓库旧副本、候选图、生成中间态、备份
+或隔离文件。
+
+完整契约以人物库文档为准：
+
+```text
+D:\workspace\ming-dynasty-portrait\docs\PROJECT_RESPONSIBILITIES.md
+```
+
+如需迁移人物库位置，使用 `MING_DYNASTY_PORTRAIT_ROOT` 指定根目录。
+
 ## 项目结构
 
 ```
@@ -196,3 +217,19 @@ py -3 scripts\build_continuation_report.py --strict
 - 分镜表：`storyboards/第621集_v3.csv` 至 `storyboards/第630集_v3.csv`
 - 分镜素材：仅保留 CSV 中的逻辑 `asset` ID；几何分镜 JPEG 已废弃，不再作为交付或发布门槛
 - 详细说明：`docs/CHARACTERS_AND_STORYBOARDS_621_630.md`
+
+## 全人物网络参考图
+
+头像和全身图生成前，所有角色都必须先取得并落盘网络参考图。当前 249 个唯一角色、278 个阶段已全部接入 `ref_image`。
+
+```powershell
+py -3 scripts\collect_character_references.py --proxy http://127.0.0.1:10808
+```
+
+- 参考图：`character_refs/web_source/`
+- 馆藏/Commons 首选图：`character_refs/preferred_refs/`
+- 总清单：`character_refs/web_source/_character_reference_manifest.json`
+- 首选来源清单：`character_refs/preferred_refs/_manifest.json`
+- 验收报告：`character_refs/web_source/_character_reference_report.json`
+- 人物造型总表：`character_refs/人物造型参考总表.xlsx`、`character_refs/人物造型参考总表.csv`
+- 来源与权利规则：`docs/CHARACTER_REFERENCE_SOURCE_POLICY.md`

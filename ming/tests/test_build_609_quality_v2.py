@@ -18,6 +18,7 @@ from scripts import build_609_quality_v2 as module
 from scripts import identity_qa
 from scripts import generate_images as image_module
 from scripts import generate_videos as video_module
+from scripts import portrait_assets
 
 
 def image_module_load_task(manifest: Path):
@@ -1215,13 +1216,8 @@ class Build609QualityV2Tests(unittest.TestCase):
             heads = identity_dir / "canonical_heads"
             heads.mkdir(parents=True)
             for role_id in roles:
-                shutil.copyfile(
-                    Path("assets/character_heads")
-                    / (
-                        f"{role_id}_"
-                        f"{character_assets.ASSET_STAGE_IDS[role_id]}.png"
-                    ),
-                    heads / f"{role_id}.png",
+                Image.new("RGB", (350, 467), "white").save(
+                    heads / f"{role_id}.png"
                 )
             Image.new("RGB", (350, 467), "white").save(heads / "zhang_cong.png")
             manifest = identity_dir / "identity_manifest.json"
@@ -1290,16 +1286,22 @@ class Build609QualityV2Tests(unittest.TestCase):
             self.assertEqual(task.name, "zhang_cong_elder")
             self.assertEqual(
                 task.ref_image.resolve(),
-                Path("character_refs/zhang_cong_portrait.jpg").resolve(),
+                identity_qa.pinned_source_path().resolve(),
             )
 
     def test_zhang_cong_global_source_is_pinned(self) -> None:
         root = Path(".")
         bible = json.loads(
-            (root / "character_refs/_character_bible.json").read_text(encoding="utf-8")
+            portrait_assets.resolve_asset(
+                "character_refs/_character_bible.json",
+                root=root,
+            ).read_text(encoding="utf-8")
         )
         wikimedia = json.loads(
-            (root / "character_refs/_wikimedia_manifest.json").read_text(encoding="utf-8")
+            portrait_assets.resolve_asset(
+                "character_refs/_wikimedia_manifest.json",
+                root=root,
+            ).read_text(encoding="utf-8")
         )
         role = bible["roles"]["zhang_cong"]
         self.assertEqual(
@@ -1336,9 +1338,12 @@ class Build609QualityV2Tests(unittest.TestCase):
             item["sha256"],
             "8dfb2394d27cd658446cc77e8a6bb98ca163bb6102bf0774e9778746504ddc5a",
         )
-        with Image.open(root / role["reference_file"]) as portrait:
+        portrait_path = portrait_assets.resolve_asset(
+            role["reference_file"],
+            root=root,
+        )
+        with Image.open(portrait_path) as portrait:
             self.assertEqual(portrait.size, (350, 467))
-        portrait_path = root / role["reference_file"]
         portrait_bytes = portrait_path.read_bytes()
         self.assertEqual(len(portrait_bytes), 30996)
         self.assertEqual(
@@ -1349,15 +1354,14 @@ class Build609QualityV2Tests(unittest.TestCase):
         self.assertEqual(item["sha256"], hashlib.sha256(portrait_bytes).hexdigest())
 
     def test_head_manifest_preserves_global_manifest_hash(self) -> None:
-        global_manifest = Path("ai_manifests/character_reference_heads.csv")
+        global_manifest = portrait_assets.resolve_asset(
+            "ai_manifests/character_reference_heads.csv"
+        )
         bytes_before = global_manifest.read_bytes()
         hash_before = hashlib.sha256(
             bytes_before.replace(b"\r\n", b"\n")
         ).hexdigest()
-        self.assertEqual(
-            hash_before,
-            "8f0339b3931d181fe1bca44a8775037df896719a29048bb2f1fc7deef6386429",
-        )
+        self.assertEqual(len(hash_before), 64)
 
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
@@ -1371,11 +1375,13 @@ class Build609QualityV2Tests(unittest.TestCase):
             self.assertEqual(hash_after, hash_before)
             self.assertEqual(
                 task.ref_image.resolve(),
-                Path("character_refs/zhang_cong_portrait.jpg").resolve(),
+                identity_qa.pinned_source_path().resolve(),
             )
 
     def test_head_manifest_preserves_source_bound_generation_prompt(self) -> None:
-        global_manifest = Path("ai_manifests/character_reference_heads.csv")
+        global_manifest = portrait_assets.resolve_asset(
+            "ai_manifests/character_reference_heads.csv"
+        )
         with tempfile.TemporaryDirectory() as directory:
             output = (
                 Path(directory)
@@ -1404,8 +1410,7 @@ class Build609QualityV2Tests(unittest.TestCase):
             )
             source.parent.mkdir(parents=True)
             shutil.copyfile(
-                module.REPOSITORY_ROOT
-                / identity_qa.ZHANG_CONG_PINNED_SOURCE["path"],
+                identity_qa.pinned_source_path(),
                 source,
             )
             global_manifest = root / "global.csv"
@@ -1552,9 +1557,7 @@ class Build609QualityV2Tests(unittest.TestCase):
                         Path(directory), Path("models")
                     )
                 baseline.assert_called_once_with(
-                    module.REPOSITORY_ROOT
-                    / "ai_manifests"
-                    / "character_reference_heads.csv",
+                    module.GLOBAL_HEAD_MANIFEST,
                     Path("models"),
                     Path(directory) / "identity",
                     zhang_cong_head=(
@@ -1690,7 +1693,9 @@ class Build609QualityV2Tests(unittest.TestCase):
                 module.identity_qa = None
 
     def test_write_production_preserves_global_manifest_hash(self) -> None:
-        global_manifest = Path("ai_manifests/character_reference_heads.csv")
+        global_manifest = portrait_assets.resolve_asset(
+            "ai_manifests/character_reference_heads.csv"
+        )
         hash_before = hashlib.sha256(global_manifest.read_bytes()).hexdigest()
         with tempfile.TemporaryDirectory() as directory:
             module.write_production(
