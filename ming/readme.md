@@ -21,6 +21,19 @@
 
 B 站可搜索「大明王朝」查看完整系列，各季分集上线。
 
+## 609 V4 关键帧规范
+
+609 集的关键帧生成、候选筛选、定向修图和人工验收统一遵循
+[609 关键帧视觉风格与修复规范](docs/609_KEYFRAME_STYLE_GUIDE.md)。
+
+核心风格锁定为“整体采用的明代工笔漫画”：二维手绘细墨线、明亮干净的
+矿物色平涂、轻纸纹和低颗粒；明确拒绝写实三维、厚涂、沙粒感、柔焦和
+画风漂移。人物身份与道路、城门等空间结构优先于自动排名。
+
+- 生产流程：[609 Quality V4 Production Runbook](docs/609_QUALITY_VIDEO_PIPELINE_V4.md)
+- 60 帧最终总览：`productions/609_quality_v4/keyframes/qa/all60_contact_final.jpg`
+- 用户最终选择记录：`productions/609_quality_v4/keyframes/qa/user_final_c03_summary.json`
+
 ## 人物资产依赖边界
 
 人物身份、参考图、正式头像与全身图、风格资产、人物代码、测试和人物规范统一由
