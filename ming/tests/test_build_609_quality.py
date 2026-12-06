@@ -34,6 +34,12 @@ class Build609QualityTests(unittest.TestCase):
             self.assertLessEqual(len(scene.image_prompt), 500, scene.scene_id)
             self.assertLessEqual(len(module.STYLE_NEGATIVE), 200, scene.scene_id)
 
+    def test_keyframe_prompts_use_the_production_gongbi_style_contract(self) -> None:
+        self.assertTrue(module.STYLE_POSITIVE.startswith("整体采用的明代工笔漫画"))
+        self.assertIn("全片统一二维绘制", module.STYLE_POSITIVE)
+        self.assertNotIn("赛璐珞与工笔融合", module.STYLE_POSITIVE)
+        self.assertIn("三维CG", module.STYLE_NEGATIVE)
+
     def test_every_video_prompt_stays_within_video_model_limit(self) -> None:
         for scene in module.SCENES:
             prompt = module.make_video_prompt(scene)
