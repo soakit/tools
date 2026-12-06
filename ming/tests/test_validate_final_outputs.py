@@ -95,6 +95,41 @@ class ValidateFinalOutputsTests(unittest.TestCase):
 
 
 class V2FinalValidationTests(unittest.TestCase):
+    def test_versions_option_accepts_comma_separated_values(self) -> None:
+        self.assertEqual(
+            module.parse_versions(["A,B", "C"]),
+            ["A", "B", "C"],
+        )
+        with self.assertRaisesRegex(ValueError, "duplicate"):
+            module.parse_versions(["A,B,A"])
+
+    def test_v4_assembly_version_accepts_a_b_c_report_counts(self) -> None:
+        for version, (api, local) in {
+            "A": (75, 0),
+            "B": (42, 33),
+            "C": (25, 50),
+        }.items():
+            with self.subTest(version=version):
+                result = module.validate_report_values(
+                    {
+                        "pipeline_version": 3,
+                        "assembly_version": version,
+                        "api_clips": api,
+                        "local_clips": local,
+                        "frames": 13806,
+                        "expected_duration_sec": 460.18,
+                        "fps": 30,
+                        "width": 1920,
+                        "height": 1080,
+                        "video_codec": "h264",
+                        "audio_codec": "aac",
+                    },
+                    expected_api=api,
+                    expected_local=local,
+                    expected_frames=13806,
+                )
+                self.assertTrue(result["ready"])
+
     def test_v2_final_contract_rejects_frame_or_shot_count_drift(self) -> None:
         self.assertEqual(module.V2_EXPECTED_FRAMES, 13806)
         self.assertAlmostEqual(module.V2_DURATION_SEC, 460.18)

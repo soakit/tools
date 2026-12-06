@@ -22,6 +22,11 @@ import numpy as np
 from PIL import Image
 import imageio_ffmpeg
 
+try:
+    from scripts import portrait_assets
+except ImportError:  # Direct CLI execution.
+    import portrait_assets  # type: ignore[no-redef]
+
 if TYPE_CHECKING:
     from scripts.build_609_quality_v2 import SceneCast
 
@@ -115,8 +120,9 @@ REPOSITORY_ROOT = Path(__file__).resolve().parents[1]
 
 
 def pinned_source_path() -> Path:
-    return (REPOSITORY_ROOT / ZHANG_CONG_PINNED_SOURCE["path"]).resolve(
-        strict=False
+    return portrait_assets.resolve_asset(
+        ZHANG_CONG_PINNED_SOURCE["path"],
+        root=REPOSITORY_ROOT,
     )
 
 
@@ -319,9 +325,13 @@ def _onnx_session(path: Path) -> Any:
     spec = YUNET if path.name == YUNET["name"] else SFACE
     _verify_model(path, int(spec["bytes"]), str(spec["sha256"]))
     try:
+        onnxruntime.set_default_logger_severity(3)
+        options = onnxruntime.SessionOptions()
+        options.log_severity_level = 3
         session = onnxruntime.InferenceSession(
             str(path),
             providers=["CPUExecutionProvider"],
+            sess_options=options,
         )
         if session.get_providers() != ["CPUExecutionProvider"]:
             raise IdentityQaError(

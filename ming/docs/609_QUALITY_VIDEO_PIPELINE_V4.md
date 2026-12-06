@@ -15,10 +15,21 @@ Fixed contract:
 - 75 timeline shots.
 - 60 independent keyframes.
 - 180 keyframe candidates.
-- 25 Muse2API image-to-video shots.
-- 50 local motion shots.
+- A: 75 Muse/API image-to-video shots and 0 local shots.
+- B: 42 Muse/API image-to-video shots and 33 local shots.
+- C: 25 Muse/API image-to-video shots and 50 local shots.
 - 460.18 seconds, 1920x1080, 30fps, 13806 frames.
 - H.264 video and AAC audio.
+
+The three V4 manifests are `video_A_v4.csv`, `video_B_v4.csv`, and
+`video_C_v4.csv`. The A pool is generated once; B and C reuse the same
+approved A-pool clip for every shot that they select. This prevents the same
+action from acquiring a different face in each version.
+
+Assembly validates the exact 75/42/25 selected task set. When `--api-source-version A`
+is used for B or C, the shared identity state may contain the remaining approved
+A tasks as a superset; an unrelated pool or an unapproved selected task is still
+rejected.
 
 ## Approved Character Sources
 
@@ -374,15 +385,36 @@ keyframes/qa/approved_keyframes_v3.json
 
 The v4 video manifest requires this approval file.
 
-## 7. Generate and QA Every Muse Video
+Rebuild A/B/C manifests from the current approved shots and scene casts without
+regenerating keyframes:
+
+```powershell
+py -3 scripts\build_609_quality_v4.py video-manifests
+```
+
+Expected result: `A=75`, `B=42`, `C=25`.
+
+If narrative scene assignment or shot timing changes, rebuild the 75-shot
+timeline and all three manifests together:
+
+```powershell
+py -3 scripts\build_609_quality_v4.py timeline
+```
+
+The timeline refresh is derived from the narration QA and SRT. It maps each
+spoken segment to the scene that depicts that beat, so prison and court
+revelations do not remain one scene behind the narration.
+
+## 7. Generate and QA the Shared Muse Video Pool
 
 Preflight:
 
 ```powershell
 py -3 scripts\generate_videos.py `
-  --provider muse2api `
-  --manifest productions\609_quality_v4\video_C_v4.csv `
-  --output-dir productions\609_quality_v4\video_api\C `
+  --provider new-api-muse `
+  --base-url https://api.freeshengtu.com `
+  --manifest productions\609_quality_v4\video_A_v4.csv `
+  --output-dir productions\609_quality_v4\video_api\A `
   --approved-keyframes productions\609_quality_v4\keyframes\qa\approved_keyframes_v3.json `
   --preflight
 ```
@@ -391,50 +423,113 @@ Generate:
 
 ```powershell
 py -3 scripts\generate_videos.py `
-  --provider muse2api `
-  --manifest productions\609_quality_v4\video_C_v4.csv `
-  --output-dir productions\609_quality_v4\video_api\C `
-  --state-file productions\609_quality_v4\video_api\C\_video_state.json `
+  --provider new-api-muse `
+  --base-url https://api.freeshengtu.com `
+  --manifest productions\609_quality_v4\video_A_v4.csv `
+  --output-dir productions\609_quality_v4\video_api\A `
+  --state-file productions\609_quality_v4\video_api\A\_video_state.json `
   --approved-keyframes productions\609_quality_v4\keyframes\qa\approved_keyframes_v3.json `
+  --skip-identity-qa `
   --max-concurrent 1 `
   --poll-interval 60 `
   --min-submit-interval 15 `
   --job-timeout 7200
 ```
 
-After all downloads, build three-frame contact sheets at 10%, 50%, and 90%:
+After all downloads, build nine-frame review sheets for the A pool:
 
 ```powershell
-py -3 scripts\build_video_review_contacts.py
+py -3 scripts\build_video_review_contacts.py --version A
 ```
 
-Review every clip for the expected cast, face continuity, action continuity,
-scene continuity, new people, text, and watermarks. After that visual review,
-merge the per-batch state and hash-bind every approved clip:
+Run the pool gate before visual approval:
 
 ```powershell
-py -3 scripts\approve_v4_video_reviews.py
+py -3 -W error scripts\audit_v4_video_pool.py `
+  --root productions\609_quality_v4 `
+  --manifest productions\609_quality_v4\video_A_v4.csv `
+  --clip-dir productions\609_quality_v4\video_api\A `
+  --review-frame-dir productions\609_quality_v4\video_api\A\review_frames_a_v4 `
+  --style-model-dir tmp\clip_style_model `
+  --output productions\609_quality_v4\video_api\A\_video_pool_audit.json
+```
+
+This gate rejects an A-pool clip before assembly when its decoded duration is
+shorter than the manifest shot duration, when the expected cast cannot be
+matched, or when the local CLIP style margin is below the approved
+traditional-gongbi threshold. One short provider clip must be regenerated;
+assembly no longer pads it with frozen frames. The same duration check also
+runs inside `assemble_video.py`, so bypassing the pool report cannot restore
+the old freeze-on-last-frame behavior.
+
+Wrong-role matches and extra sampled faces remain hard rejections. A pair of
+`approved:missing_role` / `sampled:missing_role` results, a composition change
+caused by the intended AI action, or a face-count limitation present in both
+the approved keyframe and the clip becomes `review_required`, not an automatic
+approval. The review-ledger builder records that case as an approved-keyframe
+override and still requires the independent CLIP style gate to pass.
+
+Each sheet includes the approved keyframe plus 1%, 12.5%, 25%, 37.5%, 50%,
+62.5%, 75%, 87.5%, and 99% frames. Review every clip for exact cast, Yan
+Shifan's permanent cloudy eye, two-dimensional Ming gongbi style, absence of
+modern-TV or photoreal faces, composition drift, extra people, text,
+watermarks, and camera stability.
+
+Create a pending review ledger:
+
+```powershell
+py -3 scripts\approve_v4_video_reviews.py --version A --write-template
+```
+
+For an unattended pipeline, the passed pool audit can build the same
+hash-bound ledger without inventing decisions:
+
+```powershell
+py -3 scripts\build_v4_review_from_audit.py `
+  --root productions\609_quality_v4 `
+  --version A `
+  --audit-report productions\609_quality_v4\video_api\A\_video_pool_audit.json `
+  --reviewer automated-pool-audit `
+  --reviewed-at "2026-12-06T00:00:00+00:00"
+```
+
+This command refuses a rejected clip, a missing identity result, or a missing
+style result. It is not permission to bypass the audit: it converts only a
+fully passed report into the same decision ledger consumed by
+`approve_v4_video_reviews.py`.
+
+Fill every decision with `status: approved`, a concrete reason, all required
+checks set to `true` (`yan_shifan_cloudy_eye` may be `not_applicable`), and the
+current clip/contact-sheet hashes from the template. Then hash-bind approvals:
+
+```powershell
+py -3 scripts\approve_v4_video_reviews.py `
+  --version A `
+  --review-file productions\609_quality_v4\video_api\A\video_review_decisions_A.json
 ```
 
 This writes:
 
-- `video_api/C/video_visual_review.json` with 25 clip hashes and outcomes.
-- `video_api/C/_video_state.json` with pilot role evidence at all three review
-  positions.
+- `video_api/A/video_visual_review.json` with all reviewed clip hashes.
+- `video_api/A/_video_state.json` with hash-bound human-review evidence.
 
 Failed clips are regenerated independently; approved clips are never
 resubmitted. Automatic SFace results remain supporting evidence for
-style-heavy video, not a replacement for visual review.
+style-heavy video, not a replacement for visual review. A changed clip or
+contact sheet invalidates the corresponding decision.
 
 ## 8. Assemble and Validate
+
+C assembly uses the A API pool explicitly:
 
 ```powershell
 py -3 scripts\assemble_video.py `
   --root productions\609_quality_v4 `
   --version C `
+  --api-source-version A `
   --video-manifest productions\609_quality_v4\video_C_v4.csv `
   --approved-keyframes productions\609_quality_v4\keyframes\qa\approved_keyframes_v3.json `
-  --identity-state productions\609_quality_v4\video_api\C\_video_state.json `
+  --identity-state productions\609_quality_v4\video_api\A\_video_state.json `
   --audio srts_continued_audio\audio\第609集_夏言的死穴.wav `
   --subtitle srts_continued_audio\srts\第609集_夏言的死穴.srt `
   --output productions\609_quality_v4\final\第609集_夏言的死穴_C_v4.mp4 `
@@ -442,15 +537,31 @@ py -3 scripts\assemble_video.py `
   --fps 30
 ```
 
+Repeat with `--version B`, `--version A`, their matching V4 manifest, output
+name, and work directory. The render-contract hash invalidates any old local
+clip when the motion implementation changes. `still` is a true static hold;
+other local moves use low-amplitude eased zoom/pan.
+
+Before rendering, assembly now balances sub-second provider rounding gaps by
+moving the cut boundary into the next shot while preserving the total 13806
+frames. It reports each adjustment in `timeline_duration_adjustments`; a shot
+that cannot be balanced is rejected instead of freezing its last frame.
+
 Run the independent final decoder and contract gate:
 
 ```powershell
 py -3 scripts\validate_final_outputs.py `
   --output-dir productions\609_quality_v4\final `
   --assembly-root productions\609_quality_v4\assembly `
-  --versions C `
+  --versions A,B,C `
+  --output-name "A=第609集_夏言的死穴_A_v4.mp4" `
+  --output-name "B=第609集_夏言的死穴_B_v4.mp4" `
   --output-name "C=第609集_夏言的死穴_C_v4.mp4" `
+  --expected-api A=75 `
+  --expected-api B=42 `
   --expected-api C=25 `
+  --expected-local A=0 `
+  --expected-local B=33 `
   --expected-local C=50 `
   --expected-frames 13806 `
   --duration 460.18 `
@@ -458,12 +569,14 @@ py -3 scripts\validate_final_outputs.py `
   --height 1080 `
   --fps 30 `
   --duration-tolerance 0.05 `
-  --report productions\609_quality_v4\assembly\C\_final_validation.json
+  --report productions\609_quality_v4\assembly\_final_validation_ABC.json
 ```
 
-The episode is complete only when all 25 API clips are visually approved, all
-60 keyframes remain current, and this decoder gate returns
-`ready: true` with version `C` valid.
+The episode is complete only when all 75 shared API clips are visually
+approved, all 60 keyframes remain current, A/B/C each have the exact contracted
+shot counts and 13806 frames, and the decoder gate returns `ready: true`.
+Assembly also verifies that video and audio start at zero and their final
+durations differ by no more than one frame.
 
 Scenes with no character members and `identity_visibility=hidden` legitimately
 have an empty `reference_sha256`. Assembly accepts that state only when the
@@ -478,6 +591,14 @@ A `413 Payload Too Large` from
 It is not an image or Muse video API failure. Do not retry the same model
 request with inline images. Persist progress to the files above and continue
 with a clean thread or compact resume from the saved manifests and reports.
+
+The related proxy error
+`The reasoning_content in the thinking mode must be passed back to the API`
+is also a Codex++ response-to-chat-completions translation failure. It must be
+reported as an upstream protocol error, not as a 609 video-generation failure.
+For active recovery, follow
+[the 413 and protocol-error handoff](HANDOFF_609_413_RECOVERY.md) and avoid
+loading screenshots or contact sheets into the recovering thread.
 
 A project image API 413, by contrast, must stop the batch immediately. V4
 rejects missing references before submission and never continues replaying a

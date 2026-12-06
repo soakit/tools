@@ -7,13 +7,14 @@ import json
 import math
 import os
 import re
+import shutil
 import subprocess
 import sys
 import tempfile
 from dataclasses import dataclass, replace
 from datetime import datetime, timezone
 from pathlib import Path
-from typing import Any, Mapping
+from typing import Any, Callable, Mapping
 
 import imageio_ffmpeg
 
@@ -53,7 +54,64 @@ V2_C_SHOTS = frozenset(
         "609_s075",
     }
 )
-V2_EXPECTED_COUNTS = {"C": (25, 50)}
+V2_A_SHOTS = frozenset(f"609_s{index:03d}" for index in range(1, 76))
+V2_B_SHOTS = frozenset(
+    f"609_s{index:03d}"
+    for index in (
+        1,
+        2,
+        4,
+        6,
+        8,
+        10,
+        12,
+        14,
+        15,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        25,
+        27,
+        28,
+        30,
+        33,
+        34,
+        36,
+        38,
+        40,
+        42,
+        43,
+        45,
+        49,
+        50,
+        53,
+        55,
+        57,
+        58,
+        60,
+        63,
+        64,
+        67,
+        69,
+        72,
+        74,
+        75,
+    )
+)
+V2_VERSION_SHOTS = {
+    "A": V2_A_SHOTS,
+    "B": V2_B_SHOTS,
+    "C": V2_C_SHOTS,
+}
+V2_EXPECTED_COUNTS = {"A": (75, 0), "B": (42, 33), "C": (25, 50)}
+# Providers round 5s/10s media independently of the narration timeline. Keep
+# the allowance well below a frozen half-second while accepting small rounding.
+API_CLIP_DURATION_TOLERANCE_SEC = 0.15
+LOCAL_RENDER_CONTRACT_VERSION = 2
 PILOT_EXPECTED_ROLES = {
     "18": frozenset({"zeng_xian"}),
     "45": frozenset({"yan_shifan", "lu_bing"}),
@@ -498,6 +556,7 @@ def validate_video_identity_state(
     expected_names: set[str],
     *,
     pilot_roles_by_task: Mapping[str, frozenset[str]] | None = None,
+    allow_superset: bool = False,
 ) -> dict[str, Any]:
     try:
         state = json.loads(path.read_text(encoding="utf-8"))
@@ -507,9 +566,9 @@ def validate_video_identity_state(
         raise ValueError(f"invalid video identity state structure: {path}")
     expected = set(expected_names)
     present = set(state)
-    if present != expected:
-        missing = sorted(expected - present)
-        extra = sorted(present - expected)
+    missing = sorted(expected - present)
+    extra = sorted(present - expected)
+    if missing or (extra and not allow_superset):
         raise ValueError(
             "video identity state task set mismatch: "
             f"missing={missing}, extra={extra}"
@@ -693,6 +752,95 @@ def resolve_api_dir(root: Path, version: str = "A", override: str | None = None)
     return root / "video_api" / source_version
 
 
+def version_contract(version: str) -> tuple[int, int]:
+    normalized = str(version).upper()
+    try:
+        return V2_EXPECTED_COUNTS[normalized]
+    except KeyError as error:
+        raise ValueError(f"unsupported assembly version: {version}") from error
+
+
+def infer_assembly_version(video_manifest: Path, api_dir: Path) -> str:
+    manifest_match = re.search(
+        r"(?:^|_)video_([abc])(?:_|$)",
+        video_manifest.stem.lower(),
+    )
+    if manifest_match:
+        return manifest_match.group(1).upper()
+    pool = api_dir.name.upper()
+    if pool in V2_EXPECTED_COUNTS:
+        return pool
+    return "C"
+
+
+def render_contract_sha256(
+    item: Mapping[str, Any],
+    width: int,
+    height: int,
+    fps: int,
+) -> str:
+    mode = str(item["mode"])
+    frames = int(item["frames"])
+    motion = str(item.get("local_motion") or "")
+    filter_expression = (
+        local_motion_filter(motion, frames, width, height, fps)
+        if mode == "local"
+        else f"api-cfr-{fps}:tpad-clone"
+    )
+    payload = {
+        "contract_version": LOCAL_RENDER_CONTRACT_VERSION,
+        "mode": mode,
+        "frames": frames,
+        "local_motion": motion,
+        "width": width,
+        "height": height,
+        "fps": fps,
+        "filter": filter_expression,
+    }
+    encoded = json.dumps(
+        payload,
+        ensure_ascii=False,
+        sort_keys=True,
+        separators=(",", ":"),
+    ).encode("utf-8")
+    return hashlib.sha256(encoded).hexdigest()
+
+
+def validate_av_sync_evidence(evidence: Mapping[str, Any]) -> dict[str, Any]:
+    try:
+        video_start = float(evidence["video_start_sec"])
+        audio_start = float(evidence["audio_start_sec"])
+        video_duration = float(evidence["video_duration_sec"])
+        audio_duration = float(evidence["audio_duration_sec"])
+        fps = int(evidence["fps"])
+    except (KeyError, TypeError, ValueError) as error:
+        raise ValueError("A/V sync evidence is incomplete or invalid") from error
+    if fps <= 0:
+        raise ValueError("A/V sync fps must be positive")
+    max_delta = 1.0 / fps + 1e-6
+    start_delta = abs(video_start - audio_start)
+    duration_delta = abs(video_duration - audio_duration)
+    if start_delta > 1e-6:
+        raise ValueError(
+            f"A/V start drift exceeds tolerance: {start_delta:.6f}s"
+        )
+    if duration_delta > max_delta:
+        raise ValueError(
+            f"A/V duration drift exceeds one frame: {duration_delta:.6f}s"
+        )
+    return {
+        "synchronized": True,
+        "video_start_sec": video_start,
+        "audio_start_sec": audio_start,
+        "video_duration_sec": video_duration,
+        "audio_duration_sec": audio_duration,
+        "start_delta_sec": round(start_delta, 6),
+        "duration_delta_sec": round(duration_delta, 6),
+        "max_delta_sec": round(max_delta, 6),
+        "fps": fps,
+    }
+
+
 def _asset_path(keyframe_dir: Path, asset: str) -> Path:
     value = Path(asset)
     if value.parts and value.parts[0] == keyframe_dir.name:
@@ -779,6 +927,79 @@ def build_render_plan(
     return plan
 
 
+def balance_plan_to_api_durations(
+    plan: list[dict[str, Any]],
+    *,
+    fps: int,
+    media_probe: Callable[[Path], Mapping[str, Any]] | None = None,
+) -> tuple[list[dict[str, Any]], list[dict[str, Any]]]:
+    if fps <= 0:
+        raise ValueError("fps must be positive")
+    if media_probe is None:
+        media_probe = probe_media
+    balanced = [dict(item) for item in plan]
+    media_by_source: dict[Path, Mapping[str, Any]] = {}
+    adjustments: list[dict[str, Any]] = []
+    for index in range(len(balanced) - 1):
+        item = balanced[index]
+        if item["mode"] != "api":
+            continue
+        source = Path(item["source"])
+        if source not in media_by_source:
+            media_by_source[source] = media_probe(source)
+        media = media_by_source[source]
+        raw_duration = media.get("format", {}).get("duration")
+        try:
+            duration = float(raw_duration)
+        except (TypeError, ValueError) as error:
+            raise ValueError(
+                f"API clip {item['shot_id']} has unreadable media duration"
+            ) from error
+        available_frames = max(1, math.floor(duration * fps) - 1)
+        excess = int(item["frames"]) - available_frames
+        if excess <= 0:
+            continue
+        item["frames"] = available_frames
+        balanced[index + 1]["frames"] = int(
+            balanced[index + 1]["frames"]
+        ) + excess
+        adjustments.append(
+            {
+                "shot_id": item["shot_id"],
+                "removed_frames": excess,
+                "absorbed_by": balanced[index + 1]["shot_id"],
+                "provider_duration_sec": duration,
+            }
+        )
+
+    last = balanced[-1]
+    if last["mode"] == "api":
+        source = Path(last["source"])
+        if source not in media_by_source:
+            media_by_source[source] = media_probe(source)
+        media = media_by_source[source]
+        duration = float(media.get("format", {}).get("duration"))
+        if int(last["frames"]) > math.floor(duration * fps) - 1:
+            raise ValueError(
+                f"last API clip {last['shot_id']} is too short and cannot be "
+                "duration-balanced"
+            )
+
+    start_frame = 0
+    for item in balanced:
+        frames = int(item["frames"])
+        if frames <= 0:
+            raise ValueError(
+                f"duration balancing produced a non-positive shot: "
+                f"{item['shot_id']}"
+            )
+        item["start_frame"] = start_frame
+        item["end_frame"] = start_frame + frames
+        item["duration_sec"] = frames / fps
+        start_frame += frames
+    return balanced, adjustments
+
+
 def local_motion_filter(
     motion: str,
     frames: int,
@@ -791,18 +1012,26 @@ def local_motion_filter(
     if frames <= 0 or width <= 0 or height <= 0 or fps <= 0:
         raise ValueError("frames, fps, and output dimensions must be positive")
     denominator = max(1, frames - 1)
-    progress = f"min(on/{denominator},1)"
+    linear = f"min(max(on/{denominator},0),1)"
+    progress = f"({linear}*{linear}*(3-2*{linear}))"
     center_x = "(iw-iw/zoom)/2"
     center_y = "(ih-ih/zoom)/2"
-    zoom = "1.05"
+    zoom = "1.035"
     x = center_x
     y = center_y
+    if motion == "still":
+        return (
+            "loop=loop=-1:size=1:start=0,"
+            f"fps={fps},trim=duration={frames / fps:.6f},"
+            "setpts=PTS-STARTPTS,"
+            f"scale={width}:{height}:force_original_aspect_ratio=increase,"
+            f"crop={width}:{height},"
+            "setsar=1,format=yuv420p"
+        )
     if motion == "push":
-        zoom = f"1+0.06*{progress}"
+        zoom = f"1+0.025*{progress}"
     elif motion == "pull":
-        zoom = f"1.06-0.06*{progress}"
-    elif motion == "still":
-        zoom = f"1+0.018*{progress}"
+        zoom = f"1.025-0.025*{progress}"
     elif motion == "left":
         x = f"(iw-iw/zoom)*(1-{progress})"
     elif motion == "right":
@@ -812,8 +1041,8 @@ def local_motion_filter(
     elif motion == "down":
         y = f"(ih-ih/zoom)*{progress}"
 
-    overscan_width = max(width, math.ceil(width * 1.2 / 2) * 2)
-    overscan_height = max(height, math.ceil(height * 1.2 / 2) * 2)
+    overscan_width = max(width, math.ceil(width * 1.08 / 2) * 2)
+    overscan_height = max(height, math.ceil(height * 1.08 / 2) * 2)
     return (
         f"scale={overscan_width}:{overscan_height}:force_original_aspect_ratio=increase,"
         f"crop={overscan_width}:{overscan_height},"
@@ -870,6 +1099,44 @@ def probe_media(path: Path) -> dict[str, Any]:
     if not streams:
         raise RuntimeError(f"ffmpeg found no media streams in {path}: {output[-4000:]}")
     return {"streams": streams, "format": {"duration": duration}}
+
+
+def probe_stream_timings(path: Path) -> dict[str, Any]:
+    ffprobe = shutil.which("ffprobe")
+    if not ffprobe:
+        raise RuntimeError("ffprobe is required for final A/V synchronization QA")
+    result = subprocess.run(
+        [
+            ffprobe,
+            "-v",
+            "error",
+            "-show_entries",
+            (
+                "format=start_time,duration:"
+                "stream=index,codec_type,start_time,duration,nb_frames"
+            ),
+            "-of",
+            "json",
+            str(path),
+        ],
+        stdout=subprocess.PIPE,
+        stderr=subprocess.PIPE,
+        text=True,
+        encoding="utf-8",
+        errors="replace",
+    )
+    if result.returncode != 0:
+        raise RuntimeError(
+            f"ffprobe could not read A/V timing for {path}: "
+            f"{result.stderr[-4000:]}"
+        )
+    try:
+        value = json.loads(result.stdout)
+    except json.JSONDecodeError as error:
+        raise RuntimeError(f"ffprobe returned invalid JSON for {path}") from error
+    if not isinstance(value, dict):
+        raise RuntimeError(f"ffprobe returned invalid timing data for {path}")
+    return value
 
 
 def _run_ffmpeg(command: list[str]) -> None:
@@ -976,6 +1243,24 @@ def _preflight(
         raise FileNotFoundError(audio_path)
     if not subtitle_path.is_file():
         raise FileNotFoundError(subtitle_path)
+    for item in plan:
+        if item["mode"] != "api":
+            continue
+        source = Path(item["source"])
+        media = probe_media(source)
+        raw_duration = media.get("format", {}).get("duration")
+        try:
+            duration = float(raw_duration)
+        except (TypeError, ValueError) as error:
+            raise ValueError(
+                f"API clip {item['shot_id']} has unreadable media duration: {source}"
+            ) from error
+        required = float(item["duration_sec"])
+        if duration + API_CLIP_DURATION_TOLERANCE_SEC < required:
+            raise ValueError(
+                f"API clip {item['shot_id']} is too short: "
+                f"{duration:.3f}s < {required:.3f}s"
+            )
     return {
         "api": sum(item["mode"] == "api" for item in plan),
         "local": sum(item["mode"] == "local" for item in plan),
@@ -1151,6 +1436,9 @@ def assemble_version(
         video_manifest = shots_csv.parent / (
             "video_C_v3.csv" if is_v3 else "video_C_v2.csv"
         )
+    assembly_version = infer_assembly_version(video_manifest, api_dir)
+    expected_api_count, expected_local_count = version_contract(assembly_version)
+    expected_api_shots = V2_VERSION_SHOTS[assembly_version]
     if gated:
         expected_approved_path = (
             keyframe_dir.parent
@@ -1240,11 +1528,11 @@ def assemble_version(
                 "identity_state": identity_state,
                 "composite_manifest": composite_manifest,
             }
-        if selected_api != V2_C_SHOTS:
-            missing = sorted(V2_C_SHOTS - selected_api)
-            extra = sorted(selected_api - V2_C_SHOTS)
+        if selected_api != expected_api_shots:
+            missing = sorted(expected_api_shots - selected_api)
+            extra = sorted(selected_api - expected_api_shots)
             raise ValueError(
-                "v2 API shot task set mismatch: "
+                f"{assembly_version} API shot task set mismatch: "
                 f"missing={missing}, extra={extra}"
             )
         pilot_roles_by_task = {}
@@ -1254,8 +1542,15 @@ def assemble_version(
                 pilot_roles_by_task[task_name] = PILOT_EXPECTED_ROLES[scene_id]
         identity = validate_video_identity_state(
             identity_state,
-            set(V2_C_SHOTS),
+            set(expected_api_shots),
             pilot_roles_by_task=pilot_roles_by_task,
+            allow_superset=(
+                assembly_version in {"B", "C"}
+                and api_dir.resolve(strict=False)
+                == (keyframe_dir.parent / "video_api" / "A").resolve(
+                    strict=False
+                )
+            ),
         )
         rewritten_shots: list[Shot] = []
         for shot in shots:
@@ -1275,6 +1570,10 @@ def assemble_version(
     plan = build_render_plan(
         shots, selected_api, api_dir, keyframe_dir, fps=fps
     )
+    plan, duration_adjustments = balance_plan_to_api_durations(
+        plan,
+        fps=fps,
+    )
     preflight = _preflight(plan, audio_path, subtitle_path, fps)
     if gated:
         validate_v2_audio_duration(audio_path)
@@ -1282,9 +1581,13 @@ def assemble_version(
             raise ValueError(
                 f"v2 assembly requires exactly {V2_SHOT_COUNT} shots, found {len(plan)}"
             )
-        if preflight["api"] != 25 or preflight["local"] != 50:
+        if (
+            preflight["api"] != expected_api_count
+            or preflight["local"] != expected_local_count
+        ):
             raise ValueError(
-                "v2 assembly requires 25 API and 50 local shots, found "
+                f"{assembly_version} assembly requires {expected_api_count} API "
+                f"and {expected_local_count} local shots, found "
                 f"{preflight['api']} and {preflight['local']}"
             )
         if preflight["frames"] != V2_FRAME_COUNT:
@@ -1324,12 +1627,14 @@ def assemble_version(
         if source not in source_hashes:
             source_hashes[source] = _sha256(source)
         source_hash = source_hashes[source]
+        contract_hash = render_contract_sha256(item, width, height, fps)
         existing = state["shots"].get(shot_id)
         reusable = (
             isinstance(existing, dict)
             and existing.get("status") == "rendered"
             and existing.get("mode") == item["mode"]
             and existing.get("source_sha256") == source_hash
+            and existing.get("render_contract_sha256") == contract_hash
             and existing.get("frames") == item["frames"]
             and output.is_file()
             and output.stat().st_size >= 1024
@@ -1357,6 +1662,7 @@ def assemble_version(
             "mode": item["mode"],
             "source": str(source),
             "source_sha256": source_hash,
+            "render_contract_sha256": contract_hash,
             "output": str(output),
             "frames": item["frames"],
             "bytes": output.stat().st_size,
@@ -1447,9 +1753,38 @@ def assemble_version(
         raise RuntimeError(
             f"unexpected output dimensions: {video_stream.get('width')}x{video_stream.get('height')}"
         )
+    timings = probe_stream_timings(output_path)
+    timing_streams = timings.get("streams")
+    if not isinstance(timing_streams, list):
+        raise RuntimeError("ffprobe output has no stream timing list")
+    timing_by_type = {
+        str(stream.get("codec_type")): stream
+        for stream in timing_streams
+        if isinstance(stream, dict)
+    }
+    video_timing = timing_by_type.get("video")
+    audio_timing = timing_by_type.get("audio")
+    if not isinstance(video_timing, dict) or not isinstance(audio_timing, dict):
+        raise RuntimeError("ffprobe did not report both video and audio timing")
+    av_sync = validate_av_sync_evidence(
+        {
+            "video_start_sec": video_timing.get("start_time", 0),
+            "audio_start_sec": audio_timing.get("start_time", 0),
+            "video_duration_sec": video_timing.get(
+                "duration",
+                timings.get("format", {}).get("duration"),
+            ),
+            "audio_duration_sec": audio_timing.get(
+                "duration",
+                timings.get("format", {}).get("duration"),
+            ),
+            "fps": fps,
+        }
+    )
 
     report = {
         "status": "complete",
+        "assembly_version": assembly_version,
         "output": str(output_path),
         "bytes": output_path.stat().st_size,
         "sha256": _sha256(output_path),
@@ -1467,6 +1802,8 @@ def assemble_version(
         "reused": reused,
         "video_codec": video_stream.get("codec_name"),
         "audio_codec": audio_streams[0].get("codec_name"),
+        "av_sync": av_sync,
+        "timeline_duration_adjustments": duration_adjustments,
     }
     if gated:
         report.update(
@@ -1526,16 +1863,39 @@ def main() -> int:
             )
         )
         api_source_version = args.api_source_version
+        requested_manifest = args.video_manifest
+        is_v4 = (
+            args.root.name.casefold() == "609_quality_v4"
+            or (
+                requested_manifest is not None
+                and re.search(
+                    r"_v4\.csv$",
+                    requested_manifest.name,
+                    flags=re.IGNORECASE,
+                )
+                is not None
+            )
+        )
         if gated_requested:
-            if args.version != "C":
-                raise ValueError("gated assembly supports C only")
-            if api_source_version not in (None, "C"):
-                raise ValueError("gated assembly must use the C API clip pool")
-            api_source_version = "C"
+            if (
+                not is_v4
+                and api_source_version is not None
+                and api_source_version != "C"
+            ):
+                raise ValueError(
+                    "legacy gated assembly must use the C API clip pool"
+                )
+            api_source_version = api_source_version or (
+                "A" if is_v4 else "C"
+            )
+        if is_v4 and api_source_version not in {"A", "B", "C"}:
+            raise ValueError("v4 API source version must be A, B, or C")
         video_manifest = args.video_manifest or (
             args.root
             / (
-                "video_C_v3.csv"
+                f"video_{args.version}_v4.csv"
+                if is_v4
+                else "video_C_v3.csv"
                 if is_v3
                 else "video_C_v2.csv"
                 if gated_requested

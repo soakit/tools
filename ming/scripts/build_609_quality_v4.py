@@ -21,8 +21,15 @@ if str(REPOSITORY_ROOT) not in sys.path:
     sys.path.insert(0, str(REPOSITORY_ROOT))
 
 try:
-    from scripts import identity_qa, keyframe_qa, keyframe_qa_v3, portrait_assets
+    from scripts import (
+        build_609_quality as base_609,
+        identity_qa,
+        keyframe_qa,
+        keyframe_qa_v3,
+        portrait_assets,
+    )
 except ImportError:  # Direct CLI execution.
+    import build_609_quality as base_609  # type: ignore[no-redef]
     import identity_qa  # type: ignore[no-redef]
     import keyframe_qa  # type: ignore[no-redef]
     import keyframe_qa_v3  # type: ignore[no-redef]
@@ -58,6 +65,23 @@ MING_GONGBI_STYLE_NEGATIVE = (
     "三维CG,塑料质感,摄影景深,照片颗粒,写实皮肤,厚涂3D,游戏建模,"
     "赛璐珞动画混搭,画风漂移"
 )
+VIDEO_PROMPT_MAX_CHARS = 500
+VIDEO_STYLE_LOCK = (
+    "首帧严格锁定；保持明代工笔漫画、二维手绘、细墨线和平涂矿物色；"
+    "禁止照片写实、三维CG、现代影视脸、换脸换装、新增人物、文字与水印；"
+    "动作自然，镜头稳定。"
+)
+VIDEO_ROLE_LOCKS = {
+    "yan_shifan": (
+        "严世蕃身份锁定：保持首帧肥胖圆脸、浓眉短须和服饰；"
+        "标志性浑浊独眼的位置与浑浊质感始终不变，不得恢复双眼、年轻化"
+        "或替换为演员脸。"
+    ),
+    "lu_bing": (
+        "陆炳身份锁定：保持首帧脸型、胡须、官帽、飞鱼服与绣春刀细节，"
+        "不得替换为现代人物或其他官员。"
+    ),
+}
 QUALITY_RETRY_INVARIANT = (
     "画面必须清晰，主体五官、手部、衣纹与建筑边缘细节明确，"
     "不得整体虚焦、涂抹或低清。"
@@ -144,6 +168,8 @@ RETRY_FACE_INVARIANT = (
 EXPECTED_SCENES = 60
 REFERENCE_KINDS = ("head", "half", "full")
 VIDEO_MANIFESTS_REQUIRING_APPROVAL = {
+    "video_a_v4.csv",
+    "video_b_v4.csv",
     "video_c_v2.csv",
     "video_c_v3.csv",
     "video_c_v4.csv",
@@ -311,6 +337,25 @@ def apply_identity_contract(prompt: str, role_ids: Sequence[str]) -> str:
         invariant = IDENTITY_LOCK_PROMPTS.get(str(role_id))
         if invariant and invariant not in result:
             result = f"{result} {invariant}".strip()
+    return result
+
+
+def apply_video_contract(prompt: str, role_ids: Sequence[str]) -> str:
+    result = str(prompt or "").strip()
+    additions = [VIDEO_STYLE_LOCK]
+    additions.extend(
+        VIDEO_ROLE_LOCKS[role_id]
+        for role_id in role_ids
+        if role_id in VIDEO_ROLE_LOCKS
+    )
+    for invariant in additions:
+        if invariant not in result:
+            result = f"{result}{invariant}".strip()
+    if len(result) > VIDEO_PROMPT_MAX_CHARS:
+        raise ValueError(
+            f"v4 video prompt exceeds {VIDEO_PROMPT_MAX_CHARS} characters: "
+            f"{len(result)}"
+        )
     return result
 
 
@@ -963,6 +1008,95 @@ def build_keyframe_rows(
     return keyframe_rows, scene_casts
 
 
+def _scene_cast_lookup(
+    scene_casts: Mapping[str, Any],
+) -> dict[str, Mapping[str, Any]]:
+    if isinstance(scene_casts.get("scenes"), list):
+        return {
+            str(scene["scene_id"]): scene
+            for scene in scene_casts["scenes"]
+            if isinstance(scene, Mapping) and scene.get("scene_id") is not None
+        }
+    return {
+        str(scene_id): scene
+        for scene_id, scene in scene_casts.items()
+        if isinstance(scene, Mapping)
+    }
+
+
+def _scene_role_ids(scene: Mapping[str, Any]) -> list[str]:
+    members = scene.get("members")
+    if not isinstance(members, list):
+        return []
+    role_ids: list[str] = []
+    for member in members:
+        if isinstance(member, Mapping):
+            role_id = str(member.get("role_id") or "")
+        else:
+            role_id = str(member)
+        if role_id and role_id not in role_ids:
+            role_ids.append(role_id)
+    return role_ids
+
+
+def write_video_manifests(
+    root: Path,
+    shots: Sequence[Mapping[str, Any]],
+    scene_casts: Mapping[str, Any],
+) -> dict[str, Any]:
+    priorities = {
+        "A": set(base_609.PRIORITY_A),
+        "B": set(base_609.PRIORITY_B),
+        "C": set(base_609.PRIORITY_C),
+    }
+    expected_counts = {"A": 75, "B": 42, "C": 25}
+    cast_by_scene = _scene_cast_lookup(scene_casts)
+    rows_by_shot = {int(row["shot"]): row for row in shots}
+    if sorted(rows_by_shot) != list(range(1, 76)):
+        raise ValueError("v4 video manifests require shots 1 through 75")
+
+    counts: dict[str, int] = {}
+    for version, selected in priorities.items():
+        rows: list[dict[str, Any]] = []
+        for shot_number in sorted(selected):
+            shot = rows_by_shot[shot_number]
+            scene_id = str(shot["scene_id"]).zfill(2)
+            cast = cast_by_scene.get(scene_id, {})
+            role_ids = _scene_role_ids(cast)
+            raw_prompt = str(
+                shot.get("video_prompt") or shot.get("prompt") or ""
+            ).strip()
+            prompt = apply_video_contract(raw_prompt, role_ids)
+            rows.append(
+                {
+                    "name": str(shot["shot_id"]),
+                    "prompt": prompt,
+                    "duration": str(
+                        shot.get("duration_api")
+                        or base_609.requested_api_duration(
+                            float(shot["duration_sec"])
+                        )
+                    ),
+                    "size": "1920x1080",
+                    "ref_image": str(shot["asset"]),
+                }
+            )
+        if len(rows) != expected_counts[version]:
+            raise ValueError(
+                f"v4 {version} requires {expected_counts[version]} video rows, "
+                f"found {len(rows)}"
+            )
+        _write_csv(root / f"video_{version}_v4.csv", rows)
+        counts[version] = len(rows)
+    return {
+        "status": "ready",
+        "counts": counts,
+        "manifests": {
+            version: f"video_{version}_v4.csv" for version in priorities
+        },
+    }
+
+
 def prepare_production(
     root: Path,
     *,
@@ -998,9 +1132,10 @@ def prepare_production(
     )
 
     candidate_rows = build_candidate_rows(keyframe_rows)
+    shots = _read_csv(source_root / "shots.csv")
     _write_csv(root / "keyframes.csv", keyframe_rows)
     _write_csv(root / "keyframes_candidates.csv", candidate_rows)
-    _write_csv(root / "shots.csv", _read_csv(source_root / "shots.csv"))
+    _write_csv(root / "shots.csv", shots)
     _atomic_json(
         root / "scene_contracts.json",
         {
@@ -1016,8 +1151,7 @@ def prepare_production(
         root / "scene_casts.json",
         {"schema_version": 1, "scenes": scene_casts},
     )
-    video_rows = _read_csv(source_root / "video_C_v3.csv")
-    _write_csv(root / "video_C_v4.csv", video_rows)
+    video_report = write_video_manifests(root, shots, {"scenes": scene_casts})
     report = {
         "schema_version": 4,
         "episode": 609,
@@ -1039,7 +1173,8 @@ def prepare_production(
         "keyframes": len(keyframe_rows),
         "candidates": len(candidate_rows),
         "candidate_count_per_keyframe": CANDIDATE_COUNT,
-        "video_tasks": len(video_rows),
+        "video_tasks": video_report["counts"]["C"],
+        "video_tasks_by_version": video_report["counts"],
         "identity": identity_report,
         "reference_kinds": {
             row["scene_id"]: json.loads(row["ref_kind_json"])
@@ -1089,6 +1224,11 @@ def repair_production_references(
     _write_csv(root / "keyframes.csv", keyframe_rows)
     _write_csv(root / "keyframes_candidates.csv", candidate_rows)
     _write_csv(root / "keyframes_pilot_candidates.csv", pilot_rows)
+    video_report = write_video_manifests(
+        root,
+        _read_csv(root / "shots.csv"),
+        {"scenes": scene_casts},
+    )
     _atomic_json(
         root / "scene_contracts.json",
         {
@@ -1127,6 +1267,8 @@ def repair_production_references(
             "keyframes": len(keyframe_rows),
             "candidates": len(candidate_rows),
             "candidate_count_per_keyframe": CANDIDATE_COUNT,
+            "video_tasks": video_report["counts"]["C"],
+            "video_tasks_by_version": video_report["counts"],
             "identity": identity_report,
             "reference_kinds": {
                 row["scene_id"]: json.loads(row["ref_kind_json"])
@@ -1799,6 +1941,63 @@ def style_repair_candidates(args: argparse.Namespace) -> dict[str, Any]:
     return build_style_repair_candidates(args.root, scene_ids)
 
 
+def rebuild_video_manifest_files(args: argparse.Namespace) -> dict[str, Any]:
+    return write_video_manifests(
+        args.root,
+        _read_csv(args.root / "shots.csv"),
+        _read_json(args.root / "scene_casts.json"),
+    )
+
+
+def refresh_timeline(
+    root: Path,
+    *,
+    qa_path: Path,
+    srt_path: Path,
+    duration: float,
+) -> dict[str, Any]:
+    shots = base_609.build_shot_plan(qa_path, srt_path, duration)
+    scene_lookup = {scene.scene_id: scene for scene in base_609.SCENES}
+    enriched: list[dict[str, Any]] = []
+    for shot in shots:
+        scene = scene_lookup[str(shot["scene_id"])]
+        enriched.append(
+            {
+                **shot,
+                "video_prompt": base_609.make_video_prompt(scene),
+                "duration_api": base_609.requested_api_duration(
+                    float(shot["duration_sec"])
+                ),
+            }
+        )
+    _write_csv(root / "shots.csv", enriched)
+    report = write_video_manifests(
+        root,
+        enriched,
+        _read_json(root / "scene_casts.json"),
+    )
+    report.update(
+        {
+            "shots": len(enriched),
+            "duration": round(
+                sum(float(shot["duration_sec"]) for shot in enriched),
+                3,
+            ),
+            "timeline_refreshed_at": _utc_now(),
+        }
+    )
+    return report
+
+
+def refresh_timeline_from_args(args: argparse.Namespace) -> dict[str, Any]:
+    return refresh_timeline(
+        args.root,
+        qa_path=args.qa,
+        srt_path=args.srt,
+        duration=args.duration,
+    )
+
+
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(description="Build and select 609 quality v4.")
     subparsers = parser.add_subparsers(dest="command", required=True)
@@ -1855,6 +2054,21 @@ def build_parser() -> argparse.ArgumentParser:
     style_repair_parser = subparsers.add_parser("style-repair")
     style_repair_parser.add_argument("--root", type=Path, default=DEFAULT_ROOT)
     style_repair_parser.add_argument("--scene-ids", required=True)
+    video_parser = subparsers.add_parser("video-manifests")
+    video_parser.add_argument("--root", type=Path, default=DEFAULT_ROOT)
+    timeline_parser = subparsers.add_parser("timeline")
+    timeline_parser.add_argument("--root", type=Path, default=DEFAULT_ROOT)
+    timeline_parser.add_argument(
+        "--qa",
+        type=Path,
+        default=Path("srts_continued_audio/qa/第609集_夏言的死穴.json"),
+    )
+    timeline_parser.add_argument(
+        "--srt",
+        type=Path,
+        default=Path("srts_continued_audio/srts/第609集_夏言的死穴.srt"),
+    )
+    timeline_parser.add_argument("--duration", type=float, default=460.18)
     return parser
 
 
@@ -1873,6 +2087,10 @@ def main(argv: Sequence[str] | None = None) -> int:
             result = retry_candidates(args)
         elif args.command == "style-repair":
             result = style_repair_candidates(args)
+        elif args.command == "video-manifests":
+            result = rebuild_video_manifest_files(args)
+        elif args.command == "timeline":
+            result = refresh_timeline_from_args(args)
         else:
             raise ValueError(f"unknown command: {args.command}")
     except (OSError, ValueError, identity_qa.IdentityQaError) as error:

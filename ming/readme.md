@@ -33,6 +33,10 @@ B 站可搜索「大明王朝」查看完整系列，各季分集上线。
 - 生产流程：[609 Quality V4 Production Runbook](docs/609_QUALITY_VIDEO_PIPELINE_V4.md)
 - 60 帧最终总览：`productions/609_quality_v4/keyframes/qa/all60_contact_final.jpg`
 - 用户最终选择记录：`productions/609_quality_v4/keyframes/qa/user_final_c03_summary.json`
+- 视频池硬门禁：`scripts/audit_v4_video_pool.py`
+- 审核账本生成：`scripts/build_v4_review_from_audit.py`
+- A/B/C 重制结果与修复报告：[609_QUALITY_REPAIR_REPORT_20261206.md](docs/609_QUALITY_REPAIR_REPORT_20261206.md)
+- 413 与协议错误恢复：[HANDOFF_609_413_RECOVERY.md](docs/HANDOFF_609_413_RECOVERY.md)
 
 ## 人物资产依赖边界
 

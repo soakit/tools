@@ -290,11 +290,195 @@ class RenderPlanTests(unittest.TestCase):
                     fps=30,
                 )
 
-    def test_every_local_motion_builds_a_zoompan_filter(self) -> None:
-        for motion in ("push", "pull", "left", "right", "up", "down", "still"):
+    def test_moving_local_shots_use_low_amplitude_zoompan(self) -> None:
+        for motion in ("push", "pull", "left", "right", "up", "down"):
             expression = module.local_motion_filter(motion, 30, 320, 180)
             self.assertIn("zoompan", expression)
             self.assertIn("320x180", expression)
+            self.assertTrue("0.025" in expression or "1.035" in expression)
+
+    def test_still_local_shot_is_a_true_static_hold(self) -> None:
+        expression = module.local_motion_filter("still", 30, 320, 180)
+
+        self.assertNotIn("zoompan", expression)
+        self.assertIn("loop=loop=-1:size=1:start=0", expression)
+        self.assertIn("trim=duration=1.000000", expression)
+
+    def test_preflight_rejects_short_api_clip_before_assembly(self) -> None:
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            clip = root / "609_s054.mp4"
+            audio = root / "narration.wav"
+            subtitle = root / "episode.srt"
+            clip.write_bytes(b"video")
+            audio.write_bytes(b"audio")
+            subtitle.write_text("1\n00:00:00,000 --> 00:00:01,000\nline\n")
+            plan = [
+                {
+                    "shot_id": "609_s054",
+                    "mode": "api",
+                    "source": clip,
+                    "frames": 300,
+                    "duration_sec": 10.0,
+                    "local_motion": "push",
+                }
+            ]
+
+            with mock.patch.object(
+                module,
+                "probe_media",
+                return_value={
+                    "format": {"duration": "3.351298"},
+                    "streams": [{"codec_type": "video"}],
+                },
+            ):
+                with self.assertRaisesRegex(ValueError, "609_s054.*3\\.351.*10\\.000"):
+                    module._preflight(plan, audio, subtitle, fps=30)
+
+    def test_preflight_allows_small_provider_rounding_gap(self) -> None:
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            clip = root / "609_s030.mp4"
+            audio = root / "narration.wav"
+            subtitle = root / "episode.srt"
+            clip.write_bytes(b"video")
+            audio.write_bytes(b"audio")
+            subtitle.write_text("1\n00:00:00,000 --> 00:00:01,000\nline\n")
+            plan = [
+                {
+                    "shot_id": "609_s030",
+                    "mode": "api",
+                    "source": clip,
+                    "frames": 153,
+                    "duration_sec": 5.1,
+                    "local_motion": "push",
+                }
+            ]
+
+            with mock.patch.object(
+                module,
+                "probe_media",
+                return_value={
+                    "format": {"duration": "5.000000"},
+                    "streams": [{"codec_type": "video"}],
+                },
+            ):
+                report = module._preflight(plan, audio, subtitle, fps=30)
+            self.assertEqual(report["api"], 1)
+
+    def test_plan_rebalances_short_api_frames_without_changing_total(self) -> None:
+        plan = [
+            {
+                "shot_id": "609_s013",
+                "mode": "api",
+                "source": Path("s013.mp4"),
+                "start_frame": 0,
+                "end_frame": 319,
+                "frames": 319,
+                "duration_sec": 10.633333,
+                "local_motion": "right",
+            },
+            {
+                "shot_id": "609_s014",
+                "mode": "api",
+                "source": Path("s014.mp4"),
+                "start_frame": 319,
+                "end_frame": 463,
+                "frames": 144,
+                "duration_sec": 4.8,
+                "local_motion": "up",
+            },
+            {
+                "shot_id": "609_s015",
+                "mode": "api",
+                "source": Path("s015.mp4"),
+                "start_frame": 463,
+                "end_frame": 678,
+                "frames": 215,
+                "duration_sec": 7.166667,
+                "local_motion": "push",
+            },
+        ]
+
+        def probe(path: Path) -> dict[str, object]:
+            durations = {
+                Path("s013.mp4"): "10.000000",
+                Path("s014.mp4"): "5.108108",
+                Path("s015.mp4"): "10.270217",
+            }
+            return {
+                "format": {"duration": durations[path]},
+                "streams": [{"codec_type": "video"}],
+            }
+
+        balanced, adjustments = module.balance_plan_to_api_durations(
+            plan,
+            fps=30,
+            media_probe=probe,
+        )
+
+        self.assertEqual(sum(item["frames"] for item in balanced), 678)
+        self.assertLessEqual(balanced[0]["frames"], 299)
+        self.assertLessEqual(
+            balanced[1]["frames"],
+            math.floor(5.108108 * 30) - 1,
+        )
+        self.assertGreater(balanced[2]["frames"], 215)
+        self.assertTrue(adjustments)
+        self.assertEqual(balanced[-1]["end_frame"], 678)
+
+    def test_render_contract_changes_when_local_motion_changes(self) -> None:
+        base = {
+            "mode": "local",
+            "frames": 30,
+            "local_motion": "still",
+        }
+        first = module.render_contract_sha256(base, 320, 180, 10)
+        second = module.render_contract_sha256(
+            {**base, "local_motion": "push"},
+            320,
+            180,
+            10,
+        )
+
+        self.assertRegex(first, r"^[0-9a-f]{64}$")
+        self.assertNotEqual(first, second)
+
+    def test_v4_assembly_supports_all_three_version_contracts(self) -> None:
+        self.assertEqual(module.version_contract("A"), (75, 0))
+        self.assertEqual(module.version_contract("B"), (42, 33))
+        self.assertEqual(module.version_contract("C"), (25, 50))
+        self.assertEqual(
+            module.infer_assembly_version(
+                Path("video_B_v4.csv"),
+                Path("video_api") / "A",
+            ),
+            "B",
+        )
+
+    def test_av_sync_rejects_more_than_one_frame_of_drift(self) -> None:
+        accepted = module.validate_av_sync_evidence(
+            {
+                "video_start_sec": 0.0,
+                "audio_start_sec": 0.0,
+                "video_duration_sec": 460.2,
+                "audio_duration_sec": 460.18,
+                "fps": 30,
+            }
+        )
+        self.assertTrue(accepted["synchronized"])
+        self.assertAlmostEqual(accepted["duration_delta_sec"], 0.02)
+
+        with self.assertRaisesRegex(ValueError, "A/V duration drift"):
+            module.validate_av_sync_evidence(
+                {
+                    "video_start_sec": 0.0,
+                    "audio_start_sec": 0.0,
+                    "video_duration_sec": 460.25,
+                    "audio_duration_sec": 460.18,
+                    "fps": 30,
+                }
+            )
 
 
 class V2AssemblyTests(unittest.TestCase):
@@ -587,6 +771,37 @@ class V2AssemblyTests(unittest.TestCase):
                     state_path,
                     {"609_s001"},
                 )
+
+    def test_shared_a_state_can_cover_a_b_or_c_subset(self) -> None:
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            state_path = root / "_video_state.json"
+            state_path.write_text(
+                json.dumps(
+                    {
+                        "609_s001": {
+                            "task": "609_s001",
+                            "status": "done",
+                            "identity_qa": {"status": "approved", "issues": []},
+                        },
+                        "609_s002": {
+                            "task": "609_s002",
+                            "status": "done",
+                            "identity_qa": {"status": "approved", "issues": []},
+                        },
+                    }
+                ),
+                encoding="utf-8",
+            )
+
+            validated = module.validate_video_identity_state(
+                state_path,
+                {"609_s001"},
+                allow_superset=True,
+            )
+
+            self.assertEqual(validated["status"], "approved")
+            self.assertEqual(validated["count"], 1)
 
     def test_identity_approval_with_issues_is_rejected(self) -> None:
         with tempfile.TemporaryDirectory() as directory:
@@ -914,7 +1129,7 @@ class V2AssemblyTests(unittest.TestCase):
 
 
 class AssemblyIntegrationTests(unittest.TestCase):
-    def test_short_api_clip_is_extended_to_the_exact_shot_frame_count(self) -> None:
+    def test_short_api_clip_is_rejected_instead_of_frozen(self) -> None:
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
             keyframes = root / "keyframes"
@@ -970,28 +1185,22 @@ class AssemblyIntegrationTests(unittest.TestCase):
                 encoding="utf-8",
             )
 
-            module.assemble_version(
-                shots_csv=shots_csv,
-                video_manifest=manifest,
-                api_dir=api,
-                keyframe_dir=keyframes,
-                audio_path=audio,
-                subtitle_path=subtitle,
-                output_path=root / "final.mp4",
-                work_dir=work,
-                width=320,
-                height=180,
-                fps=10,
-                preset="ultrafast",
-                crf=30,
-            )
-
-            clip_probe = module.probe_media(work / "clips" / "shot_01.mp4")
-            self.assertAlmostEqual(
-                float(clip_probe["format"]["duration"]),
-                1.1,
-                delta=0.11,
-            )
+            with self.assertRaisesRegex(ValueError, "too short"):
+                module.assemble_version(
+                    shots_csv=shots_csv,
+                    video_manifest=manifest,
+                    api_dir=api,
+                    keyframe_dir=keyframes,
+                    audio_path=audio,
+                    subtitle_path=subtitle,
+                    output_path=root / "final.mp4",
+                    work_dir=work,
+                    width=320,
+                    height=180,
+                    fps=10,
+                    preset="ultrafast",
+                    crf=30,
+                )
 
     def test_api_clip_is_trimmed_and_mixed_with_local_motion_and_narration(self) -> None:
         with tempfile.TemporaryDirectory() as directory:

@@ -36,6 +36,13 @@ from scripts.teleapi_credentials import (
 DEFAULT_VIDEO_PROVIDER = "muse2api"
 MUSE2API_BASE_URL = "http://127.0.0.1:18610"
 MUSE2API_MODEL = "muse-video"
+VIDEO_MANIFESTS_REQUIRING_APPROVAL = {
+    "video_a_v4.csv",
+    "video_b_v4.csv",
+    "video_c_v2.csv",
+    "video_c_v3.csv",
+    "video_c_v4.csv",
+}
 MUSE2API_ALLOWED_DURATIONS = {5, 10}
 SUBMIT_URL = "https://ai01.teleapi.top/video/api/submit"
 STATUS_URL = "https://ai01.teleapi.top/video/api/job/{job_id}"
@@ -1046,7 +1053,7 @@ def _require_approved_keyframes(
 ) -> None:
     if (
         manifest.name.lower()
-        in {"video_c_v2.csv", "video_c_v3.csv", "video_c_v4.csv"}
+        in VIDEO_MANIFESTS_REQUIRING_APPROVAL
         and approved_keyframes is None
     ):
         raise VideoGenerationError(
@@ -2245,7 +2252,7 @@ def main() -> int:
             raise ValueError("--output-dir is required unless --check-session is used")
         if (
             args.manifest.name.lower()
-            in {"video_c_v2.csv", "video_c_v3.csv", "video_c_v4.csv"}
+            in VIDEO_MANIFESTS_REQUIRING_APPROVAL
             and args.approved_keyframes is None
         ):
             raise ValueError(

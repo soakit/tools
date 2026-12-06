@@ -1069,24 +1069,26 @@ class VideoIdentityGateTests(unittest.TestCase):
         self.assertIn("approved-keyframes", error.getvalue())
 
     def test_v4_cli_requires_approved_keyframes(self) -> None:
-        with tempfile.TemporaryDirectory() as directory:
-            root = Path(directory)
-            with mock.patch.object(
-                video_module.sys,
-                "argv",
-                [
-                    "generate_videos.py",
-                    "--manifest",
-                    str(root / "video_C_v4.csv"),
-                    "--output-dir",
-                    str(root / "clips"),
-                    "--dry-run",
-                ],
-            ):
-                error = io.StringIO()
-                with redirect_stderr(error):
-                    self.assertEqual(video_module.main(), 1)
-        self.assertIn("approved-keyframes", error.getvalue())
+        for version in ("A", "B", "C"):
+            with self.subTest(version=version):
+                with tempfile.TemporaryDirectory() as directory:
+                    root = Path(directory)
+                    with mock.patch.object(
+                        video_module.sys,
+                        "argv",
+                        [
+                            "generate_videos.py",
+                            "--manifest",
+                            str(root / f"video_{version}_v4.csv"),
+                            "--output-dir",
+                            str(root / "clips"),
+                            "--dry-run",
+                        ],
+                    ):
+                        error = io.StringIO()
+                        with redirect_stderr(error):
+                            self.assertEqual(video_module.main(), 1)
+                self.assertIn("approved-keyframes", error.getvalue())
 
     def test_v2_run_batch_requires_approved_keyframes_before_dry_run(self) -> None:
         with tempfile.TemporaryDirectory() as directory:

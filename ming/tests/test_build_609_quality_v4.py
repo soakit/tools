@@ -637,6 +637,113 @@ class CandidateRankingTests(unittest.TestCase):
 
 
 class VideoManifestTests(unittest.TestCase):
+    def test_timeline_refresh_uses_corrected_narrative_scene_mapping(self) -> None:
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            scene_casts = json.loads(
+                Path("productions/609_quality_v4/scene_casts.json").read_text(
+                    encoding="utf-8"
+                )
+            )
+            (root / "scene_casts.json").write_text(
+                json.dumps(scene_casts, ensure_ascii=False),
+                encoding="utf-8",
+            )
+
+            report = build_609_quality_v4.refresh_timeline(
+                root,
+                qa_path=Path("srts_continued_audio/qa/第609集_夏言的死穴.json"),
+                srt_path=Path("srts_continued_audio/srts/第609集_夏言的死穴.srt"),
+                duration=460.18,
+            )
+
+            with (root / "shots.csv").open(
+                encoding="utf-8-sig",
+                newline="",
+            ) as handle:
+                shots = list(csv.DictReader(handle))
+            self.assertEqual(len(shots), 75)
+            self.assertEqual(shots[19]["scene_id"], "18")
+            self.assertEqual(shots[66]["scene_id"], "53")
+            self.assertEqual(report["counts"], {"A": 75, "B": 42, "C": 25})
+
+    def test_video_contract_locks_style_and_yan_shifan_cloudy_eye(self) -> None:
+        prompt = build_609_quality_v4.apply_video_contract(
+            "严世蕃缓缓转目冷笑。",
+            ["yan_shifan", "lu_bing"],
+        )
+
+        self.assertLessEqual(len(prompt), 500)
+        self.assertIn("二维手绘", prompt)
+        self.assertIn("平涂矿物色", prompt)
+        self.assertIn("禁止照片写实", prompt)
+        self.assertIn("现代影视脸", prompt)
+        self.assertIn("浑浊独眼", prompt)
+        self.assertIn("不得恢复双眼", prompt)
+        self.assertIn("陆炳身份锁定", prompt)
+
+    def test_v4_writes_a_b_c_manifests_with_exact_shot_counts(self) -> None:
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            shots = [
+                {
+                    "shot": index,
+                    "shot_id": f"609_s{index:03d}",
+                    "scene_id": "01" if index == 1 else "03",
+                    "asset": (
+                        "keyframes/01_三人密谋.png"
+                        if index == 1
+                        else "keyframes/03_目标夏言.png"
+                    ),
+                    "video_prompt": f"镜头 {index} 的动作。",
+                    "duration_api": "5",
+                }
+                for index in range(1, 76)
+            ]
+            scene_casts = {
+                "01": {
+                    "scene_id": "01",
+                    "members": [
+                        {"role_id": "yan_shifan"},
+                        {"role_id": "lu_bing"},
+                    ],
+                },
+                "03": {
+                    "scene_id": "03",
+                    "members": [{"role_id": "xia_yan"}],
+                },
+            }
+
+            report = build_609_quality_v4.write_video_manifests(
+                root,
+                shots,
+                scene_casts,
+            )
+
+            expected = {"A": 75, "B": 42, "C": 25}
+            self.assertEqual(report["counts"], expected)
+            for version, count in expected.items():
+                with (root / f"video_{version}_v4.csv").open(
+                    encoding="utf-8-sig",
+                    newline="",
+                ) as handle:
+                    rows = list(csv.DictReader(handle))
+                self.assertEqual(len(rows), count)
+                self.assertEqual(
+                    list(rows[0]),
+                    ["name", "prompt", "duration", "size", "ref_image"],
+                )
+                self.assertTrue(all(len(row["prompt"]) <= 500 for row in rows))
+
+            with (root / "video_A_v4.csv").open(
+                encoding="utf-8-sig",
+                newline="",
+            ) as handle:
+                first = next(csv.DictReader(handle))
+            self.assertEqual(first["name"], "609_s001")
+            self.assertEqual(first["ref_image"], "keyframes/01_三人密谋.png")
+            self.assertIn("浑浊独眼", first["prompt"])
+
     def test_v4_video_manifest_requires_approved_keyframes(self) -> None:
         with tempfile.TemporaryDirectory() as temporary:
             manifest = Path(temporary) / "video_C_v4.csv"
@@ -645,6 +752,12 @@ class VideoManifestTests(unittest.TestCase):
             self.assertTrue(
                 build_609_quality_v4.requires_approved_keyframes(manifest)
             )
+            for version in ("A", "B"):
+                self.assertTrue(
+                    build_609_quality_v4.requires_approved_keyframes(
+                        Path(temporary) / f"video_{version}_v4.csv"
+                    )
+                )
 
     def test_select_cli_accepts_pilot_candidate_directory(self) -> None:
         parser = build_609_quality_v4.build_parser()

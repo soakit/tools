@@ -22,8 +22,16 @@ class Build609QualityTests(unittest.TestCase):
         qa = Path("srts_continued_audio/qa/第609集_夏言的死穴.json")
         srt = Path("srts_continued_audio/srts/第609集_夏言的死穴.srt")
         shots = module.build_shot_plan(qa, srt, 460.18)
+        self.assertEqual(
+            [shots[index]["scene_id"] for index in (19, 20, 21, 22, 23)],
+            ["18", "19", "20", "20", "21"],
+        )
         self.assertEqual(shots[45]["scene_id"], "27")
         self.assertEqual(shots[46]["scene_id"], "37")
+        self.assertEqual(
+            [shots[index]["scene_id"] for index in (66, 67, 68, 69)],
+            ["53", "54", "55", "56"],
+        )
         self.assertEqual(
             [shots[index]["scene_id"] for index in (71, 72, 73, 74)],
             ["57", "58", "59", "60"],

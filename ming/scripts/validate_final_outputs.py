@@ -155,9 +155,24 @@ def validate_report_values(
             f"unexpected assembly frame count: {frames} != {expected_frames}"
         )
     if report.get("pipeline_version") in {2, 3}:
-        if (expected_api, expected_local, expected_frames) != (25, 50, 13806):
+        assembly_version = str(report.get("assembly_version") or "C").upper()
+        expected_counts = {
+            "A": (75, 0),
+            "B": (42, 33),
+            "C": (25, 50),
+        }.get(assembly_version)
+        if expected_counts is None:
             raise ValueError(
-                "v2 final contract requires 25 API, 50 local, and 13806 frames"
+                f"unsupported assembly version for final contract: {assembly_version}"
+            )
+        if (
+            (expected_api, expected_local, expected_frames)
+            != (*expected_counts, 13806)
+        ):
+            raise ValueError(
+                f"{assembly_version} final contract requires "
+                f"{expected_counts[0]} API, {expected_counts[1]} local, "
+                "and 13806 frames"
             )
         duration = report.get("expected_duration_sec")
         if (
@@ -410,6 +425,21 @@ def validate_set(
     )
 
 
+def parse_versions(values: list[str] | None) -> list[str]:
+    selected: list[str] = []
+    for value in values or []:
+        for item in value.split(","):
+            version = item.strip().upper()
+            if not version:
+                continue
+            if version not in EXPECTED_COUNTS:
+                raise ValueError(f"unknown output version: {version}")
+            if version in selected:
+                raise ValueError(f"duplicate --versions entries: {version}")
+            selected.append(version)
+    return selected or list(EXPECTED_COUNTS)
+
+
 def _version_values(
     values: list[str] | None,
     *,
@@ -454,8 +484,7 @@ def main() -> int:
     parser.add_argument(
         "--versions",
         action="append",
-        choices=tuple(EXPECTED_COUNTS),
-        help="Version to validate; repeat for multiple versions",
+        help="Comma-separated versions to validate; repeatable",
     )
     parser.add_argument(
         "--output-name",
@@ -482,9 +511,7 @@ def main() -> int:
     parser.add_argument("--report", type=Path)
     args = parser.parse_args()
     try:
-        selected_versions = args.versions or list(EXPECTED_COUNTS)
-        if len(set(selected_versions)) != len(selected_versions):
-            raise ValueError("duplicate --versions entries are not allowed")
+        selected_versions = parse_versions(args.versions)
         output_names = _output_names(args.output_name)
         api_overrides = _version_values(args.expected_api, option="--expected-api")
         local_overrides = _version_values(
