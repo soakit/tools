@@ -65,13 +65,21 @@ class Build609QualityV3Tests(unittest.TestCase):
             fields, rows = read_csv(root / "keyframes.csv")
 
             self.assertEqual(report["pipeline_version"], 3)
+            self.assertEqual(
+                report["generation_mode"],
+                "muse2api_ordered_multi_reference",
+            )
             self.assertEqual(report["keyframes"], 60)
             self.assertEqual(len(rows), 60)
             self.assertIn("ref_image", fields)
+            self.assertIn("ref_images_json", fields)
+            self.assertIn("ref_images_sha256_json", fields)
+            self.assertIn("provider", fields)
             self.assertIn("ref_roles_json", fields)
             self.assertNotIn("base_image", fields)
             self.assertNotIn("base_sha256", fields)
             self.assertTrue(rows[0]["ref_image"].startswith("references/"))
+            self.assertEqual(rows[0]["provider"], "muse2api")
             self.assertNotIn("609_quality_v1", json.dumps(report))
 
     def test_pilot_is_single_double_and_four_person(self) -> None:
@@ -92,7 +100,7 @@ class Build609QualityV3Tests(unittest.TestCase):
             self.assertTrue(all("[图4]" in rows[2]["prompt"] for _ in [0]))
             self.assertIn("严世蕃", rows[1]["prompt"])
             self.assertIn("仇鸾", rows[2]["prompt"])
-            self.assertTrue(all("不复制参考板" in row["prompt"] for row in rows))
+            self.assertTrue(all("不复制任何参考图" in row["prompt"] for row in rows))
 
     def test_video_c_manifest_points_to_approved_keyframe_paths(self) -> None:
         with tempfile.TemporaryDirectory() as directory:
@@ -123,6 +131,18 @@ class Build609QualityV3Tests(unittest.TestCase):
                 scene["role_ids"],
                 ["yan_song", "yan_shifan", "lu_bing", "chou_luan"],
             )
+            self.assertEqual(
+                json.loads(scene["reference_images"]),
+                [
+                    "references/roles/yan_song.png",
+                    "references/roles/yan_shifan.png",
+                    "references/roles/lu_bing.png",
+                    "references/roles/chou_luan.png",
+                ],
+            )
+            self.assertTrue(
+                all((root / path).is_file() for path in json.loads(scene["reference_images"]))
+            )
             self.assertTrue((root / scene["reference_image"]).is_file())
             with Image.open(root / scene["reference_image"]) as image:
                 self.assertEqual(image.size, (1920, 1080))
@@ -140,6 +160,8 @@ class Build609QualityV3Tests(unittest.TestCase):
             self.assertEqual(scene["role_ids"], [])
             self.assertEqual(scene["reference_image"], "")
             self.assertEqual(scene["reference_sha256"], "")
+            self.assertEqual(scene["reference_images"], "[]")
+            self.assertEqual(scene["reference_images_sha256"], "[]")
 
     def test_single_role_reference_uses_face_focused_rgb_board(self) -> None:
         with tempfile.TemporaryDirectory() as directory:
@@ -176,7 +198,15 @@ class Build609QualityV3Tests(unittest.TestCase):
                 scene["reference_roles"],
                 ["yan_shifan", "lu_bing"],
             )
+            self.assertEqual(
+                scene["reference_images"],
+                [
+                    "references/roles/yan_shifan.png",
+                    "references/roles/lu_bing.png",
+                ],
+            )
             self.assertEqual(len(scene["reference_sha256"]), 64)
+            self.assertEqual(len(scene["reference_images_sha256"][0]), 64)
             self.assertEqual(
                 scene["reference_sha256"],
                 next(

@@ -255,6 +255,9 @@ def _validate_approved_scene_evidence(
 def _validate_approved_scene_v3(
     scene: Mapping[str, Any],
     index: int,
+    *,
+    provenance: Mapping[str, Any],
+    blank_reference_allowed: bool,
 ) -> None:
     scene_id = str(scene.get("scene_id") or "").strip()
     label = scene_id or f"scene {index}"
@@ -266,12 +269,93 @@ def _validate_approved_scene_v3(
         value = scene.get(field)
         if not isinstance(value, str) or not value.strip():
             raise ValueError(f"approved keyframe {label} has no {field}")
-    for field in ("sha256", "reference_sha256", "prompt_sha256"):
+    for field in ("sha256", "prompt_sha256"):
         value = scene.get(field)
         if not isinstance(value, str) or SHA256_PATTERN.fullmatch(value) is None:
             raise ValueError(
                 f"approved keyframe {label} has an invalid {field}"
             )
+    reference_sha256 = scene.get("reference_sha256")
+    if not isinstance(reference_sha256, str) or (
+        reference_sha256
+        and SHA256_PATTERN.fullmatch(reference_sha256) is None
+    ):
+        raise ValueError(
+            f"approved keyframe {label} has an invalid reference_sha256"
+        )
+    if not reference_sha256 and not blank_reference_allowed:
+        raise ValueError(
+            f"approved keyframe {label} has an invalid reference_sha256"
+        )
+    expected_reference_sha256 = str(
+        provenance.get("reference_sha256") or ""
+    )
+    if reference_sha256.lower() != expected_reference_sha256.lower():
+        raise ValueError(
+            f"approved keyframe {label} reference_sha256 does not match "
+            "the generation manifest"
+        )
+
+
+def _load_v3_approval_provenance(
+    approved_path: Path,
+    claimed_sha256: str,
+) -> tuple[dict[str, dict[str, Any]], set[str]]:
+    generation_path = approved_path.parent / "generation_manifest.json"
+    if not generation_path.is_file():
+        raise ValueError(
+            f"approved keyframes generation manifest is missing: {generation_path}"
+        )
+    if _sha256(generation_path) != claimed_sha256:
+        raise ValueError(
+            "approved keyframes generation manifest SHA-256 mismatch"
+        )
+    try:
+        generation = json.loads(generation_path.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError) as error:
+        raise ValueError(
+            f"invalid generation manifest {generation_path}: {error}"
+        ) from error
+    generation_scenes = (
+        generation.get("scenes") if isinstance(generation, dict) else None
+    )
+    if (
+        not isinstance(generation_scenes, list)
+        or len(generation_scenes) != V2_KEYFRAME_COUNT
+    ):
+        raise ValueError(
+            f"generation manifest must contain exactly {V2_KEYFRAME_COUNT} scenes"
+        )
+    provenance_by_scene: dict[str, dict[str, Any]] = {}
+    for entry in generation_scenes:
+        if not isinstance(entry, dict):
+            raise ValueError("generation manifest scene is not an object")
+        scene_id = str(entry.get("scene_id") or "").strip()
+        if not scene_id or scene_id in provenance_by_scene:
+            raise ValueError(
+                "generation manifest scene ids must be unique and nonempty"
+            )
+        provenance_by_scene[scene_id] = entry
+
+    root = approved_path.parents[2]
+    cast_path = root / "scene_casts.json"
+    if not cast_path.is_file():
+        raise ValueError(f"approved keyframes scene cast is missing: {cast_path}")
+    try:
+        scene_casts = json.loads(cast_path.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError) as error:
+        raise ValueError(f"invalid scene cast {cast_path}: {error}") from error
+    cast_scenes = scene_casts.get("scenes") if isinstance(scene_casts, dict) else None
+    if not isinstance(cast_scenes, list):
+        raise ValueError(f"scene cast must contain a scenes list: {cast_path}")
+    no_reference_scene_ids = {
+        str(scene.get("scene_id") or "").strip()
+        for scene in cast_scenes
+        if isinstance(scene, dict)
+        and scene.get("members") == []
+        and scene.get("identity_visibility") == "hidden"
+    }
+    return provenance_by_scene, no_reference_scene_ids
 
 
 def load_approved_keyframes(path: Path) -> dict[str, dict[str, Any]]:
@@ -326,6 +410,13 @@ def load_approved_keyframes(path: Path) -> dict[str, dict[str, Any]]:
             f"approved keyframes must contain exactly {V2_KEYFRAME_COUNT} scenes"
         )
 
+    provenance_by_scene: dict[str, dict[str, Any]] = {}
+    no_reference_scene_ids: set[str] = set()
+    if schema_version == 3:
+        provenance_by_scene, no_reference_scene_ids = (
+            _load_v3_approval_provenance(path, generation_hash)
+        )
+
     approved = _ApprovedKeyframeIndex()
     scene_ids: set[str] = set()
     names: set[str] = set()
@@ -337,7 +428,19 @@ def load_approved_keyframes(path: Path) -> dict[str, dict[str, Any]]:
         if schema_version == 2:
             _validate_approved_scene_evidence(raw_scene, index)
         else:
-            _validate_approved_scene_v3(raw_scene, index)
+            scene_id = str(raw_scene.get("scene_id") or "").strip()
+            provenance = provenance_by_scene.get(scene_id)
+            if provenance is None:
+                raise ValueError(
+                    f"approved keyframe {scene_id or index} is missing from "
+                    "the generation manifest"
+                )
+            _validate_approved_scene_v3(
+                raw_scene,
+                index,
+                provenance=provenance,
+                blank_reference_allowed=scene_id in no_reference_scene_ids,
+            )
         scene_id = str(raw_scene.get("scene_id") or "").strip()
         name = str(raw_scene.get("name") or "").strip()
         raw_path = str(raw_scene.get("path") or "").strip()

@@ -69,6 +69,9 @@ KEYFRAME_FIELDS = [
     "negative_prompt",
     "ref_image",
     "ref_sha256",
+    "ref_images_json",
+    "ref_images_sha256_json",
+    "provider",
     "ref_roles_json",
     "cast_json",
     "identity_visibility",
@@ -92,8 +95,8 @@ SHOT_FIELDS = [
 VIDEO_FIELDS = ["name", "prompt", "duration", "size", "ref_image"]
 IDENTITY_BINDING = (
     "。参考图只用于锁定所列人物的脸型、年龄、五官、发型和服装身份，"
-    "必须将其自然重绘进当前场景；不复制参考板布局，"
-    "禁止复制参考图背景、分栏、排列和边框。"
+    "必须将其自然重绘进当前场景；参考头像是独立素材，不复制任何参考图的"
+    "背景、分栏、拼贴、排列和边框。"
 )
 PILOT_PROMPT_OVERRIDES = {
     "18": (
@@ -199,6 +202,10 @@ def _reference_image(role_ids: Sequence[str]) -> str:
     return f"references/{_reference_key(role_ids)}.png"
 
 
+def _role_reference_images(role_ids: Sequence[str]) -> list[str]:
+    return [f"references/roles/{role_id}.png" for role_id in role_ids]
+
+
 def _identity_binding(role_ids: Sequence[str]) -> str:
     if not role_ids:
         return ""
@@ -283,6 +290,9 @@ def write_production(
             "negative_prompt": _negative_prompt(scene.scene_id),
             "ref_image": _reference_image(role_ids),
             "ref_sha256": "",
+            "ref_images_json": "[]",
+            "ref_images_sha256_json": "[]",
+            "provider": "muse2api",
             "ref_roles_json": json.dumps(role_ids, ensure_ascii=False),
             "cast_json": cast_json,
             "identity_visibility": cast.identity_visibility,
@@ -299,6 +309,9 @@ def write_production(
                 "reference_roles": list(role_ids),
                 "reference_image": row["ref_image"],
                 "reference_sha256": "",
+                "reference_images": _role_reference_images(role_ids),
+                "reference_images_sha256": [],
+                "generation_provider": "muse2api",
                 "identity_visibility": cast.identity_visibility,
                 "allowed_extra_people": cast.allowed_extra_people,
                 "scene_requirements": _scene_requirement(scene),
@@ -357,7 +370,7 @@ def write_production(
     report = {
         "episode": 609,
         "pipeline_version": 3,
-        "generation_mode": "direct_reference_generation",
+        "generation_mode": "muse2api_ordered_multi_reference",
         "keyframes": len(keyframe_rows),
         "pilot": len(PILOT_SCENES),
         "pilot_scenes": list(PILOT_SCENES),
@@ -531,9 +544,23 @@ def build_reference_boards(root: Path, identity_manifest: Path) -> dict[str, Any
     }
     records: list[dict[str, Any]] = []
     cache: dict[str, dict[str, Any]] = {}
+    role_cache: dict[str, dict[str, str]] = {}
     for row in rows:
         scene_id = row["scene_id"]
         role_ids = tuple(json.loads(row["ref_roles_json"]))
+        role_references: list[str] = []
+        role_reference_hashes: list[str] = []
+        for role_id in role_ids:
+            if role_id not in role_cache:
+                relative = f"references/roles/{role_id}.png"
+                destination = root / relative
+                _copy_atomic(heads[role_id], destination)
+                role_cache[role_id] = {
+                    "path": relative,
+                    "sha256": _sha256_file(destination),
+                }
+            role_references.append(role_cache[role_id]["path"])
+            role_reference_hashes.append(role_cache[role_id]["sha256"])
         reference = row["ref_image"]
         if not role_ids:
             reference_sha = ""
@@ -548,15 +575,37 @@ def build_reference_boards(root: Path, identity_manifest: Path) -> dict[str, Any
                 }
             reference_sha = cache[reference]["reference_sha256"]
         row["ref_sha256"] = reference_sha
+        row["ref_images_json"] = json.dumps(
+            role_references,
+            ensure_ascii=False,
+            separators=(",", ":"),
+        )
+        row["ref_images_sha256_json"] = json.dumps(
+            role_reference_hashes,
+            separators=(",", ":"),
+        )
+        row["provider"] = "muse2api"
         contract = by_scene[scene_id]
         contract["reference_image"] = reference
         contract["reference_sha256"] = reference_sha
+        contract["reference_images"] = role_references
+        contract["reference_images_sha256"] = role_reference_hashes
+        contract["generation_provider"] = "muse2api"
         records.append(
             {
                 "scene_id": scene_id,
                 "role_ids": list(role_ids),
                 "reference_image": reference,
                 "reference_sha256": reference_sha,
+                "reference_images": json.dumps(
+                    role_references,
+                    ensure_ascii=False,
+                    separators=(",", ":"),
+                ),
+                "reference_images_sha256": json.dumps(
+                    role_reference_hashes,
+                    separators=(",", ":"),
+                ),
             }
         )
 
@@ -573,6 +622,9 @@ def build_reference_boards(root: Path, identity_manifest: Path) -> dict[str, Any
         "identity_manifest": str(identity_manifest),
         "identity_manifest_sha256": _sha256_file(identity_manifest),
         "reference_count": len(cache),
+        "role_reference_count": len(role_cache),
+        "generation_provider": "muse2api",
+        "reference_mode": "ordered_multi_reference",
         "scenes": records,
     }
     _atomic_json(root / "references" / "_reference_manifest.json", report)

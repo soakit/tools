@@ -148,6 +148,91 @@ def write_approved_keyframes(root: Path) -> Path:
     return approved
 
 
+def write_v3_approved_keyframes(root: Path) -> Path:
+    keyframes = root / "keyframes"
+    qa_dir = keyframes / "qa"
+    qa_dir.mkdir(parents=True)
+    provenances = []
+    scenes = []
+    casts = []
+    for index in range(1, 61):
+        scene_id = f"{index:02d}"
+        name = f"{scene_id}_scene"
+        image = keyframes / f"{name}.png"
+        image.write_bytes(f"v3-scene-{scene_id}".encode("ascii"))
+        reference_sha256 = ""
+        if scene_id != "08":
+            reference_sha256 = hashlib.sha256(
+                f"reference-{scene_id}".encode("ascii")
+            ).hexdigest()
+        prompt_sha256 = hashlib.sha256(
+            f"prompt-{scene_id}".encode("ascii")
+        ).hexdigest()
+        image_sha256 = hashlib.sha256(image.read_bytes()).hexdigest()
+        scenes.append(
+            {
+                "scene_id": scene_id,
+                "name": name,
+                "path": str(image.resolve()),
+                "sha256": image_sha256,
+                "reference_sha256": reference_sha256,
+                "prompt_sha256": prompt_sha256,
+                "status": "approved",
+                "approval_source": "automatic",
+            }
+        )
+        provenances.append(
+            {
+                "scene_id": scene_id,
+                "path": str(image),
+                "sha256": image_sha256,
+                "reference_sha256": reference_sha256,
+                "prompt_sha256": prompt_sha256,
+                "status": "approved",
+            }
+        )
+        casts.append(
+            {
+                "scene_id": scene_id,
+                "members": [] if scene_id == "08" else ["zeng_xian"],
+                "identity_visibility": "hidden" if scene_id == "08" else "lead",
+                "allowed_extra_people": "none",
+            }
+        )
+
+    generation_manifest = qa_dir / "generation_manifest.json"
+    generation_manifest.write_text(
+        json.dumps(
+            {
+                "schema_version": 1,
+                "status": "complete",
+                "scenes": provenances,
+            }
+        ),
+        encoding="utf-8",
+    )
+    (root / "scene_casts.json").write_text(
+        json.dumps({"schema_version": 1, "scenes": casts}),
+        encoding="utf-8",
+    )
+    approved = qa_dir / "approved_keyframes_v3.json"
+    approved.write_text(
+        json.dumps(
+            {
+                "schema_version": 3,
+                "identity_manifest_sha256": "a" * 64,
+                "generation_manifest_sha256": hashlib.sha256(
+                    generation_manifest.read_bytes()
+                ).hexdigest(),
+                "qa_implementation_sha256": "b" * 64,
+                "scenes": scenes,
+            }
+        ),
+        encoding="utf-8",
+    )
+    return approved
+
+
 class RenderPlanTests(unittest.TestCase):
     def test_bc_versions_default_to_shared_a_api_clips(self) -> None:
         root = Path("productions/609_quality_v1")
@@ -213,6 +298,24 @@ class RenderPlanTests(unittest.TestCase):
 
 
 class V2AssemblyTests(unittest.TestCase):
+    def test_v3_approved_keyframes_allow_blank_reference_only_without_cast(
+        self,
+    ) -> None:
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            approved_path = write_v3_approved_keyframes(root)
+
+            approved = module.load_approved_keyframes(approved_path)
+            self.assertEqual(approved["08_scene"]["reference_sha256"], "")
+
+            cast_path = root / "scene_casts.json"
+            casts = json.loads(cast_path.read_text(encoding="utf-8"))
+            casts["scenes"][7]["members"] = ["zeng_xian"]
+            cast_path.write_text(json.dumps(casts), encoding="utf-8")
+
+            with self.assertRaisesRegex(ValueError, "reference_sha256"):
+                module.load_approved_keyframes(approved_path)
+
     def test_v2_cli_defaults_to_the_c_only_manifest_and_api_pool(self) -> None:
         root = Path("productions/609_quality_v2")
         with (
