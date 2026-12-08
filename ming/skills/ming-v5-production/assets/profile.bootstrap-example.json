@@ -1,0 +1,60 @@
+{
+  "schema_version": 1,
+  "episode_id": "611",
+  "episode_title": "原始素材集",
+  "repo_root": "D:/workspace/tools/ming",
+  "source_root": "",
+  "output_root": "productions/611_quality_v5",
+  "shots_csv": "productions/611_storyboard/shots.csv",
+  "shots_review_csv": "",
+  "keyframes": {
+    "approved_manifest": "productions/611_storyboard/keyframes/qa/approved_keyframes_v5.json",
+    "generation_manifest": "productions/611_storyboard/keyframes/qa/generation_manifest.json",
+    "reuse_mode": "copy",
+    "approved_name": "approved_keyframes_v5.json"
+  },
+  "identity_root": "productions/611_storyboard/identity",
+  "scene_casts": "productions/611_storyboard/scene_casts.json",
+  "videos": {
+    "reuse_from_source": false,
+    "source_clip_dir": "",
+    "source_state_file": "",
+    "reuse_mode": "copy",
+    "provider": "new-api-muse",
+    "base_url": "https://api.freeshengtu.com",
+    "max_concurrent": 1,
+    "poll_interval": 30,
+    "min_submit_interval": 15,
+    "quality": {
+      "min_motion_mean_diff": 1.0,
+      "max_near_static_sec": 0.5,
+      "allow_static_shots": []
+    }
+  },
+  "versions": {
+    "A": {
+      "api_shots": "all"
+    },
+    "B": {
+      "api_shots": [
+        "611_s001",
+        "611_s003",
+        "611_s005"
+      ]
+    },
+    "C": {
+      "api_shots": [
+        "611_s001"
+      ]
+    }
+  },
+  "assembly": {
+    "audio": "srts_continued_audio/audio/第611集_原始素材集.wav",
+    "subtitle": "srts_continued_audio/srts/第611集_原始素材集.srt",
+    "fps": 30,
+    "width": 1920,
+    "height": 1080,
+    "preset": "medium",
+    "crf": 20
+  }
+}

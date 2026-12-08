@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "episode_id": "609",
+  "status": "operator_approved_golden",
+  "selection": {
+    "selected_at": "2026-12-08",
+    "selected_by": "operator",
+    "reason": "The operator explicitly selected final_pre_quality_repair_20261208 as the best-quality version after comparing the completed V5 releases.",
+    "baseline_role": "golden master and visual-regression reference"
+  },
+  "program": {
+    "duration_sec": 460.2,
+    "frames": 13806,
+    "width": 1920,
+    "height": 1080,
+    "fps": 30,
+    "video_codec": "h264",
+    "audio_codec": "aac"
+  },
+  "versions": {
+    "A": {
+      "path": "productions/609_quality_v5/final_pre_quality_repair_20261208/第609集_夏言的死穴_A_v5.mp4",
+      "bytes": 417892739,
+      "sha256": "c76c02b0254a6a8f1de4151880ad795c3f855139793d37581af4077a8eb3d4f1",
+      "api_clips": 75,
+      "local_clips": 0
+    },
+    "B": {
+      "path": "productions/609_quality_v5/final_pre_quality_repair_20261208/第609集_夏言的死穴_B_v5.mp4",
+      "bytes": 321649321,
+      "sha256": "d68d7343a9724d877b5005205fb1e1f1d36ee7ca70543c466a1531663ffe6766",
+      "api_clips": 42,
+      "local_clips": 33
+    },
+    "C": {
+      "path": "productions/609_quality_v5/final_pre_quality_repair_20261208/第609集_夏言的死穴_C_v5.mp4",
+      "bytes": 258242065,
+      "sha256": "f4f9a476c7d39bdc60317c44865d7812dd7cf35d97893d19f8e3621dbe52623b",
+      "api_clips": 25,
+      "local_clips": 50
+    }
+  }
+}

@@ -1,0 +1,53 @@
+{
+  "schema_version": 1,
+  "episode_id": "610",
+  "episode_title": "目标集标题",
+  "repo_root": "D:/workspace/tools/ming",
+  "source_root": "productions/610_quality_v4",
+  "output_root": "productions/610_quality_v5",
+  "shots_csv": "productions/610_quality_v4/shots.csv",
+  "shots_review_csv": "tmp/610_v5_shots_review.csv",
+  "keyframes": {
+    "approved_manifest": "productions/610_quality_v4/keyframes/qa/approved_keyframes_v3.json",
+    "generation_manifest": "productions/610_quality_v4/keyframes/qa/generation_manifest.json",
+    "reuse_mode": "hardlink",
+    "approved_name": "approved_keyframes_v5.json"
+  },
+  "scene_casts": "productions/610_quality_v4/scene_casts.json",
+  "videos": {
+    "reuse_from_source": true,
+    "source_clip_dir": "productions/610_quality_v4/video_api/A_aligned",
+    "source_state_file": "productions/610_quality_v4/video_api/A_aligned/_video_state.json",
+    "reuse_mode": "hardlink",
+    "provider": "new-api-muse",
+    "base_url": "https://api.freeshengtu.com",
+    "max_concurrent": 1,
+    "poll_interval": 30,
+    "min_submit_interval": 15,
+    "quality": {
+      "min_motion_mean_diff": 1.0,
+      "max_near_static_sec": 0.5,
+      "allow_static_shots": []
+    }
+  },
+  "versions": {
+    "A": {
+      "api_manifest": "productions/610_quality_v4/video_A_v4.csv"
+    },
+    "B": {
+      "api_manifest": "productions/610_quality_v4/video_B_v4.csv"
+    },
+    "C": {
+      "api_manifest": "productions/610_quality_v4/video_C_v4.csv"
+    }
+  },
+  "assembly": {
+    "audio": "srts_continued_audio/audio/第610集_目标集标题.wav",
+    "subtitle": "srts_continued_audio/srts/第610集_目标集标题.srt",
+    "fps": 30,
+    "width": 1920,
+    "height": 1080,
+    "preset": "medium",
+    "crf": 20
+  }
+}

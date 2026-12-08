@@ -1,0 +1,4 @@
+interface:
+  display_name: "明朝 V5 生产"
+  short_description: "跨集复用素材、增量生成、校准人工黄金版并验收 V5 成片"
+  default_prompt: "Use $ming-v5-production to verify the operator golden master, prepare, generate, audit, assemble, and validate the target episode's V5 A/B/C videos."
