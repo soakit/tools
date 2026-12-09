@@ -98,9 +98,67 @@ class ApproveV4VideoReviewsTests(unittest.TestCase):
             )
             self.assertEqual(
                 state["609_s001"]["identity_qa"]["source"],
-                "hash_bound_human_review_v4",
+                "hash_bound_review_v4",
             )
             self.assertEqual(len(state["609_s001"]["identity_qa"]["samples"]), 9)
+
+    def test_partial_review_merges_without_dropping_existing_state(self) -> None:
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            manifest, clip_dir, review, _ = self._fixture(root)
+            existing_state = {
+                "609_s999": {
+                    "task": "609_s999",
+                    "status": "done",
+                    "output": "video_api/C/609_s999.mp4",
+                    "downloaded_sha256": "a" * 64,
+                    "identity_qa": {
+                        "status": "approved",
+                        "fractions": [0.1, 0.5, 0.9],
+                        "checks": {
+                            key: True for key in module.REQUIRED_REVIEW_CHECKS
+                        },
+                        "reason": "existing approved scene",
+                        "contact_sheet": "old-contact.jpg",
+                        "contact_sheet_sha256": "b" * 64,
+                    },
+                }
+            }
+            (clip_dir / "_video_state.json").write_text(
+                json.dumps(existing_state),
+                encoding="utf-8",
+            )
+            review_file = root / "review.json"
+            review_file.write_text(
+                json.dumps(review, ensure_ascii=False),
+                encoding="utf-8",
+            )
+
+            report = module.approve_reviews(
+                root=root,
+                version="C",
+                manifest=manifest,
+                clip_dir=clip_dir,
+                review_file=review_file,
+                merge_existing=True,
+            )
+
+            state = json.loads(
+                (clip_dir / "_video_state.json").read_text(encoding="utf-8")
+            )
+            merged_review = json.loads(
+                (clip_dir / "video_visual_review.json").read_text(
+                    encoding="utf-8"
+                )
+            )
+            self.assertEqual(set(state), {"609_s001", "609_s999"})
+            self.assertEqual(
+                {scene["name"] for scene in merged_review["scenes"]},
+                {"609_s001", "609_s999"},
+            )
+            self.assertIn("old-contact.jpg", merged_review["source_contacts"])
+            self.assertEqual(report["this_run"], 1)
+            self.assertEqual(report["preserved"], 1)
 
     def test_stale_clip_hash_is_rejected(self) -> None:
         with tempfile.TemporaryDirectory() as temporary:

@@ -117,7 +117,7 @@ class BuildV4ReviewFromAuditTests(unittest.TestCase):
                     reviewed_at="2026-12-06T10:30:00+00:00",
                 )
 
-    def test_detection_limited_small_face_can_use_approved_keyframe_override(
+    def test_detection_limited_small_face_requires_explicit_review(
         self,
     ) -> None:
         with tempfile.TemporaryDirectory() as directory:
@@ -159,23 +159,21 @@ class BuildV4ReviewFromAuditTests(unittest.TestCase):
                 encoding="utf-8",
             )
 
-            result = review_builder.build_review_from_audit(
-                root=root,
-                version="A",
-                manifest=manifest,
-                clip_dir=clip_dir,
-                audit_report=audit,
-                reviewer="automated-pool-audit",
-                reviewed_at="2026-12-06T10:30:00+00:00",
-            )
+            with self.assertRaisesRegex(
+                ValueError,
+                "explicit review",
+            ):
+                review_builder.build_review_from_audit(
+                    root=root,
+                    version="A",
+                    manifest=manifest,
+                    clip_dir=clip_dir,
+                    audit_report=audit,
+                    reviewer="automated-pool-audit",
+                    reviewed_at="2026-12-06T10:30:00+00:00",
+                )
 
-            ledger = json.loads(result.read_text(encoding="utf-8"))
-            self.assertIn(
-                "Approved-keyframe identity/composition",
-                ledger["decisions"][0]["reason"],
-            )
-
-    def test_intended_action_composition_change_can_use_approved_keyframe_override(
+    def test_intended_action_composition_change_requires_explicit_review(
         self,
     ) -> None:
         with tempfile.TemporaryDirectory() as directory:
@@ -214,22 +212,19 @@ class BuildV4ReviewFromAuditTests(unittest.TestCase):
                 encoding="utf-8",
             )
 
-            result = review_builder.build_review_from_audit(
-                root=root,
-                version="A",
-                manifest=manifest,
-                clip_dir=clip_dir,
-                audit_report=audit,
-                reviewer="automated-pool-audit",
-                reviewed_at="2026-12-06T10:30:00+00:00",
-            )
-
-            ledger = json.loads(result.read_text(encoding="utf-8"))
-            self.assertEqual(ledger["decisions"][0]["status"], "approved")
-            self.assertIn(
-                "Approved-keyframe identity/composition",
-                ledger["decisions"][0]["reason"],
-            )
+            with self.assertRaisesRegex(
+                ValueError,
+                "explicit review",
+            ):
+                review_builder.build_review_from_audit(
+                    root=root,
+                    version="A",
+                    manifest=manifest,
+                    clip_dir=clip_dir,
+                    audit_report=audit,
+                    reviewer="automated-pool-audit",
+                    reviewed_at="2026-12-06T10:30:00+00:00",
+                )
 
 
 if __name__ == "__main__":

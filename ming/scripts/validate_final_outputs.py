@@ -194,6 +194,33 @@ def validate_report_values(
             raise ValueError("v2 final contract requires H.264 video")
         if str(report.get("audio_codec") or "").lower() != "aac":
             raise ValueError("v2 final contract requires AAC audio")
+        if report.get("pipeline_version") == 3:
+            if report.get("timeline_duration_adjustments") != []:
+                raise ValueError(
+                    "v4 final contract rejects moved timeline boundaries"
+                )
+            api_fit = report.get("api_fit")
+            if not isinstance(api_fit, list) or len(api_fit) != api_clips:
+                raise ValueError(
+                    "v4 final contract requires exact API fit evidence"
+                )
+            continuity = report.get("continuity_summary")
+            if (
+                not isinstance(continuity, dict)
+                or continuity.get("anchored_boundaries") != 16
+                or continuity.get("anchor_frames") != 8
+            ):
+                raise ValueError(
+                    "v4 final contract requires complete continuity summary"
+                )
+            timeline_sync = report.get("timeline_sync")
+            if (
+                not isinstance(timeline_sync, dict)
+                or timeline_sync.get("max_boundary_error_frames") != 0
+            ):
+                raise ValueError(
+                    "v4 final contract requires exact timeline sync evidence"
+                )
     return {
         "ready": True,
         "api_clips": api_clips,

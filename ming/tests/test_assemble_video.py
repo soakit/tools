@@ -17,6 +17,7 @@ from PIL import Image, ImageDraw
 
 from scripts import assemble_video as module
 from scripts import build_609_quality_v2 as builder
+from scripts.validate_final_outputs import count_video_frames
 
 
 def ffmpeg() -> str:
@@ -35,6 +36,82 @@ def run(command: list[str]) -> subprocess.CompletedProcess[str]:
     if result.returncode:
         raise AssertionError(result.stderr)
     return result
+
+
+def tail_unique_rgb_frames(
+    path: Path,
+    *,
+    start_frame: int,
+    width: int,
+    height: int,
+) -> int:
+    result = subprocess.run(
+        [
+            ffmpeg(),
+            "-v",
+            "error",
+            "-i",
+            str(path),
+            "-vf",
+            f"select='gte(n\\,{start_frame})'",
+            "-vsync",
+            "0",
+            "-pix_fmt",
+            "rgb24",
+            "-f",
+            "rawvideo",
+            "-",
+        ],
+        stdout=subprocess.PIPE,
+        stderr=subprocess.PIPE,
+    )
+    if result.returncode:
+        raise AssertionError(result.stderr.decode("utf-8", errors="replace"))
+    frame_size = width * height * 3
+    frames = [
+        result.stdout[index : index + frame_size]
+        for index in range(0, len(result.stdout), frame_size)
+    ]
+    return len({frame for frame in frames if len(frame) == frame_size})
+
+
+def extract_rgb_frame(
+    path: Path,
+    *,
+    frame_number: int,
+    width: int,
+    height: int,
+) -> bytes:
+    result = subprocess.run(
+        [
+            ffmpeg(),
+            "-v",
+            "error",
+            "-i",
+            str(path),
+            "-vf",
+            f"select='eq(n\\,{frame_number})'",
+            "-vsync",
+            "0",
+            "-frames:v",
+            "1",
+            "-pix_fmt",
+            "rgb24",
+            "-f",
+            "rawvideo",
+            "-",
+        ],
+        stdout=subprocess.PIPE,
+        stderr=subprocess.PIPE,
+    )
+    if result.returncode:
+        raise AssertionError(result.stderr.decode("utf-8", errors="replace"))
+    frame_size = width * height * 3
+    if len(result.stdout) != frame_size:
+        raise AssertionError(
+            f"expected one {width}x{height} RGB frame, got {len(result.stdout)} bytes"
+        )
+    return result.stdout
 
 
 def write_shots(path: Path, rows: list[dict[str, str]]) -> None:
@@ -246,6 +323,29 @@ class RenderPlanTests(unittest.TestCase):
             root / "video_api" / "C",
         )
 
+    def test_aligned_a_pool_is_recognized_as_shared_source(self) -> None:
+        self.assertTrue(
+            module.is_shared_a_pool(Path("video_api") / "A_aligned")
+        )
+        self.assertTrue(module.is_shared_a_pool(Path("video_api") / "A"))
+        self.assertFalse(module.is_shared_a_pool(Path("video_api") / "A_s031_repair"))
+
+    def test_duplicate_api_output_hashes_are_rejected_before_render(self) -> None:
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            first = root / "609_s001.mp4"
+            second = root / "609_s002.mp4"
+            payload = b"same clip bytes" * 128
+            first.write_bytes(payload)
+            second.write_bytes(payload)
+            plan = [
+                {"shot_id": "609_s001", "mode": "api", "source": first},
+                {"shot_id": "609_s002", "mode": "api", "source": second},
+            ]
+
+            with self.assertRaisesRegex(ValueError, "duplicate API video SHA-256"):
+                module.validate_unique_api_sources(plan)
+
     def test_real_abc_plans_have_expected_api_and_local_counts(self) -> None:
         root = Path("productions/609_quality_v1")
         shots = module.load_shots(root / "shots.csv")
@@ -366,14 +466,12 @@ class RenderPlanTests(unittest.TestCase):
                 report = module._preflight(plan, audio, subtitle, fps=30)
             self.assertEqual(report["api"], 1)
 
-    def test_plan_rebalances_short_api_frames_without_changing_total(self) -> None:
+    def test_fit_plan_retimes_short_api_clip_without_moving_next_cut(self) -> None:
         plan = [
             {
                 "shot_id": "609_s013",
                 "mode": "api",
                 "source": Path("s013.mp4"),
-                "start_frame": 0,
-                "end_frame": 319,
                 "frames": 319,
                 "duration_sec": 10.633333,
                 "local_motion": "right",
@@ -382,50 +480,159 @@ class RenderPlanTests(unittest.TestCase):
                 "shot_id": "609_s014",
                 "mode": "api",
                 "source": Path("s014.mp4"),
-                "start_frame": 319,
-                "end_frame": 463,
                 "frames": 144,
                 "duration_sec": 4.8,
                 "local_motion": "up",
-            },
-            {
-                "shot_id": "609_s015",
-                "mode": "api",
-                "source": Path("s015.mp4"),
-                "start_frame": 463,
-                "end_frame": 678,
-                "frames": 215,
-                "duration_sec": 7.166667,
-                "local_motion": "push",
             },
         ]
 
         def probe(path: Path) -> dict[str, object]:
             durations = {
                 Path("s013.mp4"): "10.000000",
-                Path("s014.mp4"): "5.108108",
-                Path("s015.mp4"): "10.270217",
+                Path("s014.mp4"): "5.110000",
             }
             return {
                 "format": {"duration": durations[path]},
                 "streams": [{"codec_type": "video"}],
             }
 
-        balanced, adjustments = module.balance_plan_to_api_durations(
+        fitted, report = module.fit_plan_to_api_durations(
             plan,
             fps=30,
             media_probe=probe,
         )
 
-        self.assertEqual(sum(item["frames"] for item in balanced), 678)
-        self.assertLessEqual(balanced[0]["frames"], 299)
-        self.assertLessEqual(
-            balanced[1]["frames"],
-            math.floor(5.108108 * 30) - 1,
+        self.assertEqual([item["frames"] for item in fitted], [319, 144])
+        self.assertAlmostEqual(
+            fitted[0]["api_fit"]["retime_factor"],
+            10 / 10.633333,
         )
-        self.assertGreater(balanced[2]["frames"], 215)
-        self.assertTrue(adjustments)
-        self.assertEqual(balanced[-1]["end_frame"], 678)
+        self.assertEqual(fitted[0]["api_fit"]["added_frames"], 19)
+        self.assertEqual(report[0]["added_frames"], 19)
+        self.assertEqual(report[0]["shot_id"], "609_s013")
+
+    def test_fit_plan_trims_long_api_clip_to_exact_timeline_frames(self) -> None:
+        plan = [
+            {
+                "shot_id": "609_s001",
+                "mode": "api",
+                "source": Path("long.mp4"),
+                "frames": 150,
+                "duration_sec": 5.0,
+                "local_motion": "push",
+            }
+        ]
+
+        fitted, report = module.fit_plan_to_api_durations(
+            plan,
+            fps=30,
+            media_probe=lambda _: {
+                "format": {"duration": "6.250000"},
+                "streams": [{"codec_type": "video"}],
+            },
+        )
+
+        self.assertEqual(fitted[0]["frames"], 150)
+        self.assertEqual(fitted[0]["api_fit"]["retime_factor"], 1.0)
+        self.assertAlmostEqual(fitted[0]["api_fit"]["trimmed_sec"], 1.25)
+        self.assertNotIn("added_frames", report[0])
+
+    def test_fit_plan_uses_video_stream_duration_when_container_is_longer(
+        self,
+    ) -> None:
+        plan = [
+            {
+                "shot_id": "609_s013",
+                "mode": "api",
+                "source": Path("container-longer.mp4"),
+                "frames": 155,
+                "duration_sec": 155 / 30,
+                "local_motion": "push",
+            }
+        ]
+
+        fitted, report = module.fit_plan_to_api_durations(
+            plan,
+            fps=30,
+            media_probe=lambda _: {
+                "format": {"duration": "5.200000"},
+                "streams": [
+                    {
+                        "codec_type": "video",
+                        "duration": "5.000000",
+                    }
+                ],
+            },
+        )
+
+        self.assertAlmostEqual(
+            fitted[0]["api_fit"]["retime_factor"],
+            5.0 / (155 / 30),
+        )
+        self.assertEqual(fitted[0]["api_fit"]["added_frames"], 5)
+        self.assertEqual(report[0]["available_duration_sec"], 5.0)
+
+    def test_probe_media_reports_video_stream_duration(self) -> None:
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "mismatched.mp4"
+            run(
+                [
+                    ffmpeg(),
+                    "-y",
+                    "-hide_banner",
+                    "-loglevel",
+                    "error",
+                    "-f",
+                    "lavfi",
+                    "-i",
+                    "color=c=blue:s=160x90:r=30:d=1",
+                    "-f",
+                    "lavfi",
+                    "-i",
+                    "anullsrc=r=48000:cl=mono:d=2",
+                    "-map",
+                    "0:v:0",
+                    "-map",
+                    "1:a:0",
+                    "-c:v",
+                    "libx264",
+                    "-c:a",
+                    "aac",
+                    str(path),
+                ]
+            )
+
+            media = module.probe_media(path)
+
+            video = next(
+                stream
+                for stream in media["streams"]
+                if stream["codec_type"] == "video"
+            )
+            self.assertIsNotNone(video.get("duration"))
+            self.assertLess(abs(float(video["duration"]) - 1.0), 0.1)
+
+    def test_fit_plan_rejects_short_api_clip_beyond_ten_percent(self) -> None:
+        plan = [
+            {
+                "shot_id": "609_s001",
+                "mode": "api",
+                "source": Path("short.mp4"),
+                "frames": 300,
+                "duration_sec": 10.0,
+                "local_motion": "push",
+            }
+        ]
+
+        with self.assertRaisesRegex(ValueError, "more than 10%"):
+            module.fit_plan_to_api_durations(
+                plan,
+                fps=30,
+                media_probe=lambda _: {
+                    "format": {"duration": "8.0"},
+                    "streams": [{"codec_type": "video"}],
+                },
+            )
 
     def test_render_contract_changes_when_local_motion_changes(self) -> None:
         base = {
@@ -444,6 +651,339 @@ class RenderPlanTests(unittest.TestCase):
         self.assertRegex(first, r"^[0-9a-f]{64}$")
         self.assertNotEqual(first, second)
 
+    def test_api_render_retimes_short_source_without_clone_tail(self) -> None:
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            source = root / "source.mp4"
+            output = root / "rendered.mp4"
+            run(
+                [
+                    ffmpeg(),
+                    "-y",
+                    "-hide_banner",
+                    "-loglevel",
+                    "error",
+                    "-f",
+                    "lavfi",
+                    "-i",
+                    "testsrc2=size=320x180:rate=60:duration=5",
+                    "-c:v",
+                    "libx264",
+                    "-pix_fmt",
+                    "yuv420p",
+                    str(source),
+                ]
+            )
+            item = {
+                "shot_id": "609_s001",
+                "mode": "api",
+                "source": source,
+                "frames": 155,
+                "duration_sec": 155 / 30,
+                "local_motion": "push",
+                "api_fit": {
+                    "retime_factor": 5.0 / (155 / 30),
+                    "trimmed_sec": 0.0,
+                    "added_frames": 5,
+                },
+            }
+
+            module._render_shot_clip(
+                item,
+                output,
+                width=320,
+                height=180,
+                fps=30,
+                preset="ultrafast",
+                crf=28,
+            )
+
+            self.assertEqual(count_video_frames(output), 155)
+            self.assertGreater(
+                tail_unique_rgb_frames(
+                    output,
+                    start_frame=149,
+                    width=320,
+                    height=180,
+                ),
+                3,
+            )
+
+    def test_api_retime_factor_changes_rendered_stream(self) -> None:
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            source = root / "source.mp4"
+            normal = root / "normal.mp4"
+            retimed = root / "retimed.mp4"
+            run(
+                [
+                    ffmpeg(),
+                    "-y",
+                    "-hide_banner",
+                    "-loglevel",
+                    "error",
+                    "-f",
+                    "lavfi",
+                    "-i",
+                    "testsrc2=size=320x180:rate=30:duration=5",
+                    "-c:v",
+                    "libx264",
+                    "-pix_fmt",
+                    "yuv420p",
+                    str(source),
+                ]
+            )
+            common = {
+                "shot_id": "609_s001",
+                "mode": "api",
+                "source": source,
+                "frames": 155,
+                "duration_sec": 155 / 30,
+                "local_motion": "push",
+            }
+            module._render_shot_clip(
+                common,
+                normal,
+                width=320,
+                height=180,
+                fps=30,
+                preset="ultrafast",
+                crf=28,
+            )
+            module._render_shot_clip(
+                {
+                    **common,
+                    "api_fit": {
+                        "retime_factor": 0.5,
+                        "trimmed_sec": 0.0,
+                        "added_frames": 5,
+                    },
+                },
+                retimed,
+                width=320,
+                height=180,
+                fps=30,
+                preset="ultrafast",
+                crf=28,
+            )
+
+            self.assertNotEqual(
+                hashlib.sha256(normal.read_bytes()).hexdigest(),
+                hashlib.sha256(retimed.read_bytes()).hexdigest(),
+            )
+
+    def test_plan_marks_both_sides_of_same_keyframe_boundary(self) -> None:
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            first = root / "01_scene.png"
+            second = root / "02_scene.png"
+            first.write_bytes(b"first-keyframe")
+            second.write_bytes(b"second-keyframe")
+            plan, transitions = module.annotate_continuity_anchors(
+                [
+                    {
+                        "shot_id": "609_s001",
+                        "asset_source": first,
+                    },
+                    {
+                        "shot_id": "609_s002",
+                        "asset_source": first,
+                    },
+                    {
+                        "shot_id": "609_s003",
+                        "asset_source": second,
+                    },
+                ]
+            )
+
+            self.assertFalse(plan[0]["anchor_start"])
+            self.assertTrue(plan[0]["anchor_end"])
+            self.assertTrue(plan[1]["anchor_start"])
+            self.assertFalse(plan[1]["anchor_end"])
+            self.assertFalse(plan[2]["anchor_start"])
+            self.assertEqual(len(transitions), 1)
+            self.assertEqual(transitions[0]["from_shot"], "609_s001")
+            self.assertEqual(transitions[0]["to_shot"], "609_s002")
+            self.assertEqual(transitions[0]["frames"], 8)
+
+    def test_load_api_source_offsets_from_aligned_provenance(self) -> None:
+        with tempfile.TemporaryDirectory() as directory:
+            api_dir = Path(directory)
+            (api_dir / "_source_provenance.json").write_text(
+                json.dumps(
+                    {
+                        "clips": [
+                            {
+                                "target_shot": "609_s018",
+                                "source_shot": "609_s019",
+                                "source_offset_sec": 3.0,
+                            }
+                        ]
+                    }
+                ),
+                encoding="utf-8",
+            )
+
+            offsets = module.load_api_source_offsets(api_dir)
+
+            self.assertEqual(offsets, {"609_s018": 3.0})
+
+    def test_continuity_anchor_makes_boundary_frames_match_keyframe(self) -> None:
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            outgoing_source = root / "outgoing.mp4"
+            incoming_source = root / "incoming.mp4"
+            middle_source = root / "middle.mp4"
+            long_source = root / "long.mp4"
+            outgoing = root / "outgoing_rendered.mp4"
+            incoming = root / "incoming_rendered.mp4"
+            middle = root / "middle_rendered.mp4"
+            long_rendered = root / "long_rendered.mp4"
+            keyframe = root / "anchor.png"
+            Image.new("RGB", (320, 180), (128, 128, 128)).save(keyframe)
+            for path, color in (
+                (outgoing_source, "red"),
+                (incoming_source, "blue"),
+                (middle_source, "green"),
+                (long_source, "yellow"),
+            ):
+                duration = "10" if path == long_source else "1"
+                rate = 24 if path == long_source else 30
+                run(
+                    [
+                        ffmpeg(),
+                        "-y",
+                        "-hide_banner",
+                        "-loglevel",
+                        "error",
+                        "-f",
+                        "lavfi",
+                        "-i",
+                        f"color=c={color}:s=320x180:r={rate}:d={duration}",
+                        "-c:v",
+                        "libx264",
+                        "-pix_fmt",
+                        "yuv420p",
+                        str(path),
+                    ]
+                )
+            common = {
+                "mode": "api",
+                "frames": 30,
+                "duration_sec": 1.0,
+                "local_motion": "push",
+                "anchor_keyframe": keyframe,
+                "api_fit": {"retime_factor": 1.0, "trimmed_sec": 0.0},
+            }
+            module._render_shot_clip(
+                {
+                    **common,
+                    "shot_id": "609_s001",
+                    "source": outgoing_source,
+                    "anchor_start": False,
+                    "anchor_end": True,
+                },
+                outgoing,
+                width=320,
+                height=180,
+                fps=30,
+                preset="ultrafast",
+                crf=28,
+            )
+            module._render_shot_clip(
+                {
+                    **common,
+                    "shot_id": "609_s004",
+                    "source": long_source,
+                    "frames": 188,
+                    "duration_sec": 188 / 30,
+                    "anchor_start": False,
+                    "anchor_end": True,
+                },
+                long_rendered,
+                width=320,
+                height=180,
+                fps=30,
+                preset="ultrafast",
+                crf=28,
+            )
+            module._render_shot_clip(
+                {
+                    **common,
+                    "shot_id": "609_s003",
+                    "source": middle_source,
+                    "anchor_start": True,
+                    "anchor_end": True,
+                },
+                middle,
+                width=320,
+                height=180,
+                fps=30,
+                preset="ultrafast",
+                crf=28,
+            )
+            module._render_shot_clip(
+                {
+                    **common,
+                    "shot_id": "609_s002",
+                    "source": incoming_source,
+                    "anchor_start": True,
+                    "anchor_end": False,
+                },
+                incoming,
+                width=320,
+                height=180,
+                fps=30,
+                preset="ultrafast",
+                crf=28,
+            )
+            outgoing_tail = extract_rgb_frame(
+                outgoing,
+                frame_number=29,
+                width=320,
+                height=180,
+            )
+            incoming_head = extract_rgb_frame(
+                incoming,
+                frame_number=0,
+                width=320,
+                height=180,
+            )
+            mean_abs_diff = sum(
+                abs(first - second)
+                for first, second in zip(outgoing_tail, incoming_head, strict=True)
+            ) / len(outgoing_tail)
+
+            self.assertLess(mean_abs_diff, 2.0)
+            self.assertEqual(count_video_frames(outgoing), 30)
+            self.assertEqual(count_video_frames(incoming), 30)
+            self.assertEqual(count_video_frames(middle), 30)
+            self.assertEqual(count_video_frames(long_rendered), 188)
+            anchor_reference = Image.open(keyframe).convert("RGB").tobytes()
+            for endpoint in (
+                extract_rgb_frame(
+                    middle,
+                    frame_number=0,
+                    width=320,
+                    height=180,
+                ),
+                extract_rgb_frame(
+                    middle,
+                    frame_number=29,
+                    width=320,
+                    height=180,
+                ),
+            ):
+                endpoint_diff = sum(
+                    abs(first - second)
+                    for first, second in zip(
+                        endpoint,
+                        anchor_reference,
+                        strict=True,
+                    )
+                ) / len(endpoint)
+                self.assertLess(endpoint_diff, 2.0)
+
     def test_v4_assembly_supports_all_three_version_contracts(self) -> None:
         self.assertEqual(module.version_contract("A"), (75, 0))
         self.assertEqual(module.version_contract("B"), (42, 33))
@@ -454,6 +994,120 @@ class RenderPlanTests(unittest.TestCase):
                 Path("video_api") / "A",
             ),
             "B",
+        )
+
+    def test_v4_cli_accepts_explicit_aligned_api_dir(self) -> None:
+        root = Path("productions/609_quality_v4")
+        aligned = root / "video_api" / "A_aligned"
+        with (
+            mock.patch.object(
+                module.sys,
+                "argv",
+                [
+                    "assemble_video.py",
+                    "--root",
+                    str(root),
+                    "--version",
+                    "A",
+                    "--api-source-version",
+                    "A",
+                    "--api-dir",
+                    str(aligned),
+                    "--video-manifest",
+                    str(root / "video_A_v4_aligned.csv"),
+                    "--approved-keyframes",
+                    str(root / "keyframes" / "qa" / "approved_keyframes_v3.json"),
+                    "--identity-state",
+                    str(root / "video_api" / "A" / "_video_state.json"),
+                    "--audio",
+                    "audio.wav",
+                    "--subtitle",
+                    "captions.srt",
+                    "--output",
+                    "final.mp4",
+                    "--work-dir",
+                    "assembly/A",
+                    "--force-rerender-shots",
+                    "609_s040",
+                ],
+            ),
+            mock.patch.object(
+                module,
+                "assemble_version",
+                return_value={"status": "complete"},
+            ) as assemble,
+            mock.patch("builtins.print"),
+        ):
+            self.assertEqual(module.main(), 0)
+
+        self.assertEqual(assemble.call_args.kwargs["api_dir"], aligned)
+        self.assertEqual(
+            assemble.call_args.kwargs["force_rerender_shots"],
+            {"609_s040"},
+        )
+
+    def test_v5_cli_uses_shared_a_pool_and_v5_defaults(self) -> None:
+        root = Path("productions/609_quality_v5")
+        with (
+            mock.patch.object(
+                module.sys,
+                "argv",
+                [
+                    "assemble_video.py",
+                    "--root",
+                    str(root),
+                    "--version",
+                    "B",
+                    "--approved-keyframes",
+                    str(root / "keyframes" / "qa" / "approved_keyframes_v5.json"),
+                    "--identity-state",
+                    str(root / "video_api" / "A" / "_video_state.json"),
+                    "--audio",
+                    "audio.wav",
+                    "--subtitle",
+                    "captions.srt",
+                    "--output",
+                    "final.mp4",
+                    "--work-dir",
+                    "assembly/B",
+                ],
+            ),
+            mock.patch.object(
+                module,
+                "assemble_version",
+                return_value={"status": "complete"},
+            ) as assemble,
+            mock.patch("builtins.print"),
+        ):
+            self.assertEqual(module.main(), 0)
+
+        self.assertEqual(
+            assemble.call_args.kwargs["api_dir"],
+            root / "video_api" / "A",
+        )
+        self.assertEqual(
+            assemble.call_args.kwargs["video_manifest"],
+            root / "video_B_v5.csv",
+        )
+
+    def test_v5_approval_and_manifest_names_are_versioned_gates(self) -> None:
+        self.assertTrue(
+            module.is_versioned_gated_contract(
+                root=Path("productions/609_quality_v5"),
+                video_manifest=None,
+                approved_keyframes=Path("approved_keyframes_v5.json"),
+            )
+        )
+        self.assertTrue(
+            module.is_versioned_api_contract(
+                root=Path("productions/elsewhere"),
+                video_manifest=Path("video_A_v5.csv"),
+                approved_keyframes=None,
+            )
+        )
+        self.assertEqual(
+            module.expected_approval_filename(Path("609_quality_v5")),
+            "approved_keyframes_v5.json",
         )
 
     def test_av_sync_rejects_more_than_one_frame_of_drift(self) -> None:
@@ -826,6 +1480,36 @@ class V2AssemblyTests(unittest.TestCase):
                 module.validate_video_identity_state(
                     state_path,
                     {"609_s001"},
+                )
+
+    def test_video_identity_state_rejects_clip_hash_drift(self) -> None:
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            clip = root / "609_s001.mp4"
+            clip.write_bytes(b"approved clip bytes")
+            state_path = root / "_video_state.json"
+            state_path.write_text(
+                json.dumps(
+                    {
+                        "609_s001": {
+                            "task": "609_s001",
+                            "status": "done",
+                            "downloaded_sha256": "0" * 64,
+                            "identity_qa": {
+                                "status": "approved",
+                                "issues": [],
+                            },
+                        }
+                    }
+                ),
+                encoding="utf-8",
+            )
+
+            with self.assertRaisesRegex(ValueError, "SHA-256"):
+                module.validate_video_identity_state(
+                    state_path,
+                    {"609_s001"},
+                    clip_dir=root,
                 )
 
     def test_pilot_video_samples_must_retain_every_expected_role(self) -> None:

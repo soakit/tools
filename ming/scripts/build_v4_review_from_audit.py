@@ -93,17 +93,18 @@ def build_review_from_audit(
             and result.get("identity_detection_limited") is True
             and issues == ["identity_detection_limited"]
         )
+        if result.get("status") == "review_required" or detection_limited:
+            raise ValueError(
+                f"audit review_required for {name} requires explicit review"
+            )
         if (
             result.get("status") != "approved"
-            and not detection_limited
-        ) or (issues and not detection_limited):
+        ) or issues:
             detail = ", ".join(issues) or "status is not approved"
             raise ValueError(f"audit rejected {name}: {detail}")
         identity = result.get("identity")
         style = result.get("style")
-        if not isinstance(identity, dict) or (
-            identity.get("status") != "approved" and not detection_limited
-        ):
+        if not isinstance(identity, dict) or identity.get("status") != "approved":
             raise ValueError(f"audit has no approved identity evidence for {name}")
         if not isinstance(style, dict) or style.get("status") != "approved":
             raise ValueError(f"audit has no approved style evidence for {name}")
@@ -126,19 +127,9 @@ def build_review_from_audit(
                 "contact_sheet_sha256": _sha256(contact),
                 "checks": checks,
                 "reason": (
-                    (
-                        "Approved-keyframe identity/composition override: the "
-                        "approved keyframe and sampled action frames share the "
-                        "same SFace detection limitation or expected composition "
-                        "change; decoded duration, local CLIP style, and "
-                        "watermark cleanup still passed."
-                    )
-                    if detection_limited
-                    else (
-                        "Automated pool audit passed decoded-duration, SFace "
-                        "cast/composition, local CLIP style, and watermark-cleanup "
-                        "checks."
-                    )
+                    "Automated pool audit passed decoded-duration, source-quality, "
+                    "motion, SFace cast/composition, local CLIP style, and "
+                    "watermark-cleanup checks."
                 ),
             }
         )
@@ -161,7 +152,7 @@ def build_review_from_audit(
 
 def _parse_args(argv: list[str] | None = None) -> argparse.Namespace:
     parser = argparse.ArgumentParser(
-        description="Build a V4 review ledger from a passed automated pool audit."
+        description="Build an automated review ledger from a fully approved pool audit."
     )
     parser.add_argument("--root", type=Path, default=Path("productions/609_quality_v4"))
     parser.add_argument("--version", choices=("A", "B", "C"), default="A")

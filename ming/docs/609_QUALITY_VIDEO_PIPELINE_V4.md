@@ -456,18 +456,21 @@ py -3 -W error scripts\audit_v4_video_pool.py `
 
 This gate rejects an A-pool clip before assembly when its decoded duration is
 shorter than the manifest shot duration, when the expected cast cannot be
-matched, or when the local CLIP style margin is below the approved
+matched, when two shot IDs contain byte-identical video, when the source stream
+is below the requested resolution, when an expected-motion shot is effectively
+frozen, or when the local CLIP style margin is below the approved
 traditional-gongbi threshold. One short provider clip must be regenerated;
-assembly no longer pads it with frozen frames. The same duration check also
-runs inside `assemble_video.py`, so bypassing the pool report cannot restore
-the old freeze-on-last-frame behavior.
+assembly no longer pads it with frozen frames. The same duration and duplicate
+video checks also run inside `assemble_video.py`, so bypassing the pool report
+cannot restore the old freeze-on-last-frame or duplicate-shot behavior.
 
 Wrong-role matches and extra sampled faces remain hard rejections. A pair of
 `approved:missing_role` / `sampled:missing_role` results, a composition change
 caused by the intended AI action, or a face-count limitation present in both
 the approved keyframe and the clip becomes `review_required`, not an automatic
-approval. The review-ledger builder records that case as an approved-keyframe
-override and still requires the independent CLIP style gate to pass.
+approval. The review-ledger builder may convert only fully approved clips into
+an automated ledger. `review_required` clips require the separate hash-bound
+explicit-review ledger and cannot be bulk-promoted by the automated builder.
 
 Each sheet includes the approved keyframe plus 1%, 12.5%, 25%, 37.5%, 50%,
 62.5%, 75%, 87.5%, and 99% frames. Review every clip for exact cast, Yan
@@ -493,10 +496,10 @@ py -3 scripts\build_v4_review_from_audit.py `
   --reviewed-at "2026-12-06T00:00:00+00:00"
 ```
 
-This command refuses a rejected clip, a missing identity result, or a missing
-style result. It is not permission to bypass the audit: it converts only a
-fully passed report into the same decision ledger consumed by
-`approve_v4_video_reviews.py`.
+This command refuses a rejected clip, a `review_required` clip, a missing
+identity result, or a missing style result. It is not permission to bypass the
+audit: it converts only a fully approved report into the same decision ledger
+consumed by `approve_v4_video_reviews.py`.
 
 Fill every decision with `status: approved`, a concrete reason, all required
 checks set to `true` (`yan_shifan_cloudy_eye` may be `not_applicable`), and the
@@ -511,7 +514,7 @@ py -3 scripts\approve_v4_video_reviews.py `
 This writes:
 
 - `video_api/A/video_visual_review.json` with all reviewed clip hashes.
-- `video_api/A/_video_state.json` with hash-bound human-review evidence.
+- `video_api/A/_video_state.json` with hash-bound review evidence.
 
 Failed clips are regenerated independently; approved clips are never
 resubmitted. Automatic SFace results remain supporting evidence for
@@ -542,21 +545,39 @@ name, and work directory. The render-contract hash invalidates any old local
 clip when the motion implementation changes. `still` is a true static hold;
 other local moves use low-amplitude eased zoom/pan.
 
-Before rendering, assembly now balances sub-second provider rounding gaps by
-moving the cut boundary into the next shot while preserving the total 13806
-frames. It reports each adjustment in `timeline_duration_adjustments`; a shot
-that cannot be balanced is rejected instead of freezing its last frame.
+Before rendering, assembly fits every API clip to its exact subtitle-derived
+frame count. Long clips are trimmed; clips shorter by up to 10% are slowed
+just enough to fill the target. A clip shorter than that fails closed instead
+of freezing its final frame or moving the following cut. Every fit is recorded
+in `api_fit`, while `timeline_duration_adjustments` must remain empty.
+
+Adjacent shots that reuse the same keyframe receive an eight-frame endpoint
+anchor on both sides of the cut. This keeps the outgoing and incoming boundary
+frames on the same approved still without changing shot duration.
+
+The 2026-12-07 review repair uses separate outputs named
+`第609集_夏言的死穴_{A,B,C}_v4_reviewfix.mp4`. Its ten-shot manifest and
+evidence live under `video_A_v4_issue_repair.csv` and
+`video_api/A_issue_repair_20261207/`. See
+[the review repair report](609_QUALITY_V4_REVIEW_REPAIR_REPORT_20261207.md).
+
+The 2026-12-08 second review repair replaces keyframes 03, 04, and 09 and
+retimes `s004`, `s005`, and `s011`. The current delivery is
+`第609集_夏言的死穴_{A,B,C}_v4_reviewfix2.mp4`; evidence is under
+`keyframes/qa/candidate_round3_selection.json` and
+`video_api/A_issue_repair_round4_20261208/`. See
+[the round-three repair report](609_QUALITY_V4_REVIEW_REPAIR_ROUND3_20261208.md).
 
 Run the independent final decoder and contract gate:
 
 ```powershell
 py -3 scripts\validate_final_outputs.py `
   --output-dir productions\609_quality_v4\final `
-  --assembly-root productions\609_quality_v4\assembly `
+  --assembly-root productions\609_quality_v4\assembly_aligned `
   --versions A,B,C `
-  --output-name "A=第609集_夏言的死穴_A_v4.mp4" `
-  --output-name "B=第609集_夏言的死穴_B_v4.mp4" `
-  --output-name "C=第609集_夏言的死穴_C_v4.mp4" `
+  --output-name "A=第609集_夏言的死穴_A_v4_reviewfix2.mp4" `
+  --output-name "B=第609集_夏言的死穴_B_v4_reviewfix2.mp4" `
+  --output-name "C=第609集_夏言的死穴_C_v4_reviewfix2.mp4" `
   --expected-api A=75 `
   --expected-api B=42 `
   --expected-api C=25 `
@@ -569,7 +590,7 @@ py -3 scripts\validate_final_outputs.py `
   --height 1080 `
   --fps 30 `
   --duration-tolerance 0.05 `
-  --report productions\609_quality_v4\assembly\_final_validation_ABC.json
+  --report productions\609_quality_v4\assembly_aligned\_final_validation_ABC_reviewfix2.json
 ```
 
 The episode is complete only when all 75 shared API clips are visually

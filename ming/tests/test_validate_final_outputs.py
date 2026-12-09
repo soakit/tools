@@ -123,12 +123,64 @@ class V2FinalValidationTests(unittest.TestCase):
                         "height": 1080,
                         "video_codec": "h264",
                         "audio_codec": "aac",
+                        "timeline_duration_adjustments": [],
+                        "api_fit": [{} for _ in range(api)],
+                        "continuity_summary": {
+                            "anchored_boundaries": 16,
+                            "anchor_frames": 8,
+                        },
+                        "timeline_sync": {
+                            "max_boundary_error_frames": 0,
+                        },
                     },
                     expected_api=api,
                     expected_local=local,
                     expected_frames=13806,
                 )
                 self.assertTrue(result["ready"])
+
+    def test_v4_report_rejects_moved_boundaries_or_missing_sync_evidence(
+        self,
+    ) -> None:
+        valid = {
+            "pipeline_version": 3,
+            "assembly_version": "A",
+            "api_clips": 75,
+            "local_clips": 0,
+            "frames": 13806,
+            "expected_duration_sec": 460.18,
+            "fps": 30,
+            "width": 1920,
+            "height": 1080,
+            "video_codec": "h264",
+            "audio_codec": "aac",
+            "timeline_duration_adjustments": [],
+            "api_fit": [{} for _ in range(75)],
+            "continuity_summary": {
+                "anchored_boundaries": 16,
+                "anchor_frames": 8,
+            },
+            "timeline_sync": {
+                "max_boundary_error_frames": 0,
+            },
+        }
+        for field, invalid, message in (
+            (
+                "timeline_duration_adjustments",
+                [{"shot_id": "609_s001"}],
+                "moved timeline",
+            ),
+            ("timeline_sync", None, "timeline sync"),
+            ("continuity_summary", None, "continuity summary"),
+        ):
+            with self.subTest(field=field):
+                with self.assertRaisesRegex(ValueError, message):
+                    module.validate_report_values(
+                        {**valid, field: invalid},
+                        expected_api=75,
+                        expected_local=0,
+                        expected_frames=13806,
+                    )
 
     def test_v2_final_contract_rejects_frame_or_shot_count_drift(self) -> None:
         self.assertEqual(module.V2_EXPECTED_FRAMES, 13806)

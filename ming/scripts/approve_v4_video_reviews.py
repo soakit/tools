@@ -156,7 +156,7 @@ def _review_identity_qa(
         result: dict[str, Any] = {
             "status": "approved",
             "issues": [],
-            "source": "hash_bound_human_review_v4",
+            "source": "hash_bound_review_v4",
         }
         if pilot_roles:
             role_ids = sorted(pilot_roles)
@@ -175,7 +175,7 @@ def _review_identity_qa(
         "schema_version": 4,
         "status": "approved",
         "issues": [],
-        "source": "hash_bound_human_review_v4",
+        "source": "hash_bound_review_v4",
         "fractions": list(REVIEW_FRACTIONS),
         "reviewed_at": str(decision["_reviewed_at"]),
         "reviewer": str(decision["_reviewer"]),
@@ -194,6 +194,7 @@ def approve_reviews(
     manifest: Path | None = None,
     clip_dir: Path | None = None,
     review_file: Path,
+    merge_existing: bool = True,
 ) -> dict[str, Any]:
     normalized = version.upper()
     manifest = manifest or root / f"video_{normalized}_v4.csv"
@@ -244,8 +245,76 @@ def approve_reviews(
 
     pilot_roles = _pilot_roles_by_task(rows)
     state: dict[str, Any] = {}
-    report_scenes: list[dict[str, Any]] = []
-    source_contacts: set[str] = set()
+    existing_review: dict[str, Any] = {}
+    if merge_existing:
+        state_path = clip_dir / "_video_state.json"
+        if state_path.is_file():
+            state = _load_json(state_path)
+            for name, entry in state.items():
+                if not isinstance(entry, dict):
+                    raise ValueError(
+                        f"existing video state entry is not an object: {name}"
+                    )
+        review_path = clip_dir / "video_visual_review.json"
+        if review_path.is_file():
+            existing_review = _load_json(review_path)
+    existing_scenes = existing_review.get("scenes", [])
+    if not isinstance(existing_scenes, list):
+        raise ValueError("existing video review scenes must be a list")
+    scene_by_name: dict[str, dict[str, Any]] = {}
+    for index, scene in enumerate(existing_scenes):
+        if not isinstance(scene, dict):
+            raise ValueError(f"existing video review scene {index} is not an object")
+        name = str(scene.get("name") or "").strip()
+        if not name:
+            raise ValueError(f"existing video review scene {index} has no name")
+        scene_by_name[name] = scene
+    existing_contacts = existing_review.get("source_contacts", [])
+    if not isinstance(existing_contacts, list):
+        raise ValueError("existing video review source_contacts must be a list")
+    source_contacts: set[str] = {
+        str(value) for value in existing_contacts if value
+    }
+    for name, entry in state.items():
+        identity = entry.get("identity_qa")
+        if not isinstance(identity, dict) or identity.get("status") != "approved":
+            continue
+        contact = str(identity.get("contact_sheet") or "").strip()
+        if contact:
+            source_contacts.add(contact)
+        identity_reviewer = str(
+            identity.get("reviewer")
+            or identity.get("source")
+            or "preserved-approved-state"
+        )
+        scene = scene_by_name.setdefault(
+            name,
+            {
+                "name": name,
+                "status": "approved",
+                "path": str(
+                    entry.get("output")
+                    or entry.get("downloaded_video")
+                    or ""
+                ),
+                "sha256": str(entry.get("downloaded_sha256") or ""),
+                "sampled_fractions": list(identity.get("fractions") or ()),
+                "contact_sheet": contact,
+                "contact_sheet_sha256": str(
+                    identity.get("contact_sheet_sha256") or ""
+                ),
+                "checks": dict(identity.get("checks") or {}),
+                "reason": str(identity.get("reason") or ""),
+                "reviewer": identity_reviewer,
+                "reviewed_at": str(identity.get("reviewed_at") or ""),
+                "issues": [],
+            },
+        )
+        if not scene.get("reviewer"):
+            scene["reviewer"] = identity_reviewer
+        if not scene.get("reviewed_at"):
+            scene["reviewed_at"] = str(identity.get("reviewed_at") or "")
+    reviewed_names: set[str] = set()
     for row in rows:
         name = str(row["name"]).strip()
         decision = decision_by_name[name]
@@ -308,28 +377,41 @@ def approve_reviews(
             "identity_qa": identity,
             "identity_approved_at": reviewed_at,
         }
+        reviewed_names.add(name)
         source_contacts.add(str(contact))
-        report_scenes.append(
-            {
-                "name": name,
-                "status": "approved",
-                "path": str(clip),
-                "sha256": clip_hash,
-                "sampled_fractions": list(REVIEW_FRACTIONS),
-                "contact_sheet": str(contact),
-                "contact_sheet_sha256": contact_hash,
-                "checks": dict(checks),
-                "reason": reason,
-                "issues": [],
-            }
-        )
+        scene_by_name[name] = {
+            "name": name,
+            "status": "approved",
+            "path": str(clip),
+            "sha256": clip_hash,
+            "sampled_fractions": list(REVIEW_FRACTIONS),
+            "contact_sheet": str(contact),
+            "contact_sheet_sha256": contact_hash,
+            "checks": dict(checks),
+            "reason": reason,
+            "reviewer": reviewer,
+            "reviewed_at": reviewed_at,
+            "issues": [],
+        }
 
     _atomic_json(clip_dir / "_video_state.json", state)
+    report_scenes = list(scene_by_name.values())
+    reviewers = sorted(
+        {
+            str(scene.get("reviewer") or "").strip()
+            for scene in report_scenes
+            if str(scene.get("reviewer") or "").strip()
+        }
+    )
+    if set(state) - reviewed_names:
+        reviewers.append("preserved-approved-state")
+        reviewers = sorted(set(reviewers))
     review_report = {
         "schema_version": 4,
         "status": "approved",
         "version": normalized,
-        "reviewer": reviewer,
+        "reviewer": reviewers[0] if len(reviewers) == 1 else "multiple",
+        "reviewers": reviewers,
         "reviewed_at": reviewed_at,
         "review_file": str(review_file.resolve()),
         "review_file_sha256": _sha256(review_file),
@@ -338,6 +420,8 @@ def approve_reviews(
             "reviewed": len(report_scenes),
             "approved": len(report_scenes),
             "rejected": 0,
+            "this_run": len(reviewed_names),
+            "preserved": len(set(state) - reviewed_names),
         },
         "scenes": report_scenes,
     }
@@ -346,6 +430,8 @@ def approve_reviews(
         "status": "approved",
         "version": normalized,
         "clips": len(report_scenes),
+        "this_run": len(reviewed_names),
+        "preserved": len(set(state) - reviewed_names),
         "state": str(clip_dir / "_video_state.json"),
         "review": str(clip_dir / "video_visual_review.json"),
     }
@@ -353,7 +439,7 @@ def approve_reviews(
 
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(
-        description="Approve 609 V4 clips from a hash-bound human review ledger."
+        description="Approve video clips from a hash-bound explicit-review ledger."
     )
     parser.add_argument(
         "--root",
