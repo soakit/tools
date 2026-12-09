@@ -36,7 +36,25 @@ B 站可搜索「大明王朝」查看完整系列，各季分集上线。
 - 视频池硬门禁：`scripts/audit_v4_video_pool.py`
 - 审核账本生成：`scripts/build_v4_review_from_audit.py`
 - A/B/C 重制结果与修复报告：[609_QUALITY_REPAIR_REPORT_20261206.md](docs/609_QUALITY_REPAIR_REPORT_20261206.md)
+- 用户复看 10 项问题修复与最终成品：[609_QUALITY_V4_REVIEW_REPAIR_REPORT_20261207.md](docs/609_QUALITY_V4_REVIEW_REPAIR_REPORT_20261207.md)
+- 二次复看三镜修复与 `_v4_reviewfix2` 成品：[609_QUALITY_V4_REVIEW_REPAIR_ROUND3_20261208.md](docs/609_QUALITY_V4_REVIEW_REPAIR_ROUND3_20261208.md)
 - 413 与协议错误恢复：[HANDOFF_609_413_RECOVERY.md](docs/HANDOFF_609_413_RECOVERY.md)
+
+## 609 V5 A/B/C
+
+609 V5 以 V4 时间轴和已批准素材为基础。最终质量修复重新生成了 46 个
+低分辨率或质量问题镜头，并额外替换冻结的 `s069`；完整 75 镜 A/B/C 成品
+均通过无静态豁免的视频池审计、质量收据和最终媒体验证。
+
+- 生产说明：[609 Quality V5 Production Runbook](docs/609_QUALITY_VIDEO_PIPELINE_V5.md)
+- 交付报告：[609 V5 A/B/C Report](docs/609_QUALITY_V5_REPORT_20261208.md)
+- 追加抽帧复核：[609 V5 Frame Review](docs/609_QUALITY_V5_FRAME_REVIEW_20261208.md)
+- V5 生产目录：`productions/609_quality_v5`
+- V5 关键帧批准清单：`productions/609_quality_v5/keyframes/qa/approved_keyframes_v5.json`
+- V5 成片目录：`productions/609_quality_v5/final`
+- V5 视频池质量审计：`productions/609_quality_v5/video_api/A/_video_pool_audit.json`
+- 图片供应商：AINC `gpt-image-2.6`，批处理并发 4
+- V5 修复重生成：TeleAPI；历史 V4 复用片段仍保留 freeshengtu/本地缓存来源
 
 ## 人物资产依赖边界
 
