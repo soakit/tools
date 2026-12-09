@@ -897,8 +897,17 @@ class Build609QualityV2Tests(unittest.TestCase):
                     f"keyframes/{scene_names[scene_id]}.png",
                 )
             self.assertEqual(
+                {shots[row["name"]]["scene_id"] for row in c_rows},
+                {
+                    "01", "02", "08", "10", "12", "15", "19",
+                    "20", "21", "23", "24", "27", "33", "35",
+                    "36", "38", "40", "41", "43", "45", "48",
+                    "57", "60",
+                },
+            )
+            self.assertEqual(
                 len({row["ref_image"] for row in c_rows}),
-                24,
+                23,
             )
 
     def test_write_production_locks_the_exact_timeline_contract(self) -> None:

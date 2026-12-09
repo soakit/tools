@@ -72,6 +72,14 @@ VIDEO_STYLE_LOCK = (
     "动作自然，镜头稳定。"
 )
 VIDEO_ROLE_LOCKS = {
+    "xia_yan": (
+        "夏言身份锁定：保持首帧清瘦长脸、灰黑长须、眼形、鼻梁、颧骨、"
+        "黑纱帽与暗红首辅袍；不得年轻化、换脸或替换成其他官员。"
+    ),
+    "zeng_xian": (
+        "曾铣身份锁定：保持首帧瘦长方脸、短须、黑色官帽、深蓝官袍与旧甲；"
+        "不得年轻化、换脸或替换成普通士兵。"
+    ),
     "yan_shifan": (
         "严世蕃身份锁定：保持首帧肥胖圆脸、浓眉短须和服饰；"
         "标志性浑浊独眼的位置与浑浊质感始终不变，不得恢复双眼、年轻化"
@@ -499,6 +507,8 @@ def requires_approved_keyframes(manifest: Path) -> bool:
 
 def selection_artifact_prefix(candidate_subdir: Path) -> str:
     name = candidate_subdir.name.lower()
+    if "round3" in name:
+        return "candidate_round3"
     if "pilot" in name:
         return "pilot_candidate"
     if "style_repair" in name:
@@ -1043,7 +1053,11 @@ def write_video_manifests(
     root: Path,
     shots: Sequence[Mapping[str, Any]],
     scene_casts: Mapping[str, Any],
+    *,
+    filename_suffix: str = "_v4",
 ) -> dict[str, Any]:
+    if not filename_suffix or not filename_suffix.startswith("_"):
+        raise ValueError("video manifest filename suffix must start with '_'")
     priorities = {
         "A": set(base_609.PRIORITY_A),
         "B": set(base_609.PRIORITY_B),
@@ -1086,13 +1100,14 @@ def write_video_manifests(
                 f"v4 {version} requires {expected_counts[version]} video rows, "
                 f"found {len(rows)}"
             )
-        _write_csv(root / f"video_{version}_v4.csv", rows)
+        _write_csv(root / f"video_{version}{filename_suffix}.csv", rows)
         counts[version] = len(rows)
     return {
         "status": "ready",
         "counts": counts,
         "manifests": {
-            version: f"video_{version}_v4.csv" for version in priorities
+            version: f"video_{version}{filename_suffix}.csv"
+            for version in priorities
         },
     }
 

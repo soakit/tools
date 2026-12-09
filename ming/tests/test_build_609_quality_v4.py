@@ -637,6 +637,36 @@ class CandidateRankingTests(unittest.TestCase):
 
 
 class VideoManifestTests(unittest.TestCase):
+    def test_video_manifest_writer_supports_aligned_suffix(self) -> None:
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            shots = [
+                {
+                    "shot": index,
+                    "shot_id": f"609_s{index:03d}",
+                    "scene_id": "01",
+                    "asset": "keyframes/01_scene.png",
+                    "segment_text": "narration",
+                    "video_prompt": "narration",
+                    "duration_sec": 6.0,
+                    "duration_api": 10,
+                }
+                for index in range(1, 76)
+            ]
+
+            report = build_609_quality_v4.write_video_manifests(
+                root,
+                shots,
+                {"scenes": []},
+                filename_suffix="_v4_aligned",
+            )
+
+            self.assertEqual(report["counts"], {"A": 75, "B": 42, "C": 25})
+            for version in ("A", "B", "C"):
+                self.assertTrue(
+                    (root / f"video_{version}_v4_aligned.csv").is_file()
+                )
+
     def test_timeline_refresh_uses_corrected_narrative_scene_mapping(self) -> None:
         with tempfile.TemporaryDirectory() as temporary:
             root = Path(temporary)
@@ -819,6 +849,12 @@ class VideoManifestTests(unittest.TestCase):
                 Path("keyframes/candidates_style_repair")
             ),
             "candidate_style_repair",
+        )
+        self.assertEqual(
+            build_609_quality_v4.selection_artifact_prefix(
+                Path("keyframes/candidates_round3")
+            ),
+            "candidate_round3",
         )
 
     def test_pilot_selection_only_reads_pilot_scenes(self) -> None:

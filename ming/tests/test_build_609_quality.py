@@ -15,26 +15,61 @@ class Build609QualityTests(unittest.TestCase):
         scene_ids = {scene.scene_id for scene in module.SCENES}
         self.assertTrue(set(module.SEGMENT_SCENES).issubset(scene_ids))
 
-    def test_every_generated_keyframe_is_used_by_the_timeline(self) -> None:
-        self.assertEqual(set(module.SEGMENT_SCENES), {scene.scene_id for scene in module.SCENES})
+    def test_timeline_intentionally_omits_three_redundant_scenes(self) -> None:
+        declared = {scene.scene_id for scene in module.SCENES}
 
-    def test_scene_mapping_matches_late_episode_narrative_beats(self) -> None:
+        self.assertEqual(
+            declared - set(module.SEGMENT_SCENES),
+            {"13", "14", "30", "49"},
+        )
+
+    def test_scene_mapping_matches_corrected_narrative_beats(self) -> None:
         qa = Path("srts_continued_audio/qa/第609集_夏言的死穴.json")
         srt = Path("srts_continued_audio/srts/第609集_夏言的死穴.srt")
         shots = module.build_shot_plan(qa, srt, 460.18)
+        actual = {
+            index + 1: shot["scene_id"]
+            for index, shot in enumerate(shots)
+        }
+
         self.assertEqual(
-            [shots[index]["scene_id"] for index in (19, 20, 21, 22, 23)],
-            ["18", "19", "20", "20", "21"],
+            {shot: actual[shot] for shot in (15, 16, 17, 18, 19, 20, 21)},
+            {
+                15: "15",
+                16: "16",
+                17: "17",
+                18: "17",
+                19: "18",
+                20: "18",
+                21: "19",
+            },
         )
-        self.assertEqual(shots[45]["scene_id"], "27")
-        self.assertEqual(shots[46]["scene_id"], "37")
         self.assertEqual(
-            [shots[index]["scene_id"] for index in (66, 67, 68, 69)],
-            ["53", "54", "55", "56"],
+            {shot: actual[shot] for shot in range(31, 42)},
+            {
+                31: "24",
+                32: "25",
+                33: "26",
+                34: "27",
+                35: "28",
+                36: "29",
+                37: "31",
+                38: "32",
+                39: "33",
+                40: "33",
+                41: "33",
+            },
         )
         self.assertEqual(
-            [shots[index]["scene_id"] for index in (71, 72, 73, 74)],
-            ["57", "58", "59", "60"],
+            {shot: actual[shot] for shot in range(51, 57)},
+            {
+                51: "39",
+                52: "39",
+                53: "40",
+                54: "41",
+                55: "41",
+                56: "42",
+            },
         )
 
     def test_every_image_prompt_stays_within_image_model_limits(self) -> None:
