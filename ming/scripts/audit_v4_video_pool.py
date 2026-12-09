@@ -4,9 +4,13 @@ import argparse
 import hashlib
 import json
 import os
+import re
+import subprocess
 import sys
 from pathlib import Path
 from typing import Any, Callable, Mapping, Sequence
+
+import imageio_ffmpeg
 
 _IMPORT_ROOT = Path(__file__).resolve().parents[1]
 if str(_IMPORT_ROOT) not in sys.path:
@@ -22,8 +26,14 @@ except ImportError:  # Direct CLI execution.
 MediaProbe = Callable[[Path], Mapping[str, Any]]
 IdentityEvaluator = Callable[[generate_videos.VideoTask, Path], Mapping[str, Any]]
 StyleEvaluator = Callable[[generate_videos.VideoTask, Path], Mapping[str, Any]]
+MotionProbe = Callable[[Path], Mapping[str, Any]]
 MIN_STYLE_MARGIN = 0.005
 MAX_NEGATIVE_STYLE_FRACTION = 0.15
+MIN_MOTION_MEAN_DIFF = 1.0
+MAX_NEAR_STATIC_SECONDS = 0.5
+MOTION_SAMPLE_FPS = 2
+MOTION_SAMPLE_WIDTH = 96
+MOTION_SAMPLE_HEIGHT = 54
 STYLE_POSITIVE_PROMPT = (
     "Ming dynasty gongbi comic, two-dimensional hand-painted illustration, "
     "fine ink outlines, flat mineral colors, traditional Chinese historical art"
@@ -49,6 +59,22 @@ def current_review_frames(
 ) -> list[Path]:
     clip_hash = _sha256(clip)[:12]
     return sorted(frame_dir.glob(f"{name}_{clip_hash}_*.jpg"))
+
+
+def ensure_review_frames(
+    frame_dir: Path,
+    task: generate_videos.VideoTask,
+    extractor: Callable[[Path, Path, Path], Sequence[Path]] | None = None,
+) -> list[Path]:
+    frames = current_review_frames(frame_dir, task.output, task.name)
+    if len(frames) == 9:
+        return frames
+    if extractor is None:
+        from scripts import build_video_review_contacts
+
+        extractor = build_video_review_contacts.extract_review_samples
+    extractor(task.output, task.ref_image, frame_dir)
+    return current_review_frames(frame_dir, task.output, task.name)
 
 
 def classify_identity_issues(
@@ -228,7 +254,7 @@ def build_clip_style_evaluator(
         task: generate_videos.VideoTask,
         _clip: Path,
     ) -> dict[str, Any]:
-        frames = current_review_frames(frame_dir, _clip, task.name)
+        frames = ensure_review_frames(frame_dir, task)
         margins = []
         samples = []
         for frame in frames:
@@ -266,13 +292,99 @@ def _clip_duration(media: Mapping[str, Any]) -> float:
         raise ValueError("media duration is unreadable") from error
 
 
+def _parse_size(value: object) -> tuple[int, int]:
+    match = re.fullmatch(r"\s*(\d+)x(\d+)\s*", str(value or ""))
+    if match is None:
+        raise ValueError(f"invalid requested video size: {value!r}")
+    width, height = (int(part) for part in match.groups())
+    if width <= 0 or height <= 0:
+        raise ValueError(f"invalid requested video size: {value!r}")
+    return width, height
+
+
+def probe_motion(path: Path) -> dict[str, Any]:
+    try:
+        import numpy as np
+    except ImportError as error:
+        raise RuntimeError("motion QA requires numpy") from error
+    completed = subprocess.run(
+        [
+            imageio_ffmpeg.get_ffmpeg_exe(),
+            "-v",
+            "error",
+            "-i",
+            str(path),
+            "-vf",
+            (
+                f"fps={MOTION_SAMPLE_FPS},"
+                f"scale={MOTION_SAMPLE_WIDTH}:{MOTION_SAMPLE_HEIGHT},"
+                "format=gray"
+            ),
+            "-f",
+            "rawvideo",
+            "-",
+        ],
+        stdout=subprocess.PIPE,
+        stderr=subprocess.PIPE,
+    )
+    if completed.returncode:
+        raise ValueError(
+            "motion probe failed: "
+            + completed.stderr.decode("utf-8", errors="replace")[-1000:]
+        )
+    frame_size = MOTION_SAMPLE_WIDTH * MOTION_SAMPLE_HEIGHT
+    raw = np.frombuffer(completed.stdout, dtype=np.uint8)
+    if len(raw) < frame_size * 2 or len(raw) % frame_size:
+        raise ValueError("motion probe produced too few decoded frames")
+    frames = raw.reshape((-1, MOTION_SAMPLE_HEIGHT, MOTION_SAMPLE_WIDTH))
+    differences = np.abs(
+        np.diff(frames.astype(np.int16), axis=0)
+    ).mean(axis=(1, 2))
+    near_static = differences < MIN_MOTION_MEAN_DIFF
+    streak = 0
+    longest = 0
+    for value in near_static:
+        streak = streak + 1 if value else 0
+        longest = max(longest, streak)
+    return {
+        "frames": len(frames),
+        "mean_diff": round(float(differences.mean()), 4),
+        "median_diff": round(float(np.median(differences)), 4),
+        "p10_diff": round(float(np.percentile(differences, 10)), 4),
+        "near_static_fraction": round(float(near_static.mean()), 4),
+        "longest_near_static_sec": round(
+            longest / MOTION_SAMPLE_FPS,
+            3,
+        ),
+    }
+
+
 def audit_pool(
     tasks: Sequence[generate_videos.VideoTask],
     identity_evaluator: IdentityEvaluator,
     *,
     media_probe: MediaProbe = assemble_video.probe_media,
     style_evaluator: StyleEvaluator | None = None,
+    motion_probe: MotionProbe | None = None,
+    min_motion_mean_diff: float = MIN_MOTION_MEAN_DIFF,
+    max_near_static_seconds: float = MAX_NEAR_STATIC_SECONDS,
+    allow_static_shots: set[str] | None = None,
 ) -> dict[str, Any]:
+    if min_motion_mean_diff < 0:
+        raise ValueError("min_motion_mean_diff must not be negative")
+    if max_near_static_seconds < 0:
+        raise ValueError("max_near_static_seconds must not be negative")
+    allowed_static = set(allow_static_shots or ())
+    output_hashes: dict[str, str] = {}
+    names_by_hash: dict[str, list[str]] = {}
+    for task in tasks:
+        clip = task.output
+        if not clip.is_file() or clip.stat().st_size < 1024:
+            continue
+        digest = _sha256(clip)
+        output_hashes[task.name] = digest
+        names_by_hash.setdefault(digest, []).append(task.name)
+
     clips: list[dict[str, Any]] = []
     for task in tasks:
         issues: list[str] = []
@@ -280,20 +392,55 @@ def audit_pool(
         media: dict[str, Any] = {}
         identity: dict[str, Any] = {}
         style: dict[str, Any] = {}
+        motion: dict[str, Any] = {}
         duration: float | None = None
         clip = task.output
+        digest = output_hashes.get(task.name)
+        duplicate_names = sorted(
+            name
+            for name in names_by_hash.get(digest or "", [])
+            if name != task.name
+        )
         if not clip.is_file() or clip.stat().st_size < 1024:
             issues.append("media_missing_or_too_small")
         else:
+            if duplicate_names and digest is not None:
+                issues.append(
+                    "duplicate_output_sha256:"
+                    + ",".join(duplicate_names)
+                    + f":{digest}"
+                )
             try:
                 media = dict(media_probe(clip))
                 streams = media.get("streams")
-                if not isinstance(streams, list) or not any(
-                    isinstance(stream, Mapping)
-                    and stream.get("codec_type") == "video"
-                    for stream in streams
-                ):
+                video_stream = next(
+                    (
+                        stream
+                        for stream in streams
+                        if isinstance(stream, Mapping)
+                        and stream.get("codec_type") == "video"
+                    ),
+                    None,
+                ) if isinstance(streams, list) else None
+                if video_stream is None:
                     issues.append("video_stream_missing")
+                else:
+                    try:
+                        actual_width = int(video_stream.get("width"))
+                        actual_height = int(video_stream.get("height"))
+                        required_width, required_height = _parse_size(task.size)
+                    except (TypeError, ValueError):
+                        issues.append("source_resolution_missing")
+                    else:
+                        if (
+                            actual_width < required_width
+                            or actual_height < required_height
+                        ):
+                            issues.append(
+                                "resolution_below_contract:"
+                                f"{actual_width}x{actual_height}<"
+                                f"{required_width}x{required_height}"
+                            )
                 duration = _clip_duration(media)
                 required = float(task.duration)
                 if (
@@ -305,6 +452,38 @@ def audit_pool(
                     )
             except (OSError, ValueError) as error:
                 issues.append(f"media_decode_failed:{error}")
+
+        if (
+            not issues
+            and motion_probe is not None
+            and task.name not in allowed_static
+        ):
+            try:
+                motion = dict(motion_probe(clip))
+            except Exception as error:
+                issues.append(
+                    f"motion_probe_error:{type(error).__name__}:{error}"
+                )
+            else:
+                try:
+                    mean_diff = float(motion["mean_diff"])
+                    longest_static = float(
+                        motion["longest_near_static_sec"]
+                    )
+                except (KeyError, TypeError, ValueError):
+                    issues.append("motion_metrics_invalid")
+                else:
+                    if mean_diff < min_motion_mean_diff:
+                        issues.append(
+                            "motion_below_floor:"
+                            f"{mean_diff:.4f}<{min_motion_mean_diff:.4f}"
+                        )
+                    if longest_static > max_near_static_seconds:
+                        issues.append(
+                            "freeze_too_long:"
+                            f"{longest_static:.3f}s>"
+                            f"{max_near_static_seconds:.3f}s"
+                        )
 
         if not issues:
             try:
@@ -369,6 +548,7 @@ def audit_pool(
                 "name": task.name,
                 "status": status,
                 "path": str(clip),
+                "sha256": digest,
                 "duration_sec": duration,
                 "required_duration_sec": task.duration,
                 "issues": list(dict.fromkeys(issues)),
@@ -379,6 +559,7 @@ def audit_pool(
                 },
                 "identity": identity,
                 "style": style,
+                "motion": motion,
             }
         )
 
@@ -418,7 +599,7 @@ def _atomic_json(path: Path, value: Mapping[str, Any]) -> None:
 
 def _parse_args(argv: list[str] | None = None) -> argparse.Namespace:
     parser = argparse.ArgumentParser(
-        description="Audit a 609 V4 video pool before assembly."
+        description="Audit an approved video pool before assembly."
     )
     parser.add_argument("--root", type=Path, default=Path("productions/609_quality_v4"))
     parser.add_argument("--manifest", type=Path)
@@ -429,6 +610,21 @@ def _parse_args(argv: list[str] | None = None) -> argparse.Namespace:
     parser.add_argument("--models-dir", type=Path, default=Path("tmp/identity_models"))
     parser.add_argument("--style-model-dir", type=Path)
     parser.add_argument("--review-frame-dir", type=Path)
+    parser.add_argument(
+        "--min-motion-mean-diff",
+        type=float,
+        default=MIN_MOTION_MEAN_DIFF,
+    )
+    parser.add_argument(
+        "--max-near-static-sec",
+        type=float,
+        default=MAX_NEAR_STATIC_SECONDS,
+    )
+    parser.add_argument(
+        "--allow-static-shot",
+        action="append",
+        default=[],
+    )
     parser.add_argument("--output", type=Path)
     return parser.parse_args(argv)
 
@@ -463,7 +659,11 @@ def main(argv: list[str] | None = None) -> int:
         report = audit_pool(
             tasks,
             evaluator,
+            motion_probe=probe_motion,
             style_evaluator=style_evaluator,
+            min_motion_mean_diff=args.min_motion_mean_diff,
+            max_near_static_seconds=args.max_near_static_sec,
+            allow_static_shots=set(args.allow_static_shot),
         )
         _atomic_json(output, report)
     except Exception as error:

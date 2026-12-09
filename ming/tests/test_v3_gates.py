@@ -95,14 +95,22 @@ class V3GateTests(unittest.TestCase):
             document = self.generate_videos._load_approved_keyframes(approved)
             self.assertEqual(document["schema_version"], 3)
 
-    def test_video_loader_rejects_schema3_without_sixty_scenes(self) -> None:
+    def test_video_loader_accepts_non_sixty_scene_count(self) -> None:
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
             approved = root / "approved.json"
             write_schema3(approved, root, count=59)
+            document = self.generate_videos._load_approved_keyframes(approved)
+            self.assertEqual(len(document["scenes"]), 59)
+
+    def test_video_loader_rejects_schema3_without_scenes(self) -> None:
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            approved = root / "approved.json"
+            write_schema3(approved, root, count=0)
             with self.assertRaisesRegex(
                 self.generate_videos.VideoGenerationError,
-                "exactly 60",
+                "nonempty scenes",
             ):
                 self.generate_videos._load_approved_keyframes(approved)
 

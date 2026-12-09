@@ -116,7 +116,7 @@ class VideoQaV3Tests(unittest.TestCase):
             self.assertEqual(report["status"], "rejected")
             self.assertIn("role_swap", report["issues"])
 
-    def test_large_keyframe_drift_rejects_clip(self) -> None:
+    def test_large_keyframe_drift_requires_manual_review(self) -> None:
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
             clip = root / "clip.mp4"
@@ -144,7 +144,7 @@ class VideoQaV3Tests(unittest.TestCase):
                     "_frame_similarity",
                     return_value={
                         "distance": 64,
-                        "status": "rejected",
+                        "status": "review_required",
                         "issues": ["keyframe_composition_drift"],
                     },
                 ),
@@ -157,8 +157,62 @@ class VideoQaV3Tests(unittest.TestCase):
                     model_dir=root / "models",
                     thresholds=object(),
                 )
-            self.assertEqual(report["status"], "rejected")
+            self.assertEqual(report["status"], "review_required")
             self.assertIn("keyframe_composition_drift", report["issues"])
+
+    def test_detection_limited_missing_role_requires_manual_review(self) -> None:
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            clip = root / "clip.mp4"
+            clip.write_bytes(b"video")
+            keyframe = root / "keyframe.png"
+            Image.new("RGB", (96, 54), (60, 80, 100)).save(keyframe)
+            with (
+                mock.patch.object(
+                    self.module.identity_qa,
+                    "extract_video_frame",
+                    side_effect=lambda path, fraction, output: output,
+                ),
+                mock.patch.object(
+                    self.module.identity_qa,
+                    "evaluate_scene_image",
+                    return_value={"status": "accepted", "issues": []},
+                ),
+                mock.patch.object(
+                    self.module.identity_qa,
+                    "evaluate_frame_identity",
+                    return_value={
+                        "status": "rejected",
+                        "issues": [
+                            "sampled:missing_role:zeng_xian",
+                            "approved:missing_role:zeng_xian",
+                        ],
+                    },
+                ),
+                mock.patch.object(
+                    self.module,
+                    "_frame_similarity",
+                    return_value={
+                        "distance": 2,
+                        "status": "accepted",
+                        "issues": [],
+                    },
+                ),
+            ):
+                report = self.module.evaluate_video_clip_v3(
+                    clip,
+                    expected=object(),
+                    approved_keyframe=keyframe,
+                    identity_manifest=root / "identity.json",
+                    model_dir=root / "models",
+                    thresholds=object(),
+                )
+
+            self.assertEqual(report["status"], "review_required")
+            self.assertIn(
+                "approved:missing_role:zeng_xian",
+                report["issues"],
+            )
 
     def test_cli_passes_loaded_thresholds_to_evaluation(self) -> None:
         with tempfile.TemporaryDirectory() as directory:

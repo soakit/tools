@@ -123,6 +123,14 @@ def _extract_samples(
     return paths
 
 
+def extract_review_samples(
+    clip: Path,
+    keyframe: Path,
+    frame_dir: Path,
+) -> list[Path]:
+    return _extract_samples(clip, keyframe, frame_dir)
+
+
 def _draw_tile(
     sheet: Image.Image,
     draw: ImageDraw.ImageDraw,

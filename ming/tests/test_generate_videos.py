@@ -109,11 +109,16 @@ class GenerateVideoTests(unittest.TestCase):
 
     def test_muse_provider_defaults_to_one_concurrent_job(self) -> None:
         args = video_module._parse_args([])
-        self.assertEqual(args.provider, "muse2api")
+        self.assertEqual(args.provider, "new-api-muse")
         self.assertEqual(args.max_concurrent, 1)
 
-    def test_muse2api_is_default_provider(self) -> None:
-        self.assertEqual(video_module.DEFAULT_VIDEO_PROVIDER, "muse2api")
+    def test_teleapi_concurrency_above_two_is_rejected(self) -> None:
+        with self.assertRaisesRegex(ValueError, "at most two"):
+            video_module.validate_provider_concurrency("teleapi", 3)
+        video_module.validate_provider_concurrency("teleapi", 2)
+
+    def test_freeshengtu_muse_is_default_provider(self) -> None:
+        self.assertEqual(video_module.DEFAULT_VIDEO_PROVIDER, "new-api-muse")
 
     def test_muse_submit_uses_first_frame_data_url(self) -> None:
         with tempfile.TemporaryDirectory() as directory:
@@ -147,6 +152,42 @@ class GenerateVideoTests(unittest.TestCase):
             payload["image_url"].startswith("data:" + "image/")
         )
         self.assertNotIn(payload["image_url"], json.dumps(metadata))
+
+    def test_preflight_reports_duplicate_request_groups(self) -> None:
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            reference = root / "scene.png"
+            Image.new("RGB", (1920, 1080), "gray").save(reference)
+            tasks = [
+                video_module.VideoTask(
+                    name,
+                    "same prompt",
+                    5,
+                    "1920x1080",
+                    reference,
+                    root / f"{name}.mp4",
+                )
+                for name in ("shot_01", "shot_02")
+            ]
+
+            report = video_module.preflight_tasks(tasks)
+
+            self.assertEqual(
+                report["duplicate_request_groups"],
+                [
+                    {
+                        "shots": ["shot_01", "shot_02"],
+                        "prompt_sha256": video_module._sha256(
+                            b"same prompt"
+                        ),
+                        "reference_sha256": video_module._sha256(
+                            reference.read_bytes()
+                        ),
+                        "duration": 5,
+                        "size": "1920x1080",
+                    }
+                ],
+            )
 
     def test_muse_completed_job_extracts_media_url(self) -> None:
         urls = video_module.output_urls(
@@ -984,6 +1025,43 @@ class VideoIdentityGateTests(unittest.TestCase):
                 "submission_unknown",
             )
 
+    def test_definitive_http_429_rejection_can_be_retried(self) -> None:
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            reference = root / "reference.jpg"
+            reference.write_bytes(jpeg_bytes())
+            task = video_module.VideoTask(
+                "609_s002",
+                "prompt",
+                5,
+                "1920x1080",
+                reference,
+                root / "out.mp4",
+                approved_keyframe_sha256="a" * 64,
+            )
+            state: dict[str, object] = {}
+            with mock.patch.object(
+                video_module,
+                "submit_task",
+                side_effect=video_module.VideoGenerationError(
+                    "HTTP 429: too many active jobs",
+                    retryable=True,
+                ),
+            ):
+                with self.assertRaisesRegex(
+                    video_module.VideoGenerationError,
+                    "HTTP 429",
+                ):
+                    video_module._submit_one(
+                        task,
+                        state,
+                        root / "state.json",
+                        1,
+                    )
+            entry = state[task.name]
+            self.assertEqual(entry["status"], "failed")
+            self.assertNotIn("submit_intent_at", entry)
+
     def test_session_check_returns_no_identity_fields(self) -> None:
         response_body = json.dumps(
             {
@@ -1239,7 +1317,7 @@ class VideoIdentityRetryTests(unittest.TestCase):
         self.assertEqual(action, "done")
         self.assertEqual(retry_entry["status"], "done")
 
-    def test_accepted_identity_with_issue_is_retried(self) -> None:
+    def test_accepted_identity_with_issue_goes_to_manual_review(self) -> None:
         entry = {
             "task": "609_s060",
             "job_id": "old-job",
@@ -1254,9 +1332,34 @@ class VideoIdentityRetryTests(unittest.TestCase):
             },
             max_identity_retries=2,
         )
-        self.assertEqual(action, "retry")
-        self.assertEqual(entry["status"], "identity_rejected")
-        self.assertEqual(entry["identity_retry_count"], 1)
+        self.assertEqual(action, "blocked")
+        self.assertEqual(entry["status"], "identity_blocked")
+        self.assertIn("manual review", entry["error"])
+        self.assertEqual(entry["identity_retry_count"], 0)
+
+    def test_review_required_is_held_for_manual_review_not_retried(
+        self,
+    ) -> None:
+        entry = {
+            "task": "609_s011",
+            "job_id": "review-job",
+            "status": "identity_checking",
+            "identity_retry_count": 0,
+        }
+
+        action = video_module.apply_identity_outcome(
+            entry,
+            {
+                "status": "review_required",
+                "issues": ["keyframe_composition_drift"],
+            },
+            max_identity_retries=2,
+        )
+
+        self.assertEqual(action, "blocked")
+        self.assertEqual(entry["status"], "identity_blocked")
+        self.assertIn("manual review", entry["error"])
+        self.assertEqual(entry["identity_retry_count"], 0)
 
     def test_default_identity_mapping_uses_approved_keyframe_path(self) -> None:
         with tempfile.TemporaryDirectory() as directory:

@@ -33,15 +33,19 @@ from scripts.teleapi_credentials import (
     load_video_session,
 )
 
-DEFAULT_VIDEO_PROVIDER = "muse2api"
+DEFAULT_VIDEO_PROVIDER = "new-api-muse"
 MUSE2API_BASE_URL = "http://127.0.0.1:18610"
+NEW_API_MUSE_BASE_URL = "https://api.freeshengtu.com"
 MUSE2API_MODEL = "muse-video"
 VIDEO_MANIFESTS_REQUIRING_APPROVAL = {
     "video_a_v4.csv",
     "video_b_v4.csv",
+    "video_a_v5.csv",
+    "video_b_v5.csv",
     "video_c_v2.csv",
     "video_c_v3.csv",
     "video_c_v4.csv",
+    "video_c_v5.csv",
 }
 MUSE2API_ALLOWED_DURATIONS = {5, 10}
 SUBMIT_URL = "https://ai01.teleapi.top/video/api/submit"
@@ -730,9 +734,9 @@ def _load_approved_keyframes(path: Path) -> dict[str, Any]:
             retryable=False,
         )
     if schema_version == 3:
-        if len(scenes) != 60:
+        if not scenes:
             raise VideoGenerationError(
-                f"approved keyframes file must contain exactly 60 scenes, found {len(scenes)}",
+                f"approved keyframes file must contain nonempty scenes: {path}",
                 retryable=False,
             )
         scene_ids = [str(scene.get("scene_id") or "").strip() for scene in scenes]
@@ -1064,6 +1068,7 @@ def _require_approved_keyframes(
 
 def preflight_tasks(tasks: list[VideoTask]) -> dict[str, Any]:
     references: dict[str, dict[str, Any]] = {}
+    reference_hashes: dict[str, str] = {}
     errors: list[str] = []
     for task in tasks:
         validate_video_request(task.prompt, task.duration, task.size)
@@ -1076,14 +1081,46 @@ def preflight_tasks(tasks: list[VideoTask]) -> dict[str, Any]:
             errors.append(f"{task.ref_image}: {error}")
             continue
         references[key] = {"path": str(task.ref_image), **metadata}
+        reference_hashes[key] = _sha256(task.ref_image.read_bytes())
     if errors:
         raise VideoGenerationError(
             "reference preflight failed: " + "; ".join(errors), retryable=False
         )
+    duplicate_groups: dict[
+        tuple[str, str, int, str],
+        list[str],
+    ] = {}
+    for task in tasks:
+        key = str(task.ref_image.resolve())
+        fingerprint = (
+            _sha256(task.prompt.encode("utf-8")),
+            reference_hashes[key],
+            task.duration,
+            task.size,
+        )
+        duplicate_groups.setdefault(fingerprint, []).append(task.name)
+    duplicate_requests = [
+        {
+            "shots": sorted(names),
+            "prompt_sha256": prompt_sha256,
+            "reference_sha256": reference_sha256,
+            "duration": duration,
+            "size": size,
+        }
+        for (
+            prompt_sha256,
+            reference_sha256,
+            duration,
+            size,
+        ), names in duplicate_groups.items()
+        if len(names) > 1
+    ]
+    duplicate_requests.sort(key=lambda item: item["shots"])
     return {
         "tasks": len(tasks),
         "unique_references": len(references),
         "references": list(references.values()),
+        "duplicate_request_groups": duplicate_requests,
     }
 
 
@@ -1406,6 +1443,14 @@ def _mark_submission_unknown(
     return entry
 
 
+def _is_definitive_submit_rejection(error: BaseException) -> bool:
+    match = re.search(r"\bHTTP\s+(\d{3})\b", str(error))
+    if match is None:
+        return False
+    status = int(match.group(1))
+    return status in {400, 401, 403, 404, 409, 413, 422, 429}
+
+
 def _submit_one(
     task: VideoTask,
     state: dict[str, Any],
@@ -1479,14 +1524,22 @@ def _submit_one(
             timeout=timeout,
         )
     except VideoGenerationError as error:
-        intent["submit_error"] = _redact_diagnostic(error)
-        _mark_submission_unknown(
-            intent,
-            state,
-            state_path,
-            "submission outcome is unknown after the submit request failed: "
-            + _redact_diagnostic(error),
-        )
+        diagnostic = _redact_diagnostic(error)
+        intent["submit_error"] = diagnostic
+        if _is_definitive_submit_rejection(error):
+            intent["status"] = "failed"
+            intent["error"] = diagnostic
+            intent.pop("submit_intent_at", None)
+            state[task.name] = intent
+            write_state(state_path, state)
+        else:
+            _mark_submission_unknown(
+                intent,
+                state,
+                state_path,
+                "submission outcome is unknown after the submit request failed: "
+                + diagnostic,
+            )
         raise
 
     entry = dict(intent)
@@ -1650,6 +1703,13 @@ def apply_identity_outcome(
         entry["error"] = f"invalid identity QA status: {safe_status}"
         entry["identity_retry_exhausted"] = True
         _archive_current_job(entry, "invalid_identity_result")
+        return "blocked"
+
+    if status == "review_required":
+        _archive_current_job(entry, "identity_review_required")
+        entry["status"] = "identity_blocked"
+        entry["error"] = "identity QA requires manual review"
+        entry.pop("identity_retry_exhausted", None)
         return "blocked"
 
     _archive_current_job(entry, f"identity_{status}")
@@ -1884,6 +1944,15 @@ def _build_default_identity_evaluator(
     return evaluator
 
 
+def validate_provider_concurrency(provider: str, max_concurrent: int) -> None:
+    if max_concurrent < 1:
+        raise ValueError("max_concurrent must be at least 1")
+    if provider in {"muse2api", "new-api-muse"} and max_concurrent != 1:
+        raise ValueError(f"{provider} supports exactly one active video task")
+    if provider == "teleapi" and max_concurrent > 2:
+        raise ValueError("teleapi supports at most two active video tasks")
+
+
 def run_batch(
     manifest: Path,
     output_dir: Path,
@@ -1910,10 +1979,7 @@ def run_batch(
     _require_approved_keyframes(manifest, approved_keyframes)
     if provider not in {"muse2api", "new-api-muse", "teleapi"}:
         raise ValueError(f"unknown video provider: {provider}")
-    if max_concurrent < 1:
-        raise ValueError("max_concurrent must be at least 1")
-    if provider in {"muse2api", "new-api-muse"} and max_concurrent != 1:
-        raise ValueError(f"{provider} supports exactly one active video task")
+    validate_provider_concurrency(provider, max_concurrent)
     if min_submit_interval < 0:
         raise ValueError("min_submit_interval must not be negative")
     if max_identity_retries < 0:
@@ -2213,7 +2279,7 @@ def _parse_args(argv: list[str] | None = None) -> argparse.Namespace:
         choices=("muse2api", "new-api-muse", "teleapi"),
         default=DEFAULT_VIDEO_PROVIDER,
     )
-    parser.add_argument("--base-url", default=MUSE2API_BASE_URL)
+    parser.add_argument("--base-url")
     parser.add_argument("--manifest", type=Path)
     parser.add_argument("--output-dir", type=Path)
     parser.add_argument("--state-file", type=Path)
@@ -2238,10 +2304,15 @@ def _parse_args(argv: list[str] | None = None) -> argparse.Namespace:
 def main() -> int:
     args = _parse_args()
     try:
+        base_url = args.base_url or (
+            NEW_API_MUSE_BASE_URL
+            if args.provider == "new-api-muse"
+            else MUSE2API_BASE_URL
+        )
         if args.check_session:
             result = verify_session(
                 provider=args.provider,
-                base_url=args.base_url,
+                base_url=base_url,
                 timeout=args.request_timeout,
             )
             print(json.dumps(result, ensure_ascii=False))
@@ -2270,7 +2341,7 @@ def main() -> int:
             args.manifest,
             args.output_dir,
             provider=args.provider,
-            base_url=args.base_url,
+            base_url=base_url,
             dry_run=args.dry_run,
             approved_keyframes=args.approved_keyframes,
             state_file=args.state_file,

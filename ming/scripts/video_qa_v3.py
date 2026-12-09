@@ -46,9 +46,30 @@ def _frame_similarity(frame: Path, keyframe: Path) -> dict[str, Any]:
     return {
         "distance": distance,
         "threshold": MAX_KEYFRAME_HAMMING_DISTANCE,
-        "status": "rejected" if issues else "accepted",
+        "status": "review_required" if issues else "accepted",
         "issues": issues,
     }
+
+
+def _is_detection_limited_identity(
+    status: str,
+    issues: Sequence[str],
+) -> bool:
+    if status != "rejected" or not issues:
+        return False
+    hard_markers = ("wrong_role", "extra_face", "too_many_faces")
+    if any(marker in issue for issue in issues for marker in hard_markers):
+        return False
+    allowed_markers = (
+        "missing_role",
+        "role_count_mismatch",
+        "role_set_mismatch",
+        "role_prominence_mismatch",
+    )
+    return all(
+        any(marker in issue for marker in allowed_markers)
+        for issue in issues
+    )
 
 
 def evaluate_video_clip_v3(
@@ -117,8 +138,21 @@ def evaluate_video_clip_v3(
             *[str(issue) for issue in similarity.get("issues", [])],
         ]
         sample_status = str(identity.get("status") or "")
+        identity_issues = [
+            str(issue) for issue in identity.get("issues", [])
+        ]
+        if _is_detection_limited_identity(
+            sample_status,
+            identity_issues,
+        ):
+            sample_status = "review_required"
         if similarity.get("status") == "rejected":
             sample_status = "rejected"
+        elif (
+            similarity.get("status") == "review_required"
+            and sample_status != "rejected"
+        ):
+            sample_status = "review_required"
         if sample_status == "rejected":
             status = "rejected"
         elif sample_status in {"review_required", ""} and status != "rejected":
