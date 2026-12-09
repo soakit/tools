@@ -9,6 +9,7 @@ import io
 import json
 import os
 import re
+import queue
 import shutil
 import sys
 import threading
@@ -25,6 +26,7 @@ from PIL import Image, ImageOps, UnidentifiedImageError
 
 try:
     from scripts.teleapi_credentials import (
+        load_ainc_image_key,
         load_draw_api_key,
         load_lyzm_image_key,
         load_muse2api_key,
@@ -32,6 +34,7 @@ try:
     )
 except ImportError:  # Direct CLI execution puts scripts/ first on sys.path.
     from teleapi_credentials import (  # type: ignore[no-redef]
+        load_ainc_image_key,
         load_draw_api_key,
         load_lyzm_image_key,
         load_muse2api_key,
@@ -42,6 +45,8 @@ API_URL = "https://ai01.teleapi.top/draw-api/v1/images/generations"
 MODEL = "xiadeng-image-1"
 MUSE2API_BASE_URL = "http://127.0.0.1:18610"
 NEW_API_MUSE_BASE_URL = "https://api.freeshengtu.com"
+AINC_IMAGE_BASE_URL = "https://ainc.ccwu.cc"
+AINC_IMAGE_MODEL = "gpt-image-2.6"
 LYZM_BASE_URL = "https://llm.lyzm.xyz"
 MUSE2API_MODEL = "muse-image"
 LYZM_MODEL = "gpt-image-2.6"
@@ -51,12 +56,13 @@ NEW_API_IMAGE_MODELS = {
     "gpt-image-2.6-flare",
     "gpt-image-2.6-sunburst",
 }
-DEFAULT_IMAGE_PROVIDER = "teleapi"
+DEFAULT_IMAGE_PROVIDER = "ainc-image"
 MUSE_IMAGE_PROVIDERS = {"muse2api", "new-api-muse"}
 SUPPORTED_IMAGE_PROVIDERS = {
     "teleapi",
     "lyzm-image",
     "new-api-image",
+    "ainc-image",
     *MUSE_IMAGE_PROVIDERS,
 }
 MAX_PROMPT_CHARS = 500
@@ -211,6 +217,16 @@ def _new_api_image_model(model: str | None) -> str:
     return selected
 
 
+def _ainc_image_model(model: str | None) -> str:
+    selected = (model or AINC_IMAGE_MODEL).strip()
+    if selected != AINC_IMAGE_MODEL:
+        raise ValueError(
+            f"unknown ainc-image model {selected!r}; "
+            f"allowed: {AINC_IMAGE_MODEL}"
+        )
+    return selected
+
+
 def _lyzm_size(size: str) -> str:
     if size in {"9*16", "2160*3840"}:
         return "1024x1536"
@@ -232,16 +248,20 @@ def validate_image_request(
     _validate_provider(provider)
     if provider == "new-api-image":
         _new_api_image_model(model)
+    elif provider == "ainc-image":
+        _ainc_image_model(model)
     if not prompt.strip():
         raise ValueError("prompt must not be empty")
     max_prompt = (
         MUSE2API_MAX_PROMPT_CHARS
-        if _is_muse_provider(provider) or provider == "new-api-image"
+        if _is_muse_provider(provider)
+        or provider in {"new-api-image", "ainc-image"}
         else MAX_PROMPT_CHARS
     )
     max_negative = (
         MUSE2API_MAX_NEGATIVE_PROMPT_CHARS
-        if _is_muse_provider(provider) or provider == "new-api-image"
+        if _is_muse_provider(provider)
+        or provider in {"new-api-image", "ainc-image"}
         else MAX_NEGATIVE_PROMPT_CHARS
     )
     if len(prompt) > max_prompt:
@@ -431,6 +451,8 @@ def image_task_identity(task: GenerationTask) -> dict[str, str]:
             if _is_muse_provider(task.provider)
             else LYZM_MODEL
             if task.provider == "lyzm-image"
+            else _ainc_image_model(task.model)
+            if task.provider == "ainc-image"
             else _new_api_image_model(task.model)
             if task.provider == "new-api-image"
             else MODEL
@@ -557,6 +579,8 @@ def _api_key(provider: str = DEFAULT_IMAGE_PROVIDER) -> str:
     _validate_provider(provider)
     if provider == "lyzm-image":
         return load_lyzm_image_key()
+    if provider == "ainc-image":
+        return load_ainc_image_key()
     if provider in {"new-api-muse", "new-api-image"}:
         return load_new_api_muse_key()
     if provider == "muse2api":
@@ -590,6 +614,8 @@ def _request_result(
     base_url = base_url or (
         LYZM_BASE_URL
         if provider == "lyzm-image"
+        else AINC_IMAGE_BASE_URL
+        if provider == "ainc-image"
         else NEW_API_MUSE_BASE_URL
         if provider in {"new-api-muse", "new-api-image"}
         else MUSE2API_BASE_URL
@@ -614,12 +640,16 @@ def _request_result(
         if ref_data_urls:
             payload["images"] = list(ref_data_urls)
         endpoint = f"{base_url.rstrip('/')}/v1/images/generations"
-    elif provider == "new-api-image":
+    elif provider in {"new-api-image", "ainc-image"}:
         if ref_b64:
             raise ValueError(
                 "New API GPT Image multi-reference requests must use ref_data_urls"
             )
-        selected_model = _new_api_image_model(model)
+        selected_model = (
+            _ainc_image_model(model)
+            if provider == "ainc-image"
+            else _new_api_image_model(model)
+        )
         image_prompt = prompt
         if negative_prompt:
             image_prompt = (
@@ -629,7 +659,7 @@ def _request_result(
             )
         if len(image_prompt) > MUSE2API_MAX_PROMPT_CHARS:
             raise ValueError(
-                "New API GPT Image prompt plus negative constraints exceeds "
+                "GPT Image prompt plus negative constraints exceeds "
                 f"{MUSE2API_MAX_PROMPT_CHARS} characters"
             )
         payload = {
@@ -690,7 +720,10 @@ def _request_result(
         endpoint = API_URL
     body = json.dumps(payload, ensure_ascii=False).encode("utf-8")
     if (
-        (provider in MUSE_IMAGE_PROVIDERS or provider == "new-api-image")
+        (
+            provider in MUSE_IMAGE_PROVIDERS
+            or provider in {"new-api-image", "ainc-image"}
+        )
         and len(body) > MUSE2API_MAX_REQUEST_BYTES
     ):
         raise GenerationError(
@@ -743,7 +776,8 @@ def _request_result(
             )
             detail += ")"
         quota_exhausted = (
-            provider in MUSE_IMAGE_PROVIDERS or provider == "new-api-image"
+            provider in MUSE_IMAGE_PROVIDERS
+            or provider in {"new-api-image", "ainc-image"}
         ) and any(
             marker in body_text.lower()
             for marker in (
@@ -844,7 +878,7 @@ def generate_image(
     reference_data_urls: list[str] = []
     if reference_paths and (
         _is_muse_provider(provider)
-        or provider in {"lyzm-image", "new-api-image"}
+        or provider in {"lyzm-image", "new-api-image", "ainc-image"}
     ):
         reference_data_urls, reference = prepare_muse_reference_data_urls(
             reference_paths
@@ -878,6 +912,8 @@ def generate_image(
                         if _is_muse_provider(provider)
                         else LYZM_MODEL
                         if provider == "lyzm-image"
+                        else _ainc_image_model(model)
+                        if provider == "ainc-image"
                         else _new_api_image_model(model)
                         if provider == "new-api-image"
                         else MODEL
@@ -1212,6 +1248,7 @@ def run_batch(
     provider: str | None = None,
     model: str | None = None,
     base_url: str | None = None,
+    max_concurrent: int = 1,
 ) -> list[dict[str, Any]]:
     tasks = load_tasks(manifest, output_dir)
     if provider is not None:
@@ -1427,12 +1464,210 @@ def run_batch(
     return results
 
 
+def run_batch_concurrent(
+    manifest: Path,
+    output_dir: Path,
+    *,
+    max_concurrent: int,
+    dry_run: bool,
+    overwrite: bool = False,
+    validate_only: bool = False,
+    retries: int = MAX_CHARACTER_NETWORK_ATTEMPTS - 1,
+    timeout: float = 240.0,
+    backoff_base: float = 30.0,
+    backoff_max: float = 120.0,
+    min_interval: float = MIN_IMAGE_REQUEST_INTERVAL,
+    max_consecutive_failures: int = 3,
+    state_file: Path | None = None,
+    provider: str | None = None,
+    model: str | None = None,
+    base_url: str | None = None,
+) -> list[dict[str, Any]]:
+    workers = max(1, int(max_concurrent))
+    if workers == 1 or dry_run or validate_only:
+        return run_batch(
+            manifest,
+            output_dir,
+            dry_run=dry_run,
+            overwrite=overwrite,
+            validate_only=validate_only,
+            retries=retries,
+            timeout=timeout,
+            backoff_base=backoff_base,
+            backoff_max=backoff_max,
+            min_interval=min_interval,
+            max_consecutive_failures=max_consecutive_failures,
+            state_file=state_file,
+            provider=provider,
+            model=model,
+            base_url=base_url,
+        )
+
+    tasks = load_tasks(manifest, output_dir)
+    if provider is not None:
+        _validate_provider(provider)
+        tasks = [replace(task, provider=provider) for task in tasks]
+    if model is not None:
+        for task in tasks:
+            validate_image_request(
+                task.prompt,
+                task.negative_prompt,
+                task.size,
+                provider=task.provider,
+                model=model,
+            )
+        tasks = [replace(task, model=model) for task in tasks]
+
+    state_file = state_file or output_dir / "_generation_state.jsonl"
+    latest_logs = _latest_generation_log(state_file)
+    reusable_logs = _latest_reusable_generation_log(state_file)
+    work: queue.Queue[tuple[int, GenerationTask]] = queue.Queue()
+    indexed_results: list[tuple[int, dict[str, Any]]] = []
+    state_lock = threading.Lock()
+    failure_lock = threading.Lock()
+    stop_event = threading.Event()
+    consecutive_failures = 0
+
+    for index, task in enumerate(tasks, 1):
+        if overwrite:
+            work.put((index, task))
+            continue
+        if task.output.is_file() and not state_file.is_file():
+            width, height = validate_image_file(task.output)
+            expected_size = EXPLICIT_PIXEL_SIZES.get(task.size)
+            if expected_size is None or (width, height) == expected_size:
+                skipped = _skipped_log(task.name, task, width, height)
+                indexed_results.append((index, skipped))
+                with state_lock:
+                    _write_log(state_file, skipped)
+                continue
+        reusable_logged = reusable_logs.get(task.name)
+        if _can_reuse_image(task, reusable_logged):
+            width, height = validate_image_file(task.output)
+            skipped = _skipped_log(task.name, task, width, height)
+            indexed_results.append((index, skipped))
+            with state_lock:
+                _write_log(state_file, skipped)
+            continue
+        work.put((index, task))
+
+    def worker() -> None:
+        nonlocal consecutive_failures
+        while not stop_event.is_set():
+            try:
+                index, task = work.get_nowait()
+            except queue.Empty:
+                return
+            try:
+                image_task_identity(task)
+                result = generate_image(
+                    task.prompt,
+                    task.size,
+                    timeout=timeout,
+                    retries=retries,
+                    backoff_base=backoff_base,
+                    backoff_max=backoff_max,
+                    negative_prompt=task.negative_prompt,
+                    ref_image=task.ref_image,
+                    ref_images=task.ref_images,
+                    provider=task.provider,
+                    model=task.model or None,
+                    base_url=base_url,
+                )
+                save_generation(result, task.output, requested_size=task.size)
+                width, height = validate_image_file(task.output)
+                attempts = int(result.get("_generation", {}).get("attempts", 1))
+                entry = _success_entry(
+                    task,
+                    width,
+                    height,
+                    attempts,
+                    result.get("_generation", {}).get("reference"),
+                    result.get("_generation", {}).get("normalization"),
+                    result.get("_generation", {}).get("backup"),
+                )
+                if latest_logs.get(task.name):
+                    entry["status"] = "replaced"
+                visible = {
+                    "status": entry["status"],
+                    "name": task.name,
+                    "output": str(task.output),
+                    "width": width,
+                    "height": height,
+                    "attempts": attempts,
+                }
+                with state_lock:
+                    _write_log(state_file, entry)
+                with failure_lock:
+                    consecutive_failures = 0
+                indexed_results.append((index, visible))
+                print(
+                    f"[{index}/{len(tasks)}] generated {task.output} "
+                    f"({width}x{height})",
+                    flush=True,
+                )
+            except (GenerationError, RuntimeError, ValueError) as error:
+                retryable = getattr(error, "retryable", False)
+                identity = image_task_identity(task)
+                entry = {
+                    "timestamp": datetime.now(timezone.utc).isoformat(),
+                    "status": "failed",
+                    "name": task.name,
+                    "output": str(task.output),
+                    "size": task.size,
+                    "retryable": retryable,
+                    "error": _redact_generation_diagnostic(str(error)),
+                    **identity,
+                }
+                if getattr(error, "code", None):
+                    entry["error_code"] = str(error.code)
+                with state_lock:
+                    _write_log(state_file, entry)
+                indexed_results.append((index, entry))
+                print(
+                    f"[{index}/{len(tasks)}] failed {task.name}: "
+                    f"{_redact_generation_diagnostic(str(error))}",
+                    file=sys.stderr,
+                    flush=True,
+                )
+                if (
+                    getattr(error, "code", None) == "quota_exhausted"
+                    or getattr(error, "status_code", None) == 413
+                ):
+                    stop_event.set()
+                    continue
+                if retryable:
+                    with failure_lock:
+                        consecutive_failures += 1
+                        exhausted = (
+                            consecutive_failures >= max_consecutive_failures
+                        )
+                    if exhausted:
+                        stop_event.set()
+            finally:
+                work.task_done()
+
+    threads = [
+        threading.Thread(target=worker, name=f"image-worker-{index}", daemon=True)
+        for index in range(workers)
+    ]
+    for thread in threads:
+        thread.start()
+    for thread in threads:
+        thread.join()
+    return [
+        result
+        for _, result in sorted(indexed_results, key=lambda item: item[0])
+    ]
+
+
 def _add_generation_options(parser: argparse.ArgumentParser) -> None:
     parser.add_argument("--retries", type=int, default=MAX_CHARACTER_NETWORK_ATTEMPTS - 1)
     parser.add_argument("--timeout", type=float, default=240.0)
     parser.add_argument("--backoff-base", type=float, default=30.0)
     parser.add_argument("--backoff-max", type=float, default=120.0)
     parser.add_argument("--min-interval", type=float, default=MIN_IMAGE_REQUEST_INTERVAL)
+    parser.add_argument("--max-concurrent", type=int, default=4)
     parser.add_argument("--max-consecutive-failures", type=int, default=3)
     parser.add_argument("--overwrite", action="store_true")
 
@@ -1482,9 +1717,10 @@ def main() -> int:
 
     try:
         if args.manifest:
-            outputs = run_batch(
+            outputs = run_batch_concurrent(
                 args.manifest,
                 args.output_dir,
+                max_concurrent=args.max_concurrent,
                 dry_run=args.dry_run,
                 overwrite=args.overwrite,
                 validate_only=args.validate_only,

@@ -53,7 +53,11 @@ class GenerateImageTests(unittest.TestCase):
         self.assertEqual(result.returncode, 0, result.stderr)
 
     def test_prompt_at_model_limit_is_accepted(self) -> None:
-        image_module.validate_image_request("x" * 500, "n" * 200)
+        image_module.validate_image_request(
+            "x" * 500,
+            "n" * 200,
+            provider="teleapi",
+        )
 
     def test_image_identity_rejects_a_missing_reference_instead_of_omitting_it(
         self,
@@ -236,7 +240,12 @@ class GenerateImageTests(unittest.TestCase):
             "urlopen",
             return_value=response,
         ) as open_url:
-            image_module._request_result("prompt", "1*1", 30.0)
+            image_module._request_result(
+                "prompt",
+                "1*1",
+                30.0,
+                provider="teleapi",
+            )
         request = open_url.call_args.args[0]
         payload = json.loads(request.data.decode("utf-8"))
         self.assertEqual(payload["n"], 1)
@@ -245,12 +254,16 @@ class GenerateImageTests(unittest.TestCase):
     def test_prompt_over_model_limit_is_rejected_before_request(self) -> None:
         with mock.patch.object(image_module, "_request_result") as request:
             with self.assertRaisesRegex(ValueError, "500-character"):
-                generate_image("x" * 501, "16*9")
+                generate_image("x" * 501, "16*9", provider="teleapi")
         request.assert_not_called()
 
     def test_negative_prompt_over_model_limit_is_rejected(self) -> None:
         with self.assertRaisesRegex(ValueError, "200-character"):
-            image_module.validate_image_request("prompt", "n" * 201)
+            image_module.validate_image_request(
+                "prompt",
+                "n" * 201,
+                provider="teleapi",
+            )
 
     def test_new_api_muse_accepts_its_long_prompt_limits(self) -> None:
         image_module.validate_image_request(
@@ -268,8 +281,69 @@ class GenerateImageTests(unittest.TestCase):
                 encoding="utf-8",
             )
             with mock.patch.dict(image_module.os.environ, {}, clear=True), \
-                    mock.patch.object(image_module, "load_draw_api_key", return_value="dpapi-key"):
+                    mock.patch.object(
+                        image_module,
+                        "load_ainc_image_key",
+                        return_value="dpapi-key",
+                    ):
                 self.assertEqual(image_module._api_key(), "dpapi-key")
+
+    def test_ainc_provider_uses_dedicated_key_and_gpt_image_contract(self) -> None:
+        response = MemoryResponse(
+            json.dumps(
+                {
+                    "data": [
+                        {
+                            "b64_json": base64.b64encode(png_bytes()).decode(
+                                "ascii"
+                            )
+                        }
+                    ]
+                }
+            ).encode("utf-8")
+        )
+        references = ["[image omitted]"]
+        with mock.patch.object(
+            image_module,
+            "_api_key",
+            return_value="ainc-test-key",
+        ) as api_key, mock.patch.object(
+            image_module.urllib.request,
+            "urlopen",
+            return_value=response,
+        ) as urlopen:
+            image_module._request_result(
+                "Ming portrait prompt",
+                "1920*1080",
+                30.0,
+                negative_prompt="no text",
+                provider="ainc-image",
+                ref_data_urls=references,
+            )
+
+        api_key.assert_called_once_with("ainc-image")
+        request = urlopen.call_args.args[0]
+        payload = json.loads(request.data.decode("utf-8"))
+        self.assertEqual(
+            request.full_url,
+            "https://ainc.ccwu.cc/v1/images/generations",
+        )
+        self.assertEqual(payload["model"], "gpt-image-2.6")
+        self.assertEqual(payload["size"], "1792x1024")
+        self.assertEqual(payload["response_format"], "b64_json")
+        self.assertEqual(payload["images"], references)
+
+    def test_ainc_provider_loads_its_dedicated_dpapi_key(self) -> None:
+        with mock.patch.object(
+            image_module,
+            "load_ainc_image_key",
+            return_value="ainc-dpapi-key",
+        ) as load:
+            self.assertEqual(
+                image_module._api_key("ainc-image"),
+                "ainc-dpapi-key",
+            )
+        load.assert_called_once_with()
 
     def test_image_request_uses_fixed_user_agent(self) -> None:
         response = MemoryResponse(
@@ -335,7 +409,7 @@ class GenerateImageTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as directory:
             manifest = Path(directory) / "manifest.csv"
             manifest.write_text(
-                "name,prompt,size\nscene," + "x" * 501 + ",16*9\n",
+                "name,prompt,size,provider\nscene," + "x" * 501 + ",16*9,teleapi\n",
                 encoding="utf-8-sig",
             )
             with self.assertRaisesRegex(ValueError, "500-character"):
@@ -492,6 +566,68 @@ class GenerateImageTests(unittest.TestCase):
             self.assertEqual(report[0]["output"], str(output_dir / "scene_01.png"))
             self.assertFalse((output_dir / "scene_01.png").exists())
 
+    def test_concurrent_manifest_uses_configured_worker_count(self) -> None:
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            manifest = root / "manifest.csv"
+            manifest.write_text(
+                "name,prompt,size\n"
+                "a,prompt,1920*1080\n"
+                "b,prompt,1920*1080\n"
+                "c,prompt,1920*1080\n"
+                "d,prompt,1920*1080\n",
+                encoding="utf-8-sig",
+            )
+            with mock.patch.object(
+                image_module,
+                "generate_image",
+                return_value={
+                    "data": [{"url": "https://example.invalid/result.png"}],
+                    "_generation": {"attempts": 1},
+                },
+            ) as generate, mock.patch.object(
+                image_module,
+                "save_generation",
+            ), mock.patch.object(
+                image_module,
+                "validate_image_file",
+                return_value=(1920, 1080),
+            ), mock.patch.object(
+                image_module,
+                "image_task_identity",
+                return_value={
+                    "provider": "ainc-image",
+                    "model": "gpt-image-2.6",
+                    "prompt_sha256": "a" * 64,
+                    "negative_prompt_sha256": "b" * 64,
+                    "size": "1920*1080",
+                    "reference_sha256": "",
+                    "reference_images_sha256_json": "[]",
+                },
+            ), mock.patch.object(
+                image_module,
+                "_success_entry",
+                side_effect=lambda task, *args, **kwargs: {
+                    "status": "success",
+                    "name": task.name,
+                    "output": str(task.output),
+                },
+            ):
+                results = image_module.run_batch_concurrent(
+                    manifest,
+                    root / "outputs",
+                    max_concurrent=4,
+                    dry_run=False,
+                    overwrite=True,
+                    max_consecutive_failures=3,
+                )
+
+        self.assertEqual(generate.call_count, 4)
+        self.assertEqual(
+            [item["status"] for item in results],
+            ["success"] * 4,
+        )
+
     def test_existing_valid_image_is_skipped_and_copied_verbatim(self) -> None:
         with tempfile.TemporaryDirectory() as directory:
             manifest = Path(directory) / "manifest.csv"
@@ -644,6 +780,7 @@ class GenerateImageTests(unittest.TestCase):
                 1,
                 negative_prompt="",
                 ref_b64=sample_b64,
+                provider="teleapi",
             )
         payload = json.loads(urlopen.call_args.args[0].data.decode("utf-8"))
         self.assertEqual(payload["ref_b64"], sample_b64)
@@ -1406,6 +1543,8 @@ class GenerateImageTests(unittest.TestCase):
                 str(output),
                 "--state-file",
                 str(state_file),
+                "--provider",
+                "teleapi",
             ]
             def direct_response() -> MemoryResponse:
                 return MemoryResponse(

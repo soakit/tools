@@ -69,6 +69,37 @@ class TeleapiCredentialTests(unittest.TestCase):
             )
         load.assert_called_once_with(Path("bundle"), "new_api_muse_key")
 
+    def test_ainc_image_key_prefers_its_own_environment_variable(self) -> None:
+        with mock.patch.dict(
+            credentials.os.environ,
+            {
+                "NEW_API_MUSE_KEY": "video-key",
+                "AINC_IMAGE_KEY": "image-key",
+            },
+            clear=True,
+        ), mock.patch.object(credentials, "load_dpapi_secret") as load:
+            self.assertEqual(
+                credentials.load_ainc_image_key(Path("unused")),
+                "image-key",
+            )
+        load.assert_not_called()
+
+    def test_ainc_image_key_uses_its_own_dpapi_entry(self) -> None:
+        with mock.patch.dict(
+            credentials.os.environ,
+            {},
+            clear=True,
+        ), mock.patch.object(
+            credentials,
+            "load_dpapi_secret",
+            return_value="ainc-dpapi-key",
+        ) as load:
+            self.assertEqual(
+                credentials.load_ainc_image_key(Path("bundle")),
+                "ainc-dpapi-key",
+            )
+        load.assert_called_once_with(Path("bundle"), "ainc_image_key")
+
     def test_lyzm_image_key_prefers_its_own_environment_variable(self) -> None:
         with mock.patch.dict(
             credentials.os.environ,

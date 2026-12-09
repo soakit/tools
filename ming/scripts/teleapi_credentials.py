@@ -95,6 +95,15 @@ def load_new_api_muse_key(
     return load_dpapi_secret(bundle_dir, "new_api_muse_key")
 
 
+def load_ainc_image_key(
+    bundle_dir: Path = DEFAULT_CREDENTIAL_BUNDLE,
+) -> str:
+    environment_value = os.environ.get("AINC_IMAGE_KEY", "").strip()
+    if environment_value:
+        return environment_value
+    return load_dpapi_secret(bundle_dir, "ainc_image_key")
+
+
 def load_lyzm_image_key(
     bundle_dir: Path = DEFAULT_CREDENTIAL_BUNDLE,
 ) -> str:
