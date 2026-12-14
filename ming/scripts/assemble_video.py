@@ -1289,10 +1289,10 @@ def local_motion_filter(
         raise ValueError("frames, fps, and output dimensions must be positive")
     denominator = max(1, frames - 1)
     linear = f"min(max(on/{denominator},0),1)"
-    progress = f"({linear}*{linear}*(3-2*{linear}))"
+    progress = linear
     center_x = "(iw-iw/zoom)/2"
     center_y = "(ih-ih/zoom)/2"
-    zoom = "1.035"
+    zoom = "1.06"
     x = center_x
     y = center_y
     if motion == "still":
@@ -1305,9 +1305,11 @@ def local_motion_filter(
             "setsar=1,format=yuv420p"
         )
     if motion == "push":
-        zoom = f"1+0.025*{progress}"
+        zoom = f"1+0.06*{progress}"
+        x = f"(iw-iw/zoom)*(0.35+0.3*{progress})"
     elif motion == "pull":
-        zoom = f"1.025-0.025*{progress}"
+        zoom = f"1.06-0.06*{progress}"
+        x = f"(iw-iw/zoom)*(0.65-0.3*{progress})"
     elif motion == "left":
         x = f"(iw-iw/zoom)*(1-{progress})"
     elif motion == "right":

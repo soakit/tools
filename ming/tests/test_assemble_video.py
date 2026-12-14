@@ -395,7 +395,8 @@ class RenderPlanTests(unittest.TestCase):
             expression = module.local_motion_filter(motion, 30, 320, 180)
             self.assertIn("zoompan", expression)
             self.assertIn("320x180", expression)
-            self.assertTrue("0.025" in expression or "1.035" in expression)
+            self.assertTrue("0.06" in expression or "1.06" in expression)
+            self.assertNotIn("3-2*", expression)
 
     def test_still_local_shot_is_a_true_static_hold(self) -> None:
         expression = module.local_motion_filter("still", 30, 320, 180)
