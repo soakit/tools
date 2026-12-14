@@ -56,6 +56,23 @@ B 站可搜索「大明王朝」查看完整系列，各季分集上线。
 - 图片供应商：AINC `gpt-image-2.6`，批处理并发 4
 - V5 修复重生成：TeleAPI；历史 V4 复用片段仍保留 freeshengtu/本地缓存来源
 
+## 关键帧审片工作台
+
+610–620 集关键帧可在本地审片工作台中按集筛选、检索、选图、放大复核和批量定稿。
+同风格候选统一以每场原稿 `c01` 为唯一画风锚点，使用与原稿相同的模型生成
+`c07-c10`；旧 `c02-c06` 风格实验图保留但默认从候选池隐藏。规则与运行方式见
+[原稿锁风格关键帧候选规范](docs/STYLE_LOCKED_KEYFRAME_CANDIDATES.md)。
+候选图会自动从各集 `keyframes/candidates*` 目录并入；定稿记录包含来源与 SHA-256。
+
+```powershell
+py -3 scripts\keyframe_review_app.py --port 8766
+```
+
+- 页面：`http://127.0.0.1:8766/`
+- 使用说明：[docs/KEYFRAME_REVIEW_WORKBENCH.md](docs/KEYFRAME_REVIEW_WORKBENCH.md)
+- 前端目录：`review/keyframe_review/`
+- 定稿台账：`review/keyframe_review/state/finalizations.json`
+
 ## 人物资产依赖边界
 
 人物身份、参考图、正式头像与全身图、风格资产、人物代码、测试和人物规范统一由

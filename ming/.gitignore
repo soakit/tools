@@ -8,3 +8,13 @@ productions/
 drafts/
 final/
 tmp/
+review/keyframe_review/.cache/
+review/keyframe_review/state/
+review/keyframe_review/finalized/
+review/keyframe_review/server.stdout.log
+review/keyframe_review/server.stderr.log
+
+*.bak
+/tmp_image_response.json
+/_compose.py
+/_visual_common.py
