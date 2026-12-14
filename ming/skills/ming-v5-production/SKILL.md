@@ -1,6 +1,6 @@
 ---
 name: ming-v5-production
-description: Use when Codex needs to create, prepare, resume, audit, golden-master verify, validate, or repair a V5 production for any episode in D:\workspace\tools\ming, including operator-selected best-version regressions, reuse of approved keyframes or clips, changed scenes, missing shots, duplicate or frozen video, A/B/C assembly, and final-media gates.
+description: Use when Codex needs to create, prepare, resume, audit, golden-master verify, validate, or repair a V5 production, including style-locked bold keyframe candidate generation with an episode style sample, for any episode in D:\workspace\tools\ming, including operator-selected best-version regressions, reuse of approved keyframes or clips, changed scenes, missing shots, duplicate or frozen video, A/B/C assembly, and final-media gates.
 ---
 
 # Ming V5 Production
@@ -43,6 +43,54 @@ Read [profile-contract.md](references/profile-contract.md) before constructing a
 Read [golden-master.md](references/golden-master.md) before replacing or
 promoting a version that an operator has identified as the best release.
 
+## Keyframe style lock and bold composition (hard contract)
+
+This contract applies whenever keyframe candidates are generated or repaired for
+any episode, before any video stage. The canonical implementation is
+`scripts/build_bold_keyframe_candidates.py` (`plan -> generate -> audit ->
+install`); see `references/runbook.md` for commands and thresholds.
+
+- Designate one human-confirmed correct-effect keyframe per episode as the
+  episode style sample (default scene 01). Image 1 is that sample for every
+  candidate in the episode. It locks ONLY rendering language: gongbi line
+  work, mineral flat wash, aged-paper texture, adult proportions, saturation
+  band, edge density, and lighting contrast. Its people, scene, blocking, and
+  composition must NOT be copied.
+- Never anchor style on a scene's own existing keyframe when that frame may
+  be wrong-style. First measure episode-level drift against the sample
+  (saturation, edge density, luma). If a scene range drifts (for example
+  bright flat colour against a dark gongbi sample), the sample is the sole
+  style anchor and that range is regenerated as bold candidates. A
+  wrong-style scene must never propagate its style to its own candidates.
+- Identity references lock who is who. Nothing locks composition. Every
+  candidate gets a genuinely different camera/blocking direction (for
+  example close-up confrontation, wide-environment narration, profile duel,
+  symbolic staging with a central prop and negative space). Four
+  near-identical tweaks of one composition are a defect, not a choice set.
+- Forbidden candidate construction: feeding a scene its own keyframe as the
+  main reference with a "redraw the same composition with minor changes"
+  instruction; identical variant-direction text across candidates;
+  materializing candidates with local sharpen/filter passes instead of real
+  AI generation; removing diversity failures from the audit to force a pass.
+- Install gates: 1920x1080, decodable, unique SHA-256, saturation delta vs
+  sample <= 0.13, edge-density ratio 0.40-2.40 vs sample, pairwise dhash
+  >= 8 within a scene, dhash vs the formal keyframe >= 12. Brightness is a
+  soft review signal across scenes, not a hard gate.
+- Identity-anchor hygiene: if a character has only legacy (non-finalized)
+  references that conflict with the approved sample appearance (for example
+  a middle-aged black-beard figure against an elderly grey-beard sample
+  face), omit the conflicting head reference, state the approved appearance in text and subordinate
+  the figure to costume/body only, and record the anchor source in the manifest.
+  Never fabricate a finalized asset, approval, or identity decision to
+  silence a provider refusal.
+- Content-safe scene descriptions: strip graphic tokens (corpses, blood,
+  mutilation) before prompting and convey the narrative through posture,
+  props, light, and negative space. A provider refusal of this class is a
+  prompt defect to fix, not retryable noise.
+- Preserve legacy candidate pools on disk as history. Hide defective pools
+  (same-composition style-lock tweaks, wrong-style anchors) through
+  `candidate_policy.json`; never delete or overwrite them silently.
+
 ## Workflow
 
 1. When an operator names a best version, verify its golden-master pin before
@@ -58,6 +106,8 @@ py -3 "$SKILL_DIR\scripts\v5ctl.py" verify-golden `
    Preserve the verified golden-master directory. A later timestamp, fewer
    repairs, or a higher automated score does not replace it.
 2. Inspect the target episode and classify it as `reuse`, `hybrid`, or `bootstrap`.
+   If keyframes need generation or repair, apply the keyframe style-lock
+   contract above before any video stage.
 3. Create a profile under `tmp` or another episode-local configuration directory.
 4. Run inspection and preflight:
 
@@ -147,6 +197,18 @@ py -3 "$SKILL_DIR\scripts\v5ctl.py" validate --profile <profile.json>
 
 - Keep V5 output in its own directory. Treat the previous version as read-only.
 - Require every keyframe scene to be approved, hash-matched, and decodable.
+- Require an episode style sample (human-confirmed) as image 1 for every
+  generated/repaired candidate; it locks rendering style only, never
+  composition, blocking, or scene content.
+- Reject same-composition candidate tweaks: require distinct camera/blocking
+  directions per variant, pairwise dhash >= 8, and dhash >= 12 vs the formal
+  keyframe before install.
+- Reject locally filter-materialized candidates and any candidate anchored
+  on a wrong-style scene keyframe; generation must be real AI generation
+  passing the saturation/edge gates vs the episode sample.
+- On identity-reference conflicts, resolve by the documented anchor rule
+  (omit conflicting legacy head, sample face wins); never invent approval
+  or ask the provider to adjudicate identity.
 - Require an operator golden master to verify against its pinned SHA-256, size,
   duration, frame count, dimensions, frame rate, and codecs before reuse.
 - Never replace an operator-approved golden master merely because a newer
@@ -202,5 +264,11 @@ The skill writes:
 - `<output_root>\final\<episode_title>_<version>_v5.mp4`
 - `<output_root>\assembly\_final_validation.json`
 - optional `tmp\<episode>_v5_golden_master_verification.json`
+
+- `productions/<episode>_keyframes_v5/keyframes/candidates_bold_v1\__c11.png` to `__c14.png` (bold candidates, when generated)
+- `productions/<episode>_keyframes_v5/keyframes/qa\bold_candidates_v1.csv`
+- `productions/<episode>_keyframes_v5/keyframes/qa\bold_candidates_v1_audit.json`
+- `productions/<episode>_keyframes_v5/keyframes/qa\bold_candidate_contacts\`
+- `productions/<episode>_keyframes_v5/keyframes/qa\candidate_policy.json`
 
 Use deterministic filenames from the profile. If the operator requests custom final names, set each version's `output_name` in the profile before assembly.

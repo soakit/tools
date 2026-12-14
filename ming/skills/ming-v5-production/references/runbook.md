@@ -7,6 +7,7 @@
 - Bootstrap mode
 - Video generation and review
 - Assembly and validation
+- Keyframe style lock and bold candidates
 - Recovery
 - Security
 - Golden-master verification
@@ -177,6 +178,73 @@ technical, identity, freeze, duplicate, resolution, or watermark failure.
 If the operator selects a new best version, create a new immutable baseline,
 recompute size and SHA-256 from disk, update the golden manifest, run
 `verify-golden`, and preserve the previous baseline and receipt.
+
+## Keyframe style lock and bold candidates
+
+Apply this section whenever keyframes are generated or repaired. It is the
+operational form of the style-lock contract in `SKILL.md`.
+
+Canonical commands (from `D:\workspace\tools\ming`):
+
+```powershell
+py -3 -m scripts.build_bold_keyframe_candidates plan --episodes 618 --scenes 02-33
+py -3 -m scripts.build_bold_keyframe_candidates generate --episodes 618 --scenes 02-33 --workers 3
+py -3 -m scripts.build_bold_keyframe_candidates audit
+py -3 -m scripts.build_bold_keyframe_candidates install
+```
+
+Contract:
+
+1. Pick the episode style sample first: one human-confirmed
+   correct-effect keyframe (default scene 01). Confirm it visually/technically
+   before using it as image 1 for the whole episode. If the sample itself is
+   wrong, stop and fix the sample decision with the operator; do not lock a
+   wrong style harder.
+2. Measure drift of existing formal keyframes vs the sample (saturation
+   mean, edge density, luma). A contiguous range that drifts together is a
+   wrong-style range: regenerate it bold. Do not use those frames as style
+   anchors for anything.
+3. Reference stack per candidate: image 1 = episode style sample (style
+   only, composition explicitly not copied); subsequent images = identity
+   head/figure refs for the scene cast (identity only). Nothing in the stack
+   may instruct "keep this composition".
+4. Variants: at least four genuinely different directions per scene
+   (close-up confrontation / wide-environment / profile duel / symbolic
+   staging in the canonical script, indices c11-c14). Direction text must
+   differ per variant and must state how blocking/camera differs from the
+   formal keyframe.
+5. Content-safe descriptions: run scene descriptions through the safe
+   rewrite (graphic tokens removed: corpses, blood, mutilation) before
+   prompting. Keep narrative meaning via posture, props, light, and
+   negative space. Treat provider text-only refusals that propose a safer
+   staging as prompt-fix signals: apply the safer staging directly.
+6. Identity anchors: if the provider reports a head/figure conflict for a
+   character whose assets are legacy (non-finalized), check the finalized
+   ledger first. If no finalized asset exists, omit the conflicting head
+   ref, state the approved elder appearance in text, and
+   subordinate the figure ("figure for costume/body only"). Record
+   `identity_sources` and the anchor note in the generation manifest. Never
+   create a fake finalized asset or approval to unblock generation.
+7. Resume semantics: rerun the same `generate` command after interruption.
+   Completed images with matching prompt hashes are skipped; changed
+   prompts regenerate only affected rows and back up replaced files. Do not
+   edit the state file by hand.
+8. Audit before install: 1920x1080, saturation delta <= 0.13 vs sample,
+   edge ratio 0.40-2.40, pairwise dhash >= 8, dhash vs formal >= 12, unique
+   SHA-256. `install` copies only `style_locked` rows to
+   `candidates_bold_v1/`, writes `bold_candidates_v1.csv`, contact pages,
+   and `candidate_policy.json` hiding defective legacy pools.
+9. Present contact sheets to the operator for selection. Bold candidates
+   are choices, not approvals: a promoted candidate still needs the normal
+   hash-bound approval ledger before V5 `prepare` consumes it. Promoting a
+   candidate invalidates dependent shots exactly like any keyframe change.
+
+Worked example (618, scenes 02-33): scene 01 is the dark gongbi style
+sample; formal scenes 02-33 drifted to bright flat colour. The bold pool
+(c11-c14 per scene) was therefore regenerated from the scene-01 sample as
+image 1 with four distinct directions per scene and installed as the
+preferred candidate source, while the legacy same-composition style-lock
+pool stayed on disk but hidden by policy.
 
 ## Recovery
 
