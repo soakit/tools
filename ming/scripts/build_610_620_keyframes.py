@@ -182,6 +182,20 @@ META_PREFIXES = (
     "您要问了",
     "咱们今儿",
 )
+CONTENT_SAFE_SCENE_DESCRIPTIONS: dict[tuple[int, int], str] = {
+    (618, 5): "昏暗诏狱中，杨继盛被狱卒扶到草席旁，穿灰褐色粗布囚衣，神情清醒；油灯微光映出他坚定的眼神，画面只表现沉静与忍耐。",
+    (618, 6): "深夜牢房，看守点亮一盏油灯并靠近牢门；杨继盛穿灰褐色粗布囚衣，端坐在草席上，神情平静，墙上只有人物和灯影。",
+    (618, 7): "油灯照进牢房，杨继盛端坐草席，手中安静地理着一条布带；看守提灯站在门外震惊凝视，画面克制、庄重，不展示身体细节。",
+    (618, 8): "杨继盛坐在昏暗牢房中，双手安静地收拢布带，表情镇定而专注；暖黄灯光勾出面部与衣褶，画面用意志感代替任何身体细节。",
+    (618, 9): "单人牢房中，杨继盛挺直身体坐在草席上，布带和油灯放在一旁，光线照亮坚毅眼神；以静态构图表现无声勇气。",
+    (618, 10): "杨继盛穿灰褐色粗布囚衣，坐在牢中沉思，背景以水墨剪影和古代英雄意象作历史对照；姿态端正，画面庄重、无身体细节。",
+    (618, 11): "油灯下，清洁布带摆在草席边，杨继盛穿灰褐色粗布囚衣，低头沉思，面部沉着；强调精神与忍耐，不表现身体细节。",
+    (618, 12): "牢门外，看守双手提灯、身体僵硬，透过铁栏看向镇定的杨继盛；杨穿灰褐色粗布囚衣，端坐在草席上，光线与阴影表现震撼。",
+    (618, 13): "杨继盛穿灰褐色粗布囚衣，坐在昏黄灯光中，平静地抬眼看颤抖的看守，示意灯光保持稳定；画面只用光影表现气氛。",
+    (618, 14): "囚室中，杨继盛穿灰褐色粗布囚衣，疲惫却挺直上身，油灯与布带放在一旁；背景以空白卷轴和水墨光晕象征其坚韧。",
+    (618, 26): "昏暗牢房中，杨继盛端坐草席，破旧衣袍以布带缠裹、神情平静望向对面空位；身旁空白奏疏与明代油灯为画面中心，前景深墨负空间，以托付与等待表现即将到来的死亡，画面克制、不展示身体细节。",
+    (618, 32): "昏暗牢房中，杨继盛端坐铁栏旁，面部与握拳的手为画面主体，空白奏疏与油灯置于前景；以凝视表现领悟政治斗争的最终秘诀，画面庄重克制。",
+}
 INCOMPLETE_TITLE_SUFFIXES = (
     "不",
     "的",
@@ -397,6 +411,13 @@ def safe_title(value: str) -> str:
     return title
 
 
+def safe_output_name(value: str) -> str:
+    name = re.sub(r"[^\w\-.]+", "_", value, flags=re.UNICODE).strip("._")
+    if not name:
+        raise ValueError("output name is empty after sanitization")
+    return name
+
+
 def derive_title(note: str, scene: str, index: int) -> str:
     normalized = re.sub(r"[“”\"'《》]", "", note)
     clauses = [
@@ -459,6 +480,11 @@ def compact_description(note: str, limit: int = 135) -> str:
             break
     result = "".join(selected) or cleaned
     return result[:limit].rstrip("，。；： ") + "。"
+
+
+def content_safe_description(episode: int, scene_index: int, note: str) -> str:
+    override = CONTENT_SAFE_SCENE_DESCRIPTIONS.get((episode, scene_index))
+    return override or compact_description(note)
 
 
 def stage_for(role_id: str, episode: int, scene_index: int) -> str:
@@ -719,16 +745,21 @@ def build_episode(
         references, labels, kinds = reference_bundle(cast, used_assets)
         visibility = "required" if cast else "hidden"
         extra_people = allowed_extra_people(row.note)
-        description = compact_description(row.note)
+        description = content_safe_description(episode, row.index, row.note)
+        prompt_note = (
+            description
+            if (episode, row.index) in CONTENT_SAFE_SCENE_DESCRIPTIONS
+            else row.note
+        )
         prompt = build_prompt(
             cast=cast,
             reference_labels=labels,
             visual_description=description,
-            note=row.note,
+            note=prompt_note,
             identity_visibility=visibility,
             extra_people=extra_people,
         )
-        image_name = f"{scene_id}_{title}"
+        image_name = safe_output_name(f"{scene_id}_{title}")
         image_path = keyframes_dir / f"{image_name}.png"
         ref_values = [path.resolve().as_posix() for path in references]
         ref_hashes = [sha256_file(path) for path in references]
@@ -1134,6 +1165,37 @@ def audit_all(
 ) -> dict[str, Any]:
     plan = json.loads(plan_path.read_text(encoding="utf-8-sig"))
     reports = [audit_episode(production) for production in plan["episodes"]]
+    all_images: list[dict[str, Any]] = []
+    for report in reports:
+        for image in report["images"]:
+            all_images.append({"episode": report["episode"], **image})
+    exact_duplicates: dict[str, list[str]] = {}
+    by_sha: dict[str, list[str]] = {}
+    for image in all_images:
+        digest = str(image.get("sha256") or "")
+        if digest:
+            by_sha.setdefault(digest, []).append(str(image["name"]))
+    exact_duplicates = {
+        digest: names for digest, names in by_sha.items() if len(names) > 1
+    }
+    cross_episode_near_duplicates: list[dict[str, Any]] = []
+    for index, first in enumerate(all_images):
+        if not first.get("dhash"):
+            continue
+        for second in all_images[index + 1 :]:
+            if first["episode"] == second["episode"] or not second.get("dhash"):
+                continue
+            distance = hamming_distance(str(first["dhash"]), str(second["dhash"]))
+            if distance <= NEAR_DUPLICATE_DISTANCE:
+                cross_episode_near_duplicates.append(
+                    {
+                        "first_episode": first["episode"],
+                        "first": first["name"],
+                        "second_episode": second["episode"],
+                        "second": second["name"],
+                        "distance": distance,
+                    }
+                )
     result = {
         "schema_version": 1,
         "generated_at": utc_now(),
@@ -1150,10 +1212,60 @@ def audit_all(
             "near_duplicate_pairs": sum(
                 report["counts"]["near_duplicate_pairs"] for report in reports
             ),
+            "exact_duplicate_groups": len(exact_duplicates),
+            "cross_episode_near_duplicate_pairs": len(
+                cross_episode_near_duplicates
+            ),
         },
+        "exact_duplicates": exact_duplicates,
+        "cross_episode_near_duplicates": cross_episode_near_duplicates,
         "episodes": reports,
     }
     atomic_json(repo_root / "tmp" / "610_620_keyframes_audit.json", result)
+    index_rows: list[dict[str, Any]] = []
+    for production in plan["episodes"]:
+        episode = int(production["episode"])
+        root = Path(str(production["output_root"]))
+        rows = read_csv(root / "keyframes_candidates.csv")
+        qa_report = json.loads(
+            (root / "keyframes" / "qa" / "_qa_report.json").read_text(
+                encoding="utf-8"
+            )
+        )
+        records = {
+            str(record["name"]): record for record in qa_report["images"]
+        }
+        for row in rows:
+            record = records[row["name"]]
+            index_rows.append(
+                {
+                    "episode": episode,
+                    "scene_id": row["scene_id"],
+                    "title": row["name"].split("_", 1)[-1],
+                    "path": record["path"],
+                    "sha256": record.get("sha256") or "",
+                    "status": record["status"],
+                    "contact_sheet": qa_report["contact_sheet"],
+                }
+            )
+    index_root = repo_root / "productions" / "610_620_keyframes_v5"
+    write_csv(index_root / "keyframe_index.csv", index_rows)
+    atomic_json(
+        index_root / "index.json",
+        {
+            "schema_version": 1,
+            "episode_range": [610, 620],
+            "totals": result["totals"],
+            "episodes": [
+                {
+                    "episode": report["episode"],
+                    "contact_sheet": report["contact_sheet"],
+                    "counts": report["counts"],
+                }
+                for report in reports
+            ],
+        },
+    )
     return result
 
 

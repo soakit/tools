@@ -95,6 +95,17 @@ class Build610620KeyframesTests(unittest.TestCase):
         self.assertEqual(module.stage_for("shen_lian", 615, 20), "prime")
         self.assertEqual(module.stage_for("shen_lian", 615, 21), "exile")
 
+    def test_graphic_prison_scenes_use_non_gory_description(self) -> None:
+        description = module.content_safe_description(
+            618,
+            7,
+            "他拿着碎碗片刮腿上的腐肉，血肉模糊。",
+        )
+        self.assertIn("布带", description)
+        self.assertNotIn("碎陶", description)
+        self.assertNotIn("腐肉", description)
+        self.assertNotIn("血肉", description)
+
     def test_era_year_does_not_add_jiajing_as_visible_character(self) -> None:
         cast = module.infer_cast("嘉靖三十三年，胡宗宪到达浙江。", 620, 3)
         self.assertEqual([member["role_id"] for member in cast], ["hu_zongxian"])
@@ -108,6 +119,10 @@ class Build610620KeyframesTests(unittest.TestCase):
         self.assertTrue(title)
         self.assertLessEqual(len(title), 10)
         self.assertNotIn("/", title)
+        self.assertEqual(
+            module.safe_output_name("11_徐阶还在藏着、掖着"),
+            "11_徐阶还在藏着_掖着",
+        )
 
     def test_reference_bundle_uses_head_and_figure_for_close_scene(self) -> None:
         with tempfile.TemporaryDirectory() as temporary:
